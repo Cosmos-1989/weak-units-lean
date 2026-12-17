@@ -6,7 +6,8 @@ The base has a wide subcategory of allowed operators. A subfamily
 of the discrete target, stable under these operators, defines a pullback
 of simplicial diagrams. We test its universal property and the lifting
 property of the projection. A reduced factorization hypothesis
-also gives a left Kan extension preserving monomorphisms. -/
+also gives a left Kan extension preserving monomorphisms. We represent
+simultaneous paths from marked images to degeneracies. -/
 namespace WeakUnits.Pasting
 /-- A map [m] → [n]. Repetition, skipped vertices and constant maps are allowed. -/
 structure Arrow (m n : Nat) where
@@ -76,6 +77,18 @@ def discrete (D : Type) : Simp where
 def Map.thenMap (f : Map X Y) (g : Map Y K) : Map X K where
   app x := g.app (f.app x)
   natural b x := by rw [f.natural, g.natural]
+def Arrow.drop (n) : Arrow n 0 :=
+  ⟨fun _ _ => 0,fun _ _ => Nat.le_refl 0,fun _ _ _ _ _ => Nat.le_refl _⟩
+def Simp.constant (X : Simp) (x : X.obj 0) (n : Nat) : X.obj n := X.act (Arrow.drop n) x
+def Cylinder.const (i : Fin 2) (n : Nat) : Arrow n 1 where
+  atV _ _ := i
+  bound _ _ := Nat.le_of_lt_succ i.isLt
+  mono _ _ _ _ _ := Nat.le_refl _
+def simplex (n : Nat) : Simp where
+  obj m := Arrow m n
+  act f g := f.comp g
+  ident _ := rfl
+  comp _ _ _ := rfl
 end WeakUnits.Pasting
 namespace WeakUnits.Theta
 open WeakUnits.Pasting
@@ -103,6 +116,21 @@ structure Transform (F G : Pre C) where
   natural : ∀ {x y n} (f : C.hom x y) (t : (F.obj y).obj n),
     (val x).app ((F.act f).app t) = (G.act f).app ((val y).app t)
 
+def times (K L : Simp) : Simp where
+  obj n := K.obj n × L.obj n
+  act u t := (K.act u t.1,L.act u t.2)
+  ident t := Prod.ext (K.ident t.1) (L.ident t.2)
+  comp u v t := Prod.ext (K.comp u v t.1) (L.comp u v t.2)
+def Pre.tensor (X : Pre C) (K : Simp) : Pre C where
+  obj x := times (X.obj x) K
+  act f := ⟨fun t => ((X.act f).app t.1,t.2),fun u t => Prod.ext ((X.act f).natural u t.1) rfl⟩
+  ident t := Prod.ext (X.ident t.1) rfl
+  comp f g t := Prod.ext (X.comp f g t.1) rfl
+structure Collapses (C : Cat) where
+  kind : Type
+  upper : kind → C.Obj
+  lower : kind → C.Obj
+  arrow : ∀ i, C.hom (upper i) (lower i)
 end WeakUnits.Theta
 namespace WeakUnits.Theta.Site
 structure SetPre (C : Cat) where
@@ -239,5 +267,27 @@ theorem left_kan (H : Forms W) :
           ∀ b : Transform (L P) (L Q), (η P).seq (arrow W b) = a.seq (η Q) →
             ∀ x n, Function.Injective (@(b.val x).app n)) := by sorry
 end Forms
+
+def Space.tensor (P : Space W) (K : Simp) : Space W where
+  obj x := times (P.obj x) K
+  act f h := ⟨fun t => ((P.act f h).app t.1,t.2),
+    fun u t => Prod.ext ((P.act f h).natural u t.1) rfl⟩
+  ident t := Prod.ext (P.ident t.1) rfl
+  comp f g h l t := Prod.ext (P.comp f g h l t.1) rfl
+structure Marking (B : Collapses C) (P : Space W) where
+  has : ∀ i, (P.obj (B.upper i)).obj 0 → Prop
+namespace Marking
+variable {B : Collapses C}
+theorem presentation (H : Forms W) (A : Marking B P) :
+    ∃ (L : Pre C) (η : Mor P (restrict W L)), ∀ (K : Simp) (T : Pre C)
+      (p : Mor (P.tensor K) (restrict W T)),
+      (∃ q : Transform (L.tensor K) T, ∀ x n (u : (P.obj x).obj n) (s : K.obj n),
+        (q.val x).app (m := n) ((η.val x).app u,s) = (p.val x).app (m := n) (u,s)) ↔
+      ∀ i v, A.has i v → ∃ (b : Map K (T.obj (B.lower i)))
+        (a : Map (times K (Pasting.simplex 1)) (T.obj (B.upper i))), ∀ n (s : K.obj n),
+          (a.app (m := n) (s,Pasting.Cylinder.const 0 n) =
+            (p.val (B.upper i)).app (m := n) ((P.obj _).constant v n,s)) ∧
+          a.app (m := n) (s,Pasting.Cylinder.const 1 n) = (T.act (B.arrow i)).app (b.app s) := by sorry
+end Marking
 end Positive
 end WeakUnits.Theta

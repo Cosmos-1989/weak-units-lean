@@ -42,10 +42,10 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `propext`, `Classical.choice` and `Quot.sound`.
 
 There are sixteen independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 44 deliberate `sorry` markers are confined to
+Each imports only Std. The 45 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all sixteen statement files and prints the 44
+A default `lake build` includes all sixteen statement files and prints the 45
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -57,7 +57,7 @@ expected warnings.
 | Active maps on top strings | [CutsChallenge](CutsChallenge.lean) | [comparator/cuts.json](comparator/cuts.json) | 2 |
 | Ordinary localization | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 2 |
 | One-dimensional pasting | [PastingChallenge](PastingChallenge.lean) | [comparator/pasting.json](comparator/pasting.json) | 1 |
-| Positive restriction and left Kan extension | [PositiveChallenge](PositiveChallenge.lean) | [comparator/positive.json](comparator/positive.json) | 3 |
+| Positive restriction, left Kan extension and markings | [PositiveChallenge](PositiveChallenge.lean) | [comparator/positive.json](comparator/positive.json) | 4 |
 | Planar histories and contraction | [WiresChallenge](WiresChallenge.lean) | [comparator/wires.json](comparator/wires.json) | 4 |
 | Cubes and event orders | [ReplacementsChallenge](ReplacementsChallenge.lean) | [comparator/replacements.json](comparator/replacements.json) | 4 |
 | Relative extension | [RelativeChallenge](RelativeChallenge.lean) | [comparator/relative.json](comparator/relative.json) | 3 |
@@ -262,6 +262,36 @@ and prove its naturality in both variables. [PositiveDerived](WeakUnits/Positive
 exhibits an objectwise simplicial deformation retraction over the
 colimit using the [initial-object contraction](WeakUnits/BarContraction.lean).
 No naturality in the shape is required of the reverse section.
+
+### Marked realization before fibrant replacement (§7, Proposition 7.4)
+
+We mark vertices of a positive simplicial presheaf at the upper
+objects of a family of arrows. [MarkedPresentation](WeakUnits/MarkedPresentation.lean)
+constructs the extension and its labelling. For **every** simplicial
+parameter, a family extends precisely when the marked images admit
+paths to degeneracies. [MarkingPushout](WeakUnits/MarkingPushout.lean)
+also proves uniqueness once all endpoints and paths are fixed.
+
+* [FirstCollapse](WeakUnits/FirstCollapse.lean) supplies all the globe
+  collapses and their two sections in each dimension.
+  [RectangularDisks](WeakUnits/RectangularDisks.lean) represents each
+  collapse by a rectangular arrow. [DetectMarking](WeakUnits/DetectMarking.lean)
+  proves that rectangular restriction detects the marked condition.
+* On a target we require each degeneracy image to include by a vertical
+  trivial inclusion into the **union of components it meets**.
+  [CompleteDegeneracy](WeakUnits/CompleteDegeneracy.lean) derives a
+  deformation fixed on the entire image. [MarkingLifts](WeakUnits/MarkingLifts.lean)
+  extends paths to degeneracies relative to arbitrary parameter subobjects.
+* [GlobeCollapses](WeakUnits/GlobeCollapses.lean) proves that for a
+  Segal fibrant target with this test, restriction to marked maps is
+  a trivial fibration with a fibrewise contraction. The extension and
+  labelling are [strictly functorial](WeakUnits/MarkedFunctor.lean).
+  The [comparison](WeakUnits/MarkedNaturality.lean) is natural in the
+  target as well as the source.
+
+This uses a local completeness test on globes. Relating its components
+to the recursive weak units, constructing complete fibrant replacement
+and proving the derived rectangular restriction comparison remain open.
 
 ### Functorial resolution of strict structures (§§8, 12–14)
 

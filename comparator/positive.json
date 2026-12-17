@@ -4,7 +4,8 @@
   "theorem_names": [
     "WeakUnits.Theta.Positive.Selection.universal",
     "WeakUnits.Theta.Positive.Selection.trivial",
-    "WeakUnits.Theta.Positive.Forms.left_kan"
+    "WeakUnits.Theta.Positive.Forms.left_kan",
+    "WeakUnits.Theta.Positive.Marking.presentation"
   ],
   "permitted_axioms": [
     "propext",

@@ -37,6 +37,10 @@ project:
     For the positive inclusion on every Θₙ we construct unique reduced
     factorizations and prove the left Kan extension formula. The comparison
     from the simplicial replacement has an objectwise contraction.
+    We attach mapping cylinders at marked vertices and prove the mapping
+    property before fibrant replacement. For injectively fibrant targets
+    satisfying the completeness tests on globe degeneracies we obtain
+    trivial fibrations onto the marked mapping spaces.
     We construct the ordinary truncation of
     recursive Tamsamani diagrams and compare them by relative nerves
     and ordinary localization with a class defined by strict tuple fibres.
@@ -101,7 +105,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Sixteen separate Comparator configurations select 44 statements. The root
+    Sixteen separate Comparator configurations select 45 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
     four-cell components and units. The other fifteen files in comparator/
     select four results on drawings and regions (wires.json), four on
@@ -112,7 +116,7 @@ status:
     three on towers of simplicial sets (relative.json), one on relative
     nerves (rezk.json), one on free strict structures over words (strict.json),
     two on Θ categories and boundaries (theta.json), one on descent to
-    components (component.json), three on positive restriction and extension (positive.json), and four on globular
+    components (component.json), four on positive extension and markings (positive.json), and four on globular
     restriction and lifting (tamsamani.json). Each configuration checks only
     its own selection against Solution. The deliberate holes in the sixteen
     independent challenge modules are excluded from the proof counts.
@@ -179,6 +183,13 @@ fidelity:
     simplicial replacement to compute the homotopy colimit. The
     independent extension statement assumes the normal form property.
     The library proves this property for every positive inclusion.
+    The marked construction transports vertices along the unit of that
+    extension. The independent statement describes paths to degeneracies
+    over any simplicial parameter. In the mapping space theorem completeness
+    means that each globe degeneracy image includes by a vertical trivial
+    inclusion into its saturation on components. Identifying this test
+    with invertibility of cells under recursive realization, the full
+    rectangular comparison and fibrant replacement remain open.
     The separate algebraic component argument assumes total fillers with
     a determined output component. The resolution starts with strict operations already present,
     uses only equal-dimensional composition, and detects recursively defined
@@ -223,6 +234,12 @@ review:
 alignment:
   namespace: "WeakUnits"
   statements:
+    - source: "Proposition 7.4, marked extension before fibrant replacement"
+      lean: "WeakUnits.Theta.Positive.Marking.presentation"
+      module: "WeakUnits.MarkedPresentation"
+      comparator_config: "comparator/positive.json"
+      status: "adapted"
+      note: "Given reduced factorization, the universal labelling extends a parametric map exactly when its marked images have paths to degeneracies. Globe-specific lifting and contraction are separate library theorems."
     - source: "Lemma 7.3, ordinary adjunction and monomorphisms"
       lean: "WeakUnits.Theta.Positive.Forms.left_kan"
       module: "WeakUnits.PositiveExtension"
