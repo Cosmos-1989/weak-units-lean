@@ -1,0 +1,13 @@
+{
+  "challenge_module": "PositiveChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Theta.Positive.Selection.universal",
+    "WeakUnits.Theta.Positive.Selection.trivial"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

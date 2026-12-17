@@ -18,7 +18,8 @@ category, and [GeneratingTower](WeakUnits/GeneratingTower.lean) constructs
 the labelled free computad used as its lower skeleton.
 [GlobeCoverage](WeakUnits/GlobeCoverage.lean) constructs a nonunital
 globular four-category from the target and proves coverage on every
-prescribed boundary.
+prescribed boundary. [RectangularComparison](WeakUnits/RectangularComparison.lean)
+realizes these labels by a single span of semisimplicial diagrams.
 Theorems 1.1, 1.2 and 11.2, Proposition 15.1 and Corollary 15.2
 remain open in their full generality in Lean. In particular, the project
 does not establish Simpson's conjecture. The [statement map](formalization.yaml)
@@ -40,11 +41,11 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `WeakUnits` namespace, including private auxiliaries. It permits only
 `propext`, `Classical.choice` and `Quot.sound`.
 
-There are fifteen independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 41 deliberate `sorry` markers are confined to
+There are sixteen independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
+Each imports only Std. The 43 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all fifteen statement files and prints the 41
+A default `lake build` includes all sixteen statement files and prints the 43
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -56,6 +57,7 @@ expected warnings.
 | Active maps on top strings | [CutsChallenge](CutsChallenge.lean) | [comparator/cuts.json](comparator/cuts.json) | 2 |
 | Ordinary localization | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 2 |
 | One-dimensional pasting | [PastingChallenge](PastingChallenge.lean) | [comparator/pasting.json](comparator/pasting.json) | 1 |
+| Pullback to selected positive diagrams | [PositiveChallenge](PositiveChallenge.lean) | [comparator/positive.json](comparator/positive.json) | 2 |
 | Planar histories and contraction | [WiresChallenge](WiresChallenge.lean) | [comparator/wires.json](comparator/wires.json) | 4 |
 | Cubes and event orders | [ReplacementsChallenge](ReplacementsChallenge.lean) | [comparator/replacements.json](comparator/replacements.json) | 4 |
 | Relative extension | [RelativeChallenge](RelativeChallenge.lean) | [comparator/relative.json](comparator/relative.json) | 3 |
@@ -203,9 +205,36 @@ strict skeleton, label, or lift of a boundary.
   the four-cells over each such pair and the components of the corresponding
   fibre of the target, with both boundary labels computed explicitly.
 
-The globe data alone do not assert compatibility of the labelling on
-all positive diagrams. Recognition of weak units and equivalence after
-completion are outstanding.
+### Positive and rectangular comparison (§§7–8)
+
+[PositiveMaps](WeakUnits/PositiveMaps.lean) defines positive operators
+in every finite dimension. They are [monic](WeakUnits/PositiveCancellation.lean).
+The [least support](WeakUnits/PureSupport.lean) of a positive map out of
+a pure shape is pure. [RectangularIndex](WeakUnits/RectangularIndex.lean)
+constructs the rectangular functor, with [pure image](WeakUnits/PureShapes.lean).
+In dimension four its restriction includes the eight actual
+[globular face maps](WeakUnits/RectangularGlobes.lean).
+
+* [GridRecognition](WeakUnits/GridRecognition.lean) gives the exact
+  coproduct and product formula inside the strict nerve. It applies
+  recursively to the selected [four-dimensional model](WeakUnits/PositiveAmbient.lean).
+  The [rectangular restriction](WeakUnits/RectangularNerve.lean)
+  is a string of objects with one hom array per adjacent pair. Its
+  [face maps](WeakUnits/RowActions.lean) compose the traversed
+  [nonempty strings](WeakUnits/RowSegments.lean). Empty rows are constant.
+* The preimage of these grids in the assigned-boundary space has the
+  [pullback property](WeakUnits/SelectedPullback.lean) and the projection
+  to the grids is an [objectwise trivial fibration](WeakUnits/PositivePullback.lean).
+  The resulting [positive span](WeakUnits/PositiveLabelling.lean)
+  agrees with each lower label. Over each prescribed top boundary the
+  [comparison](WeakUnits/PositiveFibre.lean) identifies the actual
+  simplices of the corresponding target fibre. The left coordinate
+  computes the [component](WeakUnits/PositiveAgreement.lean).
+* [Representative.comparison](WeakUnits/RectangularComparison.lean)
+  assembles the rectangular labelling, lifting property and globe
+  coverage required for recognition. It uses the strict laws and
+  the chosen grids above. The recognition argument by unitalization
+  and completion remains open.
 
 ### Functorial resolution of strict structures (§§8, 12–14)
 
@@ -642,7 +671,7 @@ the one used here. The infinity-categorical conclusion of Proposition
 ## Other checked results and limits
 
 The following results belong to the solution library. The full library
-audit covers them. They supplement the fifteen Comparator selections.
+audit covers them. They supplement the sixteen Comparator selections.
 
 * [Factorizations](WeakUnits/Factorizations.lean) completes the cut
   classification in the decorated history model of Theorem 3.2. Fix a

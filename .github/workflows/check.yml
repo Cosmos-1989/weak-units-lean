@@ -20,6 +20,7 @@ jobs:
           - comparator/cuts.json
           - comparator/ordinary.json
           - comparator/pasting.json
+          - comparator/positive.json
           - comparator/relative.json
           - comparator/rezk.json
           - comparator/support.json
