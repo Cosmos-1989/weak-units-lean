@@ -16,6 +16,9 @@ a strict Segal set presheaf with the required top-cell sets.
 [Strict nerve recognition](WeakUnits/StrictNerve.lean) gives the ambient
 category, and [GeneratingTower](WeakUnits/GeneratingTower.lean) constructs
 the labelled free computad used as its lower skeleton.
+[GlobeCoverage](WeakUnits/GlobeCoverage.lean) constructs a nonunital
+globular four-category from the target and proves coverage on every
+prescribed boundary.
 Theorems 1.1, 1.2 and 11.2, Proposition 15.1 and Corollary 15.2
 remain open in their full generality in Lean. In particular, the project
 does not establish Simpson's conjecture. The [statement map](formalization.yaml)
@@ -172,8 +175,37 @@ term in the equal-dimensional operations is full, in every history
 representing it. Thus [LabelledCubes](WeakUnits/LabelledCubes.lean)
 allows even a generator parallel to a composite. The resulting labelling
 and the component construction give the ambient strict four-category
-when the top fibres are 0-truncated. Restriction to selected grids and
-recognition after realization are separate tasks.
+when the top fibres are 0-truncated.
+
+### Nonunital globular structure from a Segal target (Theorem 1.1, first part)
+
+[Representative.strict_representative](WeakUnits/GlobeCoverage.lean)
+constructs a `Cells.Four` and labels on the globes from a Segal fibrant
+Θ₄-space with 0-truncated top fibres. It needs no previously chosen
+strict skeleton, label, or lift of a boundary.
+
+* [NerveFamilies](WeakUnits/NerveFamilies.lean) keeps the inner strict
+  nerve over every fixed boundary. [FamilyLaws](WeakUnits/FamilyLaws.lean)
+  derives the next operation and all strict laws. In particular, a natural
+  binary operation preserves the product determined by a two-column
+  diagram, giving [interchange](WeakUnits/NaturalProducts.lean).
+* [SelectedPaths](WeakUnits/SelectedPaths.lean) uses nonempty words.
+  [SelectedPlanes](WeakUnits/SelectedPlanes.lean) uses diagrams generated
+  without identity whiskers. [Horizontal](WeakUnits/HorizontalDiagram.lean)
+  and [vertical](WeakUnits/VerticalValue.lean) binary diagrams identify
+  these products with the actual operations on the ambient nerve.
+  [SelectedVolumes](WeakUnits/SelectedVolumes.lean) closes the generating
+  three-cells under all three products. All four-cells over the selected
+  parallel pairs are retained.
+* [LowerCoverage](WeakUnits/LowerCoverage.lean) gives a lift of each
+  vertex of the target over each prescribed pair through dimension three.
+  [TopCoverage](WeakUnits/TopCoverage.lean) gives inverse maps between
+  the four-cells over each such pair and the components of the corresponding
+  fibre of the target, with both boundary labels computed explicitly.
+
+The globe data alone do not assert compatibility of the labelling on
+all positive diagrams. Recognition of weak units and equivalence after
+completion are outstanding.
 
 ### Functorial resolution of strict structures (§§8, 12–14)
 
@@ -644,8 +676,8 @@ audit covers them. They supplement the fifteen Comparator selections.
   on components, surjectivity for triples and rectangles, and face identities.
   It proves strictness, the selected-boundary result and naturality.
   The fixed-boundary theorem above supplies the strict Segal presheaf.
-  The connection to these explicit binary, triple and rectangle diagrams
-  remains to be proved.
+  The recursive proof in FamilyLaws derives the operations directly
+  from this presheaf using the binary, triple and naturality formulas.
 * [Span](WeakUnits/Span.lean) and [Naturality](WeakUnits/Naturality.lean)
   handle the graph of the comparison in Proposition 12.3. Transport on
   components compatible with all three binary faces preserves the induced
