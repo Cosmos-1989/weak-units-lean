@@ -44,7 +44,9 @@ project:
     We prove lifting for homotopy ends and a restriction theorem for
     homotopy limits. For injectively fibrant Segal spaces on every Θₙ
     the natural map to the homotopy right extension from rectangles
-    is an objectwise simplicial homotopy equivalence.
+    is an objectwise simplicial homotopy equivalence. We prove the
+    enriched adjunction with the homotopy end of function complexes and
+    both natural equivalences of marked mapping spaces in this model.
     We construct the ordinary truncation of
     recursive Tamsamani diagrams and compare them by relative nerves
     and ordinary localization with a class defined by strict tuple fibres.
@@ -109,20 +111,21 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Seventeen separate Comparator configurations select 47 statements. The root
+    Eighteen separate Comparator configurations select 48 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
-    four-cell components and units. The other sixteen files in comparator/
+    four-cell components and units. The other seventeen files in comparator/
     select four results on drawings and regions (wires.json), four on
     cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), two on ordinary
     localization (ordinary.json), three on collapses (collapse.json), two on
     restrictions of cuts (cuts.json), two on homotopy ends and limits (ends.json), one
+    on Kan fibrations (kan.json), one
     on proper subpastings (support.json), one on paths (pasting.json),
     three on towers of simplicial sets (relative.json), one on relative
     nerves (rezk.json), one on free strict structures over words (strict.json),
     two on Θ categories and boundaries (theta.json), one on descent to
     components (component.json), four on positive extension and markings (positive.json), and four on globular
     restriction and lifting (tamsamani.json). Each configuration checks only
-    its own selection against Solution. The deliberate holes in the seventeen
+    its own selection against Solution. The deliberate holes in the eighteen
     independent challenge modules are excluded from the proof counts.
     Library results outside these selections include refinement of history
     factorizations, contractions on flags, ordinary truncations, horizontal
@@ -202,9 +205,11 @@ fidelity:
     over any simplicial parameter. In the mapping space theorem completeness
     means that each globe degeneracy image includes by a vertical trivial
     inclusion into its saturation on components. Identifying this test
-    with invertibility of cells under recursive realization, comparing
-    marked mapping spaces and constructing the fibrant replacement
-    remain open.
+    with invertibility of cells under recursive realization and
+    constructing complete fibrant replacement remain open. We compute
+    maps on rectangles by a homotopy end. We prove the comparison using
+    the injective fibrancy of the homotopy right extension and restrict it
+    to the marked components by evaluation at constant strings.
     The separate algebraic component argument assumes total fillers with
     a determined output component. The resolution starts with strict operations already present,
     uses only equal-dimensional composition, and detects recursively defined
@@ -242,13 +247,19 @@ review:
     Agents reviewed the statement interfaces against the paper and checked
     the hypotheses on fixed boundaries, strict targets, lifting, tuple
     fibres, support, collapse and localization tests. The review covered the
-    scope of the seventeen configurations and their correspondence to the proof
+    scope of the eighteen configurations and their correspondence to the proof
     modules. Agents contributing to the development also reviewed these
     interfaces. Kernel checking concerns the Lean
     statements. Human review of the translation remains unconfirmed.
 alignment:
   namespace: "WeakUnits"
   statements:
+    - source: "Proposition 7.4, supporting lifting criterion"
+      lean: "WeakUnits.Pasting.KanFibration.trivial_iff"
+      module: "WeakUnits.KanEquivalence"
+      comparator_config: "comparator/kan.json"
+      status: "adapted"
+      note: "In the vertical lifting presentation a Kan fibration lifts against every monomorphism if and only if it has a simplicial homotopy inverse. The base need not be fibrant."
     - source: "Lemma 7.2, lifting for homotopy limits"
       lean: "WeakUnits.Bar.Bifunctor.NatMap.trivial"
       module: "WeakUnits.EndLifting"

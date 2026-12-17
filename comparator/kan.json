@@ -1,0 +1,12 @@
+{
+  "challenge_module": "KanChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Pasting.KanFibration.trivial_iff"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

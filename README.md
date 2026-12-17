@@ -41,11 +41,11 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `WeakUnits` namespace, including private auxiliaries. It permits only
 `propext`, `Classical.choice` and `Quot.sound`.
 
-There are seventeen independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 47 deliberate `sorry` markers are confined to
+There are eighteen independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
+Each imports only Std. The 48 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all seventeen statement files and prints the 47
+A default `lake build` includes all eighteen statement files and prints the 48
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -55,6 +55,7 @@ expected warnings.
 | Collapses | [CollapseChallenge](CollapseChallenge.lean) | [comparator/collapse.json](comparator/collapse.json) | 3 |
 | Strict Segal descent to components | [ComponentChallenge](ComponentChallenge.lean) | [comparator/component.json](comparator/component.json) | 1 |
 | Active maps on top strings | [CutsChallenge](CutsChallenge.lean) | [comparator/cuts.json](comparator/cuts.json) | 2 |
+| Kan fibrations and simplicial homotopy | [KanChallenge](KanChallenge.lean) | [comparator/kan.json](comparator/kan.json) | 1 |
 | Homotopy ends and reflective restriction | [EndsChallenge](EndsChallenge.lean) | [comparator/ends.json](comparator/ends.json) | 2 |
 | Ordinary localization | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 2 |
 | One-dimensional pasting | [PastingChallenge](PastingChallenge.lean) | [comparator/pasting.json](comparator/pasting.json) | 1 |
@@ -284,8 +285,7 @@ For positive presheaves the [recursive formulation](WeakUnits/RectangularDensity
 uses outer spine trivial fibrations and endpoint Kan fibrations at
 every suspension. Testing only at pure shapes gives the comparison
 there. This formulation still takes a presheaf on the whole positive
-site. The comparison for presheaves given only on the pure site and
-the passage to derived mapping spaces require further work.
+site. Intrinsic presheaves on the pure site still require a comparison.
 
 ### Positive left Kan extension (Lemma 7.3)
 
@@ -340,9 +340,34 @@ also proves uniqueness once all endpoints and paths are fixed.
   The [comparison](WeakUnits/MarkedNaturality.lean) is natural in the
   target as well as the source.
 
-This uses a local completeness test on globes. Relating its components
-to the recursive weak units, constructing complete fibrant replacement
-and comparing the marked mapping spaces on the two sites remain open.
+### Derived mapping spaces (Proposition 7.4)
+
+[MarkedRectangles](WeakUnits/MarkedRectangles.lean) proves
+`Disks.marked_chain` for **every** positive simplicial presheaf and
+every choice of marked vertices on its globes. Both comparisons and
+their composite are simplicial homotopy equivalences. The maps are
+[natural in both arguments](WeakUnits/RectangularNaturality.lean).
+
+* [DerivedAdjunction](WeakUnits/DerivedAdjunction.lean) identifies maps
+  into the homotopy right extension with the homotopy end of function
+  complexes. [EnrichedFibrancy](WeakUnits/EnrichedFibrancy.lean) proves
+  that the extension of an objectwise Kan diagram is injectively fibrant.
+* A [Kan fibration](WeakUnits/KanEquivalence.lean) satisfies lifting
+  against every monomorphism exactly when it is a simplicial homotopy
+  equivalence. We allow a finite zigzag of homotopies in each direction.
+  [DiagramHomotopy](WeakUnits/DiagramHomotopy.lean) transfers objectwise
+  homotopy equivalences of injectively fibrant targets to maps out of
+  any source.
+* [CoherentRestriction](WeakUnits/CoherentRestriction.lean) identifies
+  the comparison with restriction followed by the canonical map into
+  the homotopy end. [CoherentMarking](WeakUnits/CoherentMarking.lean)
+  evaluates coherent transformations on the constant strings at each
+  globe. [ComponentRestriction](WeakUnits/ComponentRestriction.lean)
+  restricts the equivalence to the required unions of components.
+
+This uses the local completeness test on globes. Relating its components
+to recursive weak units, constructing complete fibrant replacement and
+establishing the Dwyer–Kan criterion remain open.
 
 ### Functorial resolution of strict structures (§§8, 12–14)
 
@@ -779,7 +804,7 @@ the one used here. The infinity-categorical conclusion of Proposition
 ## Other checked results and limits
 
 The following results belong to the solution library. The full library
-audit covers them. They supplement the seventeen Comparator selections.
+audit covers them. They supplement the eighteen Comparator selections.
 
 * [Factorizations](WeakUnits/Factorizations.lean) completes the cut
   classification in the decorated history model of Theorem 3.2. Fix a
