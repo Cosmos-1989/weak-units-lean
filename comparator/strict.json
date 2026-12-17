@@ -1,0 +1,12 @@
+{
+  "challenge_module": "StrictChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Rewriting.free_with_letters"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

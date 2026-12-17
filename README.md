@@ -30,11 +30,11 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `WeakUnits` namespace, including private auxiliaries. It permits only
 `propext`, `Classical.choice` and `Quot.sound`.
 
-There are eleven independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 34 deliberate `sorry` markers are confined to
+There are twelve independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
+Each imports only Std. The 35 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all eleven statement files and prints the 34
+A default `lake build` includes all twelve statement files and prints the 35
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -48,6 +48,7 @@ expected warnings.
 | Cubes and event orders | [ReplacementsChallenge](ReplacementsChallenge.lean) | [comparator/replacements.json](comparator/replacements.json) | 4 |
 | Relative extension | [RelativeChallenge](RelativeChallenge.lean) | [comparator/relative.json](comparator/relative.json) | 3 |
 | Homotopy of relative nerves | [RezkChallenge](RezkChallenge.lean) | [comparator/rezk.json](comparator/rezk.json) | 1 |
+| Free three-category and planar letters | [StrictChallenge](StrictChallenge.lean) | [comparator/strict.json](comparator/strict.json) | 1 |
 | Proper subpastings | [SupportChallenge](SupportChallenge.lean) | [comparator/support.json](comparator/support.json) | 1 |
 | Multisimplicial spaces | [TamsamaniChallenge](TamsamaniChallenge.lean) | [comparator/tamsamani.json](comparator/tamsamani.json) | 4 |
 
@@ -141,8 +142,7 @@ a generator in each step. Every rule consumes and produces a nonempty word.
 [WordFree](WeakUnits/WordFree.lean) proves the universal property of
 the exchange quotient for assignments fixing edge words. The model has a
 single alphabet of edges. It allows repeated labels and arbitrary positive
-arity and coarity. The many-object restriction to composable walks is a
-separate issue.
+arity and coarity.
 
 * [PlaneOrder](WeakUnits/PlaneOrder.lean) constructs an integral drawing
   of each legal history. The drawing induces a strict order by reachability
@@ -165,11 +165,23 @@ separate issue.
   lists of nonidentity factors for actual top-direction products in both
   dimensions with strict chains of proper nonempty ideals. The empty chain
   represents the one-factor list. Refinement is inclusion of chains.
-
-To apply this calculation to the entire free three-category one still
-needs the lower products, their universal property, the disjoint-union
-law for events and the flattening of discrete histories. These issues also
-enter the identification of active subdivisions in §4.
+* [LowerProducts](WeakUnits/LowerProducts.lean) constructs both lower
+  products on the quotient. [DisjointOrder](WeakUnits/DisjointOrder.lean)
+  proves the disjoint-union law and [ProductNames](WeakUnits/ProductNames.lean)
+  identifies the occurrences under changes of history.
+* [Flatten](WeakUnits/Flatten.lean) gives inverse functions between
+  discrete three-arrows and two-cells over the enlarged alphabet, including
+  stationary boxes. [FlatProducts](WeakUnits/FlatProducts.lean) verifies
+  compatibility with both lower products.
+* [LowerLaws](WeakUnits/LowerLaws.lean) and
+  [TopInterchange](WeakUnits/TopInterchange.lean) establish the strict
+  laws. [UniversalThree](WeakUnits/UniversalThree.lean) proves initiality
+  over edge words and faithfulness for both planar alphabets.
+  [WalkComputad](WeakUnits/WalkComputad.lean) restricts to composable walks
+  in a directed graph, with unique extension for assignments of values
+  indexed by legal boundaries. This argument uses relative sections over
+  the cell model. The identification of active subdivisions in §4 needs
+  additional work.
 
 ### Pasting (Theorem 1.3 and §5)
 
@@ -430,7 +442,7 @@ the one used here. The infinity-categorical conclusion of Proposition
 ## Other checked results and limits
 
 The following results belong to the solution library. The full library
-audit covers them. They supplement the eleven Comparator selections.
+audit covers them. They supplement the twelve Comparator selections.
 
 * [Factorizations](WeakUnits/Factorizations.lean) completes the cut
   classification in the decorated history model of Theorem 3.2. Fix a
