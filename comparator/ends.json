@@ -1,0 +1,13 @@
+{
+  "challenge_module": "EndsChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Bar.Bifunctor.NatMap.trivial",
+    "WeakUnits.Bar.Reflect.final"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

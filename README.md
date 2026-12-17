@@ -41,11 +41,11 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `WeakUnits` namespace, including private auxiliaries. It permits only
 `propext`, `Classical.choice` and `Quot.sound`.
 
-There are sixteen independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 45 deliberate `sorry` markers are confined to
+There are seventeen independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
+Each imports only Std. The 47 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all sixteen statement files and prints the 45
+A default `lake build` includes all seventeen statement files and prints the 47
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -55,6 +55,7 @@ expected warnings.
 | Collapses | [CollapseChallenge](CollapseChallenge.lean) | [comparator/collapse.json](comparator/collapse.json) | 3 |
 | Strict Segal descent to components | [ComponentChallenge](ComponentChallenge.lean) | [comparator/component.json](comparator/component.json) | 1 |
 | Active maps on top strings | [CutsChallenge](CutsChallenge.lean) | [comparator/cuts.json](comparator/cuts.json) | 2 |
+| Homotopy ends and reflective restriction | [EndsChallenge](EndsChallenge.lean) | [comparator/ends.json](comparator/ends.json) | 2 |
 | Ordinary localization | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 2 |
 | One-dimensional pasting | [PastingChallenge](PastingChallenge.lean) | [comparator/pasting.json](comparator/pasting.json) | 1 |
 | Positive restriction, left Kan extension and markings | [PositiveChallenge](PositiveChallenge.lean) | [comparator/positive.json](comparator/positive.json) | 4 |
@@ -235,6 +236,29 @@ In dimension four its restriction includes the eight actual
   coverage required for recognition. It uses the strict laws and
   the chosen grids above. The recognition argument by unitalization
   and completion remains open.
+
+### Homotopy ends and the interval step (Lemma 7.2)
+
+[CoherentCone](WeakUnits/CoherentCone.lean) uses the Bousfield–Kan
+formula for the homotopy limit of a contravariant simplicial diagram
+on a small category. A string is evaluated at its first vertex. More
+generally, the [homotopy end](WeakUnits/HomotopyEnd.lean) of a simplicial
+bifunctor uses both the first and last vertices. These constructions
+include all simplex operators and arbitrary vertical parameters.
+
+* [SkeletonCells](WeakUnits/SkeletonCells.lean) gives the attachments
+  by nondegenerate simplices in any simplicial set. [EndAssembly](WeakUnits/EndAssembly.lean)
+  uses the attachments to assemble local solutions. [EndLifting](WeakUnits/EndLifting.lean)
+  proves preservation of objectwise Kan fibrations and trivial fibrations.
+* Restriction to a [reflective full subcategory](WeakUnits/ReflectiveLimit.lean)
+  has an explicit simplicial homotopy inverse. [RelativeLimitLifts](WeakUnits/RelativeLimitLifts.lean)
+  retains a prescribed boundary throughout the homotopies.
+* [IntervalHull](WeakUnits/IntervalHull.lean) fills the skipped outer
+  vertices, keeping the inner parameter and all of its maps.
+  [IntervalReflection](WeakUnits/IntervalReflection.lean) proves the
+  universal property. [IntervalLimit](WeakUnits/IntervalLimit.lean)
+  reduces the right extension comparison to consecutive intervals.
+  Reduction to the spine and descent over its incidences are still open.
 
 ### Positive left Kan extension (Lemma 7.3)
 
@@ -728,7 +752,7 @@ the one used here. The infinity-categorical conclusion of Proposition
 ## Other checked results and limits
 
 The following results belong to the solution library. The full library
-audit covers them. They supplement the sixteen Comparator selections.
+audit covers them. They supplement the seventeen Comparator selections.
 
 * [Factorizations](WeakUnits/Factorizations.lean) completes the cut
   classification in the decorated history model of Theorem 3.2. Fix a
