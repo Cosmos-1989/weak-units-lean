@@ -1,0 +1,14 @@
+{
+  "challenge_module": "CollapseChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Theta.Collapse.decompose",
+    "WeakUnits.Theta.Collapse.unique",
+    "WeakUnits.Theta.same_collapse"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -30,21 +30,23 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `WeakUnits` namespace, including private auxiliaries. It permits only
 `propext`, `Classical.choice` and `Quot.sound`.
 
-There are seven independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 23 deliberate `sorry` markers are confined to
+There are nine independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
+Each imports only Std. The 27 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all seven statement files and prints the 23
+A default `lake build` includes all nine statement files and prints the 27
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
 | --- | --- | --- | ---: |
 | Orders, padding, components and units | [Challenge](Challenge.lean) | [comparator.json](comparator.json) | 10 |
 | Globular resolutions | [CellsChallenge](CellsChallenge.lean) | [comparator/cells.json](comparator/cells.json) | 2 |
+| Collapses | [CollapseChallenge](CollapseChallenge.lean) | [comparator/collapse.json](comparator/collapse.json) | 3 |
 | Ordinary localization | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 2 |
 | One-dimensional pasting | [PastingChallenge](PastingChallenge.lean) | [comparator/pasting.json](comparator/pasting.json) | 1 |
 | Relative extension | [RelativeChallenge](RelativeChallenge.lean) | [comparator/relative.json](comparator/relative.json) | 3 |
 | Homotopy of relative nerves | [RezkChallenge](RezkChallenge.lean) | [comparator/rezk.json](comparator/rezk.json) | 1 |
+| Proper subpastings | [SupportChallenge](SupportChallenge.lean) | [comparator/support.json](comparator/support.json) | 1 |
 | Multisimplicial spaces | [TamsamaniChallenge](TamsamaniChallenge.lean) | [comparator/tamsamani.json](comparator/tamsamani.json) | 4 |
 
 Each configuration selects its own declarations. A Palomar submission
@@ -147,9 +149,58 @@ horizontal test on Θ₄, modeling the nerve by pullback along the outer
 projection. [Wreath products](WeakUnits/Theta.lean), the
 [collapse adjunction](WeakUnits/ThetaAdjunction.lean) and the
 [left Kan extension](WeakUnits/ThetaKan.lean) are constructed explicitly.
-Identifying the walk presentation with the general strict nerve, deriving
-the tests inside a localized presheaf model and handling dimensions two
-and three remain open.
+#### Principal arrows and the weight filtration on Θₙ
+
+[Generators.pasting](WeakUnits/PastingCriterion.lean) proves a conditional
+form of the argument for all n. It gives a pushout inside a prescribed
+presheaf X and an extension against all vertical parameter inclusions.
+The following steps explain which geometry enters the theorem.
+
+1. [Active and inert maps](WeakUnits/ThetaSupportWreath.lean) give the least
+   embedded support on every Θₙ. [Proper parts](WeakUnits/ProperParts.lean)
+   attaches smaller supports in increasing size. The independent test
+   [Support.proper_test](WeakUnits/ProperTest.lean) describes the core by
+   factorization through embedded globes and the proper part by failure
+   of activity. It uses Segal and deformation retract lifting.
+2. [Collapse.decompose and Collapse.unique](WeakUnits/ThetaCollapse.lean)
+   give a unique nondegenerate reduction along a split epimorphism for
+   every set-valued presheaf on a site satisfying the collapse laws.
+   [thetaClosed](WeakUnits/ThetaCollapseDrop.lean) proves these laws for
+   the iterated wreath categories. [same_collapse](WeakUnits/Presentation.lean)
+   proves compatibility with a labelling preserving nondegeneracy.
+   [theta_preserves](WeakUnits/ThetaCollapseCells.lean) reduces this last
+   test to globular inputs. [Nondegenerate maps](WeakUnits/ThetaCollapseMaps.lean)
+   are monic and reflect activity.
+3. The [top globe](WeakUnits/ThetaTop.lean) selects the
+   [principal arrow](WeakUnits/Total.lean). Active maps onto a globe
+   split. [Generator attachment](WeakUnits/ThetaGenerators.lean)
+   proves the pushout without requiring distinct boundary values.
+   [Principal](WeakUnits/Principal.lean) reduces the weight estimate to
+   proper inert restrictions of nondegenerate sections.
+4. [Slot diagrams](WeakUnits/JoinSlots.lean) restrict cuts along the
+   ancestors of slots. [JoinRanks](WeakUnits/JoinRanks.lean) gives a
+   bounded inverse rank and a cone extension test for the relevant
+   punctured diagrams, including two successive levels of slots. The
+   test uses maps of nerves into Kan targets with parameters.
+   [PresentationDescent](WeakUnits/PresentationDescent.lean) handles both
+   kinds of fibres of the factorization diagram. In the nonglobular case
+   there is a least presentation. In the globular case the whole diagram
+   occurs. [ChartDescent](WeakUnits/ChartDescent.lean) constructs compatible
+   extensions by rank and then evaluates at a common cone vertex.
+5. [GradedPasting](WeakUnits/GradedPasting.lean) separates the arrows of
+   equal weight. [Weight](WeakUnits/Weight.lean) takes three sequential
+   unions to exhaust the lexicographic order.
+
+The unproved application of this criterion is substantial. For the strict
+nerve of the given free computad one needs the starting skeleton and
+generator labels, detection by principal arrows and the generator count
+inequality. [Subdivisions](WeakUnits/SubdivisionModel.lean) requires a
+description of the nondegenerate proper presentations by the slot models,
+including uniqueness of refinements and preservation of dimensions on
+globes. The target hypotheses are the displayed Segal tests, retract
+lifting and [injective extension](WeakUnits/Descent.lean) for varying
+nerves. Their identification with geometric fibrancy and the conclusion
+with Segal equivalence in the localized model is open.
 
 ### Relative comparison (Theorem 11.2)
 
@@ -224,9 +275,28 @@ at the bottom. [TamsamaniZero](WeakUnits/TamsamaniZero.lean) instantiates
 the comparison for sets and simplicial zero-types, defined by componentwise
 boundary filling with weak maps detected by π₀. It gives explicit vertical
 homotopies on both relative nerves and an equivalence from the ordinary
-localization of these zero-types to sets. In positive dimensions one still
-needs to derive the geometric lifting inputs, verify the full recursive
-Tamsamani equivalence criterion and compare the completions.
+localization of these zero-types to sets.
+
+For every n the namespace `Tamsamani.Recursive.Essential` implements
+[recursive diagrams](WeakUnits/TamRecDiagrams.lean) with discrete zero
+layers and the full Segal maps. Sets are represented by spaces constant
+up to isomorphism. The marking uses essential surjectivity. The
+[ordinary truncation](WeakUnits/TamRecTruncation.lean) uses equivalence
+classes in each hom. Degeneracies give the identity laws and tetrahedra
+give associativity. [isomorphic and dk_criterion](WeakUnits/TamRecCriterion.lean)
+identify the relation generated by inverse triangles with isomorphism
+in this category and recover the ordinary essential surjectivity test
+together with recursive hom equivalences.
+
+The [comparison](WeakUnits/TamRecComparison.lean) gives inverse
+equivalences of ordinary localizations and three vertical homotopies
+on relative nerves, via the natural span through H. The space side
+uses strict tuple fibres, recursive boundary filling and a marking
+whose object classes are computed by D. The comparison with fibrant
+complete n-fold Segal spaces still requires homotopy fibres, inner and
+outer completion, and a proof that the geometric marking agrees with
+the one used here. The infinity-categorical conclusion of Proposition
+15.1 and the rectangular comparison in Corollary 15.2 remain open.
 
 ## The ten statements in the default configuration
 
@@ -321,7 +391,7 @@ Tamsamani equivalence criterion and compare the completions.
 ## Other checked results and limits
 
 The following results belong to the solution library. The full library
-audit covers them. They supplement the seven Comparator selections.
+audit covers them. They supplement the nine Comparator selections.
 
 * [Factorizations](WeakUnits/Factorizations.lean) completes the cut
   classification in the decorated history model of Theorem 3.2. Fix a

@@ -11,6 +11,12 @@ project:
     trivial monodromy after unary padding in a projected cut model.
     For a free path category we prove a pasting result by testing maps into
     simplicial spaces satisfying spine and deformation retract lifting.
+    On every iterated wreath category we construct least supports and
+    prove unique decomposition by split epimorphisms. We prove a proper
+    part lifting theorem and derive a conditional pasting criterion from
+    weighted subdivisions. We construct the ordinary truncation of
+    recursive Tamsamani diagrams and compare them by relative nerves
+    and ordinary localization with a class defined by strict tuple fibres.
     We characterize strict operations on four-cell components over fixed
     boundaries and recognize weak units on hom classes. For an already strict
     nonunital globular four-category we construct a resolution free through
@@ -72,15 +78,16 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Seven separate Comparator configurations select 23 statements. The root
+    Nine separate Comparator configurations select 27 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
-    four-cell components and units. The other six files in comparator/
+    four-cell components and units. The other eight files in comparator/
     select two results on strict resolutions (cells.json), two on ordinary
-    localization (ordinary.json), one on one-dimensional pasting (pasting.json),
+    localization (ordinary.json), three on collapses (collapse.json), one
+    on proper subpastings (support.json), one on paths (pasting.json),
     three on towers of simplicial sets (relative.json), one on relative
     nerves (rezk.json), and four on globular
     restriction and lifting (tamsamani.json). Each configuration checks only
-    its own selection against Solution. The deliberate holes in the seven
+    its own selection against Solution. The deliberate holes in the nine
     independent challenge modules are excluded from the proof counts.
     Library results outside these selections include refinement of history
     factorizations, contractions on flags, ordinary truncations, horizontal
@@ -114,10 +121,14 @@ fidelity:
     The interval and decorated-history models require the stated local laws.
     Their derivation from general free computads is missing. The padding
     argument projects away protected stacks and does not lift arbitrary
-    flags to labelled pure terms. The pasting proof uses explicit lifting
-    assumptions on the test objects and covers only the generating edges
-    of a free path category. Pasting in dimensions two and three remains
-    open. Component descent assumes total fillers with a determined output
+    flags to labelled pure terms. Pasting for a free path category uses
+    explicit lifting assumptions. In higher dimensions, the conditional
+    criterion uses diagrams of slots, the identification of their elements
+    and order with nondegenerate presentations and refinements, detection
+    of the initial part on principal arrows, the inert weight inequality
+    and dimension preservation on globes. We have not constructed all
+    these data from the free computad or derived the target lifting tests
+    from geometric fibrancy. Component descent assumes total fillers with a determined output
     component. The resolution starts with strict operations already present,
     uses only equal-dimensional composition, and detects recursively defined
     relations on representatives. Constructing ordinary truncations also
@@ -130,12 +141,17 @@ fidelity:
     presheaf attachments, including substitution and change of generator
     paths, is missing. The multisimplicial construction assumes boundary
     filling in each component of every iterated strict tuple fibre at
-    dimension zero. Deriving this from the geometric hypotheses and proving
-    the right comparison after completion remain open. The ordinary
+    dimension zero. Its intermediate relative category uses the discrete
+    component diagram to recognize object classes. The ordinary truncation
+    and essential surjectivity criterion are proved for recursive discrete
+    diagrams. The comparison with complete n-fold Segal spaces, the
+    agreement of strict and homotopy fibres and identification of weak
+    equivalences after completion remain open. The ordinary
     localization criteria assume relative functors and comparison zigzags.
     These inputs are constructed for coherent strict structures and their
-    resolutions, and in the dimension-zero comparison with sets. They have
-    not been instantiated for the realization of general four-categories.
+    resolutions and for the intermediate multisimplicial model in all
+    dimensions. They have not been instantiated for the realization of
+    general four-categories.
     The full-subcategory nerve criterion uses a global natural comparison,
     stronger than separate comparisons for individual diagrams in Section 13.
     The positive-degree Rezk nerve argument takes groups with transport
@@ -148,10 +164,10 @@ review:
   notes: >-
     Agents reviewed the statement interfaces against the paper and checked
     the hypotheses on fixed boundaries, strict targets, lifting, tuple
-    fibres and localization tests. The review covered the scope of the seven
-    configurations and their correspondence to the proof modules. The
-    agent who reviewed the additional interfaces also contributed the
-    relative lifting development. Kernel checking concerns the Lean
+    fibres, support, collapse and localization tests. The review covered the
+    scope of the nine configurations and their correspondence to the proof
+    modules. Agents contributing to the development also reviewed these
+    interfaces. Kernel checking concerns the Lean
     statements. Human review of the translation remains unconfirmed.
 alignment:
   namespace: "WeakUnits"
@@ -246,6 +262,30 @@ alignment:
       comparator_config: "comparator/pasting.json"
       status: "adapted"
       note: "The inclusion of generators into the path-category nerve satisfies the relative mapping test against targets with the displayed spine and retract lifting properties."
+    - source: "Lemma 5.1"
+      lean: "WeakUnits.Theta.Support.proper_test"
+      module: "WeakUnits.ProperTest"
+      comparator_config: "comparator/support.json"
+      status: "adapted"
+      note: "For a site with the displayed support laws, the proper part of every nonglobe passes the vertical tests under Segal core and retract lifting. The library constructs the site data on every Θₙ."
+    - source: "Lemma 5.2, existence"
+      lean: "WeakUnits.Theta.Collapse.decompose"
+      module: "WeakUnits.ThetaCollapse"
+      comparator_config: "comparator/collapse.json"
+      status: "adapted"
+      note: "A section of an arbitrary set-valued presheaf factors along a split epimorphism through a nondegenerate section, measured by the size of the shape."
+    - source: "Lemma 5.2, uniqueness"
+      lean: "WeakUnits.Theta.Collapse.unique"
+      module: "WeakUnits.ThetaCollapse"
+      comparator_config: "comparator/collapse.json"
+      status: "adapted"
+      note: "Under the collapse laws, two such factorizations have equal reduced shapes, split epimorphisms and labels on the skeleton. The library proves the laws for Θₙ."
+    - source: "Lemma 5.2, compatibility"
+      lean: "WeakUnits.Theta.same_collapse"
+      module: "WeakUnits.Presentation"
+      comparator_config: "comparator/collapse.json"
+      status: "adapted"
+      note: "When the label preserves nondegeneracy, a map into its shape factors through the split epimorphism of the labelled section with the stated reduced label. Identification with dimension preservation for the computad remains open."
     - source: "Theorem 11.2, inverse limit argument"
       lean: "WeakUnits.Relative.Tower.lift"
       module: "WeakUnits.Relative"
