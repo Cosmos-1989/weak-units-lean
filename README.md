@@ -83,8 +83,8 @@ The names in [Challenge.lean](Challenge.lean) identify their exact hypotheses.
    For a strict order with an exhaustive finite linear extension and a
    comparable pair, adding one fixed minimal element bounds both the identity
    and a constant map on the poset of nonempty proper ideals. The proof
-   constructs a monotone map. Passing to nerves and barycentric subdivision
-   is a separate step. The comparable-pair hypothesis excludes antichains.
+   constructs a monotone map. The comparable-pair hypothesis
+   excludes antichains. The proof on nerves is described below.
 
 ### Occurrence names and observable steps
 
@@ -118,9 +118,9 @@ The names in [Challenge.lean](Challenge.lean) identify their exact hypotheses.
    every loop of old cuts for every invertible local system on legal padded
    slices. The proof includes reverse traversals. Heights count multiples
    of the reserve and the protected stacks are projected away. The statement
-   presupposes a frame with the displayed incidence constraints. Realizing
-   each schedule by a pure term and comparing the full subdivision nerves
-   remain open here.
+   presupposes a frame with the displayed incidence constraints. The version
+   on flags is proved below. Realizing each schedule by a pure term and
+   comparing the full subdivision nerves remain open here.
 
 8. [Fibres.descent](WeakUnits/Fibres.lean), Lemma 6.1.
    Fix a boundary relation for the four directions. Suppose fillers exist
@@ -150,6 +150,27 @@ The names in [Challenge.lean](Challenge.lean) identify their exact hypotheses.
 
 ## Other checked results and limits
 
+The following results belong to the solution library. The full library
+audit covers them. They are outside the ten declarations in the Comparator
+configuration.
+
+* [Factorizations](WeakUnits/Factorizations.lean) completes the cut
+  classification in the decorated history model of Theorem 3.2. Fix a
+  nonempty history listing every event. Mark any strictly increasing list
+  of internal cut positions and take the quotient by executable swaps
+  within factors. The map to strict chains of nonempty proper ideals is
+  bijective. The empty chain gives one factor and refinement corresponds
+  precisely to inclusion of chains.
+* [Subdivision](WeakUnits/Subdivision.lean) proves the contractibility
+  assertion about the nerve of the poset of nonempty flags in §4.1. For
+  any finite strict order with a comparable pair, it constructs a finite
+  zigzag of simplicial homotopies from the identity to a constant. It does
+  not require a linear extension as an input.
+* [CutMaps](WeakUnits/CutMaps.lean) proves that the map on the nerves of
+  nonempty flags in the projected padding model is nullhomotopic. A
+  pointwise comparison on cuts need not give comparable flags. Changing
+  one rank at a time gives common refinements and then simplicial prisms
+  natural for every monotone reindexing.
 * [Components](WeakUnits/Components.lean) proves that components of a finite
   product of reflexive graphs are the product of components, and that
   components split over a discrete base. It gives a counterexample when
@@ -160,7 +181,19 @@ The names in [Challenge.lean](Challenge.lean) identify their exact hypotheses.
   shared output of every triple and rectangle, including direction 3.
   It requires the face laws, associativity and interchange of the lower
   skeleton, closure of the selection, and the fixed-fibre filler hypotheses.
-  Deriving these data from the Segal pullback in §6 is still required.
+* [Segal](WeakUnits/Segal.lean) derives the filler hypotheses from graphs
+  of labellings and restriction maps. It needs binary spine bijectivity
+  on components, surjectivity for triples and rectangles, and face identities.
+  It proves strictness, the selected-boundary result and naturality.
+  Constructing these diagrams from the homotopy pullback of §6 and proving
+  the Segal and truncation properties of that pullback remain open.
+* [Span](WeakUnits/Span.lean) and [Naturality](WeakUnits/Naturality.lean)
+  handle the graph of the comparison in Proposition 12.3. Transport on
+  components compatible with all three binary faces preserves the induced
+  products. A bijection on each globe fibre then gives a strict graph span
+  with two bijective projections. The proof also covers changes of boundary
+  labels. The lower free construction and the lifting of boundary paths
+  in the target remain geometric inputs.
 * [Obstruction](WeakUnits/Obstruction.lean) proves the groupoid criterion
   for extensions over a connected graph. A cone exists precisely when loop
   transport is trivial. Between two cones the compatible comparison is

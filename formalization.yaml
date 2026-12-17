@@ -25,7 +25,7 @@ sources:
   - title: "Strict composition and weak units in dimension four"
     authors: ["Zhenyu Sun"]
     id: "https://hexagonmath.org/2612.01452v1"
-    location: "Version 1, https://doi.org/10.5281/zenodo.25134091, Sections 2–4, 6–11 and 13–14"
+    location: "Version 1, https://doi.org/10.5281/zenodo.25134091, Sections 2–4 and 6–14"
     type: "paper"
     relationship: "adapts"
     license: "CC-BY-4.0"
@@ -60,9 +60,11 @@ status:
     The ten standalone statements in Challenge.lean concern finite histories,
     order ideals, projected padding, fixed-boundary component descent and
     weak units on hom classes. Each has an unconditional proof of the displayed
-    implication or equivalence in the solution. Supporting modules formalize
-    selected consequences and examples. Theorems 1.1, 1.2, 1.3 and 11.2
-    and Corollary 15.2 of the paper are outside the proved scope.
+    implication or equivalence in the solution. Supporting modules prove the
+    factorization bijection in the history model, simplicial contractions,
+    descent from diagrams of graphs and naturality on components.
+    Theorems 1.1, 1.2, 1.3 and 11.2 and Corollary 15.2 of the paper
+    are outside the proved scope.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -96,9 +98,9 @@ fidelity:
 review:
   status: "agent-reviewed"
   notes: >-
-    A separate agent examined the fixed-fibre and unit hypotheses. The
-    matching module adds the common-output existence argument for every
-    matched triple and rectangle. Kernel checks address the formal proofs.
+    Separate agents examined the fixed-fibre and unit hypotheses and
+    developed the proofs for factorizations, projected flags and small
+    Segal diagrams. Kernel checks address the formal proofs.
     The translation from the preprint to these models awaits human review.
 alignment:
   namespace: "WeakUnits"
