@@ -4,7 +4,8 @@
   "theorem_names": [
     "WeakUnits.Rewriting.planar_order",
     "WeakUnits.Rewriting.Block.determined",
-    "WeakUnits.Rewriting.Partition.schedules"
+    "WeakUnits.Rewriting.Partition.schedules",
+    "WeakUnits.Rewriting.Built.full"
   ],
   "permitted_axioms": [
     "propext",

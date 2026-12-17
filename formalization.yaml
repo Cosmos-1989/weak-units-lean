@@ -26,7 +26,10 @@ project:
     presentation. We construct the fixed-boundary pullback on Θ, verify
     its Segal and fibration properties, and obtain a strict Segal set
     presheaf on components with the specified lower restriction and top
-    cells under 0-truncation of the globe fibres. We construct the ordinary truncation of
+    cells under 0-truncation of the globe fibres. We recognize strict
+    nerves and strict functors recursively, and construct the labelled
+    free computad through degree three from every such target.
+    We construct the ordinary truncation of
     recursive Tamsamani diagrams and compare them by relative nerves
     and ordinary localization with a class defined by strict tuple fibres.
     We characterize strict operations on four-cell components over fixed
@@ -90,10 +93,10 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Fifteen separate Comparator configurations select 40 statements. The root
+    Fifteen separate Comparator configurations select 41 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
     four-cell components and units. The other fourteen files in comparator/
-    select three results on drawings and regions (wires.json), four on
+    select four results on drawings and regions (wires.json), four on
     cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), two on ordinary
     localization (ordinary.json), three on collapses (collapse.json), two on
     restrictions of cuts (cuts.json), one
@@ -155,8 +158,10 @@ fidelity:
     as the lower nerve. We prove the Segal property directly and use
     trivial fibrations to discrete components to express 0-truncation.
     The independent component_descent statement isolates the propagation
-    from globes to all shapes. The categorical interpretation of the
-    strict Segal presheaf still needs the strict nerve comparison.
+    from globes to all shapes. The library identifies strict nerves with
+    recursive category objects in set presheaves with constant objects.
+    The labelled tower builds the ambient unital category. Restriction to
+    the selected nonunital grids and recognition on realized homs remain open.
     The separate algebraic component argument assumes total fillers with
     a determined output component. The resolution starts with strict operations already present,
     uses only equal-dimensional composition, and detects recursively defined
@@ -207,6 +212,12 @@ alignment:
       comparator_config: "comparator/wires.json"
       status: "adapted"
       note: "Every legal positive word history admits a drawing whose strict wire order gives the histories bijectively as linear extensions. Edge incidence at different objects is outside the signature."
+    - source: "Theorem 1.1, fullness of the selected diagrams in Section 8"
+      lean: "WeakUnits.Rewriting.Built.full"
+      module: "WeakUnits.BuiltDiagrams"
+      comparator_config: "comparator/wires.json"
+      status: "adapted"
+      note: "A history generated from boxes by horizontal and vertical products and exchange has no untouched input wire, contains a box, and has nonempty input and output. Cell.selected_iff identifies these histories with the selected planar cells."
     - source: "Lemma 2.2"
       lean: "WeakUnits.Rewriting.Block.determined"
       module: "WeakUnits.BlockIdentity"

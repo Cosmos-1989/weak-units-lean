@@ -8,7 +8,7 @@ public import Std
 
 A gap is a unit interval on the horizontal axis. A tile covers the gaps between
 its left and right endpoints. The slices recover the immediate wire relation.
-The last two statements concern named full occurrences in this actual drawing.
+The final statement verifies fullness for diagrams generated without identities.
 -/
 namespace WeakUnits.Orders
 
@@ -203,4 +203,15 @@ theorem schedules (U : Partition d p B) {x y : Line P.Edge} {l : History P}
     (U.consecutive ↔ ∀ b, ¬ Relation.TransGen U.arrow b b) ∧
     (U.consecutive ↔ ∀ a b, a ≠ b → Together p (U.part a) (U.part b)) := by sorry
 end Partition
+/-- Closure of single boxes under like-dimensional products and exchange. -/
+inductive Built : Word P → History P → Word P → Prop where
+  | box (i : P.Box) : Built (P.input i) [⟨[],i,[]⟩] (P.output i)
+  | seq {x y z : Word P} {l k : History P} : Built x l y → Built y k z → Built x (l ++ k) z
+  | tensor {x y z w : Word P} {l k : History P} : Built x l y → Built z k w →
+      Built (x ++ z) (frame [] z l ++ frame y [] k) (y ++ w)
+  | exchange {x y : Word P} {l k : History P} : Built x l y → Exchange l k → Built x k y
+
+theorem Built.full {l : History P} {x y : Word P} (h : Built x l y) :
+    Run x l y ∧ Full x l ∧ x ≠ [] ∧ y ≠ [] := by sorry
+
 end WeakUnits.Rewriting

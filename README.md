@@ -13,6 +13,9 @@ the multisimplicial construction in the final section. Numbering follows v1.
 is proved in the mapping-space formulation on Θ₄ described below.
 The [fixed-boundary construction](WeakUnits/AssignedTheorem.lean) produces
 a strict Segal set presheaf with the required top-cell sets.
+[Strict nerve recognition](WeakUnits/StrictNerve.lean) gives the ambient
+category, and [GeneratingTower](WeakUnits/GeneratingTower.lean) constructs
+the labelled free computad used as its lower skeleton.
 Theorems 1.1, 1.2 and 11.2, Proposition 15.1 and Corollary 15.2
 remain open in their full generality in Lean. In particular, the project
 does not establish Simpson's conjecture. The [statement map](formalization.yaml)
@@ -35,10 +38,10 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `propext`, `Classical.choice` and `Quot.sound`.
 
 There are fifteen independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 40 deliberate `sorry` markers are confined to
+Each imports only Std. The 41 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all fifteen statement files and prints the 40
+A default `lake build` includes all fifteen statement files and prints the 41
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -50,7 +53,7 @@ expected warnings.
 | Active maps on top strings | [CutsChallenge](CutsChallenge.lean) | [comparator/cuts.json](comparator/cuts.json) | 2 |
 | Ordinary localization | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 2 |
 | One-dimensional pasting | [PastingChallenge](PastingChallenge.lean) | [comparator/pasting.json](comparator/pasting.json) | 1 |
-| Planar histories and contraction | [WiresChallenge](WiresChallenge.lean) | [comparator/wires.json](comparator/wires.json) | 3 |
+| Planar histories and contraction | [WiresChallenge](WiresChallenge.lean) | [comparator/wires.json](comparator/wires.json) | 4 |
 | Cubes and event orders | [ReplacementsChallenge](ReplacementsChallenge.lean) | [comparator/replacements.json](comparator/replacements.json) | 4 |
 | Relative extension | [RelativeChallenge](RelativeChallenge.lean) | [comparator/relative.json](comparator/relative.json) | 3 |
 | Homotopy of relative nerves | [RezkChallenge](RezkChallenge.lean) | [comparator/rezk.json](comparator/rezk.json) | 1 |
@@ -107,8 +110,7 @@ identity classes if the target has them. With the additional compatibility
 of inner units with lower products,
 [Cells.Coherent.all_truncations](WeakUnits/Truncation.lean) constructs
 equivalences of ordinary truncation categories at every fixed boundary.
-The construction of the strict lower skeleton for a general complete Segal
-Θ₄-space, the interpretation of this test on realized homs, successive
+The interpretation of this test on realized homs, successive
 unitalization and the equivalence after completion are outstanding.
 
 ### Fixed boundaries (Lemma 6.1)
@@ -144,9 +146,34 @@ dimension. Completeness of X is unnecessary for this step.
   the corresponding fibre of X. [FixedNatural](WeakUnits/FixedNatural.lean)
   proves naturality of both arrows of the span and of the lower isomorphism.
 
-The construction ends with a strict Segal presheaf of sets. Identification
-with the nerve of a strict globular category and the induced operations on
-that category require the strict nerve comparison.
+### Strict nerve and construction from the target (§§6, 8)
+
+[StrictNerve](WeakUnits/StrictNerve.lean) proves a characterization in
+every finite dimension. A strict Segal presheaf on Θₙ is the nerve of a
+recursive category object. The object set is constant at each stage.
+The equivalence uses the actual wreath site. The
+[outer spine](WeakUnits/SpineCriteria.lean) determines composition and
+[restriction to suspensions](WeakUnits/HomSegal.lean) gives the inner
+Segal condition. [EnrichedFull](WeakUnits/EnrichedFull.lean) recovers a
+unique strict functor from each natural map of the resulting nerves.
+[BasedIso](WeakUnits/BasedIso.lean) identifies the labelled panels over
+a graph with diagrams in the enriched category of legal paths. It retains
+the two endpoints even at the empty word. [ComputadSegal](WeakUnits/ComputadSegal.lean)
+applies the comparison to the actual free nerves in degrees two and three.
+
+For a Segal fibrant target on Θ₄ the construction
+[Rewriting.Construction.generate](WeakUnits/GeneratingTower.lean) starts
+from its vertices and takes every one-cell. At each of the next stages,
+each filling of a selected parallel pair supplies one generator.
+[StepLabelling](WeakUnits/StepLabelling.lean) proves that agreement with
+the two attaching sides is necessary and sufficient for extension.
+[BuiltDiagrams](WeakUnits/BuiltDiagrams.lean) proves that every planar
+term in the equal-dimensional operations is full, in every history
+representing it. Thus [LabelledCubes](WeakUnits/LabelledCubes.lean)
+allows even a generator parallel to a composite. The resulting labelling
+and the component construction give the ambient strict four-category
+when the top fibres are 0-truncated. Restriction to selected grids and
+recognition after realization are separate tasks.
 
 ### Functorial resolution of strict structures (§§8, 12–14)
 
