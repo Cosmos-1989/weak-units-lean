@@ -1,0 +1,12 @@
+{
+  "challenge_module": "PastingChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Pasting.Graph.pasting_mapping"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,20 +1,30 @@
 version: "v0.4"
 project:
-  name: "Occurrence orders, padded cuts and composition in fixed four-cell fibres"
+  name: "Strict composition and weak units in dimension four — selected results in Lean"
   description: >-
-    A partial Lean formalization of Zhenyu Sun's Strict composition and weak
-    units in dimension four. On an interval model of planar diagrams, pairwise
-    separation of blocks implies simultaneous separation. For a connected system
-    of histories with reversible deterministic swaps and local square and braid
-    lifts, the common order recovers the histories as linear extensions. Disjoint
-    supports distinguish the unmarked histories. We realize chains of ideals by
-    cuts and construct an order contraction when a comparable pair exists.
-    For a projected unary padding construction we prove triviality of transport
-    around every old cut loop. In dimension four we characterize strict component
-    operations by local filler coherence at fixed boundaries. We prove a
-    weak-unit recognition criterion at the level of hom classes. The development
-    also includes groupoid extension and base-point change arguments. It leaves
-    the geometric construction for general complete Segal spaces open.
+    A partial formalization of Zhenyu Sun's Strict composition and weak units
+    in dimension four. In an interval model, pairwise separation of blocks
+    implies simultaneous separation. Local square and braid lifts recover
+    named histories as linear extensions. Support conditions distinguish
+    their unmarked histories. We realize chains of ideals, contract the poset
+    of proper nonempty ideals when there is a comparable pair, and prove
+    trivial monodromy after unary padding in a projected cut model.
+    For a free path category we prove a pasting result by testing maps into
+    simplicial spaces satisfying spine and deformation retract lifting.
+    We characterize strict operations on four-cell components over fixed
+    boundaries and recognize weak units on hom classes. For an already strict
+    nonunital globular four-category we construct a resolution free through
+    dimension three, bijective on each prescribed top fibre, and show how it
+    detects recursive relations and lifts identity classes when present.
+    We prove relative simplicial boundary lifting for well-founded systems
+    of attachments under local lifting and substitution hypotheses. For
+    multisimplicial spaces we construct a globular subspace, prove a universal
+    factorization and derive objectwise lifting to components from hypotheses
+    on iterated tuple fibres. Finally, weak zigzags on finite lists of source
+    arrows and a global target comparison suffice for an equivalence of
+    ordinary localizations. This also gives a criterion for two comparisons
+    to a common target. The general representation and higher localization
+    statements of the paper remain open in this development.
   authors: ["Zhenyu Sun"]
   responsible_maintainers: ["Zhenyu Sun"]
   license: "MIT"
@@ -25,13 +35,13 @@ sources:
   - title: "Strict composition and weak units in dimension four"
     authors: ["Zhenyu Sun"]
     id: "https://hexagonmath.org/2612.01452v1"
-    location: "Version 1, https://doi.org/10.5281/zenodo.25134091, Sections 2–4 and 6–14"
+    location: "Version 1, https://doi.org/10.5281/zenodo.25134091, selected arguments in Sections 1–15"
     type: "paper"
     relationship: "adapts"
     license: "CC-BY-4.0"
     note: >-
       The source provides the mathematical arguments. This development isolates
-      algebraic and combinatorial consequences under explicit hypotheses. The
+      algebraic, combinatorial and simplicial arguments under explicit hypotheses. The
       proof of the word property is internal. Section numbers refer to the
       versioned source throughout.
   - title: "Combinatorics of Coxeter Groups"
@@ -57,14 +67,20 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    The ten standalone statements in Challenge.lean concern finite histories,
-    order ideals, projected padding, fixed-boundary component descent and
-    weak units on hom classes. Each has an unconditional proof of the displayed
-    implication or equivalence in the solution. Supporting modules prove the
-    factorization bijection in the history model, simplicial contractions,
-    descent from diagrams of graphs and naturality on components.
-    Theorems 1.1, 1.2, 1.3 and 11.2 and Corollary 15.2 of the paper
-    are outside the proved scope.
+    Six separate Comparator configurations select 22 statements. The root
+    comparator.json selects ten results on supports, histories, cuts, padding,
+    four-cell components and units. The other five files in comparator/
+    select two results on strict resolutions (cells.json), two on ordinary
+    localization (ordinary.json), one on one-dimensional pasting (pasting.json),
+    three on towers of simplicial sets (relative.json), and four on globular
+    restriction and lifting (tamsamani.json). Each configuration checks only
+    its own selection against Solution. The deliberate holes in the six
+    independent challenge modules are excluded from the proof counts.
+    Library results outside these selections include refinement of history
+    factorizations, contractions on flags, ordinary truncations, horizontal
+    pasting on wreath shapes, lifting for obstruction towers, and calculations
+    on relative nerves. Theorems 1.1, 1.2, 1.3 and 11.2, Proposition 15.1
+    and Corollary 15.2 remain unproved in their full stated generality.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -87,71 +103,176 @@ automation:
     written by AI agents. No human verification of the code is asserted.
 fidelity:
   divergences: >-
-    The proof uses discrete support intervals and explicit local laws for
-    decorated histories. The proper-cut model projects away protected stacks.
-    The groupoid test requires a connected diagram and the indicated flat
-    factorization. Component operations assume total, component-determinate
-    fillers. Hom classes and transport systems express algebraic consequences.
-    Derivation from free computads, simplicial pasting, realization,
-    unitalization, completeness and the localization equivalence are absent.
-    See the README for the statement-by-statement correspondence.
+    The interval and decorated-history models require the stated local laws.
+    Their derivation from general free computads is missing. The padding
+    argument projects away protected stacks and does not lift arbitrary
+    flags to labelled pure terms. The pasting proof uses explicit lifting
+    assumptions on the test objects and covers only the generating edges
+    of a free path category. Pasting in dimensions two and three remains
+    open. Component descent assumes total fillers with a determined output
+    component. The resolution starts with strict operations already present,
+    uses only equal-dimensional composition, and detects recursively defined
+    relations on representatives. Constructing ordinary truncations also
+    uses compatibility of inner units with lower products. The calculations
+    on hom classes do not construct unitalization or completion, or identify
+    these relations with equivalences of realized hom objects.
+    The relative lifting criterion requires a well-founded tower, local
+    positive boundary and edge lifts, and a way to obtain one local lift
+    from smaller auxiliary terms. Its application to the actual pure
+    presheaf attachments, including substitution and change of generator
+    paths, is missing. The multisimplicial construction assumes boundary
+    filling in each component of every iterated strict tuple fibre at
+    dimension zero. Deriving this from the geometric hypotheses and proving
+    the right comparison after completion remain open. The ordinary
+    localization criteria assume relative functors and comparison zigzags.
+    They have not been instantiated for the categories in the paper.
+    The positive-degree Rezk nerve argument takes groups with transport
+    and sufficient diagram representatives as inputs. It does not derive
+    these from homotopy groups or prove the infinity-categorical localization
+    comparison. No resolution of Simpson's conjecture is claimed.
 review:
   status: "agent-reviewed"
+  reviewers: ["OpenAI Codex agents (GPT-6)"]
   notes: >-
-    Separate agents examined the fixed-fibre and unit hypotheses and
-    developed the proofs for factorizations, projected flags and small
-    Segal diagrams. Kernel checks address the formal proofs.
-    The translation from the preprint to these models awaits human review.
+    Agents reviewed the statement interfaces against the paper and checked
+    the hypotheses on fixed boundaries, strict targets, lifting, tuple
+    fibres and localization tests. The review covered the scope of the six
+    configurations and their correspondence to the proof modules. The
+    agent who reviewed the additional interfaces also contributed the
+    relative lifting development. Kernel checking concerns the Lean
+    statements. Human review of the translation remains unconfirmed.
 alignment:
   namespace: "WeakUnits"
   statements:
     - source: "Lemma 2.3"
       lean: "WeakUnits.Planar.simultaneous_iff"
       module: "WeakUnits.Planar"
+      comparator_config: "comparator.json"
       status: "adapted"
-      note: "Pair separation in the discrete interval model."
+      note: "Separate schedules for all pairs imply one blockwise schedule in the interval model."
     - source: "Theorem 3.2"
       lean: "WeakUnits.Orders.realize_chain"
       module: "WeakUnits.Orders"
+      comparator_config: "comparator.json"
       status: "adapted"
       note: "Simultaneous realization of cuts in an existing extension."
     - source: "Section 4.1"
       lean: "WeakUnits.Orders.ideal_contraction"
       module: "WeakUnits.Orders"
+      comparator_config: "comparator.json"
       status: "adapted"
       note: "Monotone contraction on the proper ideal poset."
     - source: "Theorem 3.2"
       lean: "WeakUnits.Histories.linear_extension_iff"
       module: "WeakUnits.Histories"
+      comparator_config: "comparator.json"
       status: "adapted"
       note: "Uniqueness and existence for named histories from local lifts."
     - source: "Theorem 3.2"
       lean: "WeakUnits.Histories.history_correspondence"
       module: "WeakUnits.Histories"
+      comparator_config: "comparator.json"
       status: "adapted"
       note: "Unmarked histories under the support and prefix hypotheses."
     - source: "Theorem 3.2"
       lean: "WeakUnits.Histories.executable_iff"
       module: "WeakUnits.Histories"
+      comparator_config: "comparator.json"
       status: "adapted"
       note: "One-step realizability of any adjacent incomparable exchange."
     - source: "Lemma 10.3"
       lean: "WeakUnits.Padding.null_loop"
       module: "WeakUnits.Padding"
+      comparator_config: "comparator.json"
       status: "adapted"
       note: "Monodromy after padding in the projected cut model."
     - source: "Lemma 6.1"
       lean: "WeakUnits.Fibres.descent"
       module: "WeakUnits.Fibres"
+      comparator_config: "comparator.json"
       status: "adapted"
       note: "Component descent for a prescribed boundary relation."
     - source: "Definition 7.1"
       lean: "WeakUnits.Units.weak_iff"
       module: "WeakUnits.Units"
+      comparator_config: "comparator.json"
       status: "adapted"
       note: "Two-sided identity on classes from an idempotent with surjective translations."
     - source: "Lemma 8.1"
       lean: "WeakUnits.Units.recognize"
       module: "WeakUnits.Units"
+      comparator_config: "comparator.json"
       status: "adapted"
       note: "Recognition under bijections on hom classes."
+    - source: "Theorem 1.1 and Section 8"
+      lean: "WeakUnits.Cells.resolution_exists"
+      module: "WeakUnits.Resolution"
+      comparator_config: "comparator/cells.json"
+      status: "adapted"
+      note: "A strict target admits a resolution free in degrees one through three, with the same objects and a bijection on each prescribed four-cell fibre."
+    - source: "Theorem 1.1 and Lemma 8.1"
+      lean: "WeakUnits.Cells.Resolution.representation_on_classes"
+      module: "WeakUnits.Detection"
+      comparator_config: "comparator/cells.json"
+      status: "adapted"
+      note: "Under the identity-class hypothesis on the strict target, the source has identity classes and the map detects all four recursive relations."
+    - source: "Theorem 1.2 and Section 13"
+      lean: "WeakUnits.Ordinary.ordinary_comparison"
+      module: "WeakUnits.SpanCriterion"
+      comparator_config: "comparator/ordinary.json"
+      status: "adapted"
+      note: "A relative functor induces an equivalence of ordinary word localizations given a reverse functor and the finite and global zigzags. Finite lists constrain arrows, with comparisons at every object."
+    - source: "Corollary 15.2"
+      lean: "WeakUnits.Ordinary.ordinary_cospan"
+      module: "WeakUnits.SpanCriterion"
+      comparator_config: "comparator/ordinary.json"
+      status: "adapted"
+      note: "Two pairs of relative functors satisfying both tests with a common target yield equivalent ordinary localizations of the two sources."
+    - source: "Theorem 1.3, dimension one"
+      lean: "WeakUnits.Pasting.Graph.pasting_mapping"
+      module: "WeakUnits.PastingDiagram"
+      comparator_config: "comparator/pasting.json"
+      status: "adapted"
+      note: "The inclusion of generators into the path-category nerve satisfies the relative mapping test against targets with the displayed spine and retract lifting properties."
+    - source: "Theorem 11.2, inverse limit argument"
+      lean: "WeakUnits.Relative.Tower.lift"
+      module: "WeakUnits.Relative"
+      comparator_config: "comparator/relative.json"
+      status: "adapted"
+      note: "For two nested families closed under proper factors, local boundary lifts at added words give boundary lifting for restriction."
+    - source: "Theorem 11.2, simultaneous induction"
+      lean: "WeakUnits.Relative.Tower.simultaneous"
+      module: "WeakUnits.Relative"
+      comparator_config: "comparator/relative.json"
+      status: "adapted"
+      note: "Local positive boundary and edge lifts and substitutions from earlier families give all boundary fillers for sections and for every restriction."
+    - source: "Theorem 11.2, fixed comparison"
+      lean: "WeakUnits.Relative.Tower.fixed"
+      module: "WeakUnits.Relative"
+      comparator_config: "comparator/relative.json"
+      status: "adapted"
+      note: "If restriction lifts all boundaries, its strict fibre over any prescribed section vertex lifts every boundary, including the empty boundary."
+    - source: "Proposition 15.1, construction of H"
+      lean: "WeakUnits.Tamsamani.globular_H"
+      module: "WeakUnits.Tamsamani"
+      comparator_config: "comparator/tamsamani.json"
+      status: "adapted"
+      note: "Restricting to simplices whose horizontal vertices are constant in later directions gives a globular multisimplicial space."
+    - source: "Proposition 15.1, zero layers"
+      lean: "WeakUnits.Tamsamani.zero_layers"
+      module: "WeakUnits.TamsamaniProducts"
+      comparator_config: "comparator/tamsamani.json"
+      status: "adapted"
+      note: "Globularity expressed by restrictions is equivalent to recursive discreteness of the zero layers."
+    - source: "Proposition 15.1, factorization through H"
+      lean: "WeakUnits.Tamsamani.factor_discrete"
+      module: "WeakUnits.TamsamaniProducts"
+      comparator_config: "comparator/tamsamani.json"
+      status: "adapted"
+      note: "Every map from a source with discrete zero layers factors uniquely through the globular restriction. This uses no Segal condition."
+    - source: "Proposition 15.1, left leg"
+      lean: "WeakUnits.Tamsamani.left_lifting"
+      module: "WeakUnits.TamsamaniLifting"
+      comparator_config: "comparator/tamsamani.json"
+      status: "adapted"
+      note: "Boundary filling within components of the iterated tuple fibres implies objectwise boundary lifting for the projection from H to vertical components."

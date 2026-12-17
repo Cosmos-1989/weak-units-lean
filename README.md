@@ -5,16 +5,15 @@
 A partial Lean 4 formalization of [Zhenyu Sun, *Strict composition and weak
 units in dimension four*, v1](https://hexagonmath.org/2612.01452v1)
 ([archived source and PDF](https://doi.org/10.5281/zenodo.25134091)).
-The results concern occurrence orders, proper subdivisions, unary padding,
-composition of four-cells and recognition of units. All numbers below refer
-to this version.
+The library develops the combinatorics of pasting, strict globular
+resolutions, path extension, ordinary localization, relative nerves and
+the multisimplicial construction in the final section. Numbering follows v1.
 
-**Scope.** This development does not prove the representation, localization or
-pasting theorems (1.1–1.3), the full relative comparison (11.2), or Corollary
-15.2. In particular it does not establish Simpson's conjecture. It proves
-specific parts of the arguments, with their mathematical inputs visible in
-the theorem statements. There are no axiomatic declarations of the missing
-results.
+**Scope.** Theorems 1.1–1.3 and 11.2, Proposition 15.1 and Corollary 15.2
+remain open in their full generality in Lean. In particular, the project
+does not establish Simpson's conjecture. The [statement map](formalization.yaml)
+records which hypotheses and conclusions have been adapted. No missing
+theorem of the paper is declared as an axiom.
 
 ## Reproduce the checks
 
@@ -31,34 +30,173 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `WeakUnits` namespace, including private auxiliaries. It permits only
 `propext`, `Classical.choice` and `Quot.sound`.
 
-For [Palomar](https://palomar-registry.org/how-to-submit), the independently
-readable [Challenge](Challenge.lean) imports only Std. Its ten deliberate
-`sorry` markers specify what a solver must prove. [Solution](Solution.lean)
-exports the proof library and never imports Challenge. There are zero proof
-holes in that library. A default `lake build` also builds Challenge and
-therefore prints its ten expected warnings.
+There are six independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
+Each imports only Std. The 22 deliberate `sorry` markers are confined to
+the statements of record. [Solution](Solution.lean) exports the proof
+library and imports none of these files. The library has no proof holes.
+A default `lake build` includes all six statement files and prints the 22
+expected warnings.
 
-On Linux with bubblewrap, Python 3 and user namespaces available, run the
-comparison in a fresh checkout before creating a .lake directory. From a
-committed working copy, the following uses a clean archive of the commit.
+| Subject | Statement file | Comparator path | Count |
+| --- | --- | --- | ---: |
+| Orders, padding, components and units | [Challenge](Challenge.lean) | [comparator.json](comparator.json) | 10 |
+| Globular resolutions | [CellsChallenge](CellsChallenge.lean) | [comparator/cells.json](comparator/cells.json) | 2 |
+| Ordinary localization | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 2 |
+| One-dimensional pasting | [PastingChallenge](PastingChallenge.lean) | [comparator/pasting.json](comparator/pasting.json) | 1 |
+| Relative extension | [RelativeChallenge](RelativeChallenge.lean) | [comparator/relative.json](comparator/relative.json) | 3 |
+| Multisimplicial spaces | [TamsamaniChallenge](TamsamaniChallenge.lean) | [comparator/tamsamani.json](comparator/tamsamani.json) | 4 |
+
+Each configuration selects its own declarations. A Palomar submission
+would select **one** configuration, the repository root and the shared
+[metadata](formalization.yaml) at a fixed public commit. The default
+configuration selects the first row only.
+
+On Linux with bubblewrap, Python 3 and user namespaces, run each comparison
+in a fresh checkout without a .lake directory. This loop uses clean archives
+of the current commit.
 
 ```sh
-work=$(mktemp -d)
-git archive HEAD | tar -x -C "$work"
-"$work/scripts/compare.sh"
+set -e
+for cfg in comparator.json comparator/*.json; do
+  work=$(mktemp -d)
+  git archive HEAD | tar -x -C "$work"
+  "$work/scripts/compare.sh" "$cfg"
+done
 ```
 
-The script reads [comparator.json](comparator.json) and enables the bundled
-NanoDa and con-ron kernels in a temporary configuration in addition to Lean's
-kernel. CI runs this check and the library audit. The release uses the
-repository root, the default module names and [formalization.yaml](formalization.yaml).
-A successful comparison certifies the listed Lean statements. Palomar
-submission and editorial review are separate.
+The [script](scripts/compare.sh) enables the bundled NanoDa and con-ron
+kernels in a temporary configuration in addition to Lean's kernel.
+[CI](.github/workflows/check.yml) checks each configuration and runs the
+library audit. Palomar runs its own verification and editorial review.
 
-## The ten compared statements
+## Mathematical scope by section
 
-Every declaration below has the prefix `WeakUnits.`. The links go to proofs.
-The names in [Challenge.lean](Challenge.lean) identify their exact hypotheses.
+All declaration names below begin with `WeakUnits.`. The table above
+links to the exact hypotheses. Additional library theorems mentioned
+alongside the compared statements are included in the full audit.
+
+### Representation and weak units (Theorem 1.1 and §§6–8, 14)
+
+[Cells.resolution_exists](WeakUnits/Resolution.lean) starts with a strict
+nonunital globular four-category. It constructs a resolution on the same
+objects, free in degrees 1–3 for equal-dimensional products subject to
+associativity and interchange. The label map is onto over every prescribed
+boundary and bijective in degree four. [Cells](WeakUnits/Cells.lean)
+constructs the typed terms and quotient. The companion `from_diagrams`
+starts with a strict lower skeleton and diagrams for composition in the
+top fibres.
+
+[Cells.Resolution.representation_on_classes](WeakUnits/Detection.lean)
+starts at equality in degree four. At each lower dimension a comparison
+in each direction must have composites acting as identities modulo the
+previous relation. The resolution detects all four relations and inherits
+identity classes if the target has them. With the additional compatibility
+of inner units with lower products,
+[Cells.Coherent.all_truncations](WeakUnits/Truncation.lean) constructs
+equivalences of ordinary truncation categories at every fixed boundary.
+The construction of the strict lower skeleton for a general complete Segal
+Θ₄-space, the interpretation of this test on realized homs, successive
+unitalization and the equivalence after completion are outstanding.
+
+### Pasting (Theorem 1.3 and §5)
+
+[Pasting.Graph.pasting_mapping](WeakUnits/PastingDiagram.lean) treats
+arbitrary directed multigraphs. The source is obtained by attaching a
+generating interval for each edge to the vertices. The target is the
+[nerve of walks](WeakUnits/PastingNerve.lean), including repeated cuts.
+For a simplicial space lifting against spine tests and vertical strong
+deformation retracts paired with horizontal inclusions, restriction of
+mapping spaces lifts against every vertical subobject inclusion.
+[Attachments](WeakUnits/Pasting.lean) and [lifting](WeakUnits/PastingLifting.lean)
+prove the filtration and cancellation arguments.
+
+[Theta.pasting_one](WeakUnits/ThetaPasting.lean) gives the corresponding
+horizontal test on Θ₄, modeling the nerve by pullback along the outer
+projection. [Wreath products](WeakUnits/Theta.lean), the
+[collapse adjunction](WeakUnits/ThetaAdjunction.lean) and the
+[left Kan extension](WeakUnits/ThetaKan.lean) are constructed explicitly.
+Identifying the walk presentation with the general strict nerve, deriving
+the tests inside a localized presheaf model and handling dimensions two
+and three remain open.
+
+### Relative comparison (Theorem 11.2)
+
+[Relative.Tower](WeakUnits/Relative.lean) orders the dependencies by a
+well-founded relation. `lift` turns local boundary lifting outside a fixed
+family into lifting for restriction of section spaces. `simultaneous`
+uses positive-dimensional boundary lifts, edge transport and a seed
+obtained by substitution from smaller auxiliary terms. It gives all
+boundary fillers for each factor-closed family. `fixed` gives the same
+conclusion in the strict fibre of a prescribed section.
+
+[RelativePaths](WeakUnits/RelativePaths.lean) proves the one-dimensional
+extension property for walks closed under consecutive subintervals.
+Labels on the finest strings agree with maps on the simplicial subobject.
+The theorem `Pasting.Graph.Words.relative_paths` keeps the endpoints and
+the path on each generating edge fixed, assuming the same target tests
+as for pasting. [RelativeTerminal](WeakUnits/RelativeTerminal.lean) treats
+mapping spaces on subdivisions with a terminal object.
+[RelativeCones](WeakUnits/RelativeCones.lean) proves a tower comparison
+for varying groupoid diagrams with compatible assignments and reductions
+of their obstructions. The full application to the pure Θ-site still
+requires the actual attaching pairs, geometric substitution, comparison
+of obstruction spaces and change of generator paths.
+
+### Localization (Theorem 1.2, §13 and Corollary 15.2)
+
+[Ordinary](WeakUnits/Ordinary.lean) constructs the category of words
+modulo the localization relations, with its universal property.
+[Ordinary.ordinary_comparison](WeakUnits/SpanCriterion.lean) uses relative
+functors F and Q. On the source, each finite list of arrows has a zigzag
+of objectwise weak comparisons from the identity to QF commuting on
+that list. All objects receive comparisons, even those outside the list.
+Intermediate diagrams on the selected arrows need no functor laws.
+On the target a single zigzag for FQ must commute on all arrows.
+These hypotheses give full faithfulness and essential surjectivity of
+the induced functor. `Ordinary.ordinary_cospan` compares two ordinary
+localizations via a common target.
+
+[Rezk](WeakUnits/Rezk.lean) constructs the relative bisimplicial nerve.
+[NerveTests](WeakUnits/NerveTests.lean) identifies maps from a preorder
+nerve to level k with diagrams on its product with [k]. Zigzags of
+simplicial homotopies correspond to zigzags of weak transformations.
+Diagram spans and a natural comparison then give bijections on test
+classes. [NerveComparison](WeakUnits/NerveComparison.lean) proves
+bijectivity on vertical components. Its positive-degree result requires
+groups with transport and sufficient free representatives. Realizing
+these as actual homotopy groups, proving the approximation and completion
+steps and constructing the comparisons for the paper's categories U₄
+and T₄ remain open. The ordinary cospan criterion alone does not imply
+the corollary for those categories.
+
+### The Tamsamani comparison (Proposition 15.1)
+
+[Tamsamani.globular_H](WeakUnits/Tamsamani.lean) constructs a globular
+subspace of an arbitrary multisimplicial space. Its horizontal vertex
+restrictions are constant in later directions. The theorems
+[zero_layers and factor_discrete](WeakUnits/TamsamaniProducts.lean)
+characterize globularity by the recursive zero layers and give unique
+factorization through H from every such source. The discrete construction
+D takes vertical components of H. Given boundary lifting in each component
+of every iterated tuple fibre in dimension zero,
+[Tamsamani.left_lifting](WeakUnits/TamsamaniLifting.lean) proves
+objectwise boundary lifting for H → D.
+
+[Tuple fibres](WeakUnits/TamsamaniFibres.lean) give the recursive
+decomposition. [TamsamaniSegal](WeakUnits/TamsamaniSegal.lean) derives
+strict Segal bijections in dimension one from the fixed-tuple component
+condition. [TamsamaniTransfer](WeakUnits/TamsamaniTransfer.lean) transfers
+lifting of tuple Segal maps against **all** inner subpresheaf inclusions
+to recursive coverage for D, with surjections on objects and bijections
+at the bottom. [TamsamaniZero](WeakUnits/TamsamaniZero.lean) instantiates
+the comparison for sets and simplicial zero-types, defined by componentwise
+boundary filling with weak maps detected by π₀. It gives explicit vertical
+homotopies on both relative nerves and an equivalence from the ordinary
+localization of these zero-types to sets. In positive dimensions one still
+needs to derive the geometric lifting inputs, verify the full recursive
+Tamsamani equivalence criterion and compare the completions.
+
+## The ten statements in the default configuration
 
 ### From planar supports to schedules
 
@@ -151,8 +289,7 @@ The names in [Challenge.lean](Challenge.lean) identify their exact hypotheses.
 ## Other checked results and limits
 
 The following results belong to the solution library. The full library
-audit covers them. They are outside the ten declarations in the Comparator
-configuration.
+audit covers them. They supplement the six Comparator selections.
 
 * [Factorizations](WeakUnits/Factorizations.lean) completes the cut
   classification in the decorated history model of Theorem 3.2. Fix a
@@ -192,15 +329,15 @@ configuration.
   components compatible with all three binary faces preserves the induced
   products. A bijection on each globe fibre then gives a strict graph span
   with two bijective projections. The proof also covers changes of boundary
-  labels. The lower free construction and the lifting of boundary paths
-  in the target remain geometric inputs.
+  labels. Constructing the geometric diagram spans and lifting boundary
+  paths in the target remain open.
 * [Obstruction](WeakUnits/Obstruction.lean) proves the groupoid criterion
   for extensions over a connected graph. A cone exists precisely when loop
   transport is trivial. Between two cones the compatible comparison is
   unique. The proof of `factorization` uses the padded transport theorem,
   assuming a flat padded diagram and a comparison with its restriction.
-  The square example has an integer obstruction of period one. The attaching
-  square and the general mapping-space construction of §§9–11 are absent.
+  The square example has an integer obstruction of period one. The geometric attaching
+  square and the general mapping-space construction of §§9–11 remain open.
 * [Translation](WeakUnits/Translation.lean) proves the selector-independence
   calculation of §14 in a category of maps, given a selector, invertible
   projections, idempotent translations and the realization triangles.

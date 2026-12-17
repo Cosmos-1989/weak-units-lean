@@ -1,0 +1,13 @@
+{
+  "challenge_module": "CellsChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Cells.resolution_exists",
+    "WeakUnits.Cells.Resolution.representation_on_classes"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "TamsamaniChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Tamsamani.globular_H",
+    "WeakUnits.Tamsamani.zero_layers",
+    "WeakUnits.Tamsamani.factor_discrete",
+    "WeakUnits.Tamsamani.left_lifting"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

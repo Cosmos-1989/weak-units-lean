@@ -1,6 +1,7 @@
 name = "weak-units"
-version = "1.0.0"
-defaultTargets = ["WeakUnits", "Solution", "Challenge"]
+version = "1.1.0"
+defaultTargets = ["WeakUnits", "Solution", "Challenge", "CellsChallenge", "OrdinaryChallenge",
+  "PastingChallenge", "RelativeChallenge", "TamsamaniChallenge"]
 
 [[lean_lib]]
 name = "WeakUnits"
@@ -10,3 +11,18 @@ name = "Solution"
 
 [[lean_lib]]
 name = "Challenge"
+
+[[lean_lib]]
+name = "CellsChallenge"
+
+[[lean_lib]]
+name = "OrdinaryChallenge"
+
+[[lean_lib]]
+name = "RelativeChallenge"
+
+[[lean_lib]]
+name = "PastingChallenge"
+
+[[lean_lib]]
+name = "TamsamaniChallenge"

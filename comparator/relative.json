@@ -1,0 +1,14 @@
+{
+  "challenge_module": "RelativeChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Relative.Tower.lift",
+    "WeakUnits.Relative.Tower.simultaneous",
+    "WeakUnits.Relative.Tower.fixed"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

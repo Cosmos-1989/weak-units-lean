@@ -1,0 +1,13 @@
+{
+  "challenge_module": "OrdinaryChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Ordinary.ordinary_comparison",
+    "WeakUnits.Ordinary.ordinary_cospan"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

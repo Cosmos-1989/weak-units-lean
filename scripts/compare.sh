@@ -9,12 +9,12 @@ if [[ -e .lake ]]; then
 fi
 cfg=$(mktemp)
 trap 'rm -f "$cfg"' EXIT
-python3 - "$cfg" "$(lean --print-prefix)" <<'PY'
+python3 - "$cfg" "$(lean --print-prefix)" "${1:-comparator.json}" <<'PY'
 import json
 from pathlib import Path
 import sys
 
-config = json.loads(Path('comparator.json').read_text())
+config = json.loads(Path(sys.argv[3]).read_text())
 assert set(config) == {'challenge_module', 'solution_module', 'theorem_names', 'permitted_axioms'}
 assert set(config['permitted_axioms']) == {'propext', 'Quot.sound', 'Classical.choice'}
 prefix = Path(sys.argv[2]) / 'bin'
