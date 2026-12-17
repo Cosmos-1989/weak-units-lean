@@ -1,0 +1,40 @@
+name: Lean and Comparator
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
+        with:
+          auto-config: false
+          build: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Check the public statements and replay the proofs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+          if ! bwrap --unshare-user --ro-bind / / -- true; then
+            # Allow just bubblewrap to create its sandbox on the ephemeral runner.
+            sudo apparmor_parser -r <<'PROFILE'
+          abi <abi/4.0>,
+          include <tunables/global>
+          profile weak-units-bwrap /usr/bin/bwrap flags=(unconfined) {
+            userns,
+          }
+          PROFILE
+          fi
+          work=$(mktemp -d)
+          git archive HEAD | tar -x -C "$work"
+          "$work/scripts/compare.sh"
+      - name: Build the library and audit all theorem dependencies
+        run: ./scripts/audit.sh

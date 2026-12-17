@@ -1,0 +1,12 @@
+name = "weak-units"
+version = "1.0.0"
+defaultTargets = ["WeakUnits", "Solution", "Challenge"]
+
+[[lean_lib]]
+name = "WeakUnits"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Challenge"

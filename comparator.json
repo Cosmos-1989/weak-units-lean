@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Planar.simultaneous_iff",
+    "WeakUnits.Orders.realize_chain",
+    "WeakUnits.Orders.ideal_contraction",
+    "WeakUnits.Histories.linear_extension_iff",
+    "WeakUnits.Histories.history_correspondence",
+    "WeakUnits.Histories.executable_iff",
+    "WeakUnits.Padding.null_loop",
+    "WeakUnits.Fibres.descent",
+    "WeakUnits.Units.weak_iff",
+    "WeakUnits.Units.recognize"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
