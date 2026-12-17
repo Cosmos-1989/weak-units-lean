@@ -13,7 +13,10 @@ project:
     For a free path category we prove a pasting result by testing maps into
     simplicial spaces satisfying spine and deformation retract lifting.
     On every iterated wreath category we construct least supports and
-    prove unique decomposition by split epimorphisms. We prove a proper
+    prove unique decomposition by split epimorphisms. We construct the
+    nerves of the free computad on Θ₂ and Θ₃, identify nondegenerate
+    labels, and verify that they preserve collapses. We characterize
+    active maps on the top strings by restriction of cuts. We prove a proper
     part lifting theorem and derive a conditional pasting criterion from
     weighted subdivisions. We construct the ordinary truncation of
     recursive Tamsamani diagrams and compare them by relative nerves
@@ -79,17 +82,18 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Twelve separate Comparator configurations select 35 statements. The root
+    Thirteen separate Comparator configurations select 37 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
-    four-cell components and units. The other eleven files in comparator/
+    four-cell components and units. The other twelve files in comparator/
     select three results on drawings and regions (wires.json), four on
     cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), two on ordinary
-    localization (ordinary.json), three on collapses (collapse.json), one
+    localization (ordinary.json), three on collapses (collapse.json), two on
+    restrictions of cuts (cuts.json), one
     on proper subpastings (support.json), one on paths (pasting.json),
     three on towers of simplicial sets (relative.json), one on relative
     nerves (rezk.json), one on free strict structures over words (strict.json), and four on globular
     restriction and lifting (tamsamani.json). Each configuration checks only
-    its own selection against Solution. The deliberate holes in the twelve
+    its own selection against Solution. The deliberate holes in the thirteen
     independent challenge modules are excluded from the proof counts.
     Library results outside these selections include refinement of history
     factorizations, contractions on flags, ordinary truncations, horizontal
@@ -131,8 +135,9 @@ fidelity:
     explicit lifting assumptions. In higher dimensions, the conditional
     criterion uses diagrams of slots, the identification of their elements
     and order with nondegenerate presentations and refinements, detection
-    of the initial part on principal arrows, the inert weight inequality
-    and dimension preservation on globes. We have not constructed all
+    of the initial part on principal arrows and the inert weight inequality.
+    We prove preservation of nondegeneracy on Θ₂ and Θ₃. The application
+    also needs passage to Θ₄. We have not constructed all
     these data from the free computad or derived the target lifting tests
     from geometric fibrancy. Component descent assumes total fillers with a determined output
     component. The resolution starts with strict operations already present,
@@ -171,7 +176,7 @@ review:
     Agents reviewed the statement interfaces against the paper and checked
     the hypotheses on fixed boundaries, strict targets, lifting, tuple
     fibres, support, collapse and localization tests. The review covered the
-    scope of the twelve configurations and their correspondence to the proof
+    scope of the thirteen configurations and their correspondence to the proof
     modules. Agents contributing to the development also reviewed these
     interfaces. Kernel checking concerns the Lean
     statements. Human review of the translation remains unconfirmed.
@@ -238,6 +243,18 @@ alignment:
       comparator_config: "comparator.json"
       status: "adapted"
       note: "Simultaneous realization of cuts in an existing extension."
+    - source: "Lemma 4.1, composition of ordinal maps"
+      lean: "WeakUnits.Cutting.Scale.Tracks.comp"
+      module: "WeakUnits.SlotOrdinals"
+      comparator_config: "comparator/cuts.json"
+      status: "adapted"
+      note: "For nested supports the composite tracks the restriction of cuts to the smallest support."
+    - source: "Lemma 4.1, active ordinal maps"
+      lean: "WeakUnits.Cutting.Scale.ordinal"
+      module: "WeakUnits.SlotOrdinals"
+      comparator_config: "comparator/cuts.json"
+      status: "adapted"
+      note: "Restriction of the ordered cuts is equivalent to existence of a unique tracking ordinal map, necessarily active. This compares individual slots."
     - source: "Section 4.1"
       lean: "WeakUnits.Orders.ideal_contraction"
       module: "WeakUnits.Orders"
@@ -339,7 +356,7 @@ alignment:
       module: "WeakUnits.Presentation"
       comparator_config: "comparator/collapse.json"
       status: "adapted"
-      note: "When the label preserves nondegeneracy, a map into its shape factors through the split epimorphism of the labelled section with the stated reduced label. Identification with dimension preservation for the computad remains open."
+      note: "When the label preserves nondegeneracy, a map into its shape factors through the split epimorphism of the labelled section with the stated reduced label. The proofs of dimension preservation for actual computad nerves on Θ₂ and Θ₃ are in ComputadNerve."
     - source: "Theorem 11.2, inverse limit argument"
       lean: "WeakUnits.Relative.Tower.lift"
       module: "WeakUnits.Relative"

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "CutsChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Cutting.Scale.Tracks.comp",
+    "WeakUnits.Cutting.Scale.ordinal"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

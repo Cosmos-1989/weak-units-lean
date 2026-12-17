@@ -30,11 +30,11 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `WeakUnits` namespace, including private auxiliaries. It permits only
 `propext`, `Classical.choice` and `Quot.sound`.
 
-There are twelve independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 35 deliberate `sorry` markers are confined to
+There are thirteen independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
+Each imports only Std. The 37 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all twelve statement files and prints the 35
+A default `lake build` includes all thirteen statement files and prints the 37
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -42,6 +42,7 @@ expected warnings.
 | Orders, padding, components and units | [Challenge](Challenge.lean) | [comparator.json](comparator.json) | 10 |
 | Globular resolutions | [CellsChallenge](CellsChallenge.lean) | [comparator/cells.json](comparator/cells.json) | 2 |
 | Collapses | [CollapseChallenge](CollapseChallenge.lean) | [comparator/collapse.json](comparator/collapse.json) | 3 |
+| Active maps on top strings | [CutsChallenge](CutsChallenge.lean) | [comparator/cuts.json](comparator/cuts.json) | 2 |
 | Ordinary localization | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 2 |
 | One-dimensional pasting | [PastingChallenge](PastingChallenge.lean) | [comparator/pasting.json](comparator/pasting.json) | 1 |
 | Planar histories and contraction | [WiresChallenge](WiresChallenge.lean) | [comparator/wires.json](comparator/wires.json) | 3 |
@@ -180,8 +181,29 @@ arity and coarity.
   [WalkComputad](WeakUnits/WalkComputad.lean) restricts to composable walks
   in a directed graph, with unique extension for assignments of values
   indexed by legal boundaries. This argument uses relative sections over
-  the cell model. The identification of active subdivisions in §4 needs
-  additional work.
+  the cell model.
+
+### Active subdivisions and contraction of top strings (§4)
+
+[Regions](WeakUnits/Regions.lean) separates labelled occurrences in a
+product, including repeated generators. Its proof tests all simultaneous
+prefix and suffix factorizations. The [comparison](WeakUnits/CutComparison.lean)
+recovers a positive interval label from these cuts. The theorem
+[Scale.ordinal](WeakUnits/SlotOrdinals.lean) characterizes an active map
+by the cuts it sends to the finer slot. The map is unique, respects
+further restriction, and can repeat vertices. For any prescribed diagram
+of slots with compatible event identifications, [FamilyMaps](WeakUnits/FamilyMaps.lean)
+identifies the order of strings and these maps with the Grothendieck
+construction of the corresponding flags.
+
+[WreathNerve](WeakUnits/WreathNerve.lean) constructs restriction along
+arbitrary wreath maps. The [two-level](WeakUnits/Skeleton.lean) and
+[three-level](WeakUnits/ExteriorBase.lean) contractions commute with
+active maps. [GridUnique](WeakUnits/GridUnique.lean) proves uniqueness of
+active refinement at the two lower levels. The complete identification
+of the active subdivision category with the flag diagram still requires
+the passage from the actual maps of shapes to all the compatible slot
+maps and back.
 
 ### Pasting (Theorem 1.3 and §5)
 
@@ -221,7 +243,13 @@ The following steps explain which geometry enters the theorem.
    proves compatibility with a labelling preserving nondegeneracy.
    [theta_preserves](WeakUnits/ThetaCollapseCells.lean) reduces this last
    test to globular inputs. [Nondegenerate maps](WeakUnits/ThetaCollapseMaps.lean)
-   are monic and reflect activity.
+   are monic and reflect activity. For the actual word models the
+   [positive panel test](WeakUnits/PositivePanels.lean) and
+   [three-level criterion](WeakUnits/ExteriorPositive.lean) identify
+   nondegenerate labels. [ComputadNerve](WeakUnits/ComputadNerve.lean)
+   proves preservation in dimensions two and three with arbitrary
+   object incidence. [BasedPrincipal](WeakUnits/BasedPrincipal.lean)
+   lifts a subdivision over the fixed endpoints of a legal path.
 3. The [top globe](WeakUnits/ThetaTop.lean) selects the
    [principal arrow](WeakUnits/Total.lean). Active maps onto a globe
    split. [Generator attachment](WeakUnits/ThetaGenerators.lean)
@@ -247,8 +275,8 @@ nerve of the given free computad one needs the starting skeleton and
 generator labels, detection by principal arrows and the generator count
 inequality. [Subdivisions](WeakUnits/SubdivisionModel.lean) requires a
 description of the nondegenerate proper presentations by the slot models,
-including uniqueness of refinements and preservation of dimensions on
-globes. The target hypotheses are the displayed Segal tests, retract
+including uniqueness of refinements in all three levels. The
+constructions on Θ₂ and Θ₃ must be carried into the ambient Θ₄ site. The target hypotheses are the displayed Segal tests, retract
 lifting and [injective extension](WeakUnits/Descent.lean) for varying
 nerves. Their identification with geometric fibrancy and the conclusion
 with Segal equivalence in the localized model is open.
@@ -442,7 +470,7 @@ the one used here. The infinity-categorical conclusion of Proposition
 ## Other checked results and limits
 
 The following results belong to the solution library. The full library
-audit covers them. They supplement the twelve Comparator selections.
+audit covers them. They supplement the thirteen Comparator selections.
 
 * [Factorizations](WeakUnits/Factorizations.lean) completes the cut
   classification in the decorated history model of Theorem 3.2. Fix a
