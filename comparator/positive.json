@@ -3,7 +3,8 @@
   "solution_module": "Solution",
   "theorem_names": [
     "WeakUnits.Theta.Positive.Selection.universal",
-    "WeakUnits.Theta.Positive.Selection.trivial"
+    "WeakUnits.Theta.Positive.Selection.trivial",
+    "WeakUnits.Theta.Positive.Forms.left_kan"
   ],
   "permitted_axioms": [
     "propext",

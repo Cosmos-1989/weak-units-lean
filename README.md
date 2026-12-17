@@ -42,10 +42,10 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `propext`, `Classical.choice` and `Quot.sound`.
 
 There are sixteen independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 43 deliberate `sorry` markers are confined to
+Each imports only Std. The 44 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all sixteen statement files and prints the 43
+A default `lake build` includes all sixteen statement files and prints the 44
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -57,7 +57,7 @@ expected warnings.
 | Active maps on top strings | [CutsChallenge](CutsChallenge.lean) | [comparator/cuts.json](comparator/cuts.json) | 2 |
 | Ordinary localization | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 2 |
 | One-dimensional pasting | [PastingChallenge](PastingChallenge.lean) | [comparator/pasting.json](comparator/pasting.json) | 1 |
-| Pullback to selected positive diagrams | [PositiveChallenge](PositiveChallenge.lean) | [comparator/positive.json](comparator/positive.json) | 2 |
+| Positive restriction and left Kan extension | [PositiveChallenge](PositiveChallenge.lean) | [comparator/positive.json](comparator/positive.json) | 3 |
 | Planar histories and contraction | [WiresChallenge](WiresChallenge.lean) | [comparator/wires.json](comparator/wires.json) | 4 |
 | Cubes and event orders | [ReplacementsChallenge](ReplacementsChallenge.lean) | [comparator/replacements.json](comparator/replacements.json) | 4 |
 | Relative extension | [RelativeChallenge](RelativeChallenge.lean) | [comparator/relative.json](comparator/relative.json) | 3 |
@@ -235,6 +235,33 @@ In dimension four its restriction includes the eight actual
   coverage required for recognition. It uses the strict laws and
   the chosen grids above. The recognition argument by unitalization
   and completion remains open.
+
+### Positive left Kan extension (Lemma 7.3)
+
+The [inductive construction](WeakUnits/PositiveNormalForms.lean) works
+on every Θₙ. The retained vertices are the original column endpoints
+and the [changes of reduced inner map](WeakUnits/RunProfile.lean).
+This describes the [range of the residual](WeakUnits/RunRange.lean)
+even for an empty string. [RunFactors](WeakUnits/RunFactors.lean)
+constructs both maps. [RunEquality](WeakUnits/RunEquality.lean)
+proves equality of the intermediate shapes and both factors on
+the skeleton. Every component of the comma category has an initial object.
+
+[PositiveKan](WeakUnits/PositiveKan.lean) constructs the simplicial
+presheaf as a disjoint sum over the reduced arrows. It has the
+[adjunction and monomorphism property](WeakUnits/PositiveAdjunction.lean).
+The [enriched version](WeakUnits/EnrichedKan.lean) gives an isomorphism
+on mapping simplicial sets. [PositiveFibrant](WeakUnits/PositiveFibrant.lean)
+proves that restriction preserves the corresponding injective lifting test.
+
+For the derived statement we use the diagonal of the simplicial
+replacement with a simplex at the [last vertex](WeakUnits/LastVertex.lean)
+of a string in the comma category. We construct the
+[comparison](WeakUnits/PositiveColimit.lean) to the ordinary colimit
+and prove its naturality in both variables. [PositiveDerived](WeakUnits/PositiveDerived.lean)
+exhibits an objectwise simplicial deformation retraction over the
+colimit using the [initial-object contraction](WeakUnits/BarContraction.lean).
+No naturality in the shape is required of the reverse section.
 
 ### Functorial resolution of strict structures (§§8, 12–14)
 

@@ -5,7 +5,8 @@ public import Std
 The base has a wide subcategory of allowed operators. A subfamily
 of the discrete target, stable under these operators, defines a pullback
 of simplicial diagrams. We test its universal property and the lifting
-property of the projection. -/
+property of the projection. A reduced factorization hypothesis
+also gives a left Kan extension preserving monomorphisms. -/
 namespace WeakUnits.Pasting
 /-- A map [m] → [n]. Repetition, skipped vertices and constant maps are allowed. -/
 structure Arrow (m n : Nat) where
@@ -217,5 +218,26 @@ theorem universal {P : Space W} (a : Mor P (restrict W T)) (b : Mor P A.discrete
 theorem trivial (x : C.Obj) (p : TrivialFibration (q.val x)) :
     TrivialFibration ((A.snd q).val x) := by sorry
 end Selection
+
+/-- Skeletal form of an initial object in each component of a comma category. -/
+structure Forms (W : Wide C) where
+  reduced : ∀ {x y}, C.hom x y → Prop
+  split : ∀ {x z} (f : C.hom x z), ∃ y, ∃ u : C.hom x y, ∃ v : C.hom y z,
+    reduced u ∧ W.has v ∧ C.mul u v = f
+  unique : ∀ {x y b z} {u : C.hom x y} {v : C.hom y z}
+    {a : C.hom x b} {r : C.hom b z}, reduced u → W.has v → reduced a → W.has r →
+    C.mul u v = C.mul a r → y = b ∧ HEq u a ∧ HEq v r
+
+namespace Forms
+theorem left_kan (H : Forms W) :
+    ∃ (L : Space W → Pre C) (η : ∀ P, Mor P (restrict W (L P))),
+      (∀ (P : Space W) (T : Pre C) (a : Mor P (restrict W T)),
+        ∃ b : Transform (L P) T, (η P).seq (arrow W b) = a ∧
+          ∀ c : Transform (L P) T, (η P).seq (arrow W c) = a → c = b) ∧
+      (∀ (P Q : Space W) (a : Mor P Q),
+        (∀ x n, Function.Injective (@(a.val x).app n)) →
+          ∀ b : Transform (L P) (L Q), (η P).seq (arrow W b) = a.seq (η Q) →
+            ∀ x n, Function.Injective (@(b.val x).app n)) := by sorry
+end Forms
 end Positive
 end WeakUnits.Theta
