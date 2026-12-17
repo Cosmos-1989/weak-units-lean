@@ -30,11 +30,11 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `WeakUnits` namespace, including private auxiliaries. It permits only
 `propext`, `Classical.choice` and `Quot.sound`.
 
-There are six independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 22 deliberate `sorry` markers are confined to
+There are seven independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
+Each imports only Std. The 23 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all six statement files and prints the 22
+A default `lake build` includes all seven statement files and prints the 23
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -44,6 +44,7 @@ expected warnings.
 | Ordinary localization | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 2 |
 | One-dimensional pasting | [PastingChallenge](PastingChallenge.lean) | [comparator/pasting.json](comparator/pasting.json) | 1 |
 | Relative extension | [RelativeChallenge](RelativeChallenge.lean) | [comparator/relative.json](comparator/relative.json) | 3 |
+| Homotopy of relative nerves | [RezkChallenge](RezkChallenge.lean) | [comparator/rezk.json](comparator/rezk.json) | 1 |
 | Multisimplicial spaces | [TamsamaniChallenge](TamsamaniChallenge.lean) | [comparator/tamsamani.json](comparator/tamsamani.json) | 4 |
 
 Each configuration selects its own declarations. A Palomar submission
@@ -97,6 +98,37 @@ equivalences of ordinary truncation categories at every fixed boundary.
 The construction of the strict lower skeleton for a general complete Segal
 Θ₄-space, the interpretation of this test on realized homs, successive
 unitalization and the equivalence after completion are outstanding.
+
+### Functorial resolution of strict structures (§§8, 12–14)
+
+The following comparison is internal to the algebraic model. Its objects
+have strict same-dimensional products, recursive identity classes and
+compatibility of these classes with lower products. Morphisms are
+[strict maps](WeakUnits/StrictMaps.lean) preserving the identity actions.
+The [marking](WeakUnits/CoherentMaps.lean) tests classes at every fixed
+boundary, including the empty boundary of objects. The theorem
+[StrictMap.local_test_iff_truncations](WeakUnits/LocalEquivalence.lean)
+shows that bijections on top fibres and surjectivity up to the recursive
+relation in every lower fibre are equivalent to preservation of identity
+actions and equivalences on all ordinary truncations.
+
+[Functorial](WeakUnits/Functorial.lean) constructs the map between two
+resolutions by extending the map of generating labels. It proves uniqueness
+among lifts sending symbols to symbols and derives the identity and
+composition laws. The projections are natural on the entire strict category.
+
+[Coreflection.nerve_equivalence](WeakUnits/Coreflection.lean) is the
+separately compared general criterion. Given a relative endofunctor
+landing in a full subcategory, a natural weak transformation to the identity
+and the stated composition and cancellation laws, the relative nerve maps
+have inverse composites up to vertical simplicial homotopy. No adjunction
+is required. [FreeComparison](WeakUnits/FreeComparison.lean) applies this
+criterion to the full subcategory of sources of resolutions. Its morphisms
+need not preserve generators. The theorems `ordinary_equivalence` and
+`bisimplicial_equivalence` give the ordinary localization comparison and
+the two homotopies without assuming a comparison span. This result allows
+one to work with free lower layers within the strict model. It does not
+identify that model with the category of complete Segal Θ₄-spaces.
 
 ### Pasting (Theorem 1.3 and §5)
 
@@ -289,7 +321,7 @@ Tamsamani equivalence criterion and compare the completions.
 ## Other checked results and limits
 
 The following results belong to the solution library. The full library
-audit covers them. They supplement the six Comparator selections.
+audit covers them. They supplement the seven Comparator selections.
 
 * [Factorizations](WeakUnits/Factorizations.lean) completes the cut
   classification in the decorated history model of Theorem 3.2. Fix a

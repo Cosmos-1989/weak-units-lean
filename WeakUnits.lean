@@ -45,4 +45,10 @@ public import WeakUnits.Rezk
 public import WeakUnits.NerveComparison
 public import WeakUnits.NerveTests
 public import WeakUnits.TamsamaniZero
+public import WeakUnits.StrictMaps
+public import WeakUnits.CoherentMaps
+public import WeakUnits.LocalEquivalence
+public import WeakUnits.Functorial
+public import WeakUnits.Coreflection
+public import WeakUnits.FreeComparison
 public import WeakUnits.Examples

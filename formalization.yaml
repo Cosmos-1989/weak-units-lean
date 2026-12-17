@@ -16,6 +16,11 @@ project:
     nonunital globular four-category we construct a resolution free through
     dimension three, bijective on each prescribed top fibre, and show how it
     detects recursive relations and lifts identity classes when present.
+    A relative endofunctor landing in a full subcategory and mapping
+    naturally to the identity by weak arrows gives a vertical homotopy
+    equivalence of relative nerves under composition and cancellation laws.
+    The library applies this criterion to strict structures with compatible
+    identity classes and the full subcategory of sources of resolutions.
     We prove relative simplicial boundary lifting for well-founded systems
     of attachments under local lifting and substitution hypotheses. For
     multisimplicial spaces we construct a globular subspace, prove a universal
@@ -67,19 +72,22 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Six separate Comparator configurations select 22 statements. The root
+    Seven separate Comparator configurations select 23 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
-    four-cell components and units. The other five files in comparator/
+    four-cell components and units. The other six files in comparator/
     select two results on strict resolutions (cells.json), two on ordinary
     localization (ordinary.json), one on one-dimensional pasting (pasting.json),
-    three on towers of simplicial sets (relative.json), and four on globular
+    three on towers of simplicial sets (relative.json), one on relative
+    nerves (rezk.json), and four on globular
     restriction and lifting (tamsamani.json). Each configuration checks only
-    its own selection against Solution. The deliberate holes in the six
+    its own selection against Solution. The deliberate holes in the seven
     independent challenge modules are excluded from the proof counts.
     Library results outside these selections include refinement of history
     factorizations, contractions on flags, ordinary truncations, horizontal
     pasting on wreath shapes, lifting for obstruction towers, and calculations
-    on relative nerves. Theorems 1.1, 1.2, 1.3 and 11.2, Proposition 15.1
+    on relative nerves. The strict resolutions are functorial. Their
+    source subcategory and the ambient algebraic category also have
+    equivalent ordinary localizations. Theorems 1.1, 1.2, 1.3 and 11.2, Proposition 15.1
     and Corollary 15.2 remain unproved in their full stated generality.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -125,7 +133,11 @@ fidelity:
     dimension zero. Deriving this from the geometric hypotheses and proving
     the right comparison after completion remain open. The ordinary
     localization criteria assume relative functors and comparison zigzags.
-    They have not been instantiated for the categories in the paper.
+    These inputs are constructed for coherent strict structures and their
+    resolutions, and in the dimension-zero comparison with sets. They have
+    not been instantiated for the realization of general four-categories.
+    The full-subcategory nerve criterion uses a global natural comparison,
+    stronger than separate comparisons for individual diagrams in Section 13.
     The positive-degree Rezk nerve argument takes groups with transport
     and sufficient diagram representatives as inputs. It does not derive
     these from homotopy groups or prove the infinity-categorical localization
@@ -136,7 +148,7 @@ review:
   notes: >-
     Agents reviewed the statement interfaces against the paper and checked
     the hypotheses on fixed boundaries, strict targets, lifting, tuple
-    fibres and localization tests. The review covered the scope of the six
+    fibres and localization tests. The review covered the scope of the seven
     configurations and their correspondence to the proof modules. The
     agent who reviewed the additional interfaces also contributed the
     relative lifting development. Kernel checking concerns the Lean
@@ -252,6 +264,12 @@ alignment:
       comparator_config: "comparator/relative.json"
       status: "adapted"
       note: "If restriction lifts all boundaries, its strict fibre over any prescribed section vertex lifts every boundary, including the empty boundary."
+    - source: "Section 13, comparison of relative nerves"
+      lean: "WeakUnits.Coreflection.nerve_equivalence"
+      module: "WeakUnits.Coreflection"
+      comparator_config: "comparator/rezk.json"
+      status: "adapted"
+      note: "A global natural weak comparison from a relative endofunctor to the identity gives vertical homotopies for both composites on the relative nerves of the category and a full subcategory containing its image. The marking satisfies composition and right cancellation."
     - source: "Proposition 15.1, construction of H"
       lean: "WeakUnits.Tamsamani.globular_H"
       module: "WeakUnits.Tamsamani"
