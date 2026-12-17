@@ -237,7 +237,7 @@ In dimension four its restriction includes the eight actual
   the chosen grids above. The recognition argument by unitalization
   and completion remains open.
 
-### Homotopy ends and the interval step (Lemma 7.2)
+### Homotopy ends and rectangular density (Lemma 7.2)
 
 [CoherentCone](WeakUnits/CoherentCone.lean) uses the Bousfield–Kan
 formula for the homotopy limit of a contravariant simplicial diagram
@@ -258,7 +258,34 @@ include all simplex operators and arbitrary vertical parameters.
   [IntervalReflection](WeakUnits/IntervalReflection.lean) proves the
   universal property. [IntervalLimit](WeakUnits/IntervalLimit.lean)
   reduces the right extension comparison to consecutive intervals.
-  Reduction to the spine and descent over its incidences are still open.
+* [SpineRestriction](WeakUnits/SpineRestriction.lean) compares the
+  diagram on intervals to one joint per vertex and one family per
+  column. [VertexContraction](WeakUnits/VertexContraction.lean) contracts
+  each vertex index. [JointRetraction](WeakUnits/JointRetraction.lean)
+  applies those contractions while fixing constant assignments.
+  [FibrantPreimage](WeakUnits/FibrantPreimage.lean) lifts the resulting
+  deformation through a Kan fibration.
+* [CombineEquivalence](WeakUnits/CombineEquivalence.lean) identifies the
+  fixed-joint subspace with the product of the edge homotopy limits
+  over their common list of vertices. [EdgeLimit](WeakUnits/EdgeLimit.lean)
+  contracts each indexing problem to the slice for the inner shape.
+  [DensityStep](WeakUnits/DensityStep.lean) checks the equality of the
+  resulting composite with restriction of the canonical comparison.
+* [RectangularUnit](WeakUnits/RectangularUnit.lean) proves
+  `Theta.Positive.Ran.density` for every injectively fibrant Segal
+  presheaf on Θₙ. The comparison is the natural map to the
+  [homotopy right extension](WeakUnits/RightExtension.lean) of its
+  rectangular restriction. It is a simplicial homotopy equivalence
+  at every shape. [FibrantDensity](WeakUnits/FibrantDensity.lean)
+  derives all recursive spine and endpoint lifting tests from the
+  injective and core tests using [suspended sieves](WeakUnits/SuspendedLifting.lean).
+
+For positive presheaves the [recursive formulation](WeakUnits/RectangularDensity.lean)
+uses outer spine trivial fibrations and endpoint Kan fibrations at
+every suspension. Testing only at pure shapes gives the comparison
+there. This formulation still takes a presheaf on the whole positive
+site. The comparison for presheaves given only on the pure site and
+the passage to derived mapping spaces require further work.
 
 ### Positive left Kan extension (Lemma 7.3)
 
@@ -315,7 +342,7 @@ also proves uniqueness once all endpoints and paths are fixed.
 
 This uses a local completeness test on globes. Relating its components
 to the recursive weak units, constructing complete fibrant replacement
-and proving the derived rectangular restriction comparison remain open.
+and comparing the marked mapping spaces on the two sites remain open.
 
 ### Functorial resolution of strict structures (§§8, 12–14)
 

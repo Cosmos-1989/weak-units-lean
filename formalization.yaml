@@ -42,8 +42,9 @@ project:
     satisfying the completeness tests on globe degeneracies we obtain
     trivial fibrations onto the marked mapping spaces.
     We prove lifting for homotopy ends and a restriction theorem for
-    homotopy limits, including the reduction to consecutive intervals
-    in the rectangular right extension calculation.
+    homotopy limits. For injectively fibrant Segal spaces on every Θₙ
+    the natural map to the homotopy right extension from rectangles
+    is an objectwise simplicial homotopy equivalence.
     We construct the ordinary truncation of
     recursive Tamsamani diagrams and compare them by relative nerves
     and ordinary localization with a class defined by strict tuple fibres.
@@ -185,7 +186,13 @@ fidelity:
     Homotopy limits use first-vertex coordinates on strings in a small
     category. The comparison to rectangular right extension is reduced to
     intervals by a reflector and a pair of simplicial homotopies over
-    prescribed boundaries. The incidence calculation is outstanding.
+    prescribed boundaries. We contract the vertex indices, lift the
+    contraction through a Kan fibration and identify the fixed-vertex
+    space with simultaneous edge limits. This proves rectangular
+    density under recursive spine and endpoint lifting hypotheses,
+    which we derive for restrictions of injectively fibrant Segal
+    presheaves. On pure shapes the recursive hypotheses need only
+    hold there, but the given diagram still lives on the positive site.
     Positive left Kan extension uses the diagonal of the last-vertex
     simplicial replacement to compute the homotopy colimit. The
     independent extension statement assumes the normal form property.
@@ -195,8 +202,9 @@ fidelity:
     over any simplicial parameter. In the mapping space theorem completeness
     means that each globe degeneracy image includes by a vertical trivial
     inclusion into its saturation on components. Identifying this test
-    with invertibility of cells under recursive realization, the full
-    rectangular comparison and fibrant replacement remain open.
+    with invertibility of cells under recursive realization, comparing
+    marked mapping spaces and constructing the fibrant replacement
+    remain open.
     The separate algebraic component argument assumes total fillers with
     a determined output component. The resolution starts with strict operations already present,
     uses only equal-dimensional composition, and detects recursively defined
