@@ -23,6 +23,7 @@ jobs:
           - comparator/rezk.json
           - comparator/support.json
           - comparator/tamsamani.json
+          - comparator/theta.json
           - comparator/wires.json
           - comparator/replacements.json
           - comparator/strict.json

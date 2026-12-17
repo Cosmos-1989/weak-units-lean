@@ -9,7 +9,9 @@ The library develops the combinatorics of pasting, strict globular
 resolutions, path extension, ordinary localization, relative nerves and
 the multisimplicial construction in the final section. Numbering follows v1.
 
-**Scope.** Theorems 1.1–1.3 and 11.2, Proposition 15.1 and Corollary 15.2
+**Scope.** [Pasting in dimensions 1–3](WeakUnits/PastingTheorem.lean)
+is proved in the mapping-space formulation on Θ₄ described below.
+Theorems 1.1, 1.2 and 11.2, Proposition 15.1 and Corollary 15.2
 remain open in their full generality in Lean. In particular, the project
 does not establish Simpson's conjecture. The [statement map](formalization.yaml)
 records which hypotheses and conclusions have been adapted. No missing
@@ -30,11 +32,11 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `WeakUnits` namespace, including private auxiliaries. It permits only
 `propext`, `Classical.choice` and `Quot.sound`.
 
-There are thirteen independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 37 deliberate `sorry` markers are confined to
+There are fourteen independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
+Each imports only Std. The 39 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all thirteen statement files and prints the 37
+A default `lake build` includes all fourteen statement files and prints the 39
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -51,6 +53,7 @@ expected warnings.
 | Homotopy of relative nerves | [RezkChallenge](RezkChallenge.lean) | [comparator/rezk.json](comparator/rezk.json) | 1 |
 | Free three-category and planar letters | [StrictChallenge](StrictChallenge.lean) | [comparator/strict.json](comparator/strict.json) | 1 |
 | Proper subpastings | [SupportChallenge](SupportChallenge.lean) | [comparator/support.json](comparator/support.json) | 1 |
+| Wreath coordinates and globe boundaries | [ThetaChallenge](ThetaChallenge.lean) | [comparator/theta.json](comparator/theta.json) | 2 |
 | Multisimplicial spaces | [TamsamaniChallenge](TamsamaniChallenge.lean) | [comparator/tamsamani.json](comparator/tamsamani.json) | 4 |
 
 Each configuration selects its own declarations. A Palomar submission
@@ -226,6 +229,29 @@ this statement.
 
 ### Pasting (Theorem 1.3 and §5)
 
+The library result [Computad.pasting](WeakUnits/PastingTheorem.lean)
+applies to a graph of objects and edges, positive planar generators and
+three-generators with full parallel sides. All three
+[comparisons](WeakUnits/NerveSteps.lean) between consecutive skeletons
+are monic. On mapping simplicial sets into an injectively fibrant Segal
+target each restriction is a trivial fibration. It has a section and a
+[contraction](WeakUnits/TrivialFibrations.lean) over its codomain fixing
+the image of the section. This theorem is checked in the library audit.
+The independent Comparator selections for this part check the
+one-dimensional pasting test, the Θ sites and boundaries, the collapse
+laws and the proper-part test.
+
+The site theorem [theta_coordinates](WeakUnits/ThetaSpecification.lean)
+specifies every finite Θ category by the coordinates for the wreath
+product. It includes the support and collapse laws at every level.
+[GlobeFaces](WeakUnits/GlobeFaces.lean) and
+[AllFaces](WeakUnits/AllFaces.lean) give the two face inclusions.
+[BoundaryUnion](WeakUnits/BoundaryUnion.lean) proves the pushout,
+and [BoundaryValues](WeakUnits/BoundaryValues.lean) identifies maps
+out of it with compatible pairs.
+
+#### One-dimensional argument
+
 [Pasting.Graph.pasting_mapping](WeakUnits/PastingDiagram.lean) treats
 arbitrary directed multigraphs. The source is obtained by attaching a
 generating interval for each edge to the vertices. The target is the
@@ -241,6 +267,7 @@ horizontal test on Θ₄, modeling the nerve by pullback along the outer
 projection. [Wreath products](WeakUnits/Theta.lean), the
 [collapse adjunction](WeakUnits/ThetaAdjunction.lean) and the
 [left Kan extension](WeakUnits/ThetaKan.lean) are constructed explicitly.
+
 #### Principal arrows and the weight filtration on Θₙ
 
 [Generators.pasting](WeakUnits/PastingCriterion.lean) proves a conditional
@@ -299,12 +326,33 @@ detects the top dimension on nondegenerate labels and
 The classification, inverse ranks and contraction tests above discharge
 the subdivision hypotheses of [Weights.fibre_test](WeakUnits/NerveGrade.lean).
 
-The remaining comparison for Theorem 1.3 must identify the lower locus
-with the nerve of the strict truncation and pass to Θ₄. The target
-hypotheses are Segal core tests, retract lifting and
-[injective extension](WeakUnits/Descent.lean) for varying nerves. The
-interpretation of these tests and their conclusion in the localized
-model is open.
+#### From the lower skeleton to Θ₄
+
+The [typed path nerve](WeakUnits/WordNerve.lean) has the
+[actual cut fibres](WeakUnits/WordFibre.lean) of legal words.
+[EmptyStrings](WeakUnits/EmptyStrings.lean), [PlaneLower](WeakUnits/PlaneLower.lean)
+and [SpaceLower](WeakUnits/SpaceLower.lean) identify each zero-count
+subobject with the nerve of the previous skeleton by a natural
+isomorphism. Pullback along collapse carries these steps to Θ₄.
+[CoreReduction](WeakUnits/CoreReduction.lean) and
+[LiftAttachment](WeakUnits/LiftAttachment.lean) prove the required
+compatibilities. [NervePushout](WeakUnits/NervePushout.lean) gives the
+universal property with the lower nerve itself.
+[GeneratorFaces](WeakUnits/GeneratorFaces.lean) computes both faces on
+Θ₄, including the full planar diagrams prescribed for each three-generator.
+
+[VerticalTests](WeakUnits/VerticalTests.lean) uses the Kan lifting
+description of a trivial monomorphism, with arbitrary simplicial
+parameter inclusions. Injective fibrancy is lifting against all
+objectwise monomorphisms passing this test.
+[InjectiveDescent](WeakUnits/InjectiveDescent.lean) and
+[InjectiveRetracts](WeakUnits/InjectiveRetracts.lean) derive the two
+auxiliary lifting conditions from it.
+[MappingSpace](WeakUnits/MappingSpace.lean) proves the parameter
+adjunction. Core restriction is required to be a trivial fibration of
+mapping spaces, as in the local lifting presentation. This proof
+works directly with the lifting presentation and does not construct
+a model structure or the full infinity category of its localization.
 
 ### Relative comparison (Theorem 11.2)
 
@@ -495,7 +543,7 @@ the one used here. The infinity-categorical conclusion of Proposition
 ## Other checked results and limits
 
 The following results belong to the solution library. The full library
-audit covers them. They supplement the thirteen Comparator selections.
+audit covers them. They supplement the fourteen Comparator selections.
 
 * [Factorizations](WeakUnits/Factorizations.lean) completes the cut
   classification in the decorated history model of Theorem 3.2. Fix a

@@ -19,7 +19,11 @@ project:
     active maps by restriction of cuts and identify both subdivision
     categories with their diagrams of flags. Finite orders and cone
     extensions for the proper subdivisions give the generator attachment
-    lifting tests on both sites. We construct the ordinary truncation of
+    lifting tests on both sites. On Θ₄ we identify the actual lower nerves
+    and attaching faces, prove the pushout and monicity, and obtain trivial
+    fibrations and contractions on mapping simplicial sets for all three
+    steps into injectively fibrant Segal targets in the Kan lifting
+    presentation. We construct the ordinary truncation of
     recursive Tamsamani diagrams and compare them by relative nerves
     and ordinary localization with a class defined by strict tuple fibres.
     We characterize strict operations on four-cell components over fixed
@@ -83,27 +87,28 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Thirteen separate Comparator configurations select 37 statements. The root
+    Fourteen separate Comparator configurations select 39 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
-    four-cell components and units. The other twelve files in comparator/
+    four-cell components and units. The other thirteen files in comparator/
     select three results on drawings and regions (wires.json), four on
     cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), two on ordinary
     localization (ordinary.json), three on collapses (collapse.json), two on
     restrictions of cuts (cuts.json), one
     on proper subpastings (support.json), one on paths (pasting.json),
     three on towers of simplicial sets (relative.json), one on relative
-    nerves (rezk.json), one on free strict structures over words (strict.json), and four on globular
+    nerves (rezk.json), one on free strict structures over words (strict.json),
+    two on Θ categories and boundaries (theta.json), and four on globular
     restriction and lifting (tamsamani.json). Each configuration checks only
-    its own selection against Solution. The deliberate holes in the thirteen
+    its own selection against Solution. The deliberate holes in the fourteen
     independent challenge modules are excluded from the proof counts.
     Library results outside these selections include refinement of history
     factorizations, contractions on flags, ordinary truncations, horizontal
     pasting on wreath shapes, active subdivision isomorphisms, the
-    two-dimensional and three-dimensional generator attachment tests,
+    three pasting comparisons with their fibrewise contractions on mapping spaces,
     lifting for obstruction towers and calculations on relative nerves.
     The strict resolutions are functorial. Their
     source subcategory and the ambient algebraic category also have
-    equivalent ordinary localizations. Theorems 1.1, 1.2, 1.3 and 11.2, Proposition 15.1
+    equivalent ordinary localizations. Theorems 1.1, 1.2 and 11.2, Proposition 15.1
     and Corollary 15.2 remain unproved in their full stated generality.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -136,11 +141,13 @@ fidelity:
     comparison uses relative Kan extensions over a cylinder of nerves.
     It does not state a homotopy equivalence of geometric realizations.
     The padding argument projects away protected stacks and does not lift
-    arbitrary flags to labelled pure terms. Pasting uses explicit lifting
-    assumptions. On Θ₂ and Θ₃ the lower subpresheaf is defined by vanishing
-    of the highest count. The comparison with strict truncation, passage
-    to Θ₄ and the relation of the lifting tests to geometric fibrancy
-    remain open. Component descent assumes total fillers with a determined output
+    arbitrary flags to labelled pure terms. Theorem 1.3 is implemented with
+    the explicit free word and history model. Injective fibrancy uses
+    objectwise monomorphisms with the parametric Kan test on their images.
+    Segal locality uses trivial fibrations on core restriction. The proof
+    constructs contractions on the mapping simplicial sets. A model category
+    and its general existence theorem are outside this formulation.
+    Component descent assumes total fillers with a determined output
     component. The resolution starts with strict operations already present,
     uses only equal-dimensional composition, and detects recursively defined
     relations on representatives. Constructing ordinary truncations also
@@ -177,7 +184,7 @@ review:
     Agents reviewed the statement interfaces against the paper and checked
     the hypotheses on fixed boundaries, strict targets, lifting, tuple
     fibres, support, collapse and localization tests. The review covered the
-    scope of the thirteen configurations and their correspondence to the proof
+    scope of the fourteen configurations and their correspondence to the proof
     modules. Agents contributing to the development also reviewed these
     interfaces. Kernel checking concerns the Lean
     statements. Human review of the translation remains unconfirmed.
@@ -328,6 +335,18 @@ alignment:
       comparator_config: "comparator/ordinary.json"
       status: "adapted"
       note: "Two pairs of relative functors satisfying both tests with a common target yield equivalent ordinary localizations of the two sources."
+    - source: "Sections 1, 4 and 5, the sites and globe boundaries"
+      lean: "WeakUnits.Theta.theta_coordinates"
+      module: "WeakUnits.ThetaSpecification"
+      comparator_config: "comparator/theta.json"
+      status: "adapted"
+      note: "Construction of the entire finite tower from wreath coordinates, with active and inert maps, supports, split epimorphisms, all globes, their faces and intersections."
+    - source: "Sections 1 and 5, maps out of a globe boundary"
+      lean: "WeakUnits.Theta.GlobeFaces.values"
+      module: "WeakUnits.BoundaryValues"
+      comparator_config: "comparator/theta.json"
+      status: "adapted"
+      note: "Two compatible labels give a unique natural labelling of all nonactive sections. The two face laws are established for the concrete tower by theta_coordinates."
     - source: "Theorem 1.3, dimension one"
       lean: "WeakUnits.Pasting.Graph.pasting_mapping"
       module: "WeakUnits.PastingDiagram"

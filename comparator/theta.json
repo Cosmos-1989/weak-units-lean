@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ThetaChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Theta.theta_coordinates",
+    "WeakUnits.Theta.GlobeFaces.values"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
