@@ -200,10 +200,29 @@ construction of the corresponding flags.
 arbitrary wreath maps. The [two-level](WeakUnits/Skeleton.lean) and
 [three-level](WeakUnits/ExteriorBase.lean) contractions commute with
 active maps. [GridUnique](WeakUnits/GridUnique.lean) proves uniqueness of
-active refinement at the two lower levels. The complete identification
-of the active subdivision category with the flag diagram still requires
-the passage from the actual maps of shapes to all the compatible slot
-maps and back.
+active refinement at the two lower levels.
+
+[PlanarFibre.iso](WeakUnits/PlanarFibre.lean) and
+[SpatialFibre.iso](WeakUnits/SpatialFibre.lean) give the isomorphisms of
+Lemma 4.1 for the two concrete nerves over legal walks. The objects on
+the left retain the shape, the label, nondegeneracy and the equation on
+the top globe. The relation is existence of an active map restricting to
+the given label. Each such map is unique. The proofs reconstruct the
+shape maps from the restricted cuts, including repeated top vertices.
+
+[PuncturedBundle](WeakUnits/PuncturedBundle.lean) removes the initial
+object and identifies the exceptional fibre with nonempty chains of
+proper ideals. The comparison cylinder gives cone extension for the
+total nerve when the join admits cone extension. [MaximalBase](WeakUnits/MaximalBase.lean)
+constructs the finest horizontal subdivision by nesting vertical cuts.
+[DiscretePlane](WeakUnits/DiscretePlane.lean) identifies the indecomposable
+nonstationary antichains. [FlatBases](WeakUnits/FlatBases.lean) raises and
+flattens actual bases, including their active maps. These proofs yield
+[plane_cones](WeakUnits/PlaneCones.lean) and
+[spatial_cones](WeakUnits/SpatialCones.lean) without hypotheses on the
+subdivisions. The conclusion is the parametrized Kan test used in §5.
+A geometric homotopy equivalence of realizations in Lemma 4.2 is outside
+this statement.
 
 ### Pasting (Theorem 1.3 and §5)
 
@@ -270,16 +289,22 @@ The following steps explain which geometry enters the theorem.
    equal weight. [Weight](WeakUnits/Weight.lean) takes three sequential
    unions to exhaust the lexicographic order.
 
-The unproved application of this criterion is substantial. For the strict
-nerve of the given free computad one needs the starting skeleton and
-generator labels, detection by principal arrows and the generator count
-inequality. [Subdivisions](WeakUnits/SubdivisionModel.lean) requires a
-description of the nondegenerate proper presentations by the slot models,
-including uniqueness of refinements in all three levels. The
-constructions on Θ₂ and Θ₃ must be carried into the ambient Θ₄ site. The target hypotheses are the displayed Segal tests, retract
-lifting and [injective extension](WeakUnits/Descent.lean) for varying
-nerves. Their identification with geometric fibrancy and the conclusion
-with Segal equivalence in the localized model is open.
+The application to legal walks is [paste₂](WeakUnits/PlanarPasting.lean)
+on Θ₂ and [paste₃](WeakUnits/SpatialPasting.lean) on Θ₃. Both use the
+monic union of the zero highest-count locus with all generator globes.
+[ComputadWeight](WeakUnits/ComputadWeight.lean) proves strict decrease
+for every proper inert restriction. [CountPositions](WeakUnits/CountPositions.lean)
+detects the top dimension on nondegenerate labels and
+[Classifiers](WeakUnits/Classifiers.lean) gives the generator maps.
+The classification, inverse ranks and contraction tests above discharge
+the subdivision hypotheses of [Weights.fibre_test](WeakUnits/NerveGrade.lean).
+
+The remaining comparison for Theorem 1.3 must identify the lower locus
+with the nerve of the strict truncation and pass to Θ₄. The target
+hypotheses are Segal core tests, retract lifting and
+[injective extension](WeakUnits/Descent.lean) for varying nerves. The
+interpretation of these tests and their conclusion in the localized
+model is open.
 
 ### Relative comparison (Theorem 11.2)
 

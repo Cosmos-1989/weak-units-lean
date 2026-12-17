@@ -16,9 +16,10 @@ project:
     prove unique decomposition by split epimorphisms. We construct the
     nerves of the free computad on Θ₂ and Θ₃, identify nondegenerate
     labels, and verify that they preserve collapses. We characterize
-    active maps on the top strings by restriction of cuts. We prove a proper
-    part lifting theorem and derive a conditional pasting criterion from
-    weighted subdivisions. We construct the ordinary truncation of
+    active maps by restriction of cuts and identify both subdivision
+    categories with their diagrams of flags. Finite orders and cone
+    extensions for the proper subdivisions give the generator attachment
+    lifting tests on both sites. We construct the ordinary truncation of
     recursive Tamsamani diagrams and compare them by relative nerves
     and ordinary localization with a class defined by strict tuple fibres.
     We characterize strict operations on four-cell components over fixed
@@ -97,8 +98,10 @@ status:
     independent challenge modules are excluded from the proof counts.
     Library results outside these selections include refinement of history
     factorizations, contractions on flags, ordinary truncations, horizontal
-    pasting on wreath shapes, lifting for obstruction towers, and calculations
-    on relative nerves. The strict resolutions are functorial. Their
+    pasting on wreath shapes, active subdivision isomorphisms, the
+    two-dimensional and three-dimensional generator attachment tests,
+    lifting for obstruction towers and calculations on relative nerves.
+    The strict resolutions are functorial. Their
     source subcategory and the ambient algebraic category also have
     equivalent ordinary localizations. Theorems 1.1, 1.2, 1.3 and 11.2, Proposition 15.1
     and Corollary 15.2 remain unproved in their full stated generality.
@@ -128,18 +131,16 @@ fidelity:
     over all edge words. The library constructs both lower products and
     identifies discrete three-arrows with planar cells over the enlarged
     alphabet. The many-object version uses legal walks and proves a relative
-    extension property for values indexed by their endpoints. The full
-    classification of active presentations remains open. The padding
-    argument projects away protected stacks and does not lift arbitrary
-    flags to labelled pure terms. Pasting for a free path category uses
-    explicit lifting assumptions. In higher dimensions, the conditional
-    criterion uses diagrams of slots, the identification of their elements
-    and order with nondegenerate presentations and refinements, detection
-    of the initial part on principal arrows and the inert weight inequality.
-    We prove preservation of nondegeneracy on Θ₂ and Θ₃. The application
-    also needs passage to Θ₄. We have not constructed all
-    these data from the free computad or derived the target lifting tests
-    from geometric fibrancy. Component descent assumes total fillers with a determined output
+    extension property for values indexed by their endpoints. We prove the
+    active subdivision classification for both concrete nerves. The join
+    comparison uses relative Kan extensions over a cylinder of nerves.
+    It does not state a homotopy equivalence of geometric realizations.
+    The padding argument projects away protected stacks and does not lift
+    arbitrary flags to labelled pure terms. Pasting uses explicit lifting
+    assumptions. On Θ₂ and Θ₃ the lower subpresheaf is defined by vanishing
+    of the highest count. The comparison with strict truncation, passage
+    to Θ₄ and the relation of the lifting tests to geometric fibrancy
+    remain open. Component descent assumes total fillers with a determined output
     component. The resolution starts with strict operations already present,
     uses only equal-dimensional composition, and detects recursively defined
     relations on representatives. Constructing ordinary truncations also
