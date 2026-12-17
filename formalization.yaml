@@ -23,7 +23,10 @@ project:
     and attaching faces, prove the pushout and monicity, and obtain trivial
     fibrations and contractions on mapping simplicial sets for all three
     steps into injectively fibrant Segal targets in the Kan lifting
-    presentation. We construct the ordinary truncation of
+    presentation. We construct the fixed-boundary pullback on Θ, verify
+    its Segal and fibration properties, and obtain a strict Segal set
+    presheaf on components with the specified lower restriction and top
+    cells under 0-truncation of the globe fibres. We construct the ordinary truncation of
     recursive Tamsamani diagrams and compare them by relative nerves
     and ordinary localization with a class defined by strict tuple fibres.
     We characterize strict operations on four-cell components over fixed
@@ -87,9 +90,9 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Fourteen separate Comparator configurations select 39 statements. The root
+    Fifteen separate Comparator configurations select 40 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
-    four-cell components and units. The other thirteen files in comparator/
+    four-cell components and units. The other fourteen files in comparator/
     select three results on drawings and regions (wires.json), four on
     cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), two on ordinary
     localization (ordinary.json), three on collapses (collapse.json), two on
@@ -97,9 +100,10 @@ status:
     on proper subpastings (support.json), one on paths (pasting.json),
     three on towers of simplicial sets (relative.json), one on relative
     nerves (rezk.json), one on free strict structures over words (strict.json),
-    two on Θ categories and boundaries (theta.json), and four on globular
+    two on Θ categories and boundaries (theta.json), one on descent to
+    components (component.json), and four on globular
     restriction and lifting (tamsamani.json). Each configuration checks only
-    its own selection against Solution. The deliberate holes in the fourteen
+    its own selection against Solution. The deliberate holes in the fifteen
     independent challenge modules are excluded from the proof counts.
     Library results outside these selections include refinement of history
     factorizations, contractions on flags, ordinary truncations, horizontal
@@ -147,8 +151,14 @@ fidelity:
     Segal locality uses trivial fibrations on core restriction. The proof
     constructs contractions on the mapping simplicial sets. A model category
     and its general existence theorem are outside this formulation.
-    Component descent assumes total fillers with a determined output
-    component. The resolution starts with strict operations already present,
+    The fixed-boundary construction takes a strict Segal set presheaf
+    as the lower nerve. We prove the Segal property directly and use
+    trivial fibrations to discrete components to express 0-truncation.
+    The independent component_descent statement isolates the propagation
+    from globes to all shapes. The categorical interpretation of the
+    strict Segal presheaf still needs the strict nerve comparison.
+    The separate algebraic component argument assumes total fillers with
+    a determined output component. The resolution starts with strict operations already present,
     uses only equal-dimensional composition, and detects recursively defined
     relations on representatives. Constructing ordinary truncations also
     uses compatibility of inner units with lower products. The calculations
@@ -184,7 +194,7 @@ review:
     Agents reviewed the statement interfaces against the paper and checked
     the hypotheses on fixed boundaries, strict targets, lifting, tuple
     fibres, support, collapse and localization tests. The review covered the
-    scope of the fourteen configurations and their correspondence to the proof
+    scope of the fifteen configurations and their correspondence to the proof
     modules. Agents contributing to the development also reviewed these
     interfaces. Kernel checking concerns the Lean
     statements. Human review of the translation remains unconfirmed.
@@ -299,6 +309,12 @@ alignment:
       comparator_config: "comparator.json"
       status: "adapted"
       note: "Component descent for a prescribed boundary relation."
+    - source: "Lemma 6.1, descent to components"
+      lean: "WeakUnits.Theta.Support.component_descent"
+      module: "WeakUnits.ComponentDescent"
+      comparator_config: "comparator/component.json"
+      status: "adapted"
+      note: "For a Segal object with 0-truncated globes and discrete proper faces, projection to components is objectwise a trivial fibration and the component presheaf is strict Segal. The library applies this to the constructed fixed-boundary pullback."
     - source: "Definition 7.1"
       lean: "WeakUnits.Units.weak_iff"
       module: "WeakUnits.Units"

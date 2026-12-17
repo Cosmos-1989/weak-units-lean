@@ -11,6 +11,8 @@ the multisimplicial construction in the final section. Numbering follows v1.
 
 **Scope.** [Pasting in dimensions 1–3](WeakUnits/PastingTheorem.lean)
 is proved in the mapping-space formulation on Θ₄ described below.
+The [fixed-boundary construction](WeakUnits/AssignedTheorem.lean) produces
+a strict Segal set presheaf with the required top-cell sets.
 Theorems 1.1, 1.2 and 11.2, Proposition 15.1 and Corollary 15.2
 remain open in their full generality in Lean. In particular, the project
 does not establish Simpson's conjecture. The [statement map](formalization.yaml)
@@ -32,11 +34,11 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `WeakUnits` namespace, including private auxiliaries. It permits only
 `propext`, `Classical.choice` and `Quot.sound`.
 
-There are fourteen independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 39 deliberate `sorry` markers are confined to
+There are fifteen independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
+Each imports only Std. The 40 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all fourteen statement files and prints the 39
+A default `lake build` includes all fifteen statement files and prints the 40
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -44,6 +46,7 @@ expected warnings.
 | Orders, padding, components and units | [Challenge](Challenge.lean) | [comparator.json](comparator.json) | 10 |
 | Globular resolutions | [CellsChallenge](CellsChallenge.lean) | [comparator/cells.json](comparator/cells.json) | 2 |
 | Collapses | [CollapseChallenge](CollapseChallenge.lean) | [comparator/collapse.json](comparator/collapse.json) | 3 |
+| Strict Segal descent to components | [ComponentChallenge](ComponentChallenge.lean) | [comparator/component.json](comparator/component.json) | 1 |
 | Active maps on top strings | [CutsChallenge](CutsChallenge.lean) | [comparator/cuts.json](comparator/cuts.json) | 2 |
 | Ordinary localization | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 2 |
 | One-dimensional pasting | [PastingChallenge](PastingChallenge.lean) | [comparator/pasting.json](comparator/pasting.json) | 1 |
@@ -107,6 +110,43 @@ equivalences of ordinary truncation categories at every fixed boundary.
 The construction of the strict lower skeleton for a general complete Segal
 Θ₄-space, the interpretation of this test on realized homs, successive
 unitalization and the equivalence after completion are outstanding.
+
+### Fixed boundaries (Lemma 6.1)
+
+[Theta.assigned_boundary and four_cells](WeakUnits/AssignedTheorem.lean)
+take a strict Segal set presheaf B on Θ₃ and a labelling into the
+restriction of an injectively fibrant Segal space X on Θ₄. For the
+component result the fibres of the two globe faces in X must be
+0-truncated. Here this means that their canonical maps to discrete
+components are trivial fibrations. The proofs work for every positive
+dimension. Completeness of X is unnecessary for this step.
+
+* [RightKan](WeakUnits/RightKan.lean) proves the right extension property
+  in coordinates given by the lower skeleton of each representable.
+  [CoskeletalLabels](WeakUnits/CoskeletalLabels.lean) proves the resulting
+  bijection of labellings on every sieve, including maps whose source
+  has higher dimension than its support.
+* [FixedBoundary](WeakUnits/FixedBoundary.lean) constructs the pullback
+  over the right extension. [FixedFibration](WeakUnits/FixedFibration.lean)
+  verifies the Kan conditions on all three objects and the fibration
+  on the leg from X. [FixedSegal](WeakUnits/FixedSegal.lean) proves
+  the lifting property for the core by first extending on the lower
+  skeleton and then adjoining the remaining supports.
+* [ComponentDescent](WeakUnits/ComponentDescent.lean) is the independently
+  compared statement. Lifts at globes agree on their proper faces by
+  discreteness. [CoreComponents](WeakUnits/CoreComponents.lean) extends
+  the lifts using least supports. Thus the projection to components
+  is an objectwise trivial fibration and the component presheaf satisfies
+  strict Segal bijections.
+* [AssignedPairs](WeakUnits/AssignedPairs.lean) computes the two actual
+  face restrictions using the [lower isomorphism](WeakUnits/FixedLower.lean).
+  Over every parallel pair there is a bijection from the components of
+  the corresponding fibre of X. [FixedNatural](WeakUnits/FixedNatural.lean)
+  proves naturality of both arrows of the span and of the lower isomorphism.
+
+The construction ends with a strict Segal presheaf of sets. Identification
+with the nerve of a strict globular category and the induced operations on
+that category require the strict nerve comparison.
 
 ### Functorial resolution of strict structures (§§8, 12–14)
 
@@ -543,7 +583,7 @@ the one used here. The infinity-categorical conclusion of Proposition
 ## Other checked results and limits
 
 The following results belong to the solution library. The full library
-audit covers them. They supplement the fourteen Comparator selections.
+audit covers them. They supplement the fifteen Comparator selections.
 
 * [Factorizations](WeakUnits/Factorizations.lean) completes the cut
   classification in the decorated history model of Theorem 3.2. Fix a
@@ -576,8 +616,9 @@ audit covers them. They supplement the fourteen Comparator selections.
   of labellings and restriction maps. It needs binary spine bijectivity
   on components, surjectivity for triples and rectangles, and face identities.
   It proves strictness, the selected-boundary result and naturality.
-  Constructing these diagrams from the homotopy pullback of §6 and proving
-  the Segal and truncation properties of that pullback remain open.
+  The fixed-boundary theorem above supplies the strict Segal presheaf.
+  The connection to these explicit binary, triple and rectangle diagrams
+  remains to be proved.
 * [Span](WeakUnits/Span.lean) and [Naturality](WeakUnits/Naturality.lean)
   handle the graph of the comparison in Proposition 12.3. Transport on
   components compatible with all three binary faces preserves the induced
