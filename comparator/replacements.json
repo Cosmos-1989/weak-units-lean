@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ReplacementsChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Rewriting.Syntax.signed_cube",
+    "WeakUnits.Rewriting.Syntax.square_unique",
+    "WeakUnits.Rewriting.Syntax.braid",
+    "WeakUnits.Rewriting.Syntax.event_order"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

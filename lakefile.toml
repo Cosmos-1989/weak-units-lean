@@ -1,7 +1,8 @@
 name = "weak-units"
-version = "1.3.0"
+version = "1.4.0"
 defaultTargets = ["WeakUnits", "Solution", "Challenge", "CellsChallenge", "OrdinaryChallenge",
-  "PastingChallenge", "RelativeChallenge", "RezkChallenge", "TamsamaniChallenge", "SupportChallenge", "CollapseChallenge"]
+  "PastingChallenge", "RelativeChallenge", "RezkChallenge", "TamsamaniChallenge", "SupportChallenge", "CollapseChallenge",
+  "WiresChallenge", "ReplacementsChallenge"]
 
 [[lean_lib]]
 name = "WeakUnits"
@@ -35,3 +36,9 @@ name = "SupportChallenge"
 
 [[lean_lib]]
 name = "CollapseChallenge"
+
+[[lean_lib]]
+name = "WiresChallenge"
+
+[[lean_lib]]
+name = "ReplacementsChallenge"

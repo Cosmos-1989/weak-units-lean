@@ -19,8 +19,8 @@ different words of names by comparing the steps after the longest common
 prefix. The geometric input consists of stability of earlier steps under
 a swap and disjoint nonempty supports of the two possible outgoing steps.
 
-The realization of these local hypotheses by planar contexts in a free
-three-category lies outside this module.
+For the realization by linear contexts of full three-generators, see
+WeakUnits.Orbit and WeakUnits.ThreeOrder.
 -/
 
 namespace WeakUnits.Histories

@@ -3,10 +3,11 @@ project:
   name: "Strict composition and weak units in dimension four — selected results in Lean"
   description: >-
     A partial formalization of Zhenyu Sun's Strict composition and weak units
-    in dimension four. In an interval model, pairwise separation of blocks
-    implies simultaneous separation. Local square and braid lifts recover
-    named histories as linear extensions. Support conditions distinguish
-    their unmarked histories. We realize chains of ideals, contract the poset
+    in dimension four. Histories of positive rewrites admit rigid integral
+    drawings. Full regions give linear contexts and pairwise compatibility
+    produces a unique signed cube. Both braid words lift through actual
+    square swaps. The resulting unmarked histories are in bijection with
+    linear extensions, and positive factorizations with chains of cuts. We realize chains of ideals, contract the poset
     of proper nonempty ideals when there is a comparable pair, and prove
     trivial monodromy after unary padding in a projected cut model.
     For a free path category we prove a pasting result by testing maps into
@@ -78,16 +79,17 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Nine separate Comparator configurations select 27 statements. The root
+    Eleven separate Comparator configurations select 34 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
-    four-cell components and units. The other eight files in comparator/
-    select two results on strict resolutions (cells.json), two on ordinary
+    four-cell components and units. The other ten files in comparator/
+    select three results on drawings and regions (wires.json), four on
+    cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), two on ordinary
     localization (ordinary.json), three on collapses (collapse.json), one
     on proper subpastings (support.json), one on paths (pasting.json),
     three on towers of simplicial sets (relative.json), one on relative
     nerves (rezk.json), and four on globular
     restriction and lifting (tamsamani.json). Each configuration checks only
-    its own selection against Solution. The deliberate holes in the nine
+    its own selection against Solution. The deliberate holes in the eleven
     independent challenge modules are excluded from the proof counts.
     Library results outside these selections include refinement of history
     factorizations, contractions on flags, ordinary truncations, horizontal
@@ -118,8 +120,12 @@ automation:
     written by AI agents. No human verification of the code is asserted.
 fidelity:
   divergences: >-
-    The interval and decorated-history models require the stated local laws.
-    Their derivation from general free computads is missing. The padding
+    The rewriting signature uses words on an alphabet of edges with
+    unrestricted concatenation. The local exchange laws and observations
+    have been derived for signed replacements with full sides. Identification
+    with the many-object free three-category, the lower product and flattening
+    arguments and the classification of active presentations are outstanding.
+    The padding
     argument projects away protected stacks and does not lift arbitrary
     flags to labelled pure terms. Pasting for a free path category uses
     explicit lifting assumptions. In higher dimensions, the conditional
@@ -165,13 +171,55 @@ review:
     Agents reviewed the statement interfaces against the paper and checked
     the hypotheses on fixed boundaries, strict targets, lifting, tuple
     fibres, support, collapse and localization tests. The review covered the
-    scope of the nine configurations and their correspondence to the proof
+    scope of the eleven configurations and their correspondence to the proof
     modules. Agents contributing to the development also reviewed these
     interfaces. Kernel checking concerns the Lean
     statements. Human review of the translation remains unconfirmed.
 alignment:
   namespace: "WeakUnits"
   statements:
+    - source: "Lemma 2.1"
+      lean: "WeakUnits.Rewriting.planar_order"
+      module: "WeakUnits.PlaneOrder"
+      comparator_config: "comparator/wires.json"
+      status: "adapted"
+      note: "Every legal positive word history admits a drawing whose strict wire order gives the histories bijectively as linear extensions. Edge incidence at different objects is outside the signature."
+    - source: "Lemma 2.2"
+      lean: "WeakUnits.Rewriting.Block.determined"
+      module: "WeakUnits.BlockIdentity"
+      comparator_config: "comparator/wires.json"
+      status: "adapted"
+      note: "In a drawing the support of a full region determines its port data and exchange class. Its names are forced if the internal history is fixed."
+    - source: "Lemmas 2.2 and 2.3"
+      lean: "WeakUnits.Rewriting.Partition.schedules"
+      module: "WeakUnits.WireCriterion"
+      comparator_config: "comparator/wires.json"
+      status: "adapted"
+      note: "In a partition into full occurrences, simultaneous scheduling is equivalent both to acyclicity of the contracted graph and to pairwise scheduling. Ordinary contexts are recovered in Simultaneous."
+    - source: "Lemma 3.1"
+      lean: "WeakUnits.Rewriting.Syntax.signed_cube"
+      module: "WeakUnits.SquareSyntax"
+      comparator_config: "comparator/replacements.json"
+      status: "adapted"
+      note: "Pairwise compatible signed actions in a nonempty family determine a unique cube. The test uses explicit substitutions into linear contexts."
+    - source: "Lemma 3.1"
+      lean: "WeakUnits.Rewriting.Syntax.square_unique"
+      module: "WeakUnits.SquareSyntax"
+      comparator_config: "comparator/replacements.json"
+      status: "adapted"
+      note: "Any specified swappable adjacent pair has a unique opposite pair, even when generator labels coincide."
+    - source: "Theorem 3.2"
+      lean: "WeakUnits.Rewriting.Syntax.braid"
+      module: "WeakUnits.SquareSyntax"
+      comparator_config: "comparator/replacements.json"
+      status: "adapted"
+      note: "One executable braid word supplies the other with identical action endpoints. Both directions are proved in the library."
+    - source: "Theorem 3.2"
+      lean: "WeakUnits.Rewriting.Syntax.event_order"
+      module: "WeakUnits.OrderSyntax"
+      comparator_config: "comparator/replacements.json"
+      status: "adapted"
+      note: "Words equivalent by actual square swaps correspond bijectively to linear extensions. Swaps avoiding listed cuts correspond to equality of prefix ideals. ThreeOrder and TopOrder specialize to composable histories and actual factor lists."
     - source: "Lemma 2.3"
       lean: "WeakUnits.Planar.simultaneous_iff"
       module: "WeakUnits.Planar"

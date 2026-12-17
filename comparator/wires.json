@@ -1,0 +1,14 @@
+{
+  "challenge_module": "WiresChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Rewriting.planar_order",
+    "WeakUnits.Rewriting.Block.determined",
+    "WeakUnits.Rewriting.Partition.schedules"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
