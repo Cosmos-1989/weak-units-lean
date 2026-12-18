@@ -2,7 +2,8 @@
   "challenge_module": "LocalizationChallenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "WeakUnits.Theta.Positive.Entire.Localization.functorial"
+    "WeakUnits.Theta.Positive.Entire.Localization.functorial",
+    "WeakUnits.Theta.Positive.Entire.Localization.with_fillers"
   ],
   "permitted_axioms": [
     "propext",

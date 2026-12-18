@@ -44,7 +44,7 @@ project:
     factorizations and prove the left Kan extension formula. The comparison
     from the simplicial replacement has an objectwise contraction.
     We attach mapping cylinders at marked vertices and prove the mapping
-    property before fibrant replacement. For injectively fibrant targets
+    property before and after complete Segal replacement. For injectively fibrant targets
     satisfying the completeness tests on globe degeneracies we obtain
     trivial fibrations onto the marked mapping spaces.
     We prove lifting for homotopy ends and a restriction theorem for
@@ -117,14 +117,14 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Twenty separate Comparator configurations select 51 statements. The root
+    Twenty separate Comparator configurations select 52 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
     four-cell components and units. The other nineteen files in comparator/
     select four results on drawings and regions (wires.json), four on
     cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), two on ordinary
     localization (ordinary.json), three on collapses (collapse.json), two on
     restrictions of cuts (cuts.json), two on homotopy ends and limits (ends.json), two
-    on Kan fibrations (kan.json), one on functorial attachment (filling.json), one
+    on Kan fibrations (kan.json), one on functorial attachment (filling.json), two
     on localization of simplicial presheaves (localization.json), one
     on proper subpastings (support.json), one on paths (pasting.json),
     three on towers of simplicial sets (relative.json), one on relative
@@ -139,8 +139,10 @@ status:
     pasting on wreath shapes, active subdivision isomorphisms, the
     three pasting comparisons with their fibrewise contractions on mapping spaces,
     lifting for obstruction towers and calculations on relative nerves.
-    The localization construction applies to the core inclusions and
-    yields a Segal fibrant object with the enriched mapping property.
+    The localization construction applies to core, saturation and
+    invertibility tests and yields a complete Segal object with the
+    enriched mapping property. It also allows prescribed fillers for
+    any small family of local monomorphisms.
     The strict resolutions are functorial. Their
     source subcategory and the ambient algebraic category also have
     equivalent ordinary localizations. Theorems 1.1, 1.2 and 11.2, Proposition 15.1
@@ -233,9 +235,12 @@ fidelity:
     extension. The independent statement describes paths to degeneracies
     over any simplicial parameter. In the mapping space theorem completeness
     means that each globe degeneracy image includes by a vertical trivial
-    inclusion into its saturation on components. Identifying this test
-    with invertibility of cells under recursive realization and
-    constructing complete fibrant replacement remain open. We compute
+    inclusion into its saturation on components. We impose the converse
+    containment for invertible vertices by attaching cylinders on
+    images with four generators. This gives a small presentation of
+    complete fibrant replacement. The zigzag of marked realizations
+    through the span of the selected model has strict label squares.
+    The equivalence of its right leg still requires recognition. We compute
     maps on rectangles by a homotopy end. We prove the comparison using
     the injective fibrancy of the homotopy right extension and restrict it
     to the marked components by evaluation at constant strings.
@@ -289,6 +294,12 @@ alignment:
       comparator_config: "comparator/localization.json"
       status: "adapted"
       note: "On a small indexing category with a chosen terminal object, any small family of monomorphisms of simplicial presheaves admits a functorial localization with a monic unit and a trivial fibration on maps into every injectively fibrant local object. The library instantiates it on core inclusions."
+    - source: "Section 13, functorial complete replacement with prescribed fillers"
+      lean: "WeakUnits.Theta.Positive.Entire.Localization.with_fillers"
+      module: "WeakUnits.AlgebraicLocalization"
+      comparator_config: "comparator/localization.json"
+      status: "adapted"
+      note: "For any small family of monomorphisms of simplicial presheaves, enriched localization admits a natural choice of fillers for each generating map. The library proves the corresponding theorem for complete Segal diagrams on every finite theta site."
     - source: "Section 7, functorial replacement, general lifting construction"
       lean: "WeakUnits.Theta.SmallObject.functorial"
       module: "WeakUnits.FreeFillers"

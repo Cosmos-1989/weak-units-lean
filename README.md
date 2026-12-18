@@ -28,6 +28,11 @@ existence of identity classes in the four ordinary truncation tests.
 compatibility of these classes with lower products.
 [AllTranslations](WeakUnits/AllTranslations.lean) identifies their action
 on the target hom diagrams.
+[CompleteReflector](WeakUnits/CompleteReflector.lean) constructs complete
+Segal replacement on every Θₙ. [RepresentativeZigzag](WeakUnits/RepresentativeZigzag.lean)
+constructs the two comparisons to the realization and the completed
+target, and reduces the outstanding equivalence to the universal
+mapping property for the selected strict representative.
 Theorems 1.1, 1.2 and 11.2, Proposition 15.1 and Corollary 15.2
 remain open in their full generality in Lean. In particular, the project
 does not establish Simpson's conjecture. The [statement map](formalization.yaml)
@@ -50,10 +55,10 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `propext`, `Classical.choice` and `Quot.sound`.
 
 There are twenty independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 51 deliberate `sorry` markers are confined to
+Each imports only Std. The 52 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all twenty statement files and prints the 51
+A default `lake build` includes all twenty statement files and prints the 52
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -66,7 +71,7 @@ expected warnings.
 | Functorial small-object construction | [FillingChallenge](FillingChallenge.lean) | [comparator/filling.json](comparator/filling.json) | 1 |
 | Kan fibrations and simplicial homotopy | [KanChallenge](KanChallenge.lean) | [comparator/kan.json](comparator/kan.json) | 2 |
 | Homotopy ends and reflective restriction | [EndsChallenge](EndsChallenge.lean) | [comparator/ends.json](comparator/ends.json) | 2 |
-| Localization of simplicial presheaves | [LocalizationChallenge](LocalizationChallenge.lean) | [comparator/localization.json](comparator/localization.json) | 1 |
+| Localization of simplicial presheaves | [LocalizationChallenge](LocalizationChallenge.lean) | [comparator/localization.json](comparator/localization.json) | 2 |
 | Ordinary localization | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 2 |
 | One-dimensional pasting | [PastingChallenge](PastingChallenge.lean) | [comparator/pasting.json](comparator/pasting.json) | 1 |
 | Positive restriction, left Kan extension and markings | [PositiveChallenge](PositiveChallenge.lean) | [comparator/positive.json](comparator/positive.json) | 4 |
@@ -289,7 +294,7 @@ and then to rectangles agrees strictly with direct restriction.
   [LabelledTranslations](WeakUnits/LabelledTranslations.lean) proves
   this criterion for the labels of the selected model at all four levels.
   Here the spans act on target homs. Identifying them with the recursively
-  realized source actions, unitalization and completion remain open.
+  realized source actions still requires the hom formula for unitalization.
 
 ### The strict adjoint and the universal comparison (§§7–8)
 
@@ -329,6 +334,7 @@ attaching subobject returns the corresponding subtree.
 of the inclusion against every map lifting against the generators.
 [CotensorSquare](WeakUnits/CotensorSquare.lean) deduces a trivial fibration
 of mapping spaces from the corresponding hypothesis on each generator.
+
 ### Enriched localization and Segalification
 
 [InjectiveLocalization](WeakUnits/InjectiveLocalization.lean) gives a
@@ -353,8 +359,44 @@ as a simplicial homotopy equivalence on mapping spaces.
   takes the core inclusions as generators and proves the mapping property
   for Segal fibrant targets. [SaturatedFibration](WeakUnits/SaturatedFibration.lean)
   characterizes the additional degeneracy test by a trivial fibration
-  on the components of identities. A full generating set for the
-  completeness conditions is still required.
+  on the components of identities.
+* [AlgebraicLocalization](WeakUnits/AlgebraicLocalization.lean) also
+  chooses a filler for every map from a generating domain into the local
+  object. The choices commute strictly with maps of inputs.
+
+### Complete Segal replacement and the marked comparison (§§7, 13)
+
+[CompletionGenerators](WeakUnits/CompletionGenerators.lean) gives
+a small family of extension tests for complete Segal diagrams on Θₙ.
+Two families impose the spine and the saturation conditions. For
+the last family, [GlobeInverse](WeakUnits/GlobeInverse.lean) reduces
+each inverse witness to two triangles and two paths over fixed endpoints.
+[GeneratedPresheaves](WeakUnits/GeneratedPresheaves.lean) takes the
+images of the coproducts of their representables with parameters.
+Attaching cylinders at the invertible vertices of the resulting small
+diagrams suffices in every finite dimension.
+
+[CompleteReflector](WeakUnits/CompleteReflector.lean) gives a functorial
+monomorphism to a complete Segal object that induces a trivial fibration
+on maps into every complete target. [CompletedEquivalence](WeakUnits/CompletedEquivalence.lean)
+detects the local equivalences by objectwise homotopy equivalences after
+replacement. [SpecifiedCompletion](WeakUnits/SpecifiedCompletion.lean)
+allows any additional small family of local monomorphisms with strictly
+preserved fillers. Identifying all the generator attachments by shape
+and transporting the chosen labellings along maps of computads is a
+separate step in the construction of the functor Q.
+
+[CompletedRealization](WeakUnits/CompletedRealization.lean) applies this
+to the marked left Kan extension. It is a strict functor. Mapping into a
+complete Segal target gives a trivial fibration onto the marked mapping
+space, with [relative uniqueness](WeakUnits/RealizationAdjunction.lean).
+[LambdaNaturality](WeakUnits/LambdaNaturality.lean) proves naturality
+of the zigzag through the completion marking every invertible vertex.
+For the span of the selected representative, the left leg induces an
+objectwise equivalence and the two labelling squares commute strictly.
+The right leg induces an equivalence exactly when the comparison in
+[RealizedRepresentative](WeakUnits/RealizedRepresentative.lean) does.
+The latter is still conditional on the recursive recognition step.
 
 ### Homotopy ends and rectangular density (Lemma 7.2)
 
@@ -486,8 +528,7 @@ their composite are simplicial homotopy equivalences. The maps are
   restricts the equivalence to the required unions of components.
 
 This uses the local completeness test on globes. Unitalization of
-general quasi-unital sources, complete fibrant replacement and
-establishing the Dwyer–Kan criterion remain open.
+general quasi-unital sources and the Dwyer–Kan criterion remain open.
 
 ### Functorial resolution of strict structures (§§8, 12–14)
 

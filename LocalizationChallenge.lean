@@ -12,7 +12,6 @@ structure Arrow (m n : Nat) where
   atV : ∀ i : Nat, i ≤ m → Nat
   bound : ∀ i h, atV i h ≤ n
   mono : ∀ i j hi hj, i ≤ j → atV i hi ≤ atV j hj
-
 namespace Arrow
 variable {m n k l : Nat}
 def ident (m : Nat) : Arrow m m where
@@ -74,7 +73,6 @@ inductive Homotopic : Map X Y → Map X Y → Prop where
   | step {a b : Map X Y} : Homotopy a b → Homotopic a b
   | symm {a b : Map X Y} : Homotopic a b → Homotopic b a
   | trans {a b c : Map X Y} : Homotopic a b → Homotopic b c → Homotopic a c
-
 def HEquiv (a : Map X Y) := ∃ g : Map Y X,
   Homotopic (a.thenMap g) (identity X) ∧ Homotopic (g.thenMap a) (identity Y)
 def simplex (n : Nat) : Simp where
@@ -83,7 +81,6 @@ def simplex (n : Nat) : Simp where
   ident _ := rfl
   comp _ _ _ := rfl
 end WeakUnits.Pasting
-
 namespace WeakUnits.CutMaps
 structure Thin where
   Obj : Type
@@ -113,7 +110,6 @@ def interval : Thin where
 abbrev Simplex (X : Thin) (n : Nat) := Map (ordinal n) X
 end Nerve
 end WeakUnits.CutMaps
-
 namespace WeakUnits.Relative
 open WeakUnits.CutMaps WeakUnits.CutMaps.Nerve
 abbrev Op (m n : Nat) := Map (ordinal m) (ordinal n)
@@ -124,7 +120,6 @@ structure Space where
   unit : ∀ {n} (z : obj n), pull (ident n) z = z
   comp : ∀ {j k n} (a : Op j k) (b : Op k n) (z : obj n),
     pull a (pull b z) = pull (thenMap a b) z
-
 namespace Terminal
 structure Part (X : Space) where
   holds : ∀ {k}, X.obj k → Prop
@@ -132,11 +127,9 @@ structure Part (X : Space) where
 def endpoint (k : Nat) (b : Bool) : Simplex interval k := constant _ (Y := interval) b
 end Terminal
 end WeakUnits.Relative
-
 namespace WeakUnits.Join
 open WeakUnits.CutMaps WeakUnits.CutMaps.Nerve WeakUnits.Relative
 open WeakUnits.Relative.Terminal
-
 def Kan (K : Space) : Prop :=
   ∀ (e : Bool) (Y : Space) (A : Part Y)
     (f : ∀ {k}, Y.obj k → K.obj k)
@@ -171,11 +164,9 @@ def product (X Z : Space) : Space where
 def box (A : Part X) (W : Part Z) : Part (product X Z) where
   holds t := A.holds t.1 ∨ W.holds t.2
   stable u _ h := h.imp (A.stable u _) (W.stable u _)
-
 def Anodyne (A : Part X) : Prop :=
   ∀ {K Z : Space} {W : Part Z}, Join.Kan K → Extends (box A W) K
 end WeakUnits.Vertical
-
 namespace WeakUnits.Pasting
 variable {k m n : Nat} {X Y : Simp}
 def Arrow.fromOp (a : Relative.Op m n) : Arrow m n where
@@ -199,7 +190,6 @@ end WeakUnits.Pasting
 
 namespace WeakUnits.Theta
 open WeakUnits.Pasting
-
 structure Cat where
   Obj : Type
   hom : Obj → Obj → Type
@@ -253,7 +243,6 @@ def Pre.vary (X : Pre C) (a : Map K L) : Transform (X.tensor K) (X.tensor L) whe
 def Transform.tensor (a : Transform X Y) (K : Simp) : Transform (X.tensor K) (Y.tensor K) where
   val x := ⟨fun t => ((a.val x).app t.1,t.2),fun u t => Prod.ext ((a.val x).natural u t.1) rfl⟩
   natural f t := Prod.ext (a.natural f t.1) rfl
-
 def Pre.maps (X Y : Pre C) : Simp where
   obj n := Transform (X.tensor (Pasting.simplex n)) Y
   act u t := (X.vary (simplexMap u)).thenMap t
@@ -270,19 +259,16 @@ structure Test (C : Cat) where
   inc : Transform src dst
   mono : Mono inc
 end SmallObject
-
 def InjectiveFor (P : ∀ {K L : Simp}, Map K L → Prop) (X : Pre C) : Prop :=
   ∀ {F G : Pre C} (a : Transform F G),
     (∀ y n, Function.Injective (@Map.app _ _ (a.val y) n)) →
     (∀ y, P (a.val y)) → ∀ b : Transform F X, ∃ c : Transform G X, a.thenMap c = b
-
 def VerticalTest {X Y : Simp} (f : Map X Y) := Vertical.Anodyne f.range.asPart
 def InjectiveFibrant (T : Pre C) : Prop := InjectiveFor VerticalTest T
 
 namespace Positive.Entire.Localization
 open SmallObject
 variable {I : Type} (J : I → Test C)
-
 structure Local (T : Pre C) : Prop where
   injective : InjectiveFibrant T
   tests : ∀ i, HEquiv ((J i).inc.into T)
@@ -294,6 +280,19 @@ theorem functorial :
       (∀ {X Y Z} (f : Transform X Y) (g : Transform Y Z), F (f.thenMap g) = (F f).thenMap (F g)) ∧
       (∀ {X Y} (f : Transform X Y), (e X).thenMap (F f) = f.thenMap (e Y)) ∧
       (∀ X, Mono (e X)) ∧ (∀ X, Local J (R X)) ∧
+      ∀ X T, Local J T → TrivialFibration ((e X).into T) := by sorry
+
+theorem with_fillers :
+    ∃ (R : Pre C → Pre C) (F : ∀ {X Y}, Transform X Y → Transform (R X) (R Y))
+      (e : ∀ X, Transform X (R X))
+      (s : ∀ {X} (i : I), Transform (J i).src (R X) → Transform (J i).dst (R X)),
+      (∀ X, F (Transform.id X) = Transform.id (R X)) ∧
+      (∀ {X Y Z} (f : Transform X Y) (g : Transform Y Z), F (f.thenMap g) = (F f).thenMap (F g)) ∧
+      (∀ {X Y} (f : Transform X Y), (e X).thenMap (F f) = f.thenMap (e Y)) ∧
+      (∀ X, Mono (e X)) ∧ (∀ X, Local J (R X)) ∧
+      (∀ X i (a : Transform (J i).src (R X)), (J i).inc.thenMap (s i a) = a) ∧
+      (∀ {X Y} (f : Transform X Y) i (a : Transform (J i).src (R X)),
+        (s i a).thenMap (F f) = s i (a.thenMap (F f))) ∧
       ∀ X T, Local J T → TrivialFibration ((e X).into T) := by sorry
 end Positive.Entire.Localization
 end WeakUnits.Theta
