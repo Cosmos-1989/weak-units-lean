@@ -242,6 +242,17 @@ variable (F : RelFun C D) (Q : RelFun D C)
 suffice for an equivalence of ordinary localizations. -/
 theorem ordinary_comparison (small : FiniteTest F Q) (big : GlobalTest F Q) :
     Equivalence F.induced := by sorry
+/-- The global zigzag gives a natural isomorphism on all localized
+words. The section is faithful and the realization is full between
+objects in its image. -/
+theorem ordinary_section (big : GlobalTest F Q) :
+    (∃ p : ∀ a, Iso D.loc a (F.induced.obj (Q.induced.obj a)),
+      ∀ {a b} (f : D.loc.Hom a b), D.loc.mul f (p b).to =
+        D.loc.mul (p a).to (F.induced.map (Q.induced.map f))) ∧
+    EssentiallySurjective F.induced ∧
+    (∀ a b, Function.Injective (Q.induced.map (a := a) (b := b))) ∧
+    ∀ a b, Function.Surjective (F.induced.map (a := Q.obj a) (b := Q.obj b)) := by sorry
+
 /-- The ordinary comparison criterion applied twice. The two source
 categories may have unrelated objects, morphisms and universes. -/
 theorem ordinary_cospan {E : Relative} (G : RelFun E D) (R : RelFun D E)

@@ -120,11 +120,11 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Twenty separate Comparator configurations select 57 statements. The root
+    Twenty separate Comparator configurations select 58 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
     four-cell components and units. The other nineteen files in comparator/
     select four results on drawings and regions (wires.json), four on
-    cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), two on ordinary
+    cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), three on ordinary
     localization (ordinary.json), three on collapses (collapse.json), three on
     cuts and refinement orders (cuts.json), three on homotopy ends and limits (ends.json), four
     on Kan fibrations (kan.json), one on functorial attachment (filling.json), two
@@ -176,6 +176,16 @@ status:
     the functor Q in Section 13. For its selected marked nerves, the
     realization and the identity are joined by four natural weak maps
     giving vertical homotopies on the relative nerves.
+    We construct the positive nerve and marked realization of any
+    nonunital four-category, including their action on maps preserving
+    the unit images. The original vertices meet every component.
+    We construct the four canonical comparisons of realized homs and
+    prove their naturality up to homotopy relative to the labels.
+    When these comparisons are equivalences we obtain 0-truncation
+    of the top fibres and identify equivalences of coherent objects
+    by the recursive test. All four comparisons are equivalences on
+    the selected representatives. The ordinary localization and the
+    simplicial preorder tests admit a right inverse on this model.
     The strict resolutions are functorial. Their
     source subcategory and the ambient algebraic category also have
     equivalent ordinary localizations. Theorems 1.2 and 11.2, Proposition 15.1
@@ -305,8 +315,10 @@ fidelity:
     These inputs are constructed for coherent strict structures and their
     resolutions and for the intermediate multisimplicial model in all
     dimensions. On the target side of Section 13 we construct the global
-    comparison for the selected representatives. The realization on
-    general four-categories and the spans on the strict side are missing.
+    comparison for the selected representatives using the general
+    marked realization. Extension to the paper's entire source category
+    requires proving the four hom comparisons under the hypotheses
+    of Section 7. The spans on the strict side are also missing.
     The full-subcategory nerve criterion uses a global natural comparison,
     stronger than separate comparisons for individual diagrams in Section 13.
     The positive-degree Rezk nerve argument takes groups with transport
@@ -561,6 +573,12 @@ alignment:
       comparator_config: "comparator/cells.json"
       status: "adapted"
       note: "Under the identity-class hypothesis on the strict target, the source has identity classes and the map detects all four recursive relations."
+    - source: "Section 13, the target comparison on ordinary localizations"
+      lean: "WeakUnits.Ordinary.ordinary_section"
+      module: "WeakUnits.OrdinarySection"
+      comparator_config: "comparator/ordinary.json"
+      status: "adapted"
+      note: "The global zigzag induces a natural isomorphism on localized words. Realization is essentially surjective and full between section objects. The section is faithful. SectionConsequences instantiates this for the full subcategory satisfying the four hom comparisons."
     - source: "Theorem 1.2 and Section 13"
       lean: "WeakUnits.Ordinary.ordinary_comparison"
       module: "WeakUnits.SpanCriterion"

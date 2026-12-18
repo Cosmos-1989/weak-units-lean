@@ -28,10 +28,9 @@ theorem to_saturation (x : A.obj n) (a : e.saturation.has x) : d.saturation.has 
   rw [← sq.down,i.quotient_natural,i.quotient_natural,z]
 
 include w sq in
-theorem test (k : OverBase d r p) :
+theorem test_of_deform (H : Deform d r p) :
     Vertical.Anodyne (inside e.range e.saturation) ∧
     ∀ {n} (t : A.obj n), e.saturation.has t ↔ d.saturation.has (i.app t) := by
-  obtain ⟨H⟩ := deform k
   have eq : e.saturation = inverseImage i d.saturation :=
     Sub.ext fun t => ⟨to_saturation sq t,from_saturation H w sq t⟩
   refine ⟨?_,fun t => ⟨to_saturation sq t,from_saturation H w sq t⟩⟩
@@ -51,5 +50,12 @@ theorem test (k : OverBase d r p) :
       finish := fun x => Subtype.ext (finish H w _ _) }
   intro K Z V h
   exact slide.anodyne h
+
+include w sq in
+theorem test (k : OverBase d r p) :
+    Vertical.Anodyne (inside e.range e.saturation) ∧
+    ∀ {n} (t : A.obj n), e.saturation.has t ↔ d.saturation.has (i.app t) :=
+  (deform k).elim (fun H => test_of_deform w sq H)
+
 end Degeneracy
 end WeakUnits.Pasting

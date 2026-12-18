@@ -39,6 +39,10 @@ for these particular sources. The comparison with other models for general
 quasi-unital sources is a separate part of Proposition 7.4.
 [SectionLemma](WeakUnits/SectionLemma.lean) constructs the relative functor
 Q and the global comparison of §13 for its chosen positive nerves.
+[NativeRepresentative](WeakUnits/NativeRepresentative.lean) verifies
+the four canonical hom comparisons for these representatives.
+[NativeRelative](WeakUnits/NativeRelative.lean) gives a relative section
+of the realization on the full subcategory satisfying those comparisons.
 Theorems 1.2 and 11.2, Proposition 15.1 and Corollary 15.2
 remain open in their full generality in Lean. In particular, the project
 does not establish Simpson's conjecture. The [statement map](formalization.yaml)
@@ -61,10 +65,10 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `propext`, `Classical.choice` and `Quot.sound`.
 
 There are twenty independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 57 deliberate `sorry` markers are confined to
+Each imports only Std. The 58 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all twenty statement files and prints the 57
+A default `lake build` includes all twenty statement files and prints the 58
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -78,7 +82,7 @@ expected warnings.
 | Kan fibrations and simplicial homotopy | [KanChallenge](KanChallenge.lean) | [comparator/kan.json](comparator/kan.json) | 4 |
 | Homotopy ends and reflective restriction | [EndsChallenge](EndsChallenge.lean) | [comparator/ends.json](comparator/ends.json) | 3 |
 | Localization of simplicial presheaves | [LocalizationChallenge](LocalizationChallenge.lean) | [comparator/localization.json](comparator/localization.json) | 2 |
-| Ordinary localization | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 2 |
+| Ordinary localization | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 3 |
 | One-dimensional pasting | [PastingChallenge](PastingChallenge.lean) | [comparator/pasting.json](comparator/pasting.json) | 1 |
 | Positive restriction, left Kan extension and markings | [PositiveChallenge](PositiveChallenge.lean) | [comparator/positive.json](comparator/positive.json) | 4 |
 | Planar histories and contraction | [WiresChallenge](WiresChallenge.lean) | [comparator/wires.json](comparator/wires.json) | 4 |
@@ -455,6 +459,42 @@ and complete replacement are constructed in Lean. The proof avoids
 an appeal to a general unitalization theorem. This entry point is
 checked with the library. The independent Kan statement file also
 checks the fibre theorem used here.
+
+### The positive nerve of a nonunital four-category
+
+[NativeSystem](WeakUnits/NativeSystem.lean) starts with an arbitrary
+strict globular four-category without specified units. For each shape
+it builds a string of objects with one diagram per column, keeping the
+lower products. A positive map reads nonempty intervals in the strings.
+[NativeFunctoriality](WeakUnits/NativeFunctoriality.lean) proves the
+substitution law for these operations. [NativeRealization](WeakUnits/NativeRealization.lean)
+marks the four unit images and completes this diagram functorially.
+
+[EssentialImage](WeakUnits/EssentialImage.lean) proves that the original
+objects meet every component of the realized object space for **any**
+marking on a positive diagram of positive dimension.
+[NativeHomComparison](WeakUnits/NativeHomComparison.lean) constructs
+the map from the realization of each marked hom to the corresponding
+strict hom of the realization. [NativeHomNaturality](WeakUnits/NativeHomNaturality.lean)
+proves naturality up to a homotopy fixing the positive labels.
+
+The hypothesis `HomComparison U` in [NativeHoms](WeakUnits/NativeHoms.lean)
+requires these maps to be pointwise equivalences at all four levels.
+Under that hypothesis [NativeRecognition](WeakUnits/NativeRecognition.lean)
+identifies classes of units by their translations. [NativeTruncated](WeakUnits/NativeTruncated.lean)
+proves 0-truncation of all top fibres, using [DenseRim](WeakUnits/DenseRim.lean)
+to pass from the labelled endpoints to every pair. [NativeEquivalence](WeakUnits/NativeEquivalence.lean)
+proves that a unital strict map between coherent such objects realizes
+to an equivalence exactly when it passes the recursive algebraic test.
+
+[NativeRepresentative](WeakUnits/NativeRepresentative.lean) establishes
+`HomComparison` for the actual selected representatives. The proof
+identifies the full positive diagram with the selected grids at each
+level and checks the markings and the comparison square on every
+suspended shape. It applies to all unital strict maps between these
+objects, including maps that do not respect their chosen generators.
+The general implication from the hypotheses of §7 to the four hom
+comparisons is open.
 
 ### Functorial attachment
 
@@ -994,9 +1034,15 @@ selected positive nerve and marks of QX. [NerveSection](WeakUnits/NerveSection.l
 gives four homotopies natural in both simplicial indices.
 [RecoverLeg](WeakUnits/RecoverLeg.lean) recovers a natural weak
 transformation from any vertical nerve homotopy of relative
-endofunctors when identities are weak. The section construction still
-needs comparison with a realization defined on arbitrary strict sources,
-and the spans for diagrams on the strict side are a separate problem.
+endofunctors when identities are weak. [GeneralSection](WeakUnits/GeneralSection.lean)
+adds a fifth leg identifying this construction with the general nerve.
+[SectionConsequences](WeakUnits/SectionConsequences.lean) applies the
+global comparison to the full subcategory defined by `HomComparison`.
+On ordinary localizations Q is faithful, and realization is essentially
+surjective and full between objects in the image of Q. On each horizontal
+degree and for every small preorder, Q gives a right inverse on
+simplicial test classes. The opposite composite still requires the
+diagram comparisons on the strict side.
 
 [Ordinary](WeakUnits/Ordinary.lean) constructs the category of words
 modulo the localization relations, with its universal property.
