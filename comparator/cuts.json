@@ -3,7 +3,8 @@
   "solution_module": "Solution",
   "theorem_names": [
     "WeakUnits.Cutting.Scale.Tracks.comp",
-    "WeakUnits.Cutting.Scale.ordinal"
+    "WeakUnits.Cutting.Scale.ordinal",
+    "WeakUnits.Join.Covering.Lifts.bijective"
   ],
   "permitted_axioms": [
     "propext",

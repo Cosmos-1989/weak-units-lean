@@ -59,10 +59,10 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `propext`, `Classical.choice` and `Quot.sound`.
 
 There are twenty independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 55 deliberate `sorry` markers are confined to
+Each imports only Std. The 56 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all twenty statement files and prints the 55
+A default `lake build` includes all twenty statement files and prints the 56
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -71,7 +71,7 @@ expected warnings.
 | Globular resolutions | [CellsChallenge](CellsChallenge.lean) | [comparator/cells.json](comparator/cells.json) | 2 |
 | Collapses | [CollapseChallenge](CollapseChallenge.lean) | [comparator/collapse.json](comparator/collapse.json) | 3 |
 | Strict Segal descent to components | [ComponentChallenge](ComponentChallenge.lean) | [comparator/component.json](comparator/component.json) | 1 |
-| Active maps on top strings | [CutsChallenge](CutsChallenge.lean) | [comparator/cuts.json](comparator/cuts.json) | 2 |
+| Active maps and refinement orders | [CutsChallenge](CutsChallenge.lean) | [comparator/cuts.json](comparator/cuts.json) | 3 |
 | Functorial small-object construction | [FillingChallenge](FillingChallenge.lean) | [comparator/filling.json](comparator/filling.json) | 1 |
 | Kan fibrations and simplicial homotopy | [KanChallenge](KanChallenge.lean) | [comparator/kan.json](comparator/kan.json) | 4 |
 | Homotopy ends and reflective restriction | [EndsChallenge](EndsChallenge.lean) | [comparator/ends.json](comparator/ends.json) | 3 |
@@ -665,7 +665,46 @@ their composite are simplicial homotopy equivalences. The maps are
   restricts the equivalence to the required unions of components.
 
 This uses the local completeness test on globes. Unitalization of
-general quasi-unital sources and the Dwyer–Kan criterion remain open.
+general quasi-unital sources remains open.
+
+### Dwyer–Kan equivalences and labelled maps (§§7, 8 and 13)
+
+[DwyerKan](WeakUnits/DwyerKan.lean) characterizes equivalences between
+complete Segal objects on Θₙ₊₁. The test consists of surjectivity on
+components of the object space and an equivalence on each hom presheaf
+over a specified pair of objects. The reverse implication after
+completion also holds for Segal fibrant inputs satisfying the same test.
+
+[GlobularCriterion](WeakUnits/GlobularCriterion.lean) iterates this
+criterion for four levels of labelled homs. For a strict map compatible
+with the actual labels in the sense of
+[RepresentativeMap](WeakUnits/RepresentativeMap.lean), the target
+transformation is an equivalence exactly when the strict map is weak.
+[RepresentativeSquares](WeakUnits/RepresentativeSquares.lean) checks the
+four intervening squares. [RepresentativeFunctor](WeakUnits/RepresentativeFunctor.lean)
+proves preservation of all four unit classes, even for maps which are
+not weak equivalences. Existence of such compatible maps for a functorial
+choice of labels is a further requirement of the section lemma in §13.
+
+### Change of generators and refinement (§§4 and 13)
+
+[ConicalCovering](WeakUnits/ConicalCovering.lean) proves that a covering
+between two preorders satisfying the simplicial cone extension test is
+an isomorphism. In [GroupoidKan](WeakUnits/GroupoidKan.lean) the groupoid
+of subsets and bijections passes the test for fibrancy. A cone on the
+local system of lifts then identifies every fibre with one fixed set.
+Connectedness of the total space makes this set a singleton.
+
+[VertexOccurrences](WeakUnits/VertexOccurrences.lean) proves that all
+globes of the domain whose images cover a given target globe are
+connected by face inclusions. [ExpansionLift](WeakUnits/ExpansionLift.lean)
+uses this to assemble unique active lifts from the lifts at inert globes.
+[RefinementInduction](WeakUnits/RefinementInduction.lean) applies the
+covering result to proper presentation orders and inducts on the three
+generator counts. Its hypotheses include preservation of reduced cells,
+lifting over the starting part, rigidity, and the cone conditions in the
+source and target. This abstract result separates the induction from
+checking those hypotheses for particular substitutions.
 
 ### Functorial resolution of strict structures (§§8, 12–14)
 

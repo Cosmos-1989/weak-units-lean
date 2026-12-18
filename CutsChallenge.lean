@@ -114,3 +114,142 @@ theorem ordinal (A : Scale F m) (B : Scale G n) (incl : ∀ x, Q x → P x) :
       ∃ f, Ordinal.Active f ∧ Tracks A B f ∧ ∀ g, Tracks A B g → g = f := by sorry
 
 end WeakUnits.Cutting.Scale
+
+/-! ## Change of generators on a proper refinement order
+
+The graph of a covering has unique lifts both upwards and downwards.
+The cone test forces every fibre to consist of a single point.
+-/
+namespace WeakUnits.CutMaps
+structure Thin where
+  Obj : Type
+  le : Obj → Obj → Prop
+  refl : ∀ x, le x x
+  trans : ∀ {x y z}, le x y → le y z → le x z
+
+/-- A functor between thin categories. -/
+structure Map (X Y : Thin) where
+  app : X.Obj → Y.Obj
+  mono : ∀ {x y}, X.le x y → Y.le (app x) (app y)
+
+variable {X Y Z : Thin}
+def constant (X : Thin) {Y : Thin} (y : Y.Obj) : Map X Y :=
+  ⟨fun _ => y, fun _ => Y.refl y⟩
+
+/-- Composition, in the order in which the functors are applied. -/
+def thenMap (f : Map X Y) (g : Map Y Z) : Map X Z :=
+  ⟨fun x => g.app (f.app x), fun a => g.mono (f.mono a)⟩
+namespace Nerve
+def ordinal (n : Nat) : Thin where
+  Obj := Fin (n+1)
+  le i j := i ≤ j
+  refl i := Fin.le_refl i
+  trans := Fin.le_trans
+
+/-- Order model of the simplicial interval. A simplex consists of an
+initial string of false vertices followed by a string of true vertices. -/
+def interval : Thin where
+  Obj := Bool
+  le i j := i = true → j = true
+  refl _ := id
+  trans a b := fun e => b (a e)
+
+/-- An n-simplex of the nerve of a thin category. -/
+abbrev Simplex (X : Thin) (n : Nat) := Map (ordinal n) X
+end Nerve
+end WeakUnits.CutMaps
+
+namespace WeakUnits.Relative
+open WeakUnits.CutMaps WeakUnits.CutMaps.Nerve
+abbrev Op (m n : Nat) := Map (ordinal m) (ordinal n)
+def ident (n) : Op n n := ⟨id,fun h => h⟩
+structure Space where
+  obj : Nat → Type
+  pull : ∀ {k n}, Op k n → obj n → obj k
+  unit : ∀ {n} (z : obj n), pull (ident n) z = z
+  comp : ∀ {j k n} (a : Op j k) (b : Op k n) (z : obj n),
+    pull a (pull b z) = pull (thenMap a b) z
+namespace Terminal
+variable {C : Thin}
+structure Part (X : Space) where
+  holds : ∀ {k}, X.obj k → Prop
+  stable : ∀ {m k} (a : Op m k) (x : X.obj k), holds x → holds (X.pull a x)
+def endpoint (k : Nat) (b : Bool) : Simplex interval k := constant _ (Y := interval) b
+def All (P : C.Obj → Prop) {k} (s : Simplex C k) : Prop := ∀ i, P (s.app i)
+
+theorem All.pre {P : C.Obj → Prop} {m k} {s : Simplex C k} (h : All P s)
+    (a : Op m k) : All P (thenMap a s) := fun i => h (a.app i)
+end Terminal
+end WeakUnits.Relative
+
+namespace WeakUnits.Join
+open WeakUnits.CutMaps WeakUnits.CutMaps.Nerve WeakUnits.Relative WeakUnits.Relative.Terminal
+variable {C D : Thin} {P Q : C.Obj → Prop} {K X : Space} {V : Part X}
+
+/-- Maps to K defined on NC|P × X and on NC × V. -/
+def Domain (P : C.Obj → Prop) (V : Part X) {n} (s : Simplex C n) (x : X.obj n) : Prop :=
+  All P s ∨ V.holds x
+
+structure Label (P : C.Obj → Prop) (V : Part X) (K : Space) where
+  val : ∀ {n} (s : Simplex C n) (x : X.obj n), Domain P V s x → K.obj n
+  nat : ∀ {n m} (a : Op m n) (s : Simplex C n) (x : X.obj n) (h : Domain P V s x),
+    K.pull a (val s x h) = val (thenMap a s) (X.pull a x)
+      (h.imp (fun p => p.pre a) (V.stable a x))
+
+def Contains (a : Label P V K) (b : Label Q V K) : Prop :=
+  ∀ {n} (s : Simplex C n) (x : X.obj n) (p : Domain P V s x) (q : Domain Q V s x),
+    a.val s x p = b.val s x q
+
+/-- Lifting of the test object against both ends of the simplicial cylinder,
+relative to every simplicial subobject. -/
+def Kan (K : Space) : Prop :=
+  ∀ (e : Bool) (Y : Space) (A : Part Y)
+    (f : ∀ {k}, Y.obj k → K.obj k)
+    (h : ∀ {k} (y : Y.obj k), A.holds y → Simplex interval k → K.obj k),
+    (∀ {m k} (a : Op m k) (y : Y.obj k), K.pull a (f y) = f (Y.pull a y)) →
+    (∀ {m k} (a : Op m k) (y : Y.obj k) (p : A.holds y) (t : Simplex interval k),
+      K.pull a (h y p t) = h (Y.pull a y) (A.stable a y p) (thenMap a t)) →
+    (∀ {k} (y : Y.obj k) (p : A.holds y), h y p (endpoint k e) = f y) →
+    ∃ H : ∀ {k}, Y.obj k → Simplex interval k → K.obj k,
+      (∀ {m k} (a : Op m k) (y : Y.obj k) (t : Simplex interval k),
+        K.pull a (H y t) = H (Y.pull a y) (thenMap a t)) ∧
+      (∀ {k} (y : Y.obj k) (p : A.holds y) (t : Simplex interval k), H y t = h y p t) ∧
+      (∀ {k} (y : Y.obj k), H y (endpoint k e) = f y)
+
+abbrev total (C : Thin) := fun _ : C.Obj => True
+def coneLe (C : Thin) : Option C.Obj → Option C.Obj → Prop
+  | _,none => True
+  | none,some _ => False
+  | some x,some y => C.le x y
+
+/-- Adjoin a new terminal object, represented by none. -/
+def cone (C : Thin) : Thin where
+  Obj := Option C.Obj
+  le := coneLe C
+  refl x := by cases x <;> first | exact True.intro | exact C.refl _
+  trans := by
+    intro x y z p q
+    cases x <;> cases y <;> cases z <;> simp only [coneLe] at * <;>
+      first | contradiction | exact True.intro | exact C.trans p q
+
+/-- The original full subcategory before adjoining the cone point. -/
+def rim (C : Thin) : (cone C).Obj → Prop
+  | none => False
+  | some _ => True
+
+/-- Nerve inclusion in the cone tested with arbitrary parameter monomorphisms. -/
+def Conical (C : Thin) : Prop :=
+  ∀ {X K : Space} {V : Part X}, Kan K → ∀ a : Label (rim C) V K,
+    ∃ f : Label (total (cone C)) V K, Contains a f
+namespace Covering
+variable {A B : Thin} {p : Map A B}
+structure Lifts (p : Map A B) : Prop where
+  up : ∀ x b, B.le (p.app x) b → ∃ y, p.app y = b ∧ A.le x y
+  down : ∀ x b, B.le b (p.app x) → ∃ y, p.app y = b ∧ A.le y x
+  right : ∀ {x y z}, A.le x y → A.le x z → p.app y = p.app z → y = z
+  left : ∀ {x y z}, A.le x z → A.le y z → p.app x = p.app y → x = y
+theorem Lifts.bijective (H : Lifts p) (u : Conical A) (v : Conical B) :
+    Function.Injective p.app ∧ Function.Surjective p.app := by sorry
+
+end Covering
+end WeakUnits.Join

@@ -120,13 +120,13 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Twenty separate Comparator configurations select 55 statements. The root
+    Twenty separate Comparator configurations select 56 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
     four-cell components and units. The other nineteen files in comparator/
     select four results on drawings and regions (wires.json), four on
     cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), two on ordinary
-    localization (ordinary.json), three on collapses (collapse.json), two on
-    restrictions of cuts (cuts.json), three on homotopy ends and limits (ends.json), four
+    localization (ordinary.json), three on collapses (collapse.json), three on
+    cuts and refinement orders (cuts.json), three on homotopy ends and limits (ends.json), four
     on Kan fibrations (kan.json), one on functorial attachment (filling.json), two
     on localization of simplicial presheaves (localization.json), one
     on proper subpastings (support.json), one on paths (pasting.json),
@@ -165,6 +165,12 @@ status:
     simultaneous induction on products of hom presentations. Theorem 1.1
     is proved in this model by Representative.representation, including
     a homotopy inverse and transport of the top truncation condition.
+    For maps between complete Segal diagrams we prove the Dwyer-Kan
+    criterion using strict hom fibres. On selected representatives a
+    strict map compatible with all globe labels preserves weak units
+    and detects equivalences in both directions. We prove a general
+    induction on weights for lifting active operators through maps of
+    strict nerves satisfying the conditions of Expansion.Stage.
     The strict resolutions are functorial. Their
     source subcategory and the ambient algebraic category also have
     equivalent ordinary localizations. Theorems 1.2 and 11.2, Proposition 15.1
@@ -333,6 +339,12 @@ alignment:
       comparator_config: "comparator/filling.json"
       status: "adapted"
       note: "For any small family of monomorphisms of simplicial presheaves we construct natural fillers, prove the universal lifting property and transfer trivial fibrations of mapping spaces from the generators to the free inclusion."
+    - source: "Sections 4 and 13, auxiliary lemma on relabelling proper presentations"
+      lean: "WeakUnits.Join.Covering.Lifts.bijective"
+      module: "WeakUnits.ConicalCovering"
+      comparator_config: "comparator/cuts.json"
+      status: "adapted"
+      note: "A map of preorders with unique upward and downward lifts is bijective if both preorders satisfy the cone extension test. The library applies this to a weighted criterion for lifting active maps."
     - source: "Theorem 1.1, invariance of the four-cell fibres"
       lean: "WeakUnits.Pasting.Over.equiv"
       module: "WeakUnits.EquivalenceOnFibres"
