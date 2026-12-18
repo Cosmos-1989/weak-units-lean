@@ -4,7 +4,8 @@
   "theorem_names": [
     "WeakUnits.Pasting.KanFibration.trivial_iff",
     "WeakUnits.Pasting.Arc.Rel.compress",
-    "WeakUnits.Pasting.Transport.coherent"
+    "WeakUnits.Pasting.Transport.coherent",
+    "WeakUnits.Pasting.Over.equiv"
   ],
   "permitted_axioms": [
     "propext",

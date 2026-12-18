@@ -29,11 +29,15 @@ compatibility of these classes with lower products.
 [AllTranslations](WeakUnits/AllTranslations.lean) identifies their action
 on the target hom diagrams.
 [CompleteReflector](WeakUnits/CompleteReflector.lean) constructs complete
-Segal replacement on every Θₙ. [RepresentativeZigzag](WeakUnits/RepresentativeZigzag.lean)
-constructs the two comparisons to the realization and the completed
-target, and reduces the outstanding equivalence to the universal
-mapping property for the selected strict representative.
-Theorems 1.1, 1.2 and 11.2, Proposition 15.1 and Corollary 15.2
+Segal replacement on every Θₙ.
+[Representation](WeakUnits/Representation.lean) proves the representation
+statement of Theorem 1.1 in the marked mapping-space model of §7. For every
+complete Segal Θ₄-space with 0-truncated top fibres, the selected strict
+four-category has recursive weak units and its completed realization is
+homotopy equivalent to the target. This proof constructs the hom comparisons
+for these particular sources. The comparison with other models for general
+quasi-unital sources is a separate part of Proposition 7.4.
+Theorems 1.2 and 11.2, Proposition 15.1 and Corollary 15.2
 remain open in their full generality in Lean. In particular, the project
 does not establish Simpson's conjecture. The [statement map](formalization.yaml)
 records which hypotheses and conclusions have been adapted. No missing
@@ -55,10 +59,10 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `propext`, `Classical.choice` and `Quot.sound`.
 
 There are twenty independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 54 deliberate `sorry` markers are confined to
+Each imports only Std. The 55 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all twenty statement files and prints the 54
+A default `lake build` includes all twenty statement files and prints the 55
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -69,7 +73,7 @@ expected warnings.
 | Strict Segal descent to components | [ComponentChallenge](ComponentChallenge.lean) | [comparator/component.json](comparator/component.json) | 1 |
 | Active maps on top strings | [CutsChallenge](CutsChallenge.lean) | [comparator/cuts.json](comparator/cuts.json) | 2 |
 | Functorial small-object construction | [FillingChallenge](FillingChallenge.lean) | [comparator/filling.json](comparator/filling.json) | 1 |
-| Kan fibrations and simplicial homotopy | [KanChallenge](KanChallenge.lean) | [comparator/kan.json](comparator/kan.json) | 3 |
+| Kan fibrations and simplicial homotopy | [KanChallenge](KanChallenge.lean) | [comparator/kan.json](comparator/kan.json) | 4 |
 | Homotopy ends and reflective restriction | [EndsChallenge](EndsChallenge.lean) | [comparator/ends.json](comparator/ends.json) | 3 |
 | Localization of simplicial presheaves | [LocalizationChallenge](LocalizationChallenge.lean) | [comparator/localization.json](comparator/localization.json) | 2 |
 | Ordinary localization | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 2 |
@@ -132,8 +136,10 @@ identity classes if the target has them. With the additional compatibility
 of inner units with lower products,
 [Cells.Coherent.all_truncations](WeakUnits/Truncation.lean) constructs
 equivalences of ordinary truncation categories at every fixed boundary.
-The interpretation of this test on realized homs, successive
-unitalization and the equivalence after completion are outstanding.
+For the representatives constructed from complete targets these relations
+are detected by the actual components of complete hom objects, as shown
+below. For a general strict input the algebraic test alone does not
+supply this identification.
 
 ### Fixed boundaries (Lemma 6.1)
 
@@ -293,8 +299,12 @@ and then to rectangles agrees strictly with direct restriction.
   endomorphism object suffice to recognize its class.
   [LabelledTranslations](WeakUnits/LabelledTranslations.lean) proves
   this criterion for the labels of the selected model at all four levels.
-  Here the spans act on target homs. Identifying them with the recursively
-  realized source actions still requires the hom formula for unitalization.
+  [RealizedUnits](WeakUnits/RealizedUnits.lean) tests the idempotence
+  condition on components of the complete homs. [CompositionAt](WeakUnits/CompositionAt.lean)
+  restricts the composition span along an arbitrary pair of input maps.
+  [ActualTranslations](WeakUnits/ActualTranslations.lean) proves that
+  inserting a weak unit in either slot gives the identity in the homotopy
+  category of the whole hom diagram.
 
 ### The strict adjoint and the universal comparison (§§7–8)
 
@@ -317,8 +327,9 @@ with the equivalence on four-cell fibres.
 by mapping into every complete Segal target. The equivalent tests on
 positive, pure and rectangular diagrams apply to the specific adjoint
 above. [UniversalRepresentative](WeakUnits/UniversalRepresentative.lean)
-proves this property for every innermost hom comparison. Proving the
-outer comparison requires the recursive step in recognition.
+proves this property for every innermost hom comparison.
+[RepresentativePresentation](WeakUnits/RepresentativePresentation.lean)
+propagates it to all four levels, including the outermost label.
 
 ### Recovering outer units
 
@@ -358,8 +369,8 @@ vertex. It gives a contraction on every row of the
 Kan fibration, [coherent lifts](WeakUnits/CechAnchors.lean) indexed
 by a parameter vertex contract the diagonal over X. The
 [mapping path factorization](WeakUnits/ObjectPullback.lean) removes
-the fibration assumption. Recognition of the strict positive
-representative still requires comparison of the inner hom diagrams.
+the fibration assumption. The version for the chosen labels is used in
+[GridStep](WeakUnits/GridStep.lean) in each positive dimension.
 
 ### Iterating the homotopy end
 
@@ -404,7 +415,44 @@ marked columns. On the full side it suffices to have an objectwise
 equivalence from the row into the lower dimensional target.
 [DiscreteRepresentative](WeakUnits/DiscreteRepresentative.lean) proves
 coverage of the outer units for the chosen four-dimensional model.
-The lower dimensional presentations for those rows are still required.
+[GridAssembly](WeakUnits/GridAssembly.lean) and [GridEquivalence](WeakUnits/GridEquivalence.lean)
+index the rows by strings of objects and their columns by pairs of consecutive
+vertices. [TaggedLifting](WeakUnits/TaggedLifting.lean) gives the lifting
+test on the chosen fibres. [GridDecomposition](WeakUnits/GridDecomposition.lean)
+then applies the lower dimensional universal properties to products
+and disjoint unions. The inductive hypothesis includes arbitrary products
+of homs from the same family, including the empty product.
+
+### The representation theorem in the marked model
+
+[RepresentativePresentation](WeakUnits/RepresentativePresentation.lean)
+starts with the discrete four-cell fibres and proves the marked mapping
+property successively in dimensions 1, 2, 3 and 4. It uses the actual
+choice of objects in each hom. [RealizedHoms](WeakUnits/RealizedHoms.lean)
+identifies each recursively realized hom and every product of these homs
+with the corresponding complete diagram, by a pointwise homotopy
+equivalence extending its labels. Such extensions are unique up to a
+homotopy fixing the labels.
+
+[RealizedSpan](WeakUnits/RealizedSpan.lean) relates the induced map on
+canonical realizations to the span giving composition. It proves existence
+and uniqueness of its homotopy class on the complete targets.
+[RepresentativeProducts](WeakUnits/RepresentativeProducts.lean) applies
+this to each composition and proves that every lower product preserves
+weak units. [RimEquivalence](WeakUnits/RimEquivalence.lean) transports
+0-truncation over each specified pair of three-cells using
+[equivalences on strict Kan fibres](WeakUnits/EquivalenceOnFibres.lean).
+
+The library entry point is
+`Rewriting.Construction.Representative.representation` in
+[Representation](WeakUnits/Representation.lean). Its only hypothesis
+is `W₄ X`. Its conclusion includes the homotopy inverse in the full
+diagram category, the strict equality on labels and the mapping
+property quantified over all complete targets. The marked extension
+and complete replacement are constructed in Lean. The proof avoids
+an appeal to a general unitalization theorem. This entry point is
+checked with the library. The independent Kan statement file also
+checks the fibre theorem used here.
 
 ### Functorial attachment
 
@@ -480,9 +528,9 @@ space, with [relative uniqueness](WeakUnits/RealizationAdjunction.lean).
 of the zigzag through the completion marking every invertible vertex.
 For the span of the selected representative, the left leg induces an
 objectwise equivalence and the two labelling squares commute strictly.
-The right leg induces an equivalence exactly when the comparison in
-[RealizedRepresentative](WeakUnits/RealizedRepresentative.lean) does.
-The latter is still conditional on the recursive recognition step.
+[RepresentativeEquivalence](WeakUnits/RepresentativeEquivalence.lean)
+proves all three legs are pointwise equivalences and gives the pure
+and rectangular mapping tests for the strict label.
 
 ### Homotopy ends and rectangular density (Lemma 7.2)
 

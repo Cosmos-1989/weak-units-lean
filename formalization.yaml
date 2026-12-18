@@ -73,8 +73,11 @@ project:
     on iterated tuple fibres. Finally, weak zigzags on finite lists of source
     arrows and a global target comparison suffice for an equivalence of
     ordinary localizations. This also gives a criterion for two comparisons
-    to a common target. The general representation and higher localization
-    statements of the paper remain open in this development.
+    to a common target. In the marked model of Section 7 we construct
+    the representation of each complete target with truncated top fibres,
+    including its recursive hom objects, composition, weak units and the
+    equivalence after completion. The higher localization comparison
+    remains open in this development.
   authors: ["Zhenyu Sun"]
   responsible_maintainers: ["Zhenyu Sun"]
   license: "MIT"
@@ -117,13 +120,13 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Twenty separate Comparator configurations select 54 statements. The root
+    Twenty separate Comparator configurations select 55 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
     four-cell components and units. The other nineteen files in comparator/
     select four results on drawings and regions (wires.json), four on
     cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), two on ordinary
     localization (ordinary.json), three on collapses (collapse.json), two on
-    restrictions of cuts (cuts.json), three on homotopy ends and limits (ends.json), three
+    restrictions of cuts (cuts.json), three on homotopy ends and limits (ends.json), four
     on Kan fibrations (kan.json), one on functorial attachment (filling.json), two
     on localization of simplicial presheaves (localization.json), one
     on proper subpastings (support.json), one on paths (pasting.json),
@@ -158,9 +161,13 @@ status:
     detects all globe markings on the projections. We derive a
     sufficient condition for the universal comparison in terms of
     presentations of the source rows and coverage of outer units.
+    We establish these conditions for the selected four-category by
+    simultaneous induction on products of hom presentations. Theorem 1.1
+    is proved in this model by Representative.representation, including
+    a homotopy inverse and transport of the top truncation condition.
     The strict resolutions are functorial. Their
     source subcategory and the ambient algebraic category also have
-    equivalent ordinary localizations. Theorems 1.1, 1.2 and 11.2, Proposition 15.1
+    equivalent ordinary localizations. Theorems 1.2 and 11.2, Proposition 15.1
     and Corollary 15.2 remain unproved in their full stated generality.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -224,13 +231,16 @@ fidelity:
     to the identity. The inverse test uses idempotence and the left
     translation on the endomorphism object. The hom presheaves here
     are strict fibres at vertices. We prove that they inherit injective
-    fibrancy, the Segal test and iterated completeness. Their comparison
-    with the recursively realized source remains open. In every layer a
+    fibrancy, the Segal test and iterated completeness. For each selected
+    representative, we construct pointwise homotopy equivalences from the
+    marked realizations of all its homs to these fibres. In every layer a
     single map lifts the product of hom labels to the span of composition.
     The strict label marks all representatives of identity classes and has
     a strict adjoint on the marked extension. Mapping comparison for this
     adjoint is equivalent to the test on rectangles. We prove the universal
-    comparison at dimension zero, including for the innermost hom labels.
+    comparison at dimension zero and propagate it through the four levels.
+    We identify the resulting composition on complete diagrams and prove
+    both translations homotopic to the identity in those diagrams.
     Homotopy limits use first-vertex coordinates on strings in a small
     category. The comparison to rectangular right extension is reduced to
     intervals by a reflector and a pair of simplicial homotopies over
@@ -255,7 +265,7 @@ fidelity:
     images with four generators. This gives a small presentation of
     complete fibrant replacement. The zigzag of marked realizations
     through the span of the selected model has strict label squares.
-    The equivalence of its right leg still requires recognition. We compute
+    All three legs are pointwise homotopy equivalences. We compute
     maps on rectangles by a homotopy end. We prove the comparison using
     the injective fibrancy of the homotopy right extension and restrict it
     to the marked components by evaluation at constant strings.
@@ -264,8 +274,10 @@ fidelity:
     uses only equal-dimensional composition, and detects recursively defined
     relations on representatives. Constructing ordinary truncations also
     uses compatibility of inner units with lower products. The calculations
-    on hom classes do not construct unitalization or completion, or identify
-    these relations with equivalences of realized hom objects.
+    on hom classes for arbitrary inputs do not imply the comparison for
+    general quasi-unital sources. The representation theorem uses the
+    marked mapping property to model unitalization and completion for the
+    particular strict sources produced from targets.
     The relative lifting criterion requires a well-founded tower, local
     positive boundary and edge lifts, and a way to obtain one local lift
     from smaller auxiliary terms. Its application to the actual pure
@@ -321,6 +333,12 @@ alignment:
       comparator_config: "comparator/filling.json"
       status: "adapted"
       note: "For any small family of monomorphisms of simplicial presheaves we construct natural fillers, prove the universal lifting property and transfer trivial fibrations of mapping spaces from the generators to the free inclusion."
+    - source: "Theorem 1.1, invariance of the four-cell fibres"
+      lean: "WeakUnits.Pasting.Over.equiv"
+      module: "WeakUnits.EquivalenceOnFibres"
+      comparator_config: "comparator/kan.json"
+      status: "adapted"
+      note: "A morphism between Kan fibrations over Kan bases inducing homotopy equivalences on total spaces and bases induces a homotopy equivalence on each specified strict fibre."
     - source: "Lemma 8.1, auxiliary transport for change of objects"
       lean: "WeakUnits.Pasting.Transport.coherent"
       module: "WeakUnits.CechAnchors"

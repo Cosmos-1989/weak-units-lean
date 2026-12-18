@@ -93,31 +93,24 @@ structure Thin where
   le : Obj → Obj → Prop
   refl : ∀ x, le x x
   trans : ∀ {x y z}, le x y → le y z → le x z
-
 /-- A functor between thin categories. -/
 structure Map (X Y : Thin) where
   app : X.Obj → Y.Obj
   mono : ∀ {x y}, X.le x y → Y.le (app x) (app y)
-
 variable {X Y Z : Thin}
-
 /-- Constant functor. -/
 def constant (X : Thin) {Y : Thin} (y : Y.Obj) : Map X Y :=
   ⟨fun _ => y, fun _ => Y.refl y⟩
-
 /-- Composition, in the order in which the functors are applied. -/
 def thenMap (f : Map X Y) (g : Map Y Z) : Map X Z :=
   ⟨fun x => g.app (f.app x), fun a => g.mono (f.mono a)⟩
-
 namespace Nerve
-
 /-- The ordinal [n] indexing an n-simplex. -/
 def ordinal (n : Nat) : Thin where
   Obj := Fin (n+1)
   le i j := i ≤ j
   refl i := Fin.le_refl i
   trans := Fin.le_trans
-
 /-- Order model of the simplicial interval. A simplex consists of an
 initial string of false vertices followed by a string of true vertices. -/
 def interval : Thin where
@@ -125,21 +118,16 @@ def interval : Thin where
   le i j := i = true → j = true
   refl _ := id
   trans a b := fun e => b (a e)
-
 /-- An n-simplex of the nerve of a thin category. -/
 abbrev Simplex (X : Thin) (n : Nat) := Map (ordinal n) X
 end Nerve
 end WeakUnits.CutMaps
-
 namespace WeakUnits.Relative
-
 open WeakUnits.CutMaps WeakUnits.CutMaps.Nerve
-
 /-- An ordinal map in the simplex category. -/
 abbrev Op (m n : Nat) := Map (ordinal m) (ordinal n)
 /-- The identity ordinal map. -/
 def ident (n) : Op n n := ⟨id,fun h => h⟩
-
 /-- A simplicial set with arbitrary monotone reindexings. -/
 structure Space where
   obj : Nat → Type
@@ -177,33 +165,27 @@ end WeakUnits.Join
 namespace WeakUnits.Vertical
 open Relative Relative.Terminal CutMaps.Nerve
 variable {X Z K : Space} {A : Part X} {W : Part Z}
-
 structure Partial (A : Part X) (K : Space) where
   val : ∀ {n} (x : X.obj n), A.holds x → K.obj n
   nat : ∀ {m n} (u : Op m n) (x : X.obj n) (h : A.holds x),
     K.pull u (val x h) = val (X.pull u x) (A.stable u _ h)
-
 def Extends (A : Part X) (K : Space) :=
   ∀ p : Partial A K, ∃ f : ∀ {n}, X.obj n → K.obj n,
     (∀ {m n} (u : Op m n) (x : X.obj n), K.pull u (f x) = f (X.pull u x)) ∧
     (∀ {n} (x : X.obj n) (h : A.holds x), f x = p.val x h)
-
 def product (X Z : Space) : Space where
   obj n := X.obj n × Z.obj n
   pull u t := (X.pull u t.1,Z.pull u t.2)
   unit t := Prod.ext (X.unit t.1) (Z.unit t.2)
   comp u v t := Prod.ext (X.comp u v t.1) (Z.comp u v t.2)
-
 def box (A : Part X) (W : Part Z) : Part (product X Z) where
   holds t := A.holds t.1 ∨ W.holds t.2
   stable u _ h := h.imp (A.stable u _) (W.stable u _)
-
 def Anodyne (A : Part X) : Prop :=
   ∀ {K Z : Space} {W : Part Z}, Join.Kan K → Extends (box A W) K
 end WeakUnits.Vertical
 namespace WeakUnits.Pasting
 variable {k m n : Nat} {X Y : Simp}
-
 def Arrow.fromOp (a : Relative.Op m n) : Arrow m n where
   atV i hi := (a.app ⟨i,Nat.lt_succ_of_le hi⟩ : Fin (n+1)).val
   bound i hi := Nat.le_of_lt_succ (a.app ⟨i,Nat.lt_succ_of_le hi⟩ : Fin (n+1)).isLt
@@ -214,75 +196,55 @@ def Sub.space (V : Sub X) : Relative.Space where
   unit t := Subtype.ext (X.ident t.val)
   comp a b t := Subtype.ext (X.comp (Arrow.fromOp a) (Arrow.fromOp b) t.val)
 variable {X Y Z : Simp}
-
 def inside (U V : Sub X) : Relative.Terminal.Part V.space where
   holds x := U.has x.val
   stable u _ k := U.stable (Arrow.fromOp u) k
-
 def KanFibration (p : Map Y Z) : Prop :=
   ∀ {X : Simp} {U V : Sub X} (i : Below U V), Vertical.Anodyne (inside U V) → Lifts p i
-
 /-- No fibrancy hypothesis on the base is imposed. -/
 theorem KanFibration.trivial_iff {p : Map X Y} (k : KanFibration p) :
     TrivialFibration p ↔ HEquiv p := by sorry
-
 end WeakUnits.Pasting
-
 namespace WeakUnits.Components
 universe u
 structure Graph (A : Type u) where
   edge : A → A → Prop
   deg : ∀ a, edge a a
-
 variable {A : Type u}
 inductive Path (G : Graph A) : A → A → Prop
   | step {a b} : G.edge a b → Path G a b
   | rev {a b} : Path G a b → Path G b a
   | concat {a b c} : Path G a b → Path G b c → Path G a c
 end WeakUnits.Components
-
 namespace WeakUnits.Pasting
 variable {X Y : Simp}
-
 def Arrow.drop (n) : Arrow n 0 :=
   ⟨fun _ _ => 0,fun _ _ => Nat.le_refl 0,fun _ _ _ _ _ => Nat.le_refl _⟩
-
 def Simp.constant (X : Simp) (x : X.obj 0) (n : Nat) : X.obj n := X.act (Arrow.drop n) x
-
 theorem Arrow.ext {m n} {f g : Arrow m n} (e : ∀ i h, f.atV i h = g.atV i h) : f = g := by
   cases f
   cases g
   dsimp at e
   cases funext fun i => funext (e i)
   rfl
-
 def Arrow.pick {n} (i : Fin (n+1)) : Arrow 0 n :=
   ⟨fun _ _ => i.val,fun _ _ => Nat.le_of_lt_succ i.isLt,fun _ _ _ _ _ => Nat.le_refl _⟩
-
 theorem Arrow.zero : pick (0 : Fin 1) = ident 0 :=
   Arrow.ext fun _ h => (Nat.eq_zero_of_le_zero h).symm
-
 theorem Simp.constant_natural {m n} (X : Simp) (x : X.obj 0) (u : Arrow m n) :
     X.act u (X.constant x n) = X.constant x m := X.comp u _ _
-
 theorem Simp.constant_zero (X : Simp) (x : X.obj 0) : X.constant x 0 = x :=
   (congrArg (fun f => X.act f x) Arrow.zero).trans (X.ident x)
-
 namespace Arc
 def atEnd {X : Simp} (u : X.obj 1) (i : Fin 2) := X.act (Cylinder.const i 0) u
-
 theorem constant (a : X.obj 0) (i) : atEnd (X.constant a 1) i = a :=
   (X.constant_natural _ _).trans (X.constant_zero _)
-
 def Still (p : Map X Y) (u : X.obj 1) := ∃ z, p.app u = Y.constant z 1
-
 def graph (p : Map X Y) : Components.Graph (X.obj 0) where
   edge a b := ∃ u, atEnd u 0 = a ∧ atEnd u 1 = b ∧ Still p u
   deg a := ⟨X.constant a 1,constant _ _,constant _ _,_,p.natural _ _⟩
-
 def Rel (p : Map X Y) := Components.Path (graph p)
 def Across (p : Map X Y) (a b : X.obj 0) := (graph p).edge a b
-
 /-- A finite undirected path in a fibre gives a single directed edge in that fibre. -/
 theorem Rel.compress {p : Map X Y} {a b : X.obj 0} (k : KanFibration p) (h : Rel p a b) :
     Across p a b := by sorry
@@ -297,4 +259,42 @@ theorem coherent (k : KanFibration p) (v : Function.Surjective (@p.app 0)) :
         X.act u (f y ⟨_,Nat.lt_succ_of_le (u.bound i.val (Nat.le_of_lt_succ i.isLt))⟩) =
           f (Y.act u y) i := by sorry
 end Transport
+end WeakUnits.Pasting
+namespace WeakUnits.Theta.Descent
+def ordinalOp {m n} (a : Pasting.Arrow m n) : Relative.Op m n where
+  app i := ⟨a.atV i.val (Nat.le_of_lt_succ i.isLt),Nat.lt_succ_of_le (a.bound _ _)⟩
+  mono h := a.mono _ _ _ _ h
+end WeakUnits.Theta.Descent
+namespace WeakUnits.Relative
+def Space.asSimp (K : Space) : Pasting.Simp where
+  obj := K.obj
+  act f := K.pull (Theta.Descent.ordinalOp f)
+  ident := K.unit
+  comp a b t := K.comp (Theta.Descent.ordinalOp a) (Theta.Descent.ordinalOp b) t
+end WeakUnits.Relative
+namespace WeakUnits.Pasting
+variable {X Y A B : Simp}
+def KanObject (Y : Simp) : Prop :=
+  ∀ {X : Simp} {U V : Sub X} (i : Below U V), Vertical.Anodyne (inside U V) →
+    ∀ a : PartialMap U Y, ∃ b : PartialMap V Y, b.restr i = a
+def Sub.toSimp (U : Sub X) := U.space.asSimp
+def Arc.fibre (p : Map X Y) (y : Y.obj 0) : Sub X where
+  has t := p.app t = Y.constant y _
+  stable u t h := (p.natural u t).trans ((congrArg (Y.act u) h).trans (Y.constant_natural _ _))
+namespace Over
+open Arc (fibre)
+variable {f : Map X Y} {g : Map A B} (a : Map X A) (b : Map Y B)
+  (h : ∀ {n} (x : X.obj n), b.app (f.app x) = g.app (a.app x))
+  {x : A.obj 0} {y : B.obj 0} (w : g.app x = y)
+include w in
+theorem const_eq (m : Nat) : g.app (A.constant x m) = B.constant y m :=
+  (g.natural _ x).trans (congrArg (fun z => B.constant z m) w)
+def map : Map (fibre a x).toSimp (fibre b y).toSimp where
+  app t := ⟨f.app t.val,(h t.val).trans ((congrArg g.app t.property).trans (const_eq w _))⟩
+  natural u t := Subtype.ext (f.natural u t.val)
+/-- A square of equivalences between Kan fibrations induces equivalences on fixed fibres. -/
+theorem equiv (l : KanFibration a) (k : KanFibration b)
+    (u : KanObject A) (v : KanObject B) (e : HEquiv f) (d : HEquiv g) :
+    HEquiv (map a b h w) := by sorry
+end Over
 end WeakUnits.Pasting
