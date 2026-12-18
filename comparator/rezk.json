@@ -2,7 +2,8 @@
   "challenge_module": "RezkChallenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "WeakUnits.Coreflection.nerve_equivalence"
+    "WeakUnits.Coreflection.nerve_equivalence",
+    "WeakUnits.Coreflection.nerve_homotopy_iff"
   ],
   "permitted_axioms": [
     "propext",

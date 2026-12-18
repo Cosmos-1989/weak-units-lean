@@ -9,7 +9,8 @@ For a full subcategory containing the image of a relative endofunctor,
 a natural weak comparison to the identity gives explicit homotopies
 on the two bisimplicial nerves. The comparison must be natural on all
 arrows at once. This stronger input is available for free resolutions
-of strict globular structures. It is not assumed for realization.
+of strict globular structures. Conversely, a vertical homotopy of
+relative nerve maps recovers a weak natural comparison.
 -/
 
 namespace WeakUnits.Ordinary
@@ -254,5 +255,13 @@ theorem nerve_equivalence (laws : WeakLaws C) :
       ((nerveMap (incl C P)).comp (nerveMap (resolveInto C P R h))) (Hom.id _)) ∧
     Nonempty (VerticalHomotopy
       ((nerveMap (resolveInto C P R h)).comp (nerveMap (incl C P))) (Hom.id _)) :=
+  by sorry
+
+variable {D : Ordinary.Relative.{w,z}} {F G : RelFun D D}
+
+/-- The homotopy can also be detected on the underlying relative functors. -/
+theorem nerve_homotopy_iff (laws : WeakLaws D) (one : ∀ x, D.weak (D.one x)) :
+    Nonempty (VerticalHomotopy (nerveMap F) (nerveMap G)) ↔
+    Nonempty (Leg (restrict F (fun _ => True)) (restrict G (fun _ => True))) :=
   by sorry
 end WeakUnits.Coreflection

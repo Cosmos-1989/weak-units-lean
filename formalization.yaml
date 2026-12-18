@@ -120,7 +120,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Twenty separate Comparator configurations select 56 statements. The root
+    Twenty separate Comparator configurations select 57 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
     four-cell components and units. The other nineteen files in comparator/
     select four results on drawings and regions (wires.json), four on
@@ -130,7 +130,7 @@ status:
     on Kan fibrations (kan.json), one on functorial attachment (filling.json), two
     on localization of simplicial presheaves (localization.json), one
     on proper subpastings (support.json), one on paths (pasting.json),
-    three on towers of simplicial sets (relative.json), one on relative
+    three on towers of simplicial sets (relative.json), two on relative
     nerves (rezk.json), one on free strict structures over words (strict.json),
     two on Θ categories and boundaries (theta.json), one on descent to
     components (component.json), four on positive extension and markings (positive.json), and four on globular
@@ -170,7 +170,12 @@ status:
     strict map compatible with all globe labels preserves weak units
     and detects equivalences in both directions. We prove a general
     induction on weights for lifting active operators through maps of
-    strict nerves satisfying the conditions of Expansion.Stage.
+    strict nerves satisfying the conditions of Expansion.Stage. We verify
+    its hypotheses for the substitutions in the generating tower.
+    Uniform attaching shapes and functorial choices of fillers give
+    the functor Q in Section 13. For its selected marked nerves, the
+    realization and the identity are joined by four natural weak maps
+    giving vertical homotopies on the relative nerves.
     The strict resolutions are functorial. Their
     source subcategory and the ambient algebraic category also have
     equivalent ordinary localizations. Theorems 1.2 and 11.2, Proposition 15.1
@@ -299,8 +304,9 @@ fidelity:
     localization criteria assume relative functors and comparison zigzags.
     These inputs are constructed for coherent strict structures and their
     resolutions and for the intermediate multisimplicial model in all
-    dimensions. They have not been instantiated for the realization of
-    general four-categories.
+    dimensions. On the target side of Section 13 we construct the global
+    comparison for the selected representatives. The realization on
+    general four-categories and the spans on the strict side are missing.
     The full-subcategory nerve criterion uses a global natural comparison,
     stronger than separate comparisons for individual diagrams in Section 13.
     The positive-degree Rezk nerve argument takes groups with transport
@@ -633,6 +639,12 @@ alignment:
       comparator_config: "comparator/rezk.json"
       status: "adapted"
       note: "A global natural weak comparison from a relative endofunctor to the identity gives vertical homotopies for both composites on the relative nerves of the category and a full subcategory containing its image. The marking satisfies composition and right cancellation."
+    - source: "Section 13, natural comparisons on relative nerves"
+      lean: "WeakUnits.Coreflection.nerve_homotopy_iff"
+      module: "WeakUnits.RecoverLeg"
+      comparator_config: "comparator/rezk.json"
+      status: "adapted"
+      note: "For relative endofunctors a vertical nerve homotopy exists exactly when there is a natural transformation with weak components. Identities are weak and the marking satisfies composition and right cancellation."
     - source: "Proposition 15.1, construction of H"
       lean: "WeakUnits.Tamsamani.globular_H"
       module: "WeakUnits.Tamsamani"

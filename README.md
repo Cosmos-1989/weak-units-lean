@@ -37,6 +37,8 @@ four-category has recursive weak units and its completed realization is
 homotopy equivalent to the target. This proof constructs the hom comparisons
 for these particular sources. The comparison with other models for general
 quasi-unital sources is a separate part of Proposition 7.4.
+[SectionLemma](WeakUnits/SectionLemma.lean) constructs the relative functor
+Q and the global comparison of §13 for its chosen positive nerves.
 Theorems 1.2 and 11.2, Proposition 15.1 and Corollary 15.2
 remain open in their full generality in Lean. In particular, the project
 does not establish Simpson's conjecture. The [statement map](formalization.yaml)
@@ -59,10 +61,10 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `propext`, `Classical.choice` and `Quot.sound`.
 
 There are twenty independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 56 deliberate `sorry` markers are confined to
+Each imports only Std. The 57 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all twenty statement files and prints the 56
+A default `lake build` includes all twenty statement files and prints the 57
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -82,7 +84,7 @@ expected warnings.
 | Planar histories and contraction | [WiresChallenge](WiresChallenge.lean) | [comparator/wires.json](comparator/wires.json) | 4 |
 | Cubes and event orders | [ReplacementsChallenge](ReplacementsChallenge.lean) | [comparator/replacements.json](comparator/replacements.json) | 4 |
 | Relative extension | [RelativeChallenge](RelativeChallenge.lean) | [comparator/relative.json](comparator/relative.json) | 3 |
-| Homotopy of relative nerves | [RezkChallenge](RezkChallenge.lean) | [comparator/rezk.json](comparator/rezk.json) | 1 |
+| Homotopy of relative nerves | [RezkChallenge](RezkChallenge.lean) | [comparator/rezk.json](comparator/rezk.json) | 2 |
 | Free three-category and planar letters | [StrictChallenge](StrictChallenge.lean) | [comparator/strict.json](comparator/strict.json) | 1 |
 | Proper subpastings | [SupportChallenge](SupportChallenge.lean) | [comparator/support.json](comparator/support.json) | 1 |
 | Wreath coordinates and globe boundaries | [ThetaChallenge](ThetaChallenge.lean) | [comparator/theta.json](comparator/theta.json) | 2 |
@@ -683,8 +685,8 @@ transformation is an equivalence exactly when the strict map is weak.
 [RepresentativeSquares](WeakUnits/RepresentativeSquares.lean) checks the
 four intervening squares. [RepresentativeFunctor](WeakUnits/RepresentativeFunctor.lean)
 proves preservation of all four unit classes, even for maps which are
-not weak equivalences. Existence of such compatible maps for a functorial
-choice of labels is a further requirement of the section lemma in §13.
+not weak equivalences. [MappedRepresentative](WeakUnits/MappedRepresentative.lean)
+constructs these maps from compatible substitutions.
 
 ### Change of generators and refinement (§§4 and 13)
 
@@ -703,8 +705,15 @@ uses this to assemble unique active lifts from the lifts at inert globes.
 covering result to proper presentation orders and inducts on the three
 generator counts. Its hypotheses include preservation of reduced cells,
 lifting over the starting part, rigidity, and the cone conditions in the
-source and target. This abstract result separates the induction from
-checking those hypotheses for particular substitutions.
+source and target. [FreeErasure](WeakUnits/FreeErasure.lean) and
+[ComputadGeometry](WeakUnits/ComputadGeometry.lean) verify the lifting
+and refinement conditions for words, planar diagrams and volumes.
+[FreeBoundary](WeakUnits/FreeBoundary.lean) separates repeated boundary
+incidences. [UniformAttachments](WeakUnits/UniformAttachments.lean)
+uses the resulting unlabelled attaching shapes for every target.
+[GeneratorReplacement](WeakUnits/GeneratorReplacement.lean) supplies
+functorial choices of extensions. [AlgebraicTower](WeakUnits/AlgebraicTower.lean)
+constructs substitutions preserving those choices.
 
 ### Functorial resolution of strict structures (§§8, 12–14)
 
@@ -976,6 +985,18 @@ requires the actual attaching pairs, geometric substitution, comparison
 of obstruction spaces and change of generator paths.
 
 ### Localization (Theorem 1.2, §13 and Corollary 15.2)
+
+[RelativeGenerator](WeakUnits/RelativeGenerator.lean) constructs Q
+on all complete Segal Θ₄-spaces with 0-truncated top fibres, preserving
+and reflecting equivalences. [SectionLemma](WeakUnits/SectionLemma.lean)
+gives a natural zigzag X → RX → ΛRX ← Real(ZX) → Real(QX), using the
+selected positive nerve and marks of QX. [NerveSection](WeakUnits/NerveSection.lean)
+gives four homotopies natural in both simplicial indices.
+[RecoverLeg](WeakUnits/RecoverLeg.lean) recovers a natural weak
+transformation from any vertical nerve homotopy of relative
+endofunctors when identities are weak. The section construction still
+needs comparison with a realization defined on arbitrary strict sources,
+and the spans for diagrams on the strict side are a separate problem.
 
 [Ordinary](WeakUnits/Ordinary.lean) constructs the category of words
 modulo the localization relations, with its universal property.
