@@ -55,10 +55,10 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `propext`, `Classical.choice` and `Quot.sound`.
 
 There are twenty independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 53 deliberate `sorry` markers are confined to
+Each imports only Std. The 54 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all twenty statement files and prints the 53
+A default `lake build` includes all twenty statement files and prints the 54
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -69,7 +69,7 @@ expected warnings.
 | Strict Segal descent to components | [ComponentChallenge](ComponentChallenge.lean) | [comparator/component.json](comparator/component.json) | 1 |
 | Active maps on top strings | [CutsChallenge](CutsChallenge.lean) | [comparator/cuts.json](comparator/cuts.json) | 2 |
 | Functorial small-object construction | [FillingChallenge](FillingChallenge.lean) | [comparator/filling.json](comparator/filling.json) | 1 |
-| Kan fibrations and simplicial homotopy | [KanChallenge](KanChallenge.lean) | [comparator/kan.json](comparator/kan.json) | 2 |
+| Kan fibrations and simplicial homotopy | [KanChallenge](KanChallenge.lean) | [comparator/kan.json](comparator/kan.json) | 3 |
 | Homotopy ends and reflective restriction | [EndsChallenge](EndsChallenge.lean) | [comparator/ends.json](comparator/ends.json) | 3 |
 | Localization of simplicial presheaves | [LocalizationChallenge](LocalizationChallenge.lean) | [comparator/localization.json](comparator/localization.json) | 2 |
 | Ordinary localization | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 2 |
@@ -342,9 +342,40 @@ This is [outer_unitality](WeakUnits/PaddedEquivalence.lean).
   family through the ordinal surjection. [SpineRestoration](WeakUnits/SpineRestoration.lean)
   lifts the family and its homotopy through the two Segal maps.
 
-This calculation starts with a full diagram. Recognition of the strict
-positive representative must also compare the inner hom diagrams and
-account for the choice of a discrete space of objects.
+### Descent along a cover of the object space
+
+For a fibrant Segal diagram X, pull back the vertex maps of X along
+a map from a Kan complex meeting every connected component of its
+object space. [ObjectDescent](WeakUnits/ObjectDescent.lean) proves that
+the projection induces a homotopy equivalence on mapping spaces into
+every complete Segal target. In particular the new object space can
+be the discrete set of all objects of X.
+
+The [prism argument](WeakUnits/PrismHomotopy.lean) identifies the
+two ends of a family of maps with a separate binary choice at each
+vertex. It gives a contraction on every row of the
+[Čech diagram](WeakUnits/CechContraction.lean). For a surjective
+Kan fibration, [coherent lifts](WeakUnits/CechAnchors.lean) indexed
+by a parameter vertex contract the diagonal over X. The
+[mapping path factorization](WeakUnits/ObjectPullback.lean) removes
+the fibration assumption. Recognition of the strict positive
+representative still requires comparison of the inner hom diagrams.
+
+### Iterating the homotopy end
+
+[EndFubini](WeakUnits/EndFubini.lean) gives an isomorphism of simplicial
+sets between the homotopy end on a product of small categories and the
+iterated homotopy end. The two strings can have different lengths.
+Reindexing the first along the second parameter and transporting its
+endpoints gives the inverse to diagonal evaluation.
+
+[RowComparison](WeakUnits/RowComparison.lean) applies this to the product
+of the injective simplex category and a wide subcategory. Suppose
+restriction followed by precomposition identifies the derived mapping
+space for each source row and each target row with a union of components.
+For an objectwise Kan target this remains true on the product. A coherent
+map belongs to that union exactly when its restriction to each individual
+row passes the corresponding component test.
 
 ### Functorial attachment
 

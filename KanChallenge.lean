@@ -287,4 +287,14 @@ def Across (p : Map X Y) (a b : X.obj 0) := (graph p).edge a b
 theorem Rel.compress {p : Map X Y} {a b : X.obj 0} (k : KanFibration p) (h : Rel p a b) :
     Across p a b := by sorry
 end Arc
+namespace Transport
+variable {p : Map X Y}
+/-- Coherent lifts indexed by a vertex of the parameter simplex. -/
+theorem coherent (k : KanFibration p) (v : Function.Surjective (@p.app 0)) :
+    ∃ f : ∀ {n}, Y.obj n → Fin (n+1) → X.obj n,
+      (∀ {n} (y : Y.obj n) i, p.app (f y i) = y) ∧
+      ∀ {m n} (u : Arrow m n) (y : Y.obj n) (i : Fin (m+1)),
+        X.act u (f y ⟨_,Nat.lt_succ_of_le (u.bound i.val (Nat.le_of_lt_succ i.isLt))⟩) =
+          f (Y.act u y) i := by sorry
+end Transport
 end WeakUnits.Pasting

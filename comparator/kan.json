@@ -3,7 +3,8 @@
   "solution_module": "Solution",
   "theorem_names": [
     "WeakUnits.Pasting.KanFibration.trivial_iff",
-    "WeakUnits.Pasting.Arc.Rel.compress"
+    "WeakUnits.Pasting.Arc.Rel.compress",
+    "WeakUnits.Pasting.Transport.coherent"
   ],
   "permitted_axioms": [
     "propext",
