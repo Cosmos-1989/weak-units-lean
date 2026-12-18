@@ -120,13 +120,13 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Twenty separate Comparator configurations select 59 statements. The root
+    Twenty separate Comparator configurations select 60 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
     four-cell components and units. The other nineteen files in comparator/
     select four results on drawings and regions (wires.json), four on
     cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), three on ordinary
     localization (ordinary.json), three on collapses (collapse.json), three on
-    cuts and refinement orders (cuts.json), three on homotopy ends and limits (ends.json), four
+    cuts and refinement orders (cuts.json), three on homotopy ends and limits (ends.json), five
     on Kan fibrations (kan.json), two on attachment and diagonal lifting (filling.json), two
     on localization of simplicial presheaves (localization.json), one
     on proper subpastings (support.json), one on paths (pasting.json),
@@ -142,6 +142,11 @@ status:
     pasting on wreath shapes, active subdivision isomorphisms, the
     three pasting comparisons with their fibrewise contractions on mapping spaces,
     lifting for obstruction towers and calculations on relative nerves.
+    We construct the diagonal of equivalence diagrams over any wreath
+    representable in a Segal fibrant presheaf. We prove relative outer
+    horn lifting with fixed equivalences at the vertices and the Kan
+    fibration to the moving vertex list. Comparison of the diagonal
+    with univalent completion remains open.
     The localization construction applies to core, saturation and
     invertibility tests and yields a complete Segal object with the
     enriched mapping property. It also allows prescribed fillers for
@@ -351,6 +356,12 @@ alignment:
       comparator_config: "comparator/localization.json"
       status: "adapted"
       note: "For any small family of monomorphisms of simplicial presheaves, enriched localization admits a natural choice of fillers for each generating map. The library proves the corresponding theorem for complete Segal diagrams on every finite theta site."
+    - source: "Section 7, auxiliary lifting result for diagrams of equivalences"
+      lean: "WeakUnits.Pasting.Lifting.by_fibres"
+      module: "WeakUnits.QualifiedFibres"
+      comparator_config: "comparator/kan.json"
+      status: "adapted"
+      note: "For two consecutive Kan fibrations, a homotopy equivalence on the fibres over each allowed vertex gives lifting against any simplicial inclusion when the prescribed base map meets only allowed vertices. This is used for the two outer triangle extensions."
     - source: "Sections 7 and 15, auxiliary result for bisimplicial realization"
       lean: "WeakUnits.Theta.Bisimplex.checked_diagonal"
       module: "WeakUnits.DiagonalTest"

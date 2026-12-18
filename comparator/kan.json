@@ -5,7 +5,8 @@
     "WeakUnits.Pasting.KanFibration.trivial_iff",
     "WeakUnits.Pasting.Arc.Rel.compress",
     "WeakUnits.Pasting.Transport.coherent",
-    "WeakUnits.Pasting.Over.equiv"
+    "WeakUnits.Pasting.Over.equiv",
+    "WeakUnits.Pasting.Lifting.by_fibres"
   ],
   "permitted_axioms": [
     "propext",

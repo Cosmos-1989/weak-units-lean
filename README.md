@@ -65,10 +65,10 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `propext`, `Classical.choice` and `Quot.sound`.
 
 There are twenty independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 59 deliberate `sorry` markers are confined to
+Each imports only Std. The 60 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all twenty statement files and prints the 59
+A default `lake build` includes all twenty statement files and prints the 60
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -79,7 +79,7 @@ expected warnings.
 | Strict Segal descent to components | [ComponentChallenge](ComponentChallenge.lean) | [comparator/component.json](comparator/component.json) | 1 |
 | Active maps and refinement orders | [CutsChallenge](CutsChallenge.lean) | [comparator/cuts.json](comparator/cuts.json) | 3 |
 | Functorial attachment and diagonal lifting | [FillingChallenge](FillingChallenge.lean) | [comparator/filling.json](comparator/filling.json) | 2 |
-| Kan fibrations and simplicial homotopy | [KanChallenge](KanChallenge.lean) | [comparator/kan.json](comparator/kan.json) | 4 |
+| Kan fibrations and simplicial homotopy | [KanChallenge](KanChallenge.lean) | [comparator/kan.json](comparator/kan.json) | 5 |
 | Homotopy ends and reflective restriction | [EndsChallenge](EndsChallenge.lean) | [comparator/ends.json](comparator/ends.json) | 3 |
 | Localization of simplicial presheaves | [LocalizationChallenge](LocalizationChallenge.lean) | [comparator/localization.json](comparator/localization.json) | 2 |
 | Ordinary localization | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 3 |
@@ -523,8 +523,33 @@ that leaves each spatial vertex and a vertex on the time cut.
 bisimplicial mapping objects. Restricting a representable to its vertices
 is an injective fibration in the vertical direction and lifts every inner
 horn in every horizontal row by [TimeVertices](WeakUnits/TimeVertices.lean).
-The outer horns involving equivalences and the comparison with univalent
-completion require further arguments.
+### Transport along equivalences
+
+[WhiskeringEquivalence](WeakUnits/WhiskeringEquivalence.lean) proves that
+composition with an invertible arrow on either side acts by a homotopy
+equivalence on each shape of a hom diagram. The proof constructs
+associativity and inverse homotopies for arbitrary simplicial families.
+[QualifiedFibres](WeakUnits/QualifiedFibres.lean) tests extension over
+prescribed vertices. It allows the outer triangle argument to hold
+the invertible edge and its opposite vertex fixed.
+
+[SquareTiles](WeakUnits/SquareTiles.lean) glues two triangles to
+transport a label from either end of an interval.
+[SpatialTransport](WeakUnits/SpatialTransport.lean) applies spatial
+Segal cuts to transport the labels of any wreath representable.
+[AllTimeHorns](WeakUnits/AllTimeHorns.lean) then fills all time horns
+relative to the columns of equivalences at the spatial vertices.
+[CoreHorns](WeakUnits/CoreHorns.lean) treats time horns at a single
+vertex in dimensions at least two. [MarkedRows](WeakUnits/MarkedRows.lean)
+uses two-out-of-three to show that all the edges of the filler are
+invertible.
+
+[TravelDiagonal](WeakUnits/TravelDiagonal.lean) constructs a natural
+map to the diagonal of the diagram of labels with invertible time
+edges. For a Segal fibrant input each resulting space is Kan and
+projects by a Kan fibration to the moving list of vertices. Identifying
+this construction with univalent completion requires the comparison
+on hom objects and a proof of completeness.
 
 ### Functorial attachment
 

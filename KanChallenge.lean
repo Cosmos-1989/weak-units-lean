@@ -8,53 +8,43 @@ pushout products with every monomorphism lift against all fibrant objects.
 Fibrant objects here satisfy the relative cylinder extension test at both
 endpoints. A homotopy is allowed to be a finite zigzag. -/
 namespace WeakUnits.Pasting
-/-- A map [m] → [n]. Repetition, skipped vertices and constant maps are allowed. -/
 structure Arrow (m n : Nat) where
   atV : ∀ i : Nat, i ≤ m → Nat
   bound : ∀ i h, atV i h ≤ n
   mono : ∀ i j hi hj, i ≤ j → atV i hi ≤ atV j hj
 namespace Arrow
 variable {m n k l : Nat}
-/-- The identity ordinal map. -/
 def ident (m : Nat) : Arrow m m where
   atV i _ := i
   bound _ hi := hi
   mono _ _ _ _ h := h
-/-- Composition in traversal order. -/
 def comp (f : Arrow m n) (g : Arrow n k) : Arrow m k where
   atV i h := g.atV _ (f.bound i h)
   bound i h := g.bound _ (f.bound i h)
   mono i j hi hj h := g.mono _ _ _ _ (f.mono i j hi hj h)
 end Arrow
-/-- A simplicial set with all its operators. -/
 structure Simp where
   obj : Nat → Type
   act : ∀ {k m}, Arrow k m → obj m → obj k
   ident : ∀ {m} (x : obj m), act (Arrow.ident m) x = x
   comp : ∀ {k m n} (f : Arrow k m) (g : Arrow m n) (x : obj n),
     act f (act g x) = act (f.comp g) x
-/-- A map of simplicial sets. -/
 structure Map (X Y : Simp) where
   app : ∀ {m}, X.obj m → Y.obj m
   natural : ∀ {k m} (f : Arrow k m) (x : X.obj m), app (X.act f x) = Y.act f (app x)
-/-- A simplicial subset. -/
 structure Sub (X : Simp) where
   has : ∀ {m}, X.obj m → Prop
   stable : ∀ {k m} (f : Arrow k m) {x : X.obj m}, has x → has (X.act f x)
 variable {X Y : Simp} {A B C : Sub X}
-/-- Inclusion of simplicial subsets. -/
 def Below (A B : Sub X) : Prop := ∀ {m} (x : X.obj m), A.has x → B.has x
-/-- Maps defined on a subobject, written in ambient coordinates. -/
 structure PartialMap (A : Sub X) (Z : Simp) where
   val : ∀ {m} (x : X.obj m), A.has x → Z.obj m
   natural : ∀ {k m} (f : Arrow k m) (x : X.obj m) (h : A.has x),
     val (X.act f x) (A.stable f h) = Z.act f (val x h)
 variable {X Y K L P D : Simp} {A B C : Sub X} {U V : Sub Y}
-/-- Postcomposition with a simplicial map. -/
 def PartialMap.post (f : PartialMap A K) (p : Map K L) : PartialMap A L where
   val x h := p.app (f.val x h)
   natural b x h := by rw [f.natural, p.natural]
-/-- Restriction to a smaller subobject. -/
 def PartialMap.restr (f : PartialMap B K) (h : Below A B) : PartialMap A K where
   val x a := f.val x (h x a)
   natural b x hx := f.natural b x (h x hx)
@@ -86,26 +76,20 @@ def HEquiv (a : Map X Y) := ∃ g : Map Y X,
   Homotopic (a.thenMap g) (identity X) ∧ Homotopic (g.thenMap a) (identity Y)
 end WeakUnits.Pasting
 namespace WeakUnits.CutMaps
-
-/-- A preorder, considered as a thin category. -/
 structure Thin where
   Obj : Type
   le : Obj → Obj → Prop
   refl : ∀ x, le x x
   trans : ∀ {x y z}, le x y → le y z → le x z
-/-- A functor between thin categories. -/
 structure Map (X Y : Thin) where
   app : X.Obj → Y.Obj
   mono : ∀ {x y}, X.le x y → Y.le (app x) (app y)
 variable {X Y Z : Thin}
-/-- Constant functor. -/
 def constant (X : Thin) {Y : Thin} (y : Y.Obj) : Map X Y :=
   ⟨fun _ => y, fun _ => Y.refl y⟩
-/-- Composition, in the order in which the functors are applied. -/
 def thenMap (f : Map X Y) (g : Map Y Z) : Map X Z :=
   ⟨fun x => g.app (f.app x), fun a => g.mono (f.mono a)⟩
 namespace Nerve
-/-- The ordinal [n] indexing an n-simplex. -/
 def ordinal (n : Nat) : Thin where
   Obj := Fin (n+1)
   le i j := i ≤ j
@@ -118,17 +102,13 @@ def interval : Thin where
   le i j := i = true → j = true
   refl _ := id
   trans a b := fun e => b (a e)
-/-- An n-simplex of the nerve of a thin category. -/
 abbrev Simplex (X : Thin) (n : Nat) := Map (ordinal n) X
 end Nerve
 end WeakUnits.CutMaps
 namespace WeakUnits.Relative
 open WeakUnits.CutMaps WeakUnits.CutMaps.Nerve
-/-- An ordinal map in the simplex category. -/
 abbrev Op (m n : Nat) := Map (ordinal m) (ordinal n)
-/-- The identity ordinal map. -/
 def ident (n) : Op n n := ⟨id,fun h => h⟩
-/-- A simplicial set with arbitrary monotone reindexings. -/
 structure Space where
   obj : Nat → Type
   pull : ∀ {k n}, Op k n → obj n → obj k
@@ -136,7 +116,6 @@ structure Space where
   comp : ∀ {j k n} (a : Op j k) (b : Op k n) (z : obj n),
     pull a (pull b z) = pull (thenMap a b) z
 namespace Terminal
-/-- A subpresheaf of a simplicial set. -/
 structure Part (X : Space) where
   holds : ∀ {k}, X.obj k → Prop
   stable : ∀ {m k} (a : Op m k) (x : X.obj k), holds x → holds (X.pull a x)
@@ -298,3 +277,22 @@ theorem equiv (l : KanFibration a) (k : KanFibration b)
     HEquiv (map a b h w) := by sorry
 end Over
 end WeakUnits.Pasting
+namespace WeakUnits.Pasting.Lifting
+open Arc (fibre)
+variable {K X Y Z : Simp} {U V : Sub K}
+def Square (p : Map X Y) (i : Below U V) (b : PartialMap V Y) :=
+  ∀ a : PartialMap U X, a.post p = b.restr i →
+    ∃ s : PartialMap V X, s.restr i = a ∧ s.post p = b
+def Good (P : Y.obj 0 → Prop) (b : PartialMap V Y) :=
+  ∀ (x : K.obj 0) h, P (b.val x h)
+def Qualified (p : Map X Y) (P : Y.obj 0 → Prop) :=
+  ∀ {K : Simp} {U V : Sub K} (i : Below U V) (b : PartialMap V Y), Good P b → Square p i b
+def onFibre (p : Map X Y) (q : Map Y Z) (z : Z.obj 0) :
+    Map (fibre (p.thenMap q) z).toSimp (fibre q z).toSimp where
+  app t := ⟨p.app t.val,t.property⟩
+  natural u t := Subtype.ext (p.natural u t.val)
+/-- Test a relative extension problem on the fibres over the specified vertices. -/
+theorem by_fibres {p : Map X Y} {q : Map Y Z} {P : Z.obj 0 → Prop}
+    (k : KanFibration p) (h : KanFibration q) (c : ∀ z, P z → HEquiv (onFibre p q z)) :
+    Qualified p (fun y => P (q.app y)) := by sorry
+end WeakUnits.Pasting.Lifting
