@@ -47,7 +47,7 @@ project:
     property before and after complete Segal replacement. For injectively fibrant targets
     satisfying the completeness tests on globe degeneracies we obtain
     trivial fibrations onto the marked mapping spaces.
-    We prove lifting for homotopy ends and a restriction theorem for
+    We prove lifting and homotopy invariance for homotopy ends and a restriction theorem for
     homotopy limits. For injectively fibrant Segal spaces on every Θₙ
     the natural map to the homotopy right extension from rectangles
     is an objectwise simplicial homotopy equivalence. We prove the
@@ -117,13 +117,13 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Twenty separate Comparator configurations select 52 statements. The root
+    Twenty separate Comparator configurations select 53 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
     four-cell components and units. The other nineteen files in comparator/
     select four results on drawings and regions (wires.json), four on
     cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), two on ordinary
     localization (ordinary.json), three on collapses (collapse.json), two on
-    restrictions of cuts (cuts.json), two on homotopy ends and limits (ends.json), two
+    restrictions of cuts (cuts.json), three on homotopy ends and limits (ends.json), two
     on Kan fibrations (kan.json), one on functorial attachment (filling.json), two
     on localization of simplicial presheaves (localization.json), one
     on proper subpastings (support.json), one on paths (pasting.json),
@@ -143,6 +143,9 @@ status:
     invertibility tests and yields a complete Segal object with the
     enriched mapping property. It also allows prescribed fillers for
     any small family of local monomorphisms.
+    For full Θ diagrams, restriction to strictly increasing outer maps
+    with all inner maps, marking outer identities, induces a homotopy
+    equivalence of mapping spaces into any complete Segal target.
     The strict resolutions are functorial. Their
     source subcategory and the ambient algebraic category also have
     equivalent ordinary localizations. Theorems 1.1, 1.2 and 11.2, Proposition 15.1
@@ -324,6 +327,12 @@ alignment:
       comparator_config: "comparator/ends.json"
       status: "adapted"
       note: "For the explicit simplicial homotopy end, objectwise trivial fibrations induce trivial fibrations. The homotopy limit case and relative version are separate consequences."
+    - source: "Section 7, homotopy invariance for the derived mapping-space calculation"
+      lean: "WeakUnits.Bar.Bifunctor.NatMap.invariant"
+      module: "WeakUnits.InvariantFamilies"
+      comparator_config: "comparator/ends.json"
+      status: "adapted"
+      note: "Objectwise simplicial homotopy equivalences between Kan-valued bifunctors give homotopy equivalences on homotopy ends. The endpoint lifting tests express the Kan condition."
     - source: "Lemma 7.2, finality step"
       lean: "WeakUnits.Bar.Reflect.final"
       module: "WeakUnits.ReflectiveLimit"

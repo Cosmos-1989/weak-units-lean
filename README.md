@@ -55,10 +55,10 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `propext`, `Classical.choice` and `Quot.sound`.
 
 There are twenty independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 52 deliberate `sorry` markers are confined to
+Each imports only Std. The 53 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all twenty statement files and prints the 52
+A default `lake build` includes all twenty statement files and prints the 53
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -70,7 +70,7 @@ expected warnings.
 | Active maps on top strings | [CutsChallenge](CutsChallenge.lean) | [comparator/cuts.json](comparator/cuts.json) | 2 |
 | Functorial small-object construction | [FillingChallenge](FillingChallenge.lean) | [comparator/filling.json](comparator/filling.json) | 1 |
 | Kan fibrations and simplicial homotopy | [KanChallenge](KanChallenge.lean) | [comparator/kan.json](comparator/kan.json) | 2 |
-| Homotopy ends and reflective restriction | [EndsChallenge](EndsChallenge.lean) | [comparator/ends.json](comparator/ends.json) | 2 |
+| Homotopy ends and reflective restriction | [EndsChallenge](EndsChallenge.lean) | [comparator/ends.json](comparator/ends.json) | 3 |
 | Localization of simplicial presheaves | [LocalizationChallenge](LocalizationChallenge.lean) | [comparator/localization.json](comparator/localization.json) | 2 |
 | Ordinary localization | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 2 |
 | One-dimensional pasting | [PastingChallenge](PastingChallenge.lean) | [comparator/pasting.json](comparator/pasting.json) | 1 |
@@ -320,6 +320,32 @@ above. [UniversalRepresentative](WeakUnits/UniversalRepresentative.lean)
 proves this property for every innermost hom comparison. Proving the
 outer comparison requires the recursive step in recognition.
 
+### Recovering outer units
+
+Let X be any simplicial presheaf on Θₙ₊₁ and T a complete Segal target.
+Retain all inner maps and only the strictly increasing outer maps.
+Mark the degenerate outer arrows of X. The map from the full mapping
+space to the space of restricted maps carrying those marks to the
+components of identities in T is a simplicial homotopy equivalence.
+This is [outer_unitality](WeakUnits/PaddedEquivalence.lean).
+
+* [UnitRestriction](WeakUnits/UnitRestriction.lean) reduces the result
+  to representables, using an extension by homotopy limits with
+  component conditions at marked arrows.
+* [ExtraFunctor](WeakUnits/ExtraFunctor.lean) adjoins one vertex to
+  each block of equal vertices. The two natural inclusions compare
+  an arbitrary shape and its compression inside the enlarged shape.
+* [SpineMotion](WeakUnits/SpineMotion.lean) transports each edge while
+  keeping the path at a joint shared by both adjacent edges. A marked
+  edge over a repeated vertex ends at an actual identity.
+  [SpineDescent](WeakUnits/SpineDescent.lean) descends the resulting
+  family through the ordinal surjection. [SpineRestoration](WeakUnits/SpineRestoration.lean)
+  lifts the family and its homotopy through the two Segal maps.
+
+This calculation starts with a full diagram. Recognition of the strict
+positive representative must also compare the inner hom diagrams and
+account for the choice of a discrete space of objects.
+
 ### Functorial attachment
 
 [FreeFillers](WeakUnits/FreeFillers.lean) works on any of the small
@@ -411,6 +437,9 @@ include all simplex operators and arbitrary vertical parameters.
   by nondegenerate simplices in any simplicial set. [EndAssembly](WeakUnits/EndAssembly.lean)
   uses the attachments to assemble local solutions. [EndLifting](WeakUnits/EndLifting.lean)
   proves preservation of objectwise Kan fibrations and trivial fibrations.
+* [InvariantEnd](WeakUnits/InvariantEnd.lean) proves homotopy invariance
+  for Kan-valued bifunctors and diagrams. A mapping path factorization
+  gives trivial fibrations to both ends of an objectwise equivalence.
 * Restriction to a [reflective full subcategory](WeakUnits/ReflectiveLimit.lean)
   has an explicit simplicial homotopy inverse. [RelativeLimitLifts](WeakUnits/RelativeLimitLifts.lean)
   retains a prescribed boundary throughout the homotopies.

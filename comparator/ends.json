@@ -3,6 +3,7 @@
   "solution_module": "Solution",
   "theorem_names": [
     "WeakUnits.Bar.Bifunctor.NatMap.trivial",
+    "WeakUnits.Bar.Bifunctor.NatMap.invariant",
     "WeakUnits.Bar.Reflect.final"
   ],
   "permitted_axioms": [

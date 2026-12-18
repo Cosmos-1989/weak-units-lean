@@ -98,6 +98,28 @@ inductive Homotopic : Map X Y → Map X Y → Prop where
 def HEquiv (a : Map X Y) := ∃ g : Map Y X,
   Homotopic (a.thenMap g) (identity X) ∧ Homotopic (g.thenMap a) (identity Y)
 end WeakUnits.Pasting
+namespace WeakUnits.Theta
+open Pasting
+def times (K L : Simp) : Simp where
+  obj n := K.obj n × L.obj n
+  act u t := (K.act u t.1,L.act u t.2)
+  ident t := Prod.ext (K.ident t.1) (L.ident t.2)
+  comp u v t := Prod.ext (K.comp u v t.1) (L.comp u v t.2)
+end WeakUnits.Theta
+namespace WeakUnits.Pasting
+open Theta (times)
+def functions (X Y : Simp) : Simp where
+  obj n := Map (times X (simplex n)) Y
+  act u p :=
+    { app := fun t => p.app (t.1,t.2.comp u)
+      natural := fun v t => p.natural v (t.1,t.2.comp u) }
+  ident _ := rfl
+  comp _ _ _ := rfl
+abbrev PathObject.path (X : Simp) := functions (simplex 1) X
+def PathObject.ev (X : Simp) (i : Fin 2) : Map (PathObject.path X) X where
+  app t := t.app (Cylinder.const i _,Arrow.ident _)
+  natural u t := t.natural u (Cylinder.const i _,Arrow.ident _)
+end WeakUnits.Pasting
 namespace WeakUnits.Theta.Site
 open Pasting
 variable {m n : Nat}
@@ -205,6 +227,10 @@ def NatMap.induce (f : NatMap E F) : Map E.hoend F.hoend :=
   ⟨fun a => a.post f,fun _ _ => rfl⟩
 variable {f : NatMap E F}
 theorem NatMap.trivial (h : ∀ a b, TrivialFibration (f.val a b)) : TrivialFibration f.induce := by sorry
+theorem NatMap.invariant (f : NatMap E F)
+    (e : ∀ x y i, TrivialFibration (PathObject.ev (E.obj x y) i))
+    (k : ∀ x y i, TrivialFibration (PathObject.ev (F.obj x y) i))
+    (h : ∀ x y, HEquiv (f.val x y)) : HEquiv f.induce := by sorry
 end Bifunctor
 structure Diagram (J : Category.{0,0}) where
   obj : J.Obj → Simp
