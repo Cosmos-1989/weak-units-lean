@@ -117,21 +117,21 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Eighteen separate Comparator configurations select 49 statements. The root
+    Nineteen separate Comparator configurations select 50 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
-    four-cell components and units. The other seventeen files in comparator/
+    four-cell components and units. The other eighteen files in comparator/
     select four results on drawings and regions (wires.json), four on
     cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), two on ordinary
     localization (ordinary.json), three on collapses (collapse.json), two on
     restrictions of cuts (cuts.json), two on homotopy ends and limits (ends.json), two
-    on Kan fibrations (kan.json), one
+    on Kan fibrations (kan.json), one on functorial attachment (filling.json), one
     on proper subpastings (support.json), one on paths (pasting.json),
     three on towers of simplicial sets (relative.json), one on relative
     nerves (rezk.json), one on free strict structures over words (strict.json),
     two on Θ categories and boundaries (theta.json), one on descent to
     components (component.json), four on positive extension and markings (positive.json), and four on globular
     restriction and lifting (tamsamani.json). Each configuration checks only
-    its own selection against Solution. The deliberate holes in the eighteen
+    its own selection against Solution. The deliberate holes in the nineteen
     independent challenge modules are excluded from the proof counts.
     Library results outside these selections include refinement of history
     factorizations, contractions on flags, ordinary truncations, horizontal
@@ -205,7 +205,12 @@ fidelity:
     translation on the endomorphism object. The hom presheaves here
     are strict fibres at vertices. We prove that they inherit injective
     fibrancy, the Segal test and iterated completeness. Their comparison
-    with the recursively realized source remains open.
+    with the recursively realized source remains open. In every layer a
+    single map lifts the product of hom labels to the span of composition.
+    The strict label marks all representatives of identity classes and has
+    a strict adjoint on the marked extension. Mapping comparison for this
+    adjoint is equivalent to the test on rectangles. We prove the universal
+    comparison at dimension zero, including for the innermost hom labels.
     Homotopy limits use first-vertex coordinates on strings in a small
     category. The comparison to rectangular right extension is reduced to
     intervals by a reflector and a pair of simplicial homotopies over
@@ -268,13 +273,19 @@ review:
     Agents reviewed the statement interfaces against the paper and checked
     the hypotheses on fixed boundaries, strict targets, lifting, tuple
     fibres, support, collapse and localization tests. The review covered the
-    scope of the eighteen configurations and their correspondence to the proof
+    scope of the nineteen configurations and their correspondence to the proof
     modules. Agents contributing to the development also reviewed these
     interfaces. Kernel checking concerns the Lean
     statements. Human review of the translation remains unconfirmed.
 alignment:
   namespace: "WeakUnits"
   statements:
+    - source: "Section 7, functorial replacement, general lifting construction"
+      lean: "WeakUnits.Theta.SmallObject.functorial"
+      module: "WeakUnits.FreeFillers"
+      comparator_config: "comparator/filling.json"
+      status: "adapted"
+      note: "For any small family of monomorphisms of simplicial presheaves we construct natural fillers, prove the universal lifting property and transfer trivial fibrations of mapping spaces from the generators to the free inclusion."
     - source: "Lemma 8.1, fixed-boundary path lemma"
       lean: "WeakUnits.Pasting.Arc.Rel.compress"
       module: "WeakUnits.EdgeCompression"

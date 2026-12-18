@@ -49,11 +49,11 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `WeakUnits` namespace, including private auxiliaries. It permits only
 `propext`, `Classical.choice` and `Quot.sound`.
 
-There are eighteen independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 49 deliberate `sorry` markers are confined to
+There are nineteen independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
+Each imports only Std. The 50 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all eighteen statement files and prints the 49
+A default `lake build` includes all nineteen statement files and prints the 50
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -63,6 +63,7 @@ expected warnings.
 | Collapses | [CollapseChallenge](CollapseChallenge.lean) | [comparator/collapse.json](comparator/collapse.json) | 3 |
 | Strict Segal descent to components | [ComponentChallenge](ComponentChallenge.lean) | [comparator/component.json](comparator/component.json) | 1 |
 | Active maps on top strings | [CutsChallenge](CutsChallenge.lean) | [comparator/cuts.json](comparator/cuts.json) | 2 |
+| Functorial small-object construction | [FillingChallenge](FillingChallenge.lean) | [comparator/filling.json](comparator/filling.json) | 1 |
 | Kan fibrations and simplicial homotopy | [KanChallenge](KanChallenge.lean) | [comparator/kan.json](comparator/kan.json) | 2 |
 | Homotopy ends and reflective restriction | [EndsChallenge](EndsChallenge.lean) | [comparator/ends.json](comparator/ends.json) | 2 |
 | Ordinary localization | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 2 |
@@ -288,6 +289,47 @@ and then to rectangles agrees strictly with direct restriction.
   this criterion for the labels of the selected model at all four levels.
   Here the spans act on target homs. Identifying them with the recursively
   realized source actions, unitalization and completion remain open.
+
+### The strict adjoint and the universal comparison (§§7–8)
+
+[MarkedRepresentative](WeakUnits/MarkedRepresentative.lean) marks the
+images of all identity representatives in every dimension.
+[MarkedIdempotents](WeakUnits/MarkedIdempotents.lean) tests an idempotent
+using the component of its image. [RepresentativeAdjoint](WeakUnits/RepresentativeAdjoint.lean)
+produces an actual map from the marked extension to the complete target.
+Its restriction is exactly the original strict label. Two such maps are
+joined by an edge fixing the full positive diagram.
+
+[CompositionSquare](WeakUnits/CompositionSquare.lean) lifts the product
+of two hom labels into the span of binary composition. Its output is
+the label of their composite as a natural map on all positive shapes.
+[RepresentativeHoms](WeakUnits/RepresentativeHoms.lean) applies this to
+each layer. [LastHom](WeakUnits/LastHom.lean) identifies the last map
+with the equivalence on four-cell fibres.
+
+[LocalAdjunction](WeakUnits/LocalAdjunction.lean) tests a comparison
+by mapping into every complete Segal target. The equivalent tests on
+positive, pure and rectangular diagrams apply to the specific adjoint
+above. [UniversalRepresentative](WeakUnits/UniversalRepresentative.lean)
+proves this property for every innermost hom comparison. Proving the
+outer comparison requires the recursive step in recognition.
+
+### Functorial attachment
+
+[FreeFillers](WeakUnits/FreeFillers.lean) works on any of the small
+indexing categories with a chosen terminal object. Given a small family
+of monomorphisms, it constructs a functor with a natural inclusion and
+natural fillers for all generating extension problems. A new simplex
+is a [tree](WeakUnits/CellTrees.lean) recording the entire attaching map
+and a simplex outside the attaching subobject. Restriction to the
+attaching subobject returns the corresponding subtree.
+
+[TreeLifting](WeakUnits/TreeLifting.lean) proves the left lifting property
+of the inclusion against every map lifting against the generators.
+[CotensorSquare](WeakUnits/CotensorSquare.lean) deduces a trivial fibration
+of mapping spaces from the corresponding hypothesis on each generator.
+This general theorem does not specify a generating family for the
+complete Segal localization.
 
 ### Homotopy ends and rectangular density (Lemma 7.2)
 
@@ -857,7 +899,7 @@ the one used here. The infinity-categorical conclusion of Proposition
 ## Other checked results and limits
 
 The following results belong to the solution library. The full library
-audit covers them. They supplement the eighteen Comparator selections.
+audit covers them. They supplement the nineteen Comparator selections.
 
 * [Factorizations](WeakUnits/Factorizations.lean) completes the cut
   classification in the decorated history model of Theorem 3.2. Fix a

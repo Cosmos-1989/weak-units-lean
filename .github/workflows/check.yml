@@ -19,6 +19,7 @@ jobs:
           - comparator/component.json
           - comparator/cuts.json
           - comparator/ends.json
+          - comparator/filling.json
           - comparator/kan.json
           - comparator/ordinary.json
           - comparator/pasting.json
