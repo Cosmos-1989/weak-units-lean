@@ -3,7 +3,8 @@
   "solution_module": "Solution",
   "theorem_names": [
     "WeakUnits.Theta.Positive.Entire.Localization.functorial",
-    "WeakUnits.Theta.Positive.Entire.Localization.with_fillers"
+    "WeakUnits.Theta.Positive.Entire.Localization.with_fillers",
+    "WeakUnits.Pasting.Translation.section_iff"
   ],
   "permitted_axioms": [
     "propext",

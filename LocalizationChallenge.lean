@@ -1,12 +1,9 @@
 module
 public import Std
 @[expose] public section
-/-! # Enriched localization of simplicial presheaves on a small category with a terminal object
-The local objects are injectively fibrant and invert every test on simplicial
-mapping spaces. The unit is monic and induces a trivial fibration into each
-local object. Relative.Space uses finite ordinals to express the cylinder
-tests defining injective fibrancy. -/
-
+/-! # Enriched localization and graphs of translations in simplicial presheaves
+The local objects are injectively fibrant and invert each test on mapping spaces.
+The unit is monic and induces a trivial fibration into every local object. -/
 namespace WeakUnits.Pasting
 structure Arrow (m n : Nat) where
   atV : ∀ i : Nat, i ≤ m → Nat
@@ -51,7 +48,6 @@ def PartialMap.restr (f : PartialMap B K) (h : Below A B) : PartialMap A K where
 def Lifts (p : Map K L) (h : Below A B) : Prop :=
   ∀ (a : PartialMap A K) (b : PartialMap B L), a.post p = b.restr h →
     ∃ s : PartialMap B K, s.restr h = a ∧ s.post p = b
-
 def TrivialFibration {X Y : Simp} (p : Map X Y) :=
   ∀ {Z : Simp} {U V : Sub Z} (u : Below U V), Lifts p u
 def Map.thenMap (f : Map X Y) (g : Map Y K) : Map X K where
@@ -95,7 +91,6 @@ def constant (X : Thin) {Y : Thin} (y : Y.Obj) : Map X Y :=
   ⟨fun _ => y, fun _ => Y.refl y⟩
 def thenMap (f : Map X Y) (g : Map Y Z) : Map X Z :=
   ⟨fun x => g.app (f.app x), fun a => g.mono (f.mono a)⟩
-
 namespace Nerve
 def ordinal (n : Nat) : Thin where
   Obj := Fin (n+1)
@@ -144,7 +139,6 @@ def Kan (K : Space) : Prop :=
       (∀ {k} (y : Y.obj k) (p : A.holds y) (t : Simplex interval k), H y t = h y p t) ∧
       (∀ {k} (y : Y.obj k), H y (endpoint k e) = f y)
 end WeakUnits.Join
-
 namespace WeakUnits.Vertical
 open Relative Relative.Terminal CutMaps.Nerve
 variable {X Z K : Space} {A : Part X} {W : Part Z}
@@ -187,7 +181,6 @@ def Map.range (f : Map X Y) : Sub Y where
     rintro _ _ a _ ⟨s,rfl⟩
     exact ⟨_,f.natural a s⟩
 end WeakUnits.Pasting
-
 namespace WeakUnits.Theta
 open WeakUnits.Pasting
 structure Cat where
@@ -231,7 +224,6 @@ def Transform.thenMap {F G K : Pre C} (a : Transform F G) (b : Transform G K) :
   natural := by
     intro x y n f t
     exact (congrArg (fun z => (b.val x).app z) (a.natural f t)).trans (b.natural f _)
-
 namespace Site
 def simplexMap (f : Arrow m n) : Map (simplex m) (simplex n) :=
   ⟨fun g => g.comp f,fun _ _ => rfl⟩
@@ -250,7 +242,6 @@ def Pre.maps (X Y : Pre C) : Simp where
   comp _ _ _ := rfl
 def Transform.into (a : Transform X Y) (T : Pre C) : Map (Y.maps T) (X.maps T) :=
   ⟨fun t => (a.tensor _).thenMap t,fun _ _ => rfl⟩
-
 namespace SmallObject
 def Mono (a : Transform X Y) : Prop := ∀ x n, Function.Injective (@(a.val x).app n)
 structure Test (C : Cat) where
@@ -265,14 +256,12 @@ def InjectiveFor (P : ∀ {K L : Simp}, Map K L → Prop) (X : Pre C) : Prop :=
     (∀ y, P (a.val y)) → ∀ b : Transform F X, ∃ c : Transform G X, a.thenMap c = b
 def VerticalTest {X Y : Simp} (f : Map X Y) := Vertical.Anodyne f.range.asPart
 def InjectiveFibrant (T : Pre C) : Prop := InjectiveFor VerticalTest T
-
 namespace Positive.Entire.Localization
 open SmallObject
 variable {I : Type} (J : I → Test C)
 structure Local (T : Pre C) : Prop where
   injective : InjectiveFibrant T
   tests : ∀ i, HEquiv ((J i).inc.into T)
-
 theorem functorial :
     ∃ (R : Pre C → Pre C) (F : ∀ {X Y}, Transform X Y → Transform (R X) (R Y))
       (e : ∀ X, Transform X (R X)),
@@ -281,7 +270,6 @@ theorem functorial :
       (∀ {X Y} (f : Transform X Y), (e X).thenMap (F f) = f.thenMap (e Y)) ∧
       (∀ X, Mono (e X)) ∧ (∀ X, Local J (R X)) ∧
       ∀ X T, Local J T → TrivialFibration ((e X).into T) := by sorry
-
 theorem with_fillers :
     ∃ (R : Pre C → Pre C) (F : ∀ {X Y}, Transform X Y → Transform (R X) (R Y))
       (e : ∀ X, Transform X (R X))
@@ -296,3 +284,15 @@ theorem with_fillers :
       ∀ X T, Local J T → TrivialFibration ((e X).into T) := by sorry
 end Positive.Entire.Localization
 end WeakUnits.Theta
+
+namespace WeakUnits.Pasting
+def Coordinates.joint {X Y A : Simp} (p : Map X A) (g : Map X Y) : Map X (Theta.times A Y) :=
+  ⟨fun x => (p.app x,g.app x),fun u x => Prod.ext (p.natural u x) (g.natural u x)⟩
+/-- The two parametrizations of the input graph give equivalent tests of the output. -/
+theorem Translation.section_iff {X A B K L : Simp} (p : Map X A) (q r : Map X B)
+    (h : TrivialFibration (Coordinates.joint p q)) (a : Map B A) (s : Map K X) (t : Map L X)
+    (b : HEquiv (s.thenMap q)) (c : HEquiv (t.thenMap q))
+    (u : Homotopic (s.thenMap p) ((s.thenMap q).thenMap a))
+    (v : Homotopic (t.thenMap p) ((t.thenMap q).thenMap a)) :
+    HEquiv (s.thenMap r) ↔ HEquiv (t.thenMap r) := by sorry
+end WeakUnits.Pasting

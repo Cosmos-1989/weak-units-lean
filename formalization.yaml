@@ -56,7 +56,11 @@ project:
     We adjoin outer units and complete fibrant positive diagrams with
     the Segal, translation, marking and inner completeness hypotheses
     of AdjoiningUnits, proving the marked mapping property and the
-    equivalences on fixed tuples of vertices.
+    equivalences on fixed tuples of vertices. We derive those hypotheses
+    for rectangular Segal diagrams with Kan values, a discrete object row,
+    a complete Segal arrow row and idempotent units acting by equivalences
+    through families of triangles. We also prove that disjoint unions
+    of complete Segal diagrams are complete.
     We construct the ordinary truncation of
     recursive Tamsamani diagrams and compare them by relative nerves
     and ordinary localization with a class defined by strict tuple fibres.
@@ -124,15 +128,15 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Twenty separate Comparator configurations select 63 statements. The root
+    Twenty separate Comparator configurations select 64 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
     four-cell components and units. The other nineteen files in comparator/
     select four results on drawings and regions (wires.json), four on
     cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), three on ordinary
     localization (ordinary.json), three on collapses (collapse.json), three on
     cuts and refinement orders (cuts.json), four on homotopy ends and limits (ends.json), five
-    on Kan fibrations (kan.json), three on attachment and diagonal lifting (filling.json), two
-    on localization of simplicial presheaves (localization.json), one
+    on Kan fibrations (kan.json), three on attachment and diagonal lifting (filling.json), three
+    on localization and translations (localization.json), one
     on proper subpastings (support.json), one on paths (pasting.json),
     three on towers of simplicial sets (relative.json), two on relative
     nerves (rezk.json), one on free strict structures over words (strict.json),
@@ -364,6 +368,12 @@ alignment:
       comparator_config: "comparator/localization.json"
       status: "adapted"
       note: "For any small family of monomorphisms of simplicial presheaves, enriched localization admits a natural choice of fillers for each generating map. The library proves the corresponding theorem for complete Segal diagrams on every finite theta site."
+    - source: "Section 7, choice of a parametrization for a translation"
+      lean: "WeakUnits.Pasting.Translation.section_iff"
+      module: "WeakUnits.GraphTranslation"
+      comparator_config: "comparator/localization.json"
+      status: "adapted"
+      note: "If the pair of input maps is a trivial fibration, two families over the same graph up to homotopy, both parametrizing the second input by homotopy equivalences, induce equivalent tests of invertibility for the output."
     - source: "Section 7, auxiliary lifting result for diagrams of equivalences"
       lean: "WeakUnits.Pasting.Lifting.by_fibres"
       module: "WeakUnits.QualifiedFibres"

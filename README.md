@@ -46,6 +46,9 @@ of the realization on the full subcategory satisfying those comparisons.
 [InnerSegalCompletion](WeakUnits/InnerSegalCompletion.lean) proves that
 the completion unit preserves the hom diagrams of a Segal fibrant input
 that is complete in every inner direction.
+[RectangularUnitalization](WeakUnits/RectangularUnitalization.lean) proves
+unitalization and completion starting with a rectangular Segal diagram
+with discrete objects and weak units witnessed by families of triangles.
 Theorems 1.2 and 11.2, Proposition 15.1 and Corollary 15.2
 remain open in their full generality in Lean. In particular, the project
 does not establish Simpson's conjecture. The [statement map](formalization.yaml)
@@ -68,10 +71,10 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `propext`, `Classical.choice` and `Quot.sound`.
 
 There are twenty independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 63 deliberate `sorry` markers are confined to
+Each imports only Std. The 64 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all twenty statement files and prints the 63
+A default `lake build` includes all twenty statement files and prints the 64
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -84,7 +87,7 @@ expected warnings.
 | Functorial attachment and diagonal lifting | [FillingChallenge](FillingChallenge.lean) | [comparator/filling.json](comparator/filling.json) | 3 |
 | Kan fibrations and simplicial homotopy | [KanChallenge](KanChallenge.lean) | [comparator/kan.json](comparator/kan.json) | 5 |
 | Homotopy ends and reflective restriction | [EndsChallenge](EndsChallenge.lean) | [comparator/ends.json](comparator/ends.json) | 4 |
-| Localization of simplicial presheaves | [LocalizationChallenge](LocalizationChallenge.lean) | [comparator/localization.json](comparator/localization.json) | 2 |
+| Localization and translations | [LocalizationChallenge](LocalizationChallenge.lean) | [comparator/localization.json](comparator/localization.json) | 3 |
 | Ordinary localization | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 3 |
 | One-dimensional pasting | [PastingChallenge](PastingChallenge.lean) | [comparator/pasting.json](comparator/pasting.json) | 1 |
 | Positive restriction, left Kan extension and markings | [PositiveChallenge](PositiveChallenge.lean) | [comparator/positive.json](comparator/positive.json) | 4 |
@@ -391,8 +394,29 @@ a fibrant outer positive diagram satisfying these conditions with a
 Segal and complete inner family. It gives a marked labelling that is
 essentially surjective and preserves the spaces over any tuple of
 objects up to homotopy equivalence. It also proves the universal
-mapping property. Applying this construction to the recursive
-realizations of arbitrary positive nerves is a further step.
+mapping property.
+
+[RowCounit](WeakUnits/RowCounit.lean) extends a rectangular diagram with
+all inner maps to the positive outer site. The comparison is an isomorphism
+on objects and single arrows. For a fibrant rectangular Segal diagram it
+is a homotopy equivalence on every rectangle. [PositiveSpineFibration](WeakUnits/PositiveSpineFibration.lean)
+proves the lifting property for the union of overlapping columns.
+[SegalReplacement](WeakUnits/SegalReplacement.lean) allows objectwise Kan
+inputs with a constant discrete row of objects. [InnerRows](WeakUnits/InnerRows.lean)
+derives the inner conditions from completeness of the single-arrow row.
+[OccupiedSummands](WeakUnits/OccupiedSummands.lean) proves closure under
+disjoint unions by constructing a retract of a product, allowing empty
+summands.
+
+[GraphTranslation](WeakUnits/GraphTranslation.lean) shows that the
+equivalence test for the output of a triangle is independent of the
+parametrization of the inputs. [WeakTranslationCriterion](WeakUnits/WeakTranslationCriterion.lean)
+derives the marking and translation conditions from one idempotent loop
+acting by equivalences at each object. [NamedHoms](WeakUnits/NamedHoms.lean)
+compares the hom spaces over the original labels. [RectangularUnitalization](WeakUnits/RectangularUnitalization.lean)
+applies the construction to the three triangle faces up to homotopy.
+Relating these data to the recursive realizations of all positive nerves
+requires a further comparison.
 
 For Segal fibrant diagrams with complete inner directions,
 [SegalLocalTest](WeakUnits/SegalLocalTest.lean) characterizes local
@@ -834,8 +858,8 @@ their composite are simplicial homotopy equivalences. The maps are
   globe. [ComponentRestriction](WeakUnits/ComponentRestriction.lean)
   restricts the equivalence to the required unions of components.
 
-This uses the local completeness test on globes. Unitalization of
-general quasi-unital sources remains open.
+This uses the local completeness test on globes. The general comparison
+with recursively realized hom objects in Proposition 7.4 remains open.
 
 ### Dwyer–Kan equivalences and labelled maps (§§7, 8 and 13)
 
