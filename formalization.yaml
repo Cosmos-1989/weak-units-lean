@@ -117,27 +117,30 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Nineteen separate Comparator configurations select 50 statements. The root
+    Twenty separate Comparator configurations select 51 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
-    four-cell components and units. The other eighteen files in comparator/
+    four-cell components and units. The other nineteen files in comparator/
     select four results on drawings and regions (wires.json), four on
     cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), two on ordinary
     localization (ordinary.json), three on collapses (collapse.json), two on
     restrictions of cuts (cuts.json), two on homotopy ends and limits (ends.json), two
     on Kan fibrations (kan.json), one on functorial attachment (filling.json), one
+    on localization of simplicial presheaves (localization.json), one
     on proper subpastings (support.json), one on paths (pasting.json),
     three on towers of simplicial sets (relative.json), one on relative
     nerves (rezk.json), one on free strict structures over words (strict.json),
     two on Θ categories and boundaries (theta.json), one on descent to
     components (component.json), four on positive extension and markings (positive.json), and four on globular
     restriction and lifting (tamsamani.json). Each configuration checks only
-    its own selection against Solution. The deliberate holes in the nineteen
+    its own selection against Solution. The deliberate holes in the twenty
     independent challenge modules are excluded from the proof counts.
     Library results outside these selections include refinement of history
     factorizations, contractions on flags, ordinary truncations, horizontal
     pasting on wreath shapes, active subdivision isomorphisms, the
     three pasting comparisons with their fibrewise contractions on mapping spaces,
     lifting for obstruction towers and calculations on relative nerves.
+    The localization construction applies to the core inclusions and
+    yields a Segal fibrant object with the enriched mapping property.
     The strict resolutions are functorial. Their
     source subcategory and the ambient algebraic category also have
     equivalent ordinary localizations. Theorems 1.1, 1.2 and 11.2, Proposition 15.1
@@ -273,13 +276,19 @@ review:
     Agents reviewed the statement interfaces against the paper and checked
     the hypotheses on fixed boundaries, strict targets, lifting, tuple
     fibres, support, collapse and localization tests. The review covered the
-    scope of the nineteen configurations and their correspondence to the proof
+    scope of the twenty configurations and their correspondence to the proof
     modules. Agents contributing to the development also reviewed these
     interfaces. Kernel checking concerns the Lean
     statements. Human review of the translation remains unconfirmed.
 alignment:
   namespace: "WeakUnits"
   statements:
+    - source: "Section 7, functorial localization and the Segal conditions"
+      lean: "WeakUnits.Theta.Positive.Entire.Localization.functorial"
+      module: "WeakUnits.InjectiveLocalization"
+      comparator_config: "comparator/localization.json"
+      status: "adapted"
+      note: "On a small indexing category with a chosen terminal object, any small family of monomorphisms of simplicial presheaves admits a functorial localization with a monic unit and a trivial fibration on maps into every injectively fibrant local object. The library instantiates it on core inclusions."
     - source: "Section 7, functorial replacement, general lifting construction"
       lean: "WeakUnits.Theta.SmallObject.functorial"
       module: "WeakUnits.FreeFillers"

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LocalizationChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Theta.Positive.Entire.Localization.functorial"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

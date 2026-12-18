@@ -49,11 +49,11 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `WeakUnits` namespace, including private auxiliaries. It permits only
 `propext`, `Classical.choice` and `Quot.sound`.
 
-There are nineteen independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 50 deliberate `sorry` markers are confined to
+There are twenty independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
+Each imports only Std. The 51 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all nineteen statement files and prints the 50
+A default `lake build` includes all twenty statement files and prints the 51
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -66,6 +66,7 @@ expected warnings.
 | Functorial small-object construction | [FillingChallenge](FillingChallenge.lean) | [comparator/filling.json](comparator/filling.json) | 1 |
 | Kan fibrations and simplicial homotopy | [KanChallenge](KanChallenge.lean) | [comparator/kan.json](comparator/kan.json) | 2 |
 | Homotopy ends and reflective restriction | [EndsChallenge](EndsChallenge.lean) | [comparator/ends.json](comparator/ends.json) | 2 |
+| Localization of simplicial presheaves | [LocalizationChallenge](LocalizationChallenge.lean) | [comparator/localization.json](comparator/localization.json) | 1 |
 | Ordinary localization | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 2 |
 | One-dimensional pasting | [PastingChallenge](PastingChallenge.lean) | [comparator/pasting.json](comparator/pasting.json) | 1 |
 | Positive restriction, left Kan extension and markings | [PositiveChallenge](PositiveChallenge.lean) | [comparator/positive.json](comparator/positive.json) | 4 |
@@ -328,8 +329,32 @@ attaching subobject returns the corresponding subtree.
 of the inclusion against every map lifting against the generators.
 [CotensorSquare](WeakUnits/CotensorSquare.lean) deduces a trivial fibration
 of mapping spaces from the corresponding hypothesis on each generator.
-This general theorem does not specify a generating family for the
-complete Segal localization.
+### Enriched localization and Segalification
+
+[InjectiveLocalization](WeakUnits/InjectiveLocalization.lean) gives a
+functorial localization at **any small family of monomorphisms** on
+the same kind of site. It produces a natural monomorphism into an
+injectively fibrant local diagram. Precomposition with that map is a
+trivial fibration on simplicial mapping spaces into any local object.
+Here a local object is injectively fibrant and sees every generator
+as a simplicial homotopy equivalence on mapping spaces.
+
+* [BoundaryLifting](WeakUnits/BoundaryLifting.lean) reduces lifting
+  against arbitrary inclusions to the boundaries of standard simplices.
+  [EndpointTests](WeakUnits/EndpointTests.lean) uses two families of
+  representable tests to obtain objectwise Kan complexes.
+* [ResolutionComparison](WeakUnits/ResolutionComparison.lean) contracts
+  the augmentation from the simplicial replacement over each comma
+  category. [ResolutionAdjunction](WeakUnits/ResolutionAdjunction.lean)
+  identifies ordinary extension problems from this resolution with
+  extension problems into the homotopy right extension along the identity.
+* [InjectiveFill](WeakUnits/InjectiveFill.lean) combines these tests with
+  functorial attachment. [SegalReflector](WeakUnits/SegalReflector.lean)
+  takes the core inclusions as generators and proves the mapping property
+  for Segal fibrant targets. [SaturatedFibration](WeakUnits/SaturatedFibration.lean)
+  characterizes the additional degeneracy test by a trivial fibration
+  on the components of identities. A full generating set for the
+  completeness conditions is still required.
 
 ### Homotopy ends and rectangular density (Lemma 7.2)
 
@@ -899,7 +924,7 @@ the one used here. The infinity-categorical conclusion of Proposition
 ## Other checked results and limits
 
 The following results belong to the solution library. The full library
-audit covers them. They supplement the nineteen Comparator selections.
+audit covers them. They supplement the twenty Comparator selections.
 
 * [Factorizations](WeakUnits/Factorizations.lean) completes the cut
   classification in the decorated history model of Theorem 3.2. Fix a
