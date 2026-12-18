@@ -65,10 +65,10 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `propext`, `Classical.choice` and `Quot.sound`.
 
 There are twenty independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 58 deliberate `sorry` markers are confined to
+Each imports only Std. The 59 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all twenty statement files and prints the 58
+A default `lake build` includes all twenty statement files and prints the 59
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -78,7 +78,7 @@ expected warnings.
 | Collapses | [CollapseChallenge](CollapseChallenge.lean) | [comparator/collapse.json](comparator/collapse.json) | 3 |
 | Strict Segal descent to components | [ComponentChallenge](ComponentChallenge.lean) | [comparator/component.json](comparator/component.json) | 1 |
 | Active maps and refinement orders | [CutsChallenge](CutsChallenge.lean) | [comparator/cuts.json](comparator/cuts.json) | 3 |
-| Functorial small-object construction | [FillingChallenge](FillingChallenge.lean) | [comparator/filling.json](comparator/filling.json) | 1 |
+| Functorial attachment and diagonal lifting | [FillingChallenge](FillingChallenge.lean) | [comparator/filling.json](comparator/filling.json) | 2 |
 | Kan fibrations and simplicial homotopy | [KanChallenge](KanChallenge.lean) | [comparator/kan.json](comparator/kan.json) | 4 |
 | Homotopy ends and reflective restriction | [EndsChallenge](EndsChallenge.lean) | [comparator/ends.json](comparator/ends.json) | 3 |
 | Localization of simplicial presheaves | [LocalizationChallenge](LocalizationChallenge.lean) | [comparator/localization.json](comparator/localization.json) | 2 |
@@ -495,6 +495,36 @@ suspended shape. It applies to all unital strict maps between these
 objects, including maps that do not respect their chosen generators.
 The general implication from the hypotheses of §7 to the four hom
 comparisons is open.
+
+### Bisimplicial diagonals and products with outer simplices
+
+[HornCriterion](WeakUnits/HornCriterion.lean) identifies the vertical
+lifting condition with ordinary horn filling for objects and for maps to
+a Kan base. [DiagonalTest](WeakUnits/DiagonalTest.lean) transfers a lifting
+problem from a horizontal row to the diagonal. It works for any simplicial
+subset of a simplex. The proof assigns a common face to a pair of
+simplices and checks independence of the retraction used to read labels.
+The vertical sections contract to a vertex of the horizontal simplex.
+[DiagonalKan](WeakUnits/DiagonalKan.lean) obtains the Kan and trivial
+fibration criteria. [FibreLifting](WeakUnits/FibreLifting.lean) tests a
+fibration over a second fibration on the individual vertex fibres.
+
+[GridSegal](WeakUnits/GridSegal.lean) proves that taking a product with
+any wreath representable preserves the Segal comparison for a cut in an
+outer simplex. A filtration by monotone lattice paths attaches padded
+representables. [StaircaseRank](WeakUnits/StaircaseRank.lean) identifies
+their intersections with the previous stage by the turns missed by a
+simplex. [StaircaseFaces](WeakUnits/StaircaseFaces.lean) proves the
+required extension property after deleting any collection of faces
+that leaves each spatial vertex and a vertex on the time cut.
+[GridHorns](WeakUnits/GridHorns.lean) treats products with inner horns.
+
+[TimeAdjunction](WeakUnits/TimeAdjunction.lean) constructs the associated
+bisimplicial mapping objects. Restricting a representable to its vertices
+is an injective fibration in the vertical direction and lifts every inner
+horn in every horizontal row by [TimeVertices](WeakUnits/TimeVertices.lean).
+The outer horns involving equivalences and the comparison with univalent
+completion require further arguments.
 
 ### Functorial attachment
 

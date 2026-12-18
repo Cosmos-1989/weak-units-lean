@@ -2,7 +2,8 @@
   "challenge_module": "FillingChallenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "WeakUnits.Theta.SmallObject.functorial"
+    "WeakUnits.Theta.SmallObject.functorial",
+    "WeakUnits.Theta.Bisimplex.checked_diagonal"
   ],
   "permitted_axioms": [
     "propext",

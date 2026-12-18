@@ -1,12 +1,13 @@
 module
 public import Std
 @[expose] public section
-/-! # A functorial construction of fillers in simplicial presheaves
+/-! # Functorial fillers and diagonal lifting in simplicial presheaves
 
 The indexing category is small and has a specified terminal object.
 The family of monomorphisms is small, with no bound on the number
 of simplices in a domain. The last clause tests the unit on every
-simplicial mapping space on which all generating tests lift. -/
+simplicial mapping space on which all generating tests lift. The second result tests a bisimplicial
+map by a horizontal row and a vertical lifting property. -/
 namespace WeakUnits.Pasting
 /-- A map [m] → [n]. Repetition, skipped vertices and constant maps are allowed. -/
 structure Arrow (m n : Nat) where
@@ -169,4 +170,105 @@ theorem functorial (J : I → Test C) :
       (∀ X T, (∀ i, Pasting.TrivialFibration ((J i).inc.into T)) →
         Pasting.TrivialFibration ((e X).into T)) := by sorry
 end SmallObject
+end WeakUnits.Theta
+namespace WeakUnits.Pasting
+open Theta (times)
+variable {K L X Y Z A B : Simp} {n m k : Nat}
+namespace Arrow
+theorem ext {m n : Nat} {f g : Arrow m n} (e : ∀ i h, f.atV i h = g.atV i h) : f = g := by
+  cases f
+  cases g
+  dsimp at e
+  cases funext fun i => funext (e i)
+  rfl
+end Arrow
+def Arrow.drop (n) : Arrow n 0 :=
+  ⟨fun _ _ => 0,fun _ _ => Nat.le_refl 0,fun _ _ _ _ _ => Nat.le_refl _⟩
+def full (X : Simp) : Sub X where
+  has _ := True
+  stable _ _ _ := trivial
+def functions (X Y : Simp) : Simp where
+  obj n := Map (times X (simplex n)) Y
+  act u p :=
+    { app := fun t => p.app (t.1,t.2.comp u)
+      natural := fun v t => p.natural v (t.1,t.2.comp u) }
+  ident _ := rfl
+  comp _ _ _ := rfl
+namespace Functions
+def change (a : Map X Y) (b : Map A B) : Map (functions Y A) (functions X B) where
+  app t :=
+    { app := fun x => b.app (t.app (a.app x.1,x.2))
+      natural := fun u x =>
+        (congrArg (fun y => b.app (t.app (y,u.comp x.2))) (a.natural u x.1)).trans
+          ((congrArg b.app (t.natural u (a.app x.1,x.2))).trans (b.natural u _)) }
+  natural _ _ := rfl
+def pre (a : Map X Y) (A) := change a (identity A)
+end Functions
+namespace Horn
+def misses (v : Arrow m n) (j : Nat) := ∀ a ha, v.atV a ha ≠ j
+def horn (n i : Nat) : Sub (simplex n) where
+  has v := ∃ j, j ≤ n ∧ j ≠ i ∧ misses v j
+  stable u _ h := by
+    obtain ⟨j,g,l,f⟩ := h
+    exact ⟨j,g,l,fun a ha => f _ (u.bound a ha)⟩
+theorem includeHorn (n i : Nat) : Below (horn n i) (full _) := fun _ _ => trivial
+end Horn
+end WeakUnits.Pasting
+namespace WeakUnits.Theta
+open Pasting
+namespace Bisimplex
+variable {a b c k l m n : Nat}
+abbrev delta : Cat where
+  Obj := Nat
+  hom := Arrow
+  unit := Arrow.ident
+  mul f g := f.comp g
+  left _ := rfl
+  right _ := rfl
+  assoc _ _ _ := rfl
+  pt := 0
+  last := Arrow.drop
+  unique f := Arrow.ext fun i h => Nat.eq_zero_of_le_zero (f.bound i h)
+variable {X Y Z : Pre delta}
+def row (X : Pre delta) (m : Nat) : Simp where
+  obj n := (X.obj n).obj m
+  act u t := (X.act u).app t
+  ident t := X.ident t
+  comp u v t := X.comp u v t
+def rowMap (f : Transform X Y) (m : Nat) : Map (row X m) (row Y m) where
+  app t := (f.val _).app t
+  natural u t := f.natural u t
+def read (X : Pre delta) (u : Arrow a m) (v : Arrow b n) (t : (X.obj m).obj n) :
+    (X.obj a).obj b :=
+  (X.obj a).act v ((X.act u).app t)
+theorem read_id (t : (X.obj m).obj n) :
+    read X (Arrow.ident m) (Arrow.ident n) t = t :=
+  ((X.obj m).ident _).trans (X.ident t)
+theorem read_comp (X : Pre delta) (u : Arrow a k) (v : Arrow b l)
+    (r : Arrow k m) (s : Arrow l n) (t : (X.obj m).obj n) :
+    read X u v (read X r s t) = read X (u.comp r) (v.comp s) t := by
+  unfold read
+  rw [(X.act u).natural,(X.obj a).comp,X.comp u r t]
+theorem read_map (f : Transform X Y) (u : Arrow a m) (v : Arrow b n) (t : (X.obj m).obj n) :
+    (f.val a).app (read X u v t) = read Y u v ((f.val m).app t) := by
+  unfold read
+  rw [(f.val a).natural,f.natural u t]
+def diag (X : Pre delta) : Simp where
+  obj n := (X.obj n).obj n
+  act u t := read X u u t
+  ident t := read_id t
+  comp u v t := read_comp X u u v v t
+def diagMap (f : Transform X Y) : Map (diag X) (diag Y) where
+  app t := (f.val _).app t
+  natural u t := read_map f u u t
+def Tests (Z : Simp) := ∀ n i, 0 < n → i ≤ n → ∀ a : PartialMap (Horn.horn n i) Z,
+  ∃ b : PartialMap (Pasting.full (simplex n)) Z, b.restr (Horn.includeHorn n i) = a
+def Vertical (f : Transform X Y) :=
+  ∀ {U V : Pre delta} (i : Transform U V), SmallObject.Mono i →
+    (∀ x Z, Tests Z → TrivialFibration (Functions.pre (i.val x) Z)) → SmallObject.Lifts i f
+/-- Transfer of a horizontal lifting property to the diagonal. -/
+theorem checked_diagonal {f : Transform X Y} (k : Vertical f)
+    {S : Pasting.Sub (simplex n)} {j : Pasting.Below S (Pasting.full _)}
+    (h : Pasting.Lifts (rowMap f n) j) : Pasting.Lifts (diagMap f) j := by sorry
+end Bisimplex
 end WeakUnits.Theta
