@@ -227,3 +227,64 @@ theorem KanFibration.trivial_iff {p : Map X Y} (k : KanFibration p) :
     TrivialFibration p ↔ HEquiv p := by sorry
 
 end WeakUnits.Pasting
+
+namespace WeakUnits.Components
+universe u
+structure Graph (A : Type u) where
+  edge : A → A → Prop
+  deg : ∀ a, edge a a
+
+variable {A : Type u}
+inductive Path (G : Graph A) : A → A → Prop
+  | step {a b} : G.edge a b → Path G a b
+  | rev {a b} : Path G a b → Path G b a
+  | concat {a b c} : Path G a b → Path G b c → Path G a c
+end WeakUnits.Components
+
+namespace WeakUnits.Pasting
+variable {X Y : Simp}
+
+def Arrow.drop (n) : Arrow n 0 :=
+  ⟨fun _ _ => 0,fun _ _ => Nat.le_refl 0,fun _ _ _ _ _ => Nat.le_refl _⟩
+
+def Simp.constant (X : Simp) (x : X.obj 0) (n : Nat) : X.obj n := X.act (Arrow.drop n) x
+
+theorem Arrow.ext {m n} {f g : Arrow m n} (e : ∀ i h, f.atV i h = g.atV i h) : f = g := by
+  cases f
+  cases g
+  dsimp at e
+  cases funext fun i => funext (e i)
+  rfl
+
+def Arrow.pick {n} (i : Fin (n+1)) : Arrow 0 n :=
+  ⟨fun _ _ => i.val,fun _ _ => Nat.le_of_lt_succ i.isLt,fun _ _ _ _ _ => Nat.le_refl _⟩
+
+theorem Arrow.zero : pick (0 : Fin 1) = ident 0 :=
+  Arrow.ext fun _ h => (Nat.eq_zero_of_le_zero h).symm
+
+theorem Simp.constant_natural {m n} (X : Simp) (x : X.obj 0) (u : Arrow m n) :
+    X.act u (X.constant x n) = X.constant x m := X.comp u _ _
+
+theorem Simp.constant_zero (X : Simp) (x : X.obj 0) : X.constant x 0 = x :=
+  (congrArg (fun f => X.act f x) Arrow.zero).trans (X.ident x)
+
+namespace Arc
+def atEnd {X : Simp} (u : X.obj 1) (i : Fin 2) := X.act (Cylinder.const i 0) u
+
+theorem constant (a : X.obj 0) (i) : atEnd (X.constant a 1) i = a :=
+  (X.constant_natural _ _).trans (X.constant_zero _)
+
+def Still (p : Map X Y) (u : X.obj 1) := ∃ z, p.app u = Y.constant z 1
+
+def graph (p : Map X Y) : Components.Graph (X.obj 0) where
+  edge a b := ∃ u, atEnd u 0 = a ∧ atEnd u 1 = b ∧ Still p u
+  deg a := ⟨X.constant a 1,constant _ _,constant _ _,_,p.natural _ _⟩
+
+def Rel (p : Map X Y) := Components.Path (graph p)
+def Across (p : Map X Y) (a b : X.obj 0) := (graph p).edge a b
+
+/-- A finite undirected path in a fibre gives a single directed edge in that fibre. -/
+theorem Rel.compress {p : Map X Y} {a b : X.obj 0} (k : KanFibration p) (h : Rel p a b) :
+    Across p a b := by sorry
+end Arc
+end WeakUnits.Pasting

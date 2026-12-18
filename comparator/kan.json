@@ -2,7 +2,8 @@
   "challenge_module": "KanChallenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "WeakUnits.Pasting.KanFibration.trivial_iff"
+    "WeakUnits.Pasting.KanFibration.trivial_iff",
+    "WeakUnits.Pasting.Arc.Rel.compress"
   ],
   "permitted_axioms": [
     "propext",

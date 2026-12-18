@@ -20,6 +20,10 @@ the labelled free computad used as its lower skeleton.
 globular four-category from the target and proves coverage on every
 prescribed boundary. [RectangularComparison](WeakUnits/RectangularComparison.lean)
 realizes these labels by a single span of semisimplicial diagrams.
+[StrictRecognitionData](WeakUnits/StrictRecognitionData.lean) makes the label
+strict on the positive site. For a complete target,
+[RepresentativeUnits](WeakUnits/RepresentativeUnits.lean) proves the
+existence of identity classes in the four ordinary truncation tests.
 Theorems 1.1, 1.2 and 11.2, Proposition 15.1 and Corollary 15.2
 remain open in their full generality in Lean. In particular, the project
 does not establish Simpson's conjecture. The [statement map](formalization.yaml)
@@ -42,10 +46,10 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `propext`, `Classical.choice` and `Quot.sound`.
 
 There are eighteen independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 48 deliberate `sorry` markers are confined to
+Each imports only Std. The 49 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all eighteen statement files and prints the 48
+A default `lake build` includes all eighteen statement files and prints the 49
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -55,7 +59,7 @@ expected warnings.
 | Collapses | [CollapseChallenge](CollapseChallenge.lean) | [comparator/collapse.json](comparator/collapse.json) | 3 |
 | Strict Segal descent to components | [ComponentChallenge](ComponentChallenge.lean) | [comparator/component.json](comparator/component.json) | 1 |
 | Active maps on top strings | [CutsChallenge](CutsChallenge.lean) | [comparator/cuts.json](comparator/cuts.json) | 2 |
-| Kan fibrations and simplicial homotopy | [KanChallenge](KanChallenge.lean) | [comparator/kan.json](comparator/kan.json) | 1 |
+| Kan fibrations and simplicial homotopy | [KanChallenge](KanChallenge.lean) | [comparator/kan.json](comparator/kan.json) | 2 |
 | Homotopy ends and reflective restriction | [EndsChallenge](EndsChallenge.lean) | [comparator/ends.json](comparator/ends.json) | 2 |
 | Ordinary localization | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 2 |
 | One-dimensional pasting | [PastingChallenge](PastingChallenge.lean) | [comparator/pasting.json](comparator/pasting.json) | 1 |
@@ -235,8 +239,34 @@ In dimension four its restriction includes the eight actual
 * [Representative.comparison](WeakUnits/RectangularComparison.lean)
   assembles the rectangular labelling, lifting property and globe
   coverage required for recognition. It uses the strict laws and
-  the chosen grids above. The recognition argument by unitalization
-  and completion remains open.
+  the chosen grids above.
+
+### Strict labelling and recognition of identity classes (§8)
+
+[RelativeTrack](WeakUnits/RelativeTrack.lean) descends the comparison span
+to a strict positive map, fixed where the first projection is an isomorphism.
+For the selected model this includes the whole lower skeleton.
+[ComparisonFibre](WeakUnits/ComparisonFibre.lean) and
+[FibreInverse](WeakUnits/FibreInverse.lean) give a simplicial homotopy
+equivalence on every specified top fibre. Restriction to the pure site
+and then to rectangles agrees strictly with direct restriction.
+
+* [EdgeCompression](WeakUnits/EdgeCompression.lean) reduces a path
+  in a Kan fibre to one edge over the constant base edge.
+  [OuterUnivalence](WeakUnits/OuterUnivalence.lean) relates paths in
+  the relative object space to arrows admitting inverse triangles up
+  to paths over fixed endpoints. [IteratedCompleteness](WeakUnits/IteratedCompleteness.lean)
+  imposes the completeness test in each successive family of arrows.
+* [SelectedTriangles](WeakUnits/SelectedTriangles.lean) constructs an
+  actual binary witness for every top-direction composition of selected
+  cells. [TopComparison](WeakUnits/TopComparison.lean) detects equality
+  of four-cells by paths with both endpoints fixed.
+  [RepresentativeUnits](WeakUnits/RepresentativeUnits.lean) then identifies
+  each lower recursive relation with connectedness at fixed boundary.
+  In all four degrees, representatives of the identity act as left and
+  right units modulo the corresponding relation.
+* Compatibility with lower products, equivalences of translation
+  functors, unitalization and completion are separate issues.
 
 ### Homotopy ends and rectangular density (Lemma 7.2)
 
@@ -284,8 +314,10 @@ include all simplex operators and arbitrary vertical parameters.
 For positive presheaves the [recursive formulation](WeakUnits/RectangularDensity.lean)
 uses outer spine trivial fibrations and endpoint Kan fibrations at
 every suspension. Testing only at pure shapes gives the comparison
-there. This formulation still takes a presheaf on the whole positive
-site. Intrinsic presheaves on the pure site still require a comparison.
+there. [PureSite](WeakUnits/PureSite.lean) works with intrinsic
+presheaves on the pure site via an auxiliary right extension.
+[PureMapping](WeakUnits/PureMapping.lean) compares marked mapping
+spaces by actual restriction of coherent transformations.
 
 ### Positive left Kan extension (Lemma 7.3)
 
@@ -365,8 +397,8 @@ their composite are simplicial homotopy equivalences. The maps are
   globe. [ComponentRestriction](WeakUnits/ComponentRestriction.lean)
   restricts the equivalence to the required unions of components.
 
-This uses the local completeness test on globes. Relating its components
-to recursive weak units, constructing complete fibrant replacement and
+This uses the local completeness test on globes. Unitalization of
+general quasi-unital sources, complete fibrant replacement and
 establishing the Dwyer–Kan criterion remain open.
 
 ### Functorial resolution of strict structures (§§8, 12–14)

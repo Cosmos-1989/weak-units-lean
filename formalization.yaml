@@ -33,7 +33,10 @@ project:
     four-category. We prove all products, interchange, and coverage
     on vertices through dimension three and on components in dimension four.
     A single span on the positive site induces the prescribed labels
-    on all globes. Its rectangular restriction has the same coverage.
+    on all globes. We descend this span to a strict map relative to the
+    lower skeleton and identify the homotopy equivalences on the top
+    fibres. Under iterated completeness we obtain identity classes at
+    all four levels of the strict model.
     For the positive inclusion on every Θₙ we construct unique reduced
     factorizations and prove the left Kan extension formula. The comparison
     from the simplicial replacement has an objectwise contraction.
@@ -111,13 +114,13 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Eighteen separate Comparator configurations select 48 statements. The root
+    Eighteen separate Comparator configurations select 49 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
     four-cell components and units. The other seventeen files in comparator/
     select four results on drawings and regions (wires.json), four on
     cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), two on ordinary
     localization (ordinary.json), three on collapses (collapse.json), two on
-    restrictions of cuts (cuts.json), two on homotopy ends and limits (ends.json), one
+    restrictions of cuts (cuts.json), two on homotopy ends and limits (ends.json), two
     on Kan fibrations (kan.json), one
     on proper subpastings (support.json), one on paths (pasting.json),
     three on towers of simplicial sets (relative.json), one on relative
@@ -184,8 +187,16 @@ fidelity:
     lower filling over a prescribed boundary and identify each set
     of top cells with the components of its specified fibre. The positive
     comparison is a natural span whose left leg is objectwise a trivial
-    fibration. Its rectangular restriction has the required coverage, but
-    the recognition theorem after realization is still open.
+    fibration. We construct a strict label on the positive site and
+    restrict it to pure shapes and rectangles. Rezk completeness
+    requires the degeneracy image to include by a vertical trivial
+    inclusion into its saturation and all arrows with inverse triangles
+    up to relative paths to belong to that saturation. We prove that
+    the latter condition is then an equivalence. We transfer it through
+    the four levels of the selected model, starting from the bijection
+    on components of top fibres. This gives identity classes and detects
+    the three lower relations by connectedness over fixed boundaries.
+    Recognition after realization remains open.
     Homotopy limits use first-vertex coordinates on strings in a small
     category. The comparison to rectangular right extension is reduced to
     intervals by a reflector and a pair of simplicial homotopies over
@@ -195,7 +206,8 @@ fidelity:
     density under recursive spine and endpoint lifting hypotheses,
     which we derive for restrictions of injectively fibrant Segal
     presheaves. On pure shapes the recursive hypotheses need only
-    hold there, but the given diagram still lives on the positive site.
+    hold there. An auxiliary right extension gives the intrinsic version
+    on the pure site. We compare marked homotopy ends under restriction.
     Positive left Kan extension uses the diagonal of the last-vertex
     simplicial replacement to compute the homotopy colimit. The
     independent extension statement assumes the normal form property.
@@ -254,6 +266,12 @@ review:
 alignment:
   namespace: "WeakUnits"
   statements:
+    - source: "Lemma 8.1, fixed-boundary path lemma"
+      lean: "WeakUnits.Pasting.Arc.Rel.compress"
+      module: "WeakUnits.EdgeCompression"
+      comparator_config: "comparator/kan.json"
+      status: "adapted"
+      note: "Any finite zigzag of edges over constant base edges in a Kan fibration compresses to a single edge with the prescribed orientation and constant image."
     - source: "Proposition 7.4, supporting lifting criterion"
       lean: "WeakUnits.Pasting.KanFibration.trivial_iff"
       module: "WeakUnits.KanEquivalence"
