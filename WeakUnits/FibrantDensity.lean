@@ -23,8 +23,10 @@ variable {Z : Simp} {U V₁ : Sub K} {i : Pasting.Below U V₁}
 variable {X : Pre (wreath C)} {A : Boundary (restrict W.step X) Z} {S : Support C}
     {R : Shape C} {J : Columns R}
 
-theorem Good.spinal (g : Good A S.wreathSystem) (R : Shape C) : A.Spinal R := by
-  intro K U V i a b e
+theorem Tests.spine_lift {c : Prop} (g : Tests A S.wreathSystem c) (R : Shape C)
+    (i : Pasting.Below U V₁) (d : Vertical.Anodyne (Pasting.inside U V₁) ∨ c) :
+    Pasting.Lifts (A.spine R).map i := by
+  intro a b e
   let q := stripParam b
   let p := q.chart (allColumns R)
   have v : a.post (A.proj R) = (b.post (A.spans R).proj).restr i :=
@@ -33,9 +35,16 @@ theorem Good.spinal (g : Good A S.wreathSystem) (R : Shape C) : A.Spinal R := by
       ((p.col j).val f k).restr i = a.post (X.act (edge j f)) :=
     (congrArg ((homs (power X U)).res f) (strip_col_restr b e j)).trans
       (Strip.on_edge (K := power X U) a j f).symm
-  obtain ⟨t,u,m,w⟩ := g.charts (fun _ => S.full_supported _) i (.inr fun _ => top _)
+  obtain ⟨t,u,m,w⟩ := g.charts (fun _ => S.full_supported _) i (d.imp_right fun l => ⟨l,fun _ => top _⟩)
     a p (b.post (A.spans R).proj) v (strip_obj b) (strip_obj_restr b e) r
   exact ⟨t,u,strip_eq b t ((q.full_iff t).mp w) m⟩
+
+theorem Good.spinal (g : Good A S.wreathSystem) (R : Shape C) : A.Spinal R :=
+  fun i => g.tests.spine_lift R i (.inr trivial)
+
+theorem Tests.spine_fibration {c : Prop} (g : Tests A S.wreathSystem c) (R : Shape C) :
+    KanFibration (A.spine R).map :=
+  fun i w => g.spine_lift R i (.inl w)
 
 theorem Good.recursive (n : Nat) {X : Pre (theta n)} {A : Boundary (restrict (site n) X) Z}
     (g : Good A (Support.thetaSystem n)) : Rect.SpinalOn n A := by

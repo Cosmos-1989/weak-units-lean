@@ -31,8 +31,8 @@ theorem endpoint_natural (A : Boundary (restrict W.step X) Z) {f : C.hom x y}
   exact (X.comp (target x) (up f) t).trans
     (congrArg (fun d => (X.act d).app t) (point_one (q := target y) rfl))
 
-theorem Good.next (g : Good A S.wreathSystem) :
-    Good (X := under X) A.suspended S := by
+theorem Tests.next {c : Prop} (g : Tests A S.wreathSystem c) :
+    Tests (X := under X) A.suspended S c := by
   refine ⟨fun f t => endpoint_natural A (f := f) t,?_⟩
   intro x B s K U V i k a p b e h w
   let q := singleChart (A := A) b p h
@@ -43,13 +43,16 @@ theorem Good.next (g : Good A S.wreathSystem) :
     obtain rfl : j = (0 : Fin 1) := Subsingleton.elim (α := Fin 1) _ _
     rw [single]
     exact Label.at_eq w f l
-  obtain ⟨t,u,_,v⟩ := g.charts (R := susp x) (J := fun _ => B) (fun _ => s) i (k.imp_right fun l _ => l)
+  obtain ⟨t,u,_,v⟩ := g.charts (R := susp x) (J := fun _ => B) (fun _ => s) i (k.imp_right fun l => ⟨l.1,fun _ => l.2⟩)
     a q (b.post A.origin) a₀ (fun j _ => side_proj j b) (single_side (A := A) e) a₁
   refine ⟨t,u,PartialMap.ext fun z r => Pair.ext
     (Pasting.val_eq (v.obj 0 (Nat.zero_le _)) z r)
     (Pasting.val_eq (v.obj 1 (Nat.le_refl _)) z r),Label.ext ?_⟩
   intro y f l
   exact (congrArg (fun d => t.post (X.act d)) (single f).symm).trans (v.col (0 : Fin 1) f l)
+
+theorem Good.next (g : Good A S.wreathSystem) :
+    Good (X := under X) A.suspended S := g.tests.next.good
 
 theorem Good.endpoints (g : Good A S.wreathSystem) (x) : KanFibration (A.endpoint x) :=
   g.next.kan x

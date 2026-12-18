@@ -46,12 +46,12 @@ theorem core_columns (S : Support C) (J : Columns R)
   · exact .inl k
   exact .inr ⟨j,x,g,h j g e,u⟩
 
-theorem Good.project (g : Good A S.wreathSystem) {Y : Shape C}
+theorem Tests.project {c : Prop} (g : Tests A S.wreathSystem c) {Y : Shape C}
     (f : Hom Y R) (a : (power X V₁).obj R) :
     ((power X V₁).res f a).post (A.proj Y) = a.post (A.proj R) :=
   PartialMap.ext fun _ _ => g.allMaps f _
 
-theorem Good.over_chart (g : Good A S.wreathSystem) (p : Chart (power X V₁) J)
+theorem Tests.over_chart {c : Prop} (g : Tests A S.wreathSystem c) (p : Chart (power X V₁) J)
     (b : PartialMap V₁ Z) (v : ∀ i hi, (p.obj i hi).post (A.proj (pt C)) = b)
     {Y : Shape C} (f : Hom Y R) (k : (Strings.cover J).has f) :
     (p.label.val f k).post (A.proj Y) = b := by

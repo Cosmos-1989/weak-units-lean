@@ -35,9 +35,9 @@ theorem restrict_chart (i : Pasting.Below U V₁)
         (congrArg (test X i).app (p.col_val j f k)).trans (w _ _ _))
   exact (Chart.label_read _).symm.trans ((congrArg Chart.label r).trans (Chart.label_read _))
 
-theorem Good.charts (g : Good A S.wreathSystem) (s : ∀ j, S.Supported (J j))
+theorem Tests.charts {c : Prop} (g : Tests A S.wreathSystem c) (s : ∀ j, S.Supported (J j))
     (i : Pasting.Below U V₁)
-    (k : Vertical.Anodyne (Pasting.inside U V₁) ∨ (∀ j, Below (S.core (R.slot j)) (J j)))
+    (k : Vertical.Anodyne (Pasting.inside U V₁) ∨ c ∧ (∀ j, Below (S.core (R.slot j)) (J j)))
     (a : PartialMap U (X.obj R)) (p : Chart (power X V₁) J) (b : PartialMap V₁ Z)
     (e : a.post (A.proj R) = b.restr i)
     (h : ∀ j hj, (p.obj j hj).post (A.proj (pt C)) = b)
@@ -46,7 +46,7 @@ theorem Good.charts (g : Good A S.wreathSystem) (s : ∀ j, S.Supported (J j))
         ((p.col j).val f l).restr i = a.post (X.act (edge j f))) :
     ∃ t : PartialMap V₁ (X.obj R), t.restr i = a ∧ t.post (A.proj R) = b ∧ p.Fits t := by
   have z := g.fill (Strings.cover J) (supported_columns S J s) i
-    (k.imp_right (core_columns S J))
+    (k.imp_right fun e => ⟨e.1,core_columns S J e.2⟩)
   obtain ⟨t,u,v,f⟩ := z a p.label b e (g.over_chart p b h) (restrict_chart i a p v w)
   exact ⟨t,u,v,(p.fits_iff _).mpr f⟩
 

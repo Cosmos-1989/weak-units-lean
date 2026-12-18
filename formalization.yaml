@@ -152,6 +152,12 @@ status:
     The homotopy end on a product of small categories is isomorphic
     to the iterated homotopy end. We give a rowwise image criterion
     for restriction of coherent maps over rectangular diagrams.
+    We prove that each horizontal row of a complete Segal diagram has
+    a pointwise complete Segal replacement in one lower dimension.
+    The proof uses relative products over varying endpoints and
+    detects all globe markings on the projections. We derive a
+    sufficient condition for the universal comparison in terms of
+    presentations of the source rows and coverage of outer units.
     The strict resolutions are functorial. Their
     source subcategory and the ambient algebraic category also have
     equivalent ordinary localizations. Theorems 1.1, 1.2 and 11.2, Proposition 15.1

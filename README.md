@@ -377,6 +377,35 @@ For an objectwise Kan target this remains true on the product. A coherent
 map belongs to that union exactly when its restriction to each individual
 row passes the corresponding component test.
 
+### Reduction to lower dimensional presentations
+
+[CompleteTransfer](WeakUnits/CompleteTransfer.lean) transfers relative
+completeness along a pointwise equivalence between relative Segal
+diagrams. A three-simplex with both long diagonals in the identity
+components detects invertibility of its middle edge by
+[two out of six](WeakUnits/TwoOfSix.lean).
+[SegalTransfer](WeakUnits/SegalTransfer.lean) obtains the Segal
+condition for an injective replacement by comparing the spaces of
+composable strings over varying endpoints.
+
+[CompleteProducts](WeakUnits/CompleteProducts.lean) proves completeness
+of products of relative families over a common base. It includes the
+empty product. Applied to the spine of each horizontal row of a complete
+Θ diagram, it gives a [pointwise replacement](WeakUnits/CompleteRows.lean)
+of the row by a complete Segal diagram in one fewer dimension. The
+[marking test](WeakUnits/ProductMarking.lean) can be checked on every
+projection separately.
+
+[Row.from_rows](WeakUnits/RowDecomposition.lean) proves a marked
+universal property from a local comparison covering the outer units and
+a presentation of each row. On the positive side the row can be
+replaced by an objectwise equivalent source whose marked cells have
+marked columns. On the full side it suffices to have an objectwise
+equivalence from the row into the lower dimensional target.
+[DiscreteRepresentative](WeakUnits/DiscreteRepresentative.lean) proves
+coverage of the outer units for the chosen four-dimensional model.
+The lower dimensional presentations for those rows are still required.
+
 ### Functorial attachment
 
 [FreeFillers](WeakUnits/FreeFillers.lean) works on any of the small

@@ -60,12 +60,34 @@ theorem good (h : SegalFibrant S X) (W : Wide C) : Good (closed W X) S := by
   have r : S.Region (S.core x) B := ⟨S.core_supported _,b,k,fun _ w => w.1⟩
   exact (Exact.cancel f (top B) (r.from_segal f h.locality) (h.locality x)).choose_spec i
 
-theorem Good.kan (g : Good A S) (x : C.Obj) : KanFibration (A.proj x) := by
+/-- Supported sieve tests before and after imposing the core lifting condition. -/
+structure Tests (A : Boundary (restrict W X) Z) (S : Support C) (core : Prop) : Prop where
+  allMaps : ∀ {x y n} (f : C.hom x y) (t : (X.obj y).obj n),
+    (A.proj x).app ((X.act f).app t) = (A.proj y).app t
+  fill : ∀ {x} (B : Part (yo (C := C) x)), S.Supported B →
+    ∀ {K : Simp} {U V : Sub K} (i : Pasting.Below U V),
+      (Vertical.Anodyne (Pasting.inside U V) ∨ core ∧ Below (S.core x) B) → Fills A B i
+
+theorem Good.tests (g : Good A S) : Tests A S True :=
+  ⟨g.allMaps,fun {_} B s {_ _ _} i h => g.fill B s i (h.imp_right And.right)⟩
+
+theorem Tests.good (g : Tests A S True) : Good A S :=
+  ⟨g.allMaps,fun {_} B s {_ _ _} i h => g.fill B s i (h.imp_right fun e => ⟨trivial,e⟩)⟩
+
+theorem tests (h : InjectiveFibrant X) (S : Support C) (W : Wide C) :
+    Tests (closed W X) S False := by
+  refine ⟨fun _ _ => rfl,?_⟩
+  intro x B _ K U V i t
+  exact with_empty_boundary (Site.Cross.lift h _ i (t.resolve_right fun e => e.1))
+
+theorem Tests.kan {c : Prop} (g : Tests A S c) (x : C.Obj) : KanFibration (A.proj x) := by
   intro K U V i t a b e
   have k := g.fill (bottom (yo x)) (fun _ w => False.elim w) i (.inl t)
   obtain ⟨p,u,v,_⟩ := k a ⟨fun _ w => False.elim w,fun _ _ w => False.elim w⟩ b e
     (fun _ w => False.elim w) (Label.ext fun _ w => False.elim w)
   exact ⟨p,u,v⟩
+
+theorem Good.kan (g : Good A S) (x : C.Obj) : KanFibration (A.proj x) := g.tests.kan x
 
 end
 end Boundary
