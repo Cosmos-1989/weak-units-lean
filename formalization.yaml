@@ -120,14 +120,14 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Twenty separate Comparator configurations select 60 statements. The root
+    Twenty separate Comparator configurations select 61 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
     four-cell components and units. The other nineteen files in comparator/
     select four results on drawings and regions (wires.json), four on
     cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), three on ordinary
     localization (ordinary.json), three on collapses (collapse.json), three on
     cuts and refinement orders (cuts.json), three on homotopy ends and limits (ends.json), five
-    on Kan fibrations (kan.json), two on attachment and diagonal lifting (filling.json), two
+    on Kan fibrations (kan.json), three on attachment and diagonal lifting (filling.json), two
     on localization of simplicial presheaves (localization.json), one
     on proper subpastings (support.json), one on paths (pasting.json),
     three on towers of simplicial sets (relative.json), two on relative
@@ -145,8 +145,12 @@ status:
     We construct the diagonal of equivalence diagrams over any wreath
     representable in a Segal fibrant presheaf. We prove relative outer
     horn lifting with fixed equivalences at the vertices and the Kan
-    fibration to the moving vertex list. Comparison of the diagonal
-    with univalent completion remains open.
+    fibration to the moving vertex list. The diagonal after injective
+    replacement is Segal, complete in the outer direction and locally
+    equivalent to the input. If all inner directions are complete,
+    the complete Segal reflector preserves each fixed-vertex fibre,
+    including every hom diagram. The passage from general positive
+    nonunital diagrams to such Segal inputs remains separate.
     The localization construction applies to core, saturation and
     invertibility tests and yields a complete Segal object with the
     enriched mapping property. It also allows prescribed fillers for
@@ -368,6 +372,12 @@ alignment:
       comparator_config: "comparator/filling.json"
       status: "adapted"
       note: "An injective vertical fibration of bisimplicial sets lifts a subsimplicial set of an n-simplex on the diagonal if it does so in row n. The vertical test is stated using function complexes into arbitrary Kan complexes."
+    - source: "Sections 7 and 15, comparison on fibres of the diagonal"
+      lean: "WeakUnits.Theta.Bisimplex.diagonal_descent"
+      module: "WeakUnits.DiagonalDescentTest"
+      comparator_config: "comparator/filling.json"
+      status: "adapted"
+      note: "If every initial evaluation onto the zero column is a trivial fibration, restriction from the diagonal to that column induces a trivial fibration of function complexes into each Kan complex. The library applies the fibre comparison to the moving-vertex completion."
     - source: "Section 7, functorial replacement, general lifting construction"
       lean: "WeakUnits.Theta.SmallObject.functorial"
       module: "WeakUnits.FreeFillers"

@@ -3,7 +3,8 @@
   "solution_module": "Solution",
   "theorem_names": [
     "WeakUnits.Theta.SmallObject.functorial",
-    "WeakUnits.Theta.Bisimplex.checked_diagonal"
+    "WeakUnits.Theta.Bisimplex.checked_diagonal",
+    "WeakUnits.Theta.Bisimplex.diagonal_descent"
   ],
   "permitted_axioms": [
     "propext",

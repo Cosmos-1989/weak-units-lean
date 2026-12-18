@@ -43,6 +43,9 @@ Q and the global comparison of §13 for its chosen positive nerves.
 the four canonical hom comparisons for these representatives.
 [NativeRelative](WeakUnits/NativeRelative.lean) gives a relative section
 of the realization on the full subcategory satisfying those comparisons.
+[InnerSegalCompletion](WeakUnits/InnerSegalCompletion.lean) proves that
+the completion unit preserves the hom diagrams of a Segal fibrant input
+that is complete in every inner direction.
 Theorems 1.2 and 11.2, Proposition 15.1 and Corollary 15.2
 remain open in their full generality in Lean. In particular, the project
 does not establish Simpson's conjecture. The [statement map](formalization.yaml)
@@ -65,10 +68,10 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `propext`, `Classical.choice` and `Quot.sound`.
 
 There are twenty independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 60 deliberate `sorry` markers are confined to
+Each imports only Std. The 61 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all twenty statement files and prints the 60
+A default `lake build` includes all twenty statement files and prints the 61
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -78,7 +81,7 @@ expected warnings.
 | Collapses | [CollapseChallenge](CollapseChallenge.lean) | [comparator/collapse.json](comparator/collapse.json) | 3 |
 | Strict Segal descent to components | [ComponentChallenge](ComponentChallenge.lean) | [comparator/component.json](comparator/component.json) | 1 |
 | Active maps and refinement orders | [CutsChallenge](CutsChallenge.lean) | [comparator/cuts.json](comparator/cuts.json) | 3 |
-| Functorial attachment and diagonal lifting | [FillingChallenge](FillingChallenge.lean) | [comparator/filling.json](comparator/filling.json) | 2 |
+| Functorial attachment and diagonal lifting | [FillingChallenge](FillingChallenge.lean) | [comparator/filling.json](comparator/filling.json) | 3 |
 | Kan fibrations and simplicial homotopy | [KanChallenge](KanChallenge.lean) | [comparator/kan.json](comparator/kan.json) | 5 |
 | Homotopy ends and reflective restriction | [EndsChallenge](EndsChallenge.lean) | [comparator/ends.json](comparator/ends.json) | 3 |
 | Localization of simplicial presheaves | [LocalizationChallenge](LocalizationChallenge.lean) | [comparator/localization.json](comparator/localization.json) | 2 |
@@ -547,9 +550,42 @@ invertible.
 [TravelDiagonal](WeakUnits/TravelDiagonal.lean) constructs a natural
 map to the diagonal of the diagram of labels with invertible time
 edges. For a Segal fibrant input each resulting space is Kan and
-projects by a Kan fibration to the moving list of vertices. Identifying
-this construction with univalent completion requires the comparison
-on hom objects and a proof of completeness.
+projects by a Kan fibration to the moving list of vertices. [TravelComparison](WeakUnits/TravelComparison.lean)
+proves that the initial-time map relative to these vertices is a trivial
+fibration. The horizontal contraction in [ConstantLatching](WeakUnits/ConstantLatching.lean)
+respects degeneracies. It identifies the zero column with the diagonal
+on each fibre. [DiagonalDescentTest](WeakUnits/DiagonalDescentTest.lean)
+proves the mapping-space version for any bisimplicial set whose initial
+evaluations are trivial fibrations.
+
+### Completing the outer direction
+
+[TravelFixed](WeakUnits/TravelFixed.lean) identifies the fibres with the
+original spaces of diagrams having prescribed vertices.
+[FixedSpines](WeakUnits/FixedSpines.lean) proves that an injectively
+fibrant target of a fixed-vertex equivalence is Segal if the source is
+Segal fibrant and the map meets every component of the target object
+space. [TravelSegal](WeakUnits/TravelSegal.lean) applies this to an
+injective replacement of the diagonal.
+
+[FaithfulInverses](WeakUnits/FaithfulInverses.lean) proves reflection
+of invertibility under a fully faithful map.
+[BendContraction](WeakUnits/BendContraction.lean) contracts a marked
+arrow toward its source by taking the minimum of the spatial coordinate
+and a time parameter. [OuterCompletion](WeakUnits/OuterCompletion.lean)
+deduces completeness in the outer direction.
+[CompletenessDescent](WeakUnits/CompletenessDescent.lean) descends
+iterated completeness through objectwise surjective Kan fibrations
+with cartesian naturality squares. Applied after suspension, this proves
+[LowerCompleteness](WeakUnits/LowerCompleteness.lean).
+
+For a Segal fibrant diagram on Θₙ₊₁ complete in the inner n directions,
+[InnerSegalCompletion](WeakUnits/InnerSegalCompletion.lean) proves that
+the diagonal replacement is complete. Naturality of the reflector then
+shows that its unit preserves the spaces of diagrams with prescribed
+vertices and meets every component of the completed object space.
+A positive nonunital input still requires a comparison with an
+inner-complete Segal diagram before this theorem applies.
 
 ### Functorial attachment
 

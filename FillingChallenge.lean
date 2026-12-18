@@ -7,7 +7,9 @@ The indexing category is small and has a specified terminal object.
 The family of monomorphisms is small, with no bound on the number
 of simplices in a domain. The last clause tests the unit on every
 simplicial mapping space on which all generating tests lift. The second result tests a bisimplicial
-map by a horizontal row and a vertical lifting property. -/
+map by a horizontal row and a vertical lifting property. The third
+compares the zero column with the diagonal by mapping into arbitrary
+Kan complexes. -/
 namespace WeakUnits.Pasting
 /-- A map [m] → [n]. Repetition, skipped vertices and constant maps are allowed. -/
 structure Arrow (m n : Nat) where
@@ -182,6 +184,8 @@ theorem ext {m n : Nat} {f g : Arrow m n} (e : ∀ i h, f.atV i h = g.atV i h) :
   cases funext fun i => funext (e i)
   rfl
 end Arrow
+def Arrow.pick {n} (i : Fin (n+1)) : Arrow 0 n :=
+  ⟨fun _ _ => i.val,fun _ _ => Nat.le_of_lt_succ i.isLt,fun _ _ _ _ _ => Nat.le_refl _⟩
 def Arrow.drop (n) : Arrow n 0 :=
   ⟨fun _ _ => 0,fun _ _ => Nat.le_refl 0,fun _ _ _ _ _ => Nat.le_refl _⟩
 def full (X : Simp) : Sub X where
@@ -270,5 +274,13 @@ def Vertical (f : Transform X Y) :=
 theorem checked_diagonal {f : Transform X Y} (k : Vertical f)
     {S : Pasting.Sub (simplex n)} {j : Pasting.Below S (Pasting.full _)}
     (h : Pasting.Lifts (rowMap f n) j) : Pasting.Lifts (diagMap f) j := by sorry
+/-- Every map on the zero column into a Kan complex extends over the
+diagonal, with the full lifting property, when every initial evaluation
+is a trivial fibration. The diagram need not be injectively fibrant. -/
+theorem diagonal_descent (X : Pre delta)
+    (h : ∀ m : Nat, TrivialFibration (X.act (Arrow.pick (n := m) 0)))
+    (i : Map (X.obj 0) (diag X))
+    (e : ∀ {n} (x : (X.obj 0).obj n), i.app x = (X.act (Arrow.drop n)).app x)
+    (Z : Simp) (l : Tests Z) : TrivialFibration (Functions.pre i Z) := by sorry
 end Bisimplex
 end WeakUnits.Theta
