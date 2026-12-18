@@ -36,7 +36,10 @@ project:
     on all globes. We descend this span to a strict map relative to the
     lower skeleton and identify the homotopy equivalences on the top
     fibres. Under iterated completeness we obtain identity classes at
-    all four levels of the strict model.
+    all four levels of the strict model and prove their compatibility with
+    every lower product. At each level the two translations on target
+    hom diagrams are objectwise homotopy equivalences. Hom diagrams of
+    complete Segal targets again satisfy both conditions in every dimension.
     For the positive inclusion on every Θₙ we construct unique reduced
     factorizations and prove the left Kan extension formula. The comparison
     from the simplicial replacement has an objectwise contraction.
@@ -196,7 +199,13 @@ fidelity:
     the four levels of the selected model, starting from the bijection
     on components of top fibres. This gives identity classes and detects
     the three lower relations by connectedness over fixed boundaries.
-    Recognition after realization remains open.
+    We prove the six compatibility conditions for inner units and
+    compare both translation spans over the target hom presheaves
+    to the identity. The inverse test uses idempotence and the left
+    translation on the endomorphism object. The hom presheaves here
+    are strict fibres at vertices. We prove that they inherit injective
+    fibrancy, the Segal test and iterated completeness. Their comparison
+    with the recursively realized source remains open.
     Homotopy limits use first-vertex coordinates on strings in a small
     category. The comparison to rectangular right extension is reduced to
     intervals by a reflector and a pair of simplicial homotopies over

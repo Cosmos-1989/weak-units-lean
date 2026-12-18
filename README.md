@@ -24,6 +24,10 @@ realizes these labels by a single span of semisimplicial diagrams.
 strict on the positive site. For a complete target,
 [RepresentativeUnits](WeakUnits/RepresentativeUnits.lean) proves the
 existence of identity classes in the four ordinary truncation tests.
+[CoherentRepresentative](WeakUnits/CoherentRepresentative.lean) proves
+compatibility of these classes with lower products.
+[AllTranslations](WeakUnits/AllTranslations.lean) identifies their action
+on the target hom diagrams.
 Theorems 1.1, 1.2 and 11.2, Proposition 15.1 and Corollary 15.2
 remain open in their full generality in Lean. In particular, the project
 does not establish Simpson's conjecture. The [statement map](formalization.yaml)
@@ -265,8 +269,25 @@ and then to rectangles agrees strictly with direct restriction.
   each lower recursive relation with connectedness at fixed boundary.
   In all four degrees, representatives of the identity act as left and
   right units modulo the corresponding relation.
-* Compatibility with lower products, equivalences of translation
-  functors, unitalization and completion are separate issues.
+* [PairedProducts](WeakUnits/PairedProducts.lean) propagates a
+  deformation to an identity along two adjacent columns. This gives the
+  six compatibility tests for inner units under lower products.
+* [CompleteHoms](WeakUnits/CompleteHoms.lean) proves that the hom
+  presheaf between any two vertices of a complete Segal Θₙ₊₁-space
+  is a complete Segal Θₙ-space. Extension at fixed endpoints uses
+  [TwoPoints](WeakUnits/SuspendedPresheaf.lean). For completeness,
+  [FibreDeformation](WeakUnits/FibreDeformation.lean) restricts a
+  deformation over the boundary to a union of fibres.
+* [ArrowTriangles](WeakUnits/ArrowTriangles.lean) parameterizes composition
+  by a span of hom presheaves. Its input projection is an objectwise
+  trivial fibration. For a representative of an identity, each translation
+  agrees with the identity through a common span over both endpoints.
+  Conversely, idempotence and equivalence of left translation on the
+  endomorphism object suffice to recognize its class.
+  [LabelledTranslations](WeakUnits/LabelledTranslations.lean) proves
+  this criterion for the labels of the selected model at all four levels.
+  Here the spans act on target homs. Identifying them with the recursively
+  realized source actions, unitalization and completion remain open.
 
 ### Homotopy ends and rectangular density (Lemma 7.2)
 
