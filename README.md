@@ -68,10 +68,10 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `propext`, `Classical.choice` and `Quot.sound`.
 
 There are twenty independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 62 deliberate `sorry` markers are confined to
+Each imports only Std. The 63 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all twenty statement files and prints the 62
+A default `lake build` includes all twenty statement files and prints the 63
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -94,7 +94,7 @@ expected warnings.
 | Homotopy of relative nerves | [RezkChallenge](RezkChallenge.lean) | [comparator/rezk.json](comparator/rezk.json) | 2 |
 | Free three-category and planar letters | [StrictChallenge](StrictChallenge.lean) | [comparator/strict.json](comparator/strict.json) | 1 |
 | Proper subpastings | [SupportChallenge](SupportChallenge.lean) | [comparator/support.json](comparator/support.json) | 1 |
-| Wreath coordinates and globe boundaries | [ThetaChallenge](ThetaChallenge.lean) | [comparator/theta.json](comparator/theta.json) | 2 |
+| Wreath coordinates and globe boundaries | [ThetaChallenge](ThetaChallenge.lean) | [comparator/theta.json](comparator/theta.json) | 3 |
 | Multisimplicial spaces | [TamsamaniChallenge](TamsamaniChallenge.lean) | [comparator/tamsamani.json](comparator/tamsamani.json) | 4 |
 
 Each configuration selects its own declarations. A Palomar submission
@@ -374,7 +374,25 @@ existence and uniqueness of the marked loop class at each vertex, and
 the comparison on fibres, [BlockUnitalization](WeakUnits/BlockUnitalization.lean)
 gives an objectwise homotopy equivalence to the restricted unital
 extension, with the mapping property against every complete target.
-Verification of the hypotheses for arbitrary weak units is still needed.
+[SegalAnchors](WeakUnits/SegalAnchors.lean) derives the anchor
+conditions from the spine maps and left and right translation on
+mapping spaces. It assumes marked edges are loops, a unique marked
+class over each source component, and preservation and reflection of
+the marking under composition with a marked edge.
+[ExpandedSplitting](WeakUnits/ExpandedSplitting.lean) identifies all
+edge coordinates inside and between repeated blocks.
+[ArbitraryEndpoints](WeakUnits/ArbitraryEndpoints.lean) moves each end
+of a joining edge by translating along a marked interval.
+[WeakUnitBlocks](WeakUnits/WeakUnitBlocks.lean) proves the full fibre
+comparison and recovery of the positive diagram.
+
+[AdjoiningUnits](WeakUnits/AdjoiningUnits.lean) unitalizes and completes
+a fibrant outer positive diagram satisfying these conditions with a
+Segal and complete inner family. It gives a marked labelling that is
+essentially surjective and preserves the spaces over any tuple of
+objects up to homotopy equivalence. It also proves the universal
+mapping property. Applying this construction to the recursive
+realizations of arbitrary positive nerves is a further step.
 
 For Segal fibrant diagrams with complete inner directions,
 [SegalLocalTest](WeakUnits/SegalLocalTest.lean) characterizes local

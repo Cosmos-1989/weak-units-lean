@@ -3,7 +3,8 @@
   "solution_module": "Solution",
   "theorem_names": [
     "WeakUnits.Theta.theta_coordinates",
-    "WeakUnits.Theta.GlobeFaces.values"
+    "WeakUnits.Theta.GlobeFaces.values",
+    "WeakUnits.Theta.Positive.Unital.Blocks.edge_partition"
   ],
   "permitted_axioms": [
     "propext",

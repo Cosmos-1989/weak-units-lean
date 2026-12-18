@@ -53,8 +53,10 @@ project:
     is an objectwise simplicial homotopy equivalence. We prove the
     enriched adjunction with the homotopy end of function complexes and
     both natural equivalences of marked mapping spaces in this model.
-    We derive a sufficient criterion for adjoining outer units from
-    the two triangle maps and the fibres over repeated marked strings.
+    We adjoin outer units and complete fibrant positive diagrams with
+    the Segal, translation, marking and inner completeness hypotheses
+    of AdjoiningUnits, proving the marked mapping property and the
+    equivalences on fixed tuples of vertices.
     We construct the ordinary truncation of
     recursive Tamsamani diagrams and compare them by relative nerves
     and ordinary localization with a class defined by strict tuple fibres.
@@ -122,7 +124,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Twenty separate Comparator configurations select 62 statements. The root
+    Twenty separate Comparator configurations select 63 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
     four-cell components and units. The other nineteen files in comparator/
     select four results on drawings and regions (wires.json), four on
@@ -134,7 +136,7 @@ status:
     on proper subpastings (support.json), one on paths (pasting.json),
     three on towers of simplicial sets (relative.json), two on relative
     nerves (rezk.json), one on free strict structures over words (strict.json),
-    two on Θ categories and boundaries (theta.json), one on descent to
+    three on Θ categories, boundaries and repetitions (theta.json), one on descent to
     components (component.json), four on positive extension and markings (positive.json), and four on globular
     restriction and lifting (tamsamani.json). Each configuration checks only
     its own selection against Solution. The deliberate holes in the twenty
@@ -638,6 +640,12 @@ alignment:
       comparator_config: "comparator/theta.json"
       status: "adapted"
       note: "Two compatible labels give a unique natural labelling of all nonactive sections. The two face laws are established for the concrete tower by theta_coordinates."
+    - source: "Proposition 7.4, splitting the edges of repeated strings"
+      lean: "WeakUnits.Theta.Positive.Unital.Blocks.edge_partition"
+      module: "WeakUnits.BlockPartition"
+      comparator_config: "comparator/theta.json"
+      status: "adapted"
+      note: "Every edge after repetitions is either internal to exactly one block or the unique joining edge at an original slot. ExpandedSplitting uses this indexing in the Segal decomposition."
     - source: "Theorem 1.3, dimension one"
       lean: "WeakUnits.Pasting.Graph.pasting_mapping"
       module: "WeakUnits.PastingDiagram"

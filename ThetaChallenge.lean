@@ -208,3 +208,33 @@ theorem values (d : GlobeFaces S z w) (K : SetPre C) (p : Bool → K.obj z)
     ∃ l : BoundaryValues S w K, d.Matches p l ∧ ∀ l', d.Matches p l' → l' = l := by sorry
 
 end WeakUnits.Theta.GlobeFaces
+
+namespace WeakUnits.Theta.Positive.Unital
+namespace Ordinal
+abbrev Vtx (n : Nat) := Fin (n+1)
+end Ordinal
+
+namespace Blocks
+open Ordinal (Vtx)
+variable {d : Nat} (x : Vtx d → Nat)
+
+def offset (x : Vtx d → Nat) : Nat → Nat
+  | 0 => 0
+  | i+1 => offset x i + (if h : i < d+1 then x ⟨i,h⟩ else 0) + 1
+
+def length (x : Vtx d → Nat) := offset x (d+1) - 1
+
+abbrev IndexAt := (Σ i, Fin (x i)) ⊕ Fin d
+
+/-- The initial vertex of each elementary edge of the expanded ordinal. -/
+def address : IndexAt x → Nat
+  | .inl p => offset x p.1.val + p.2.val
+  | .inr j => offset x j.val + x j.castSucc
+
+/-- The two types of edges partition the new ordinal, including zero repetitions. -/
+theorem edge_partition :
+    (∀ e, address x e < length x) ∧
+    ∀ i : Nat, i < length x → ∃ e, address x e = i ∧ ∀ u, address x u = i → u = e := by sorry
+
+end Blocks
+end WeakUnits.Theta.Positive.Unital
