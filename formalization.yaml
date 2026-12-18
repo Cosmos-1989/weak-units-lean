@@ -53,6 +53,8 @@ project:
     is an objectwise simplicial homotopy equivalence. We prove the
     enriched adjunction with the homotopy end of function complexes and
     both natural equivalences of marked mapping spaces in this model.
+    We derive a sufficient criterion for adjoining outer units from
+    the two triangle maps and the fibres over repeated marked strings.
     We construct the ordinary truncation of
     recursive Tamsamani diagrams and compare them by relative nerves
     and ordinary localization with a class defined by strict tuple fibres.
@@ -120,13 +122,13 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Twenty separate Comparator configurations select 61 statements. The root
+    Twenty separate Comparator configurations select 62 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
     four-cell components and units. The other nineteen files in comparator/
     select four results on drawings and regions (wires.json), four on
     cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), three on ordinary
     localization (ordinary.json), three on collapses (collapse.json), three on
-    cuts and refinement orders (cuts.json), three on homotopy ends and limits (ends.json), five
+    cuts and refinement orders (cuts.json), four on homotopy ends and limits (ends.json), five
     on Kan fibrations (kan.json), three on attachment and diagonal lifting (filling.json), two
     on localization of simplicial presheaves (localization.json), one
     on proper subpastings (support.json), one on paths (pasting.json),
@@ -432,6 +434,12 @@ alignment:
       comparator_config: "comparator/ends.json"
       status: "adapted"
       note: "Restriction to a reflective full subcategory is a simplicial homotopy equivalence on the homotopy limit of a contravariant diagram. The concrete interval reflector is proved in IntervalReflection."
+    - source: "Proposition 7.4, restriction to repeated blocks"
+      lean: "WeakUnits.Bar.Diagram.deformation"
+      module: "WeakUnits.CofinalComparison"
+      comparator_config: "comparator/ends.json"
+      status: "adapted"
+      note: "Two compatible natural transformations give a homotopy inverse to restriction of coherent diagrams. BlockCofinality applies this to theta shapes."
     - source: "Proposition 7.4, marked extension before fibrant replacement"
       lean: "WeakUnits.Theta.Positive.Marking.presentation"
       module: "WeakUnits.MarkedPresentation"

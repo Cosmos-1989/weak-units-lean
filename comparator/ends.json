@@ -4,7 +4,8 @@
   "theorem_names": [
     "WeakUnits.Bar.Bifunctor.NatMap.trivial",
     "WeakUnits.Bar.Bifunctor.NatMap.invariant",
-    "WeakUnits.Bar.Reflect.final"
+    "WeakUnits.Bar.Reflect.final",
+    "WeakUnits.Bar.Diagram.deformation"
   ],
   "permitted_axioms": [
     "propext",

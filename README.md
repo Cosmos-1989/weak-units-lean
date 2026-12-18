@@ -68,10 +68,10 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `propext`, `Classical.choice` and `Quot.sound`.
 
 There are twenty independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 61 deliberate `sorry` markers are confined to
+Each imports only Std. The 62 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all twenty statement files and prints the 61
+A default `lake build` includes all twenty statement files and prints the 62
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -83,7 +83,7 @@ expected warnings.
 | Active maps and refinement orders | [CutsChallenge](CutsChallenge.lean) | [comparator/cuts.json](comparator/cuts.json) | 3 |
 | Functorial attachment and diagonal lifting | [FillingChallenge](FillingChallenge.lean) | [comparator/filling.json](comparator/filling.json) | 3 |
 | Kan fibrations and simplicial homotopy | [KanChallenge](KanChallenge.lean) | [comparator/kan.json](comparator/kan.json) | 5 |
-| Homotopy ends and reflective restriction | [EndsChallenge](EndsChallenge.lean) | [comparator/ends.json](comparator/ends.json) | 3 |
+| Homotopy ends and reflective restriction | [EndsChallenge](EndsChallenge.lean) | [comparator/ends.json](comparator/ends.json) | 4 |
 | Localization of simplicial presheaves | [LocalizationChallenge](LocalizationChallenge.lean) | [comparator/localization.json](comparator/localization.json) | 2 |
 | Ordinary localization | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 3 |
 | One-dimensional pasting | [PastingChallenge](PastingChallenge.lean) | [comparator/pasting.json](comparator/pasting.json) | 1 |
@@ -361,6 +361,25 @@ This is [outer_unitality](WeakUnits/PaddedEquivalence.lean).
   [SpineDescent](WeakUnits/SpineDescent.lean) descends the resulting
   family through the ordinal surjection. [SpineRestoration](WeakUnits/SpineRestoration.lean)
   lifts the family and its homotopy through the two Segal maps.
+
+### Adjoining units to an outer semisimplicial diagram
+
+[BlockCofinality](WeakUnits/BlockCofinality.lean) reduces the marked
+right extension at a shape to strings of repetitions of its vertices.
+[SingleBlocks](WeakUnits/SingleBlocks.lean) reduces the comparison on
+fibres to choosing one vertex of each string. [BinaryAnchors](WeakUnits/BinaryAnchors.lean)
+uses first and last Segal decompositions and the two triangle maps
+recording a short edge and the long edge. Under these conditions,
+existence and uniqueness of the marked loop class at each vertex, and
+the comparison on fibres, [BlockUnitalization](WeakUnits/BlockUnitalization.lean)
+gives an objectwise homotopy equivalence to the restricted unital
+extension, with the mapping property against every complete target.
+Verification of the hypotheses for arbitrary weak units is still needed.
+
+For Segal fibrant diagrams with complete inner directions,
+[SegalLocalTest](WeakUnits/SegalLocalTest.lean) characterizes local
+equivalences by full faithfulness on fixed hom objects and essential
+surjectivity up to invertible arrows.
 
 ### Descent along a cover of the object space
 

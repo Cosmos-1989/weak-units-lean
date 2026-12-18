@@ -4,8 +4,7 @@ public import Std
 /-! # Simplicial homotopy ends
 Evaluate a string from a to b in the simplicial set F(a,b).
 On deleting vertices, transport along the dropped initial and final
-segments. Test whether the resulting maps lift against all simplicial
-inclusions. -/
+segments. Test lifting on ends and restriction of coherent limits. -/
 namespace WeakUnits.Pasting
 /-- A map [m] → [n]. Repetition, skipped vertices and constant maps are allowed. -/
 structure Arrow (m n : Nat) where
@@ -74,7 +73,6 @@ def Map.thenMap (f : Map X Y) (g : Map Y K) : Map X K where
   app x := g.app (f.app x)
   natural b x := by rw [f.natural, g.natural]
 def identity (X : Simp) : Map X X := ⟨id,fun _ _ => rfl⟩
-
 theorem Map.ext {f g : Map X Y} (h : ∀ {n} (x : X.obj n), f.app x = g.app x) : f = g := by
   cases f
   cases g
@@ -154,7 +152,6 @@ structure String (J : Category.{0,0}) (n : Nat) where
   unit : ∀ i a, hom i i (Nat.le_refl _) a = J.one (obj _ a)
   comp : ∀ i j k (a : i ≤ j) (b : j ≤ k) (c : k ≤ n),
     J.mul (hom i j a (Nat.le_trans b c)) (hom j k b c) = hom i k (Nat.le_trans a b) c
-
 namespace String
 def res (p : String J n) (u : Arrow m n) : String J m where
   obj i h := p.obj _ (u.bound i h)
@@ -162,13 +159,10 @@ def res (p : String J n) (u : Arrow m n) : String J m where
   unit i a := p.unit _ (u.bound i a)
   comp _ _ _ _ _ _ := p.comp _ _ _ _ _ _
 variable (p : String J n)
-
 def first := p.obj 0 (Nat.zero_le n)
-
 def front (u : Arrow m n) : J.Hom p.first (p.res u).first :=
   p.hom 0 _ (Nat.zero_le _) (u.bound 0 (Nat.zero_le _))
 def last := p.obj n (Nat.le_refl n)
-
 def rear (u : Arrow m n) : J.Hom (p.res u).last p.last :=
   p.hom _ n (u.bound m (Nat.le_refl _)) (Nat.le_refl _)
 def post (p : String J n) (F : Fun J K) : String K n where
@@ -177,7 +171,6 @@ def post (p : String J n) (F : Fun J K) : String K n where
   unit i h := by rw [p.unit,F.one]
   comp _ _ _ _ _ _ := by rw [← F.mul,p.comp]
 end String
-
 structure Bifunctor (J : Category.{0,0}) where
   obj : J.Obj → J.Obj → Simp
   res : ∀ {a b x y}, J.Hom a x → J.Hom y b → Map (obj x y) (obj a b)
@@ -188,17 +181,14 @@ structure Bifunctor (J : Category.{0,0}) where
 namespace Bifunctor
 variable {E F : Bifunctor J}
 def atString (E : Bifunctor J) (p : String J n) : Simp := E.obj p.first p.last
-
 def move (E : Bifunctor J) (p : String J n) (u : Arrow m n) :
     Map (E.atString (p.res u)) (E.atString p) := E.res (p.front u) (p.rear u)
 structure NatMap (E F : Bifunctor J) where
   val : ∀ a b, Map (E.obj a b) (F.obj a b)
   natural : ∀ {a b x y n} (i : J.Hom a x) (j : J.Hom y b) (z : (E.obj x y).obj n),
     (val a b).app ((E.res i j).app z) = (F.res i j).app ((val x y).app z)
-
 def NatMap.on (f : NatMap E F) (p : String J n) : Map (E.atString p) (F.atString p) :=
   f.val p.first p.last
-
 theorem NatMap.comm (f : NatMap E F) (p : String J n) (u : Arrow m n)
     (z : (E.atString (p.res u)).obj k) :
     (f.on p).app ((E.move p u).app z) = (F.move p u).app ((f.on (p.res u)).app z) :=
@@ -211,18 +201,15 @@ structure Family (E : Bifunctor J) (U : Sub X) where
 def Family.pre (a : E.Family (full X)) (g : Map Y X) : E.Family (full Y) where
   val p t _ := a.val p (g.app t) trivial
   natural u p t _ := by erw [a.natural u p (g.app t) trivial,g.natural]
-
 def hoend (E : Bifunctor J) : Simp where
   obj n := E.Family (full (simplex n))
   act u a := a.pre (simplexMap u)
   ident _ := rfl
   comp _ _ _ := rfl
-
 def Family.post (a : E.Family U) (f : NatMap E F) : F.Family U where
   val p t h := (f.on p).app (a.val p t h)
   natural u p t h := ((f.on p).natural u _).symm.trans
     ((congrArg (f.on p).app (a.natural u p t h)).trans (f.comm p u _))
-
 def NatMap.induce (f : NatMap E F) : Map E.hoend F.hoend :=
   ⟨fun a => a.post f,fun _ _ => rfl⟩
 variable {f : NatMap E F}
@@ -249,21 +236,17 @@ namespace Cone
 def pre (a : Cone P X) (g : Map Y X) : Cone P Y where
   val p t := a.val p (g.app t)
   natural u p t := by rw [a.natural,g.natural]
-
 end Cone
-
 def Diagram.limit (P : Diagram J) : Simp where
   obj n := Cone P (simplex n)
   act u a := a.pre (simplexMap u)
   ident _ := rfl
   comp _ _ _ := rfl
-
 def Diagram.reindex (P : Diagram J) (F : Fun K J) : Diagram K where
   obj a := P.obj (F.obj a)
   res f := P.res (F.map f)
   unit t := by rw [F.one]; exact P.unit t
   comp f g t := by rw [F.mul]; exact P.comp _ _ t
-
 def Cone.restrict (a : Cone P X) (F : Fun K J) : Cone (P.reindex F) X where
   val p t := a.val (p.post F) t
   natural u p t := a.natural u (p.post F) t
@@ -294,4 +277,22 @@ variable {H : J.Obj → Prop} (R : Reflect J H) (P : Diagram J)
 include R in
 theorem final : HEquiv (P.restrict (forget J H)) := by sorry
 end Reflect
+def ident (J : Category.{0,0}) : Fun J J :=
+  ⟨id,fun f => f,fun _ => rfl,fun _ _ => rfl⟩
+
+def seq {L : Category.{0,0}} (F : Fun J K) (G : Fun K L) : Fun J L where
+  obj x := G.obj (F.obj x)
+  map f := G.map (F.map f)
+  one _ := by rw [F.one,G.one]
+  mul _ _ := by rw [F.mul,G.mul]
+
+structure Change (F G : Fun J K) where
+  val : ∀ a, K.Hom (F.obj a) (G.obj a)
+  natural : ∀ {a b} (f : J.Hom a b), K.mul (F.map f) (val b) = K.mul (val a) (G.map f)
+
+namespace Diagram
+theorem deformation (F : Fun K J) (G : Fun J K) (a : Change (ident J) (seq G F))
+    (b : Change (ident K) (seq F G)) (e : ∀ x, a.val (F.obj x) = F.map (b.val x)) (P : Diagram J) :
+    HEquiv (P.restrict F) := by sorry
+end Diagram
 end WeakUnits.Bar
