@@ -60,7 +60,15 @@ project:
     for rectangular Segal diagrams with Kan values, a discrete object row,
     a complete Segal arrow row and idempotent units acting by equivalences
     through families of triangles. We also prove that disjoint unions
-    of complete Segal diagrams are complete.
+    of complete Segal diagrams are complete. Given product stability at
+    the preceding level, we build realized rows of strict nerves with
+    inner marks preserved under binary composition. From idempotent
+    classes and equivalences under both translations we construct an
+    essentially surjective label into the resulting complete target,
+    and compare every realized hom with the indicated mapping object.
+    Paths for the unit labels imply product stability at the new level.
+    We carry out the induction for all four layers from the discrete base.
+    The resulting tests impose no product or hom comparison hypothesis.
     We construct the ordinary truncation of
     recursive Tamsamani diagrams and compare them by relative nerves
     and ordinary localization with a class defined by strict tuple fibres.
@@ -198,10 +206,12 @@ status:
     the unit images. The original vertices meet every component.
     We construct the four canonical comparisons of realized homs and
     prove their naturality up to homotopy relative to the labels.
-    When these comparisons are equivalences we obtain 0-truncation
-    of the top fibres and identify equivalences of coherent objects
-    by the recursive test. All four comparisons are equivalences on
-    the selected representatives. The ordinary localization and the
+    We derive all four comparisons for any strict four-category satisfying
+    the recursive unit and composition tests in this model. We obtain
+    0-truncation of the top fibres and the Dwyer-Kan criterion, and
+    identify the unit-preserving strict maps. Coherence together with
+    these comparisons implies the recursive tests. In particular these
+    hold for the selected representatives. The ordinary localization and the
     simplicial preorder tests admit a right inverse on this model.
     The strict resolutions are functorial. Their
     source subcategory and the ambient algebraic category also have
@@ -311,11 +321,13 @@ fidelity:
     a determined output component. The resolution starts with strict operations already present,
     uses only equal-dimensional composition, and detects recursively defined
     relations on representatives. Constructing ordinary truncations also
-    uses compatibility of inner units with lower products. The calculations
-    on hom classes for arbitrary inputs do not imply the comparison for
-    general quasi-unital sources. The representation theorem uses the
-    marked mapping property to model unitalization and completion for the
-    particular strict sources produced from targets.
+    uses compatibility of inner units with lower products. The two translation
+    tests use maps of simplicial sets over each shape and the realized
+    composition span. We prove their equivalence to the unit laws on
+    classes when the hom comparisons hold. We derive the hom comparisons
+    from the translation tests and closure under composition, identifying
+    the markers by the preceding induction steps. These statements use
+    the positive nerve and complete marked realization throughout.
     The relative lifting criterion requires a well-founded tower, local
     positive boundary and edge lifts, and a way to obtain one local lift
     from smaller auxiliary terms. Its application to the actual pure
@@ -333,9 +345,11 @@ fidelity:
     resolutions and for the intermediate multisimplicial model in all
     dimensions. On the target side of Section 13 we construct the global
     comparison for the selected representatives using the general
-    marked realization. Extension to the paper's entire source category
-    requires proving the four hom comparisons under the hypotheses
-    of Section 7. The spans on the strict side are also missing.
+    marked realization. The four-dimensional recursive criterion
+    identifies the source of this relative section in the marked model.
+    We do not compare it to a separate implementation of categorical
+    algebras or to the published comparison functors for iterated Segal
+    spaces. The spans on the strict side are still missing.
     The full-subcategory nerve criterion uses a global natural comparison,
     stronger than separate comparisons for individual diagrams in Section 13.
     The positive-degree Rezk nerve argument takes groups with transport

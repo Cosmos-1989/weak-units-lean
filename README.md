@@ -34,9 +34,10 @@ Segal replacement on every Θₙ.
 statement of Theorem 1.1 in the marked mapping-space model of §7. For every
 complete Segal Θ₄-space with 0-truncated top fibres, the selected strict
 four-category has recursive weak units and its completed realization is
-homotopy equivalent to the target. This proof constructs the hom comparisons
-for these particular sources. The comparison with other models for general
-quasi-unital sources is a separate part of Proposition 7.4.
+homotopy equivalent to the target. [RecursiveRealization](WeakUnits/RecursiveRealization.lean)
+proves the four-dimensional realization result of Proposition 7.4 for
+recursive sources in this marked Θ model. The comparison to external
+models of enriched categories is outside this result.
 [SectionLemma](WeakUnits/SectionLemma.lean) constructs the relative functor
 Q and the global comparison of §13 for its chosen positive nerves.
 [NativeRepresentative](WeakUnits/NativeRepresentative.lean) verifies
@@ -49,6 +50,14 @@ that is complete in every inner direction.
 [RectangularUnitalization](WeakUnits/RectangularUnitalization.lean) proves
 unitalization and completion starting with a rectangular Segal diagram
 with discrete objects and weak units witnessed by families of triangles.
+[RecursiveHoms](WeakUnits/RecursiveHoms.lean) constructs such a target
+for one step of the weak-unit recursion and compares every realized hom
+with the mapping object in that target.
+[RecursiveSource](WeakUnits/RecursiveSource.lean) starts with the two
+conditions on each layer, preservation of lower units by composition
+and existence of a weak unit at each object. It derives the four hom
+comparisons without assuming them. [RecursiveSection](WeakUnits/RecursiveSection.lean)
+identifies this class with the source of the relative functor above.
 Theorems 1.2 and 11.2, Proposition 15.1 and Corollary 15.2
 remain open in their full generality in Lean. In particular, the project
 does not establish Simpson's conjecture. The [statement map](formalization.yaml)
@@ -415,8 +424,48 @@ derives the marking and translation conditions from one idempotent loop
 acting by equivalences at each object. [NamedHoms](WeakUnits/NamedHoms.lean)
 compares the hom spaces over the original labels. [RectangularUnitalization](WeakUnits/RectangularUnitalization.lean)
 applies the construction to the three triangle faces up to homotopy.
-Relating these data to the recursive realizations of all positive nerves
-requires a further comparison.
+[NativeMarkedTable](WeakUnits/NativeMarkedTable.lean) groups a strict
+positive nerve into rows over lists of object names. Each interval
+restriction is a map of marked diagrams, by induction on its length.
+The resulting realized rows have the Segal property whenever the
+inner presentations are stable under products. [RealizedWeakUnits](WeakUnits/RealizedWeakUnits.lean)
+evaluates composition by inverting the binary Segal map. A weak unit
+has idempotent class and acts by equivalences in both variables.
+[WeakUnitRecognition](WeakUnits/WeakUnitRecognition.lean) proves that, once
+one exists, the weak units are precisely the elements acting as identities
+on all classes. This uses associativity and injectivity of the translations
+on components.
+
+[RecursiveLayer](WeakUnits/RecursiveLayer.lean) assumes inner product
+stability, binary preservation of inner marks, existence of weak units
+and the marking by identity classes. It constructs a complete target
+and an essentially surjective label on the positive site.
+[RectangularAdjustment](WeakUnits/RectangularAdjustment.lean) makes the
+extension agree exactly with the vertex and arrow maps.
+[RecursiveHoms](WeakUnits/RecursiveHoms.lean) proves that the realized
+hom objects compare by pointwise homotopy equivalences, even after taking
+arbitrary small products, and verifies every globe marking.
+[RecursiveComparison](WeakUnits/RecursiveComparison.lean) reduces comparison
+with the canonical marked realization to product stability of this outer label.
+[RecursiveUnitPath](WeakUnits/RecursiveUnitPath.lean) constructs the
+required paths from the marked idempotents to the identity loops and
+proves product stability by rectangular descent, including arbitrary
+small products over different object names.
+
+[TranslationTest](WeakUnits/TranslationTest.lean) states the two translation
+tests on the realized spans without choosing an inverse of the binary
+Segal map. [NativeCompositionLaw](WeakUnits/NativeCompositionLaw.lean)
+compares these spans with composition in the complete target using
+natural triangles over every inner shape. [NativeTranslationsReverse](WeakUnits/NativeTranslationsReverse.lean)
+deduces the translation tests from the hom comparisons and identity
+laws on components. [NativeQuasiCriterion](WeakUnits/NativeQuasiCriterion.lean)
+relates the recursive tests to compatibility of all lower products.
+[RecursiveSource](WeakUnits/RecursiveSource.lean) proves the four
+successive tests starting at the discrete base. It also derives the
+outer marking condition at each step from the preceding comparisons.
+[RecursiveFunctors](WeakUnits/RecursiveFunctors.lean) identifies
+preservation of the resulting weak units with the strict unital map
+condition and detects Dwyer–Kan equivalences on the realized homs.
 
 For Segal fibrant diagrams with complete inner directions,
 [SegalLocalTest](WeakUnits/SegalLocalTest.lean) characterizes local
@@ -557,8 +606,10 @@ identifies the full positive diagram with the selected grids at each
 level and checks the markings and the comparison square on every
 suspended shape. It applies to all unital strict maps between these
 objects, including maps that do not respect their chosen generators.
-The general implication from the hypotheses of §7 to the four hom
-comparisons is open.
+For general recursive sources, the separate induction in
+[RecursiveSource](WeakUnits/RecursiveSource.lean) derives the same
+comparisons. Conversely, coherence together with the comparisons
+implies the recursive tests, so the selected representatives pass them.
 
 ### Bisimplicial diagonals and products with outer simplices
 
@@ -858,8 +909,13 @@ their composite are simplicial homotopy equivalences. The maps are
   globe. [ComponentRestriction](WeakUnits/ComponentRestriction.lean)
   restricts the equivalence to the required unions of components.
 
-This uses the local completeness test on globes. The general comparison
-with recursively realized hom objects in Proposition 7.4 remains open.
+This uses the local completeness test on globes.
+[RecursiveRealization](WeakUnits/RecursiveRealization.lean) composes
+these equivalences with the completed marked adjunction for the
+four-dimensional positive nerve. Its recursive input is defined by
+families of triangles for translations, inside the same Θ model.
+No identification with an independently implemented Haugseng or
+Bergner–Rezk model is used or claimed.
 
 ### Dwyer–Kan equivalences and labelled maps (§§7, 8 and 13)
 
@@ -1190,6 +1246,8 @@ endofunctors when identities are weak. [GeneralSection](WeakUnits/GeneralSection
 adds a fifth leg identifying this construction with the general nerve.
 [SectionConsequences](WeakUnits/SectionConsequences.lean) applies the
 global comparison to the full subcategory defined by `HomComparison`.
+[RecursiveSection](WeakUnits/RecursiveSection.lean) identifies that
+subcategory of coherent objects with the recursive source category.
 On ordinary localizations Q is faithful, and realization is essentially
 surjective and full between objects in the image of Q. On each horizontal
 degree and for every small preorder, Q gives a right inverse on
