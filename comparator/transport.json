@@ -1,0 +1,14 @@
+{
+  "challenge_module": "TransportChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Pasting.Arc.adjust",
+    "WeakUnits.Pasting.Arc.Pairs.onto",
+    "WeakUnits.Pasting.Arc.Pairs.bijection"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

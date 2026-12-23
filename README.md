@@ -76,6 +76,11 @@ to the Tamsamani model and a section up to natural weak equivalence.
 translation test in all four ambient dimensions, including existence of
 the three-dimensional selector. [IntrinsicRecovery](WeakUnits/IntrinsicRecovery.lean)
 proves that the four tests on cells characterize the recursive source.
+[PureReplacement](WeakUnits/PureReplacement.lean) establishes the
+binary Segal equivalence in Lemma 12.2. Given the comparison on the
+lower nerve, [MatchingLower](WeakUnits/MatchingLower.lean) constructs
+the strict middle presheaf and proves the fixed-boundary projection
+test in the last degree.
 The strict-side comparison in Theorem 1.2 and Corollary 15.2 and the
 path extension assertion in Theorem 11.2 remain open. The [statement map](formalization.yaml)
 records which hypotheses and conclusions have been adapted. No missing
@@ -96,11 +101,11 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `WeakUnits` namespace, including private auxiliaries. It permits only
 `propext`, `Classical.choice` and `Quot.sound`.
 
-There are twenty-one independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 67 deliberate `sorry` markers are confined to
+There are twenty-two independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
+Each imports only Std. The 70 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all twenty-one statement files and prints the 67
+A default `lake build` includes all twenty-two statement files and prints the 70
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -115,6 +120,7 @@ expected warnings.
 | Homotopy ends and reflective restriction | [EndsChallenge](EndsChallenge.lean) | [comparator/ends.json](comparator/ends.json) | 4 |
 | Localization and translations | [LocalizationChallenge](LocalizationChallenge.lean) | [comparator/localization.json](comparator/localization.json) | 3 |
 | Ordinary localization and the two-dimensional selector | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 4 |
+| Transport of cell labels over a boundary path | [TransportChallenge](TransportChallenge.lean) | [comparator/transport.json](comparator/transport.json) | 3 |
 | Three-dimensional selector on positive powers | [SelectorChallenge](SelectorChallenge.lean) | [comparator/selector.json](comparator/selector.json) | 1 |
 | One-dimensional pasting | [PastingChallenge](PastingChallenge.lean) | [comparator/pasting.json](comparator/pasting.json) | 1 |
 | Positive restriction, left Kan extension and markings | [PositiveChallenge](PositiveChallenge.lean) | [comparator/positive.json](comparator/positive.json) | 4 |
@@ -1250,6 +1256,49 @@ of their obstructions. The full application to the pure Θ-site still
 requires the actual attaching pairs, geometric substitution, comparison
 of obstruction spaces and change of generator paths.
 
+### The pure site and diagram comparisons (§12)
+
+[PureSupportSystem](WeakUnits/PureSupportSystem.lean) constructs the
+category of pure shapes with positive maps, with a formal terminal
+object to fit the site interface. A restricted presheaf takes the empty
+value at the added object. The core there is the full representable.
+[TransferCore](WeakUnits/TransferCore.lean) compares the two core tests
+on the common category of inert globes. Both diagrams on globes are
+fibrant. An objectwise equivalence from the positive restriction of an
+injectively fibrant Segal space to an injectively fibrant target thus
+makes the target Segal. [PureReplacement](WeakUnits/PureReplacement.lean)
+applies this to a constructed replacement of the restriction.
+
+[BinaryCore](WeakUnits/BinaryCore.lean) identifies the proper part of
+the two-globe shape with the union of its core and lower skeleton.
+Restriction to this union is a trivial fibration into every Segal
+fibrant target. The proof works in all finite dimensions and all
+directions of composition. [PureBinaryPorts](WeakUnits/PureBinaryPorts.lean)
+enumerates exactly two inert top inputs and proves that two matching
+paths over the prescribed lower data give a path on the composite.
+[PurePathExtension](WeakUnits/PurePathExtension.lean) proves the
+corresponding assertion for any pure shape and all its inputs.
+
+[AdjustEdge](WeakUnits/AdjustEdge.lean) changes both endpoints of
+a lifted edge within their fibre components while fixing the entire
+base edge. [TransportPairs](WeakUnits/TransportPairs.lean) gives both
+surjections when the labels cover the components. If they also separate
+components, the relation is the graph of a bijection. These three
+statements are independently compared in the transport configuration.
+
+[MatchedPresheaf](WeakUnits/MatchedPresheaf.lean) keeps a lower
+boundary and a pair of cells. A path over the boundary is required
+to exist. Only the lower path is prescribed. [MatchingSegal](WeakUnits/MatchingSegal.lean)
+proves the strict Segal property of this presheaf in every arity.
+[MatchingLower](WeakUnits/MatchingLower.lean) identifies its lower
+restriction and proves both projections bijective on each top fibre
+when the two labels classify the respective fibre components.
+[MatchingNaturality](WeakUnits/MatchingNaturality.lean) proves strict
+functoriality and naturality of the projections. The remaining work
+for Proposition 12.3 includes constructing the lower paths naturally
+from the free generators, deriving the fibre tests from the concrete
+comparisons, and recovering the span in the marked source category.
+
 ### Localization (Theorem 1.2, §13 and Corollary 15.2)
 
 [RelativeGenerator](WeakUnits/RelativeGenerator.lean) constructs Q
@@ -1576,7 +1625,7 @@ categorical localization is assumed in the proofs.
 ## Other checked results and limits
 
 The following results belong to the solution library. The full library
-audit covers them. They supplement the twenty-one Comparator selections.
+audit covers them. They supplement the twenty-two Comparator selections.
 
 * [Factorizations](WeakUnits/Factorizations.lean) completes the cut
   classification in the decorated history model of Theorem 3.2. Fix a
@@ -1617,8 +1666,8 @@ audit covers them. They supplement the twenty-one Comparator selections.
   components compatible with all three binary faces preserves the induced
   products. A bijection on each globe fibre then gives a strict graph span
   with two bijective projections. The proof also covers changes of boundary
-  labels. Constructing the geometric diagram spans and lifting boundary
-  paths in the target remain open.
+  labels. The construction on the pure site in §12 above proves the
+  corresponding lifting and gluing statements for simplicial targets.
 * [Obstruction](WeakUnits/Obstruction.lean) proves the groupoid criterion
   for extensions over a connected graph. A cone exists precisely when loop
   transport is trivial. Between two cones the compatible comparison is

@@ -74,6 +74,11 @@ project:
     n-fold Segal spaces with 0-truncated top homs gives equivalences of
     ordinary localizations and vertical homotopy inverses on relative
     Rezk nerves in all dimensions.
+    On the pure positive site we prove the Segal equivalence for the
+    union of the core and the lower skeleton of a binary shape. Given
+    a comparison on the lower nerve we construct a strict Segal middle
+    presheaf and natural projections. Its top fibres are graphs of
+    bijections if the labels classify the respective fibre components.
     We construct the free point resolutions and strict selectors through
     dimension three. Existence and universal quantification over strict
     selectors give equivalent tests for weak units. We characterize the
@@ -146,13 +151,14 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Twenty-one separate Comparator configurations select 67 statements. The root
+    Twenty-two separate Comparator configurations select 70 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
-    four-cell components and units. The other twenty files in comparator/
+    four-cell components and units. The other twenty-one files in comparator/
     select four results on drawings and regions (wires.json), four on
     cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), three on ordinary
     localization and one on word selectors (ordinary.json), one on strict selectors in
-    dimension three (selector.json), three on collapses (collapse.json), three on
+    dimension three (selector.json), three on path transport (transport.json),
+    three on collapses (collapse.json), three on
     cuts and refinement orders (cuts.json), four on homotopy ends and limits (ends.json), five
     on Kan fibrations (kan.json), three on attachment and diagonal lifting (filling.json), three
     on localization and translations (localization.json), one
@@ -162,7 +168,7 @@ status:
     three on Θ categories, boundaries and repetitions (theta.json), one on descent to
     components (component.json), four on positive extension and markings (positive.json), and four on globular
     restriction and lifting (tamsamani.json). Each configuration checks only
-    its own selection against Solution. The deliberate holes in the twenty-one
+    its own selection against Solution. The deliberate holes in the twenty-two
     independent challenge modules are excluded from the proof counts.
     Library results outside these selections include refinement of history
     factorizations, contractions on flags, ordinary truncations, horizontal
@@ -366,7 +372,11 @@ fidelity:
     positive boundary and edge lifts, and a way to obtain one local lift
     from smaller auxiliary terms. Its application to the actual pure
     presheaf attachments, including substitution and change of generator
-    paths, is missing. The multisimplicial construction assumes boundary
+    paths, is missing. For Section 12 we assume the lower comparison
+    path, a Segal fibrant target, strict nerves on the pure site and
+    fibre labels classifying components in the highest dimension.
+    We have not constructed the marked comparison span from the data
+    alone. The multisimplicial construction assumes boundary
     filling in each component of every iterated strict tuple fibre at
     dimension zero. Its intermediate relative category uses the discrete
     component diagram to recognize object classes. The ordinary truncation
@@ -770,6 +780,24 @@ alignment:
       comparator_config: "comparator/relative.json"
       status: "adapted"
       note: "If restriction lifts all boundaries, its strict fibre over any prescribed section vertex lifts every boundary, including the empty boundary."
+    - source: "Proposition 12.3, adjustment of path endpoints"
+      lean: "WeakUnits.Pasting.Arc.adjust"
+      module: "WeakUnits.AdjustEdge"
+      comparator_config: "comparator/transport.json"
+      status: "adapted"
+      note: "A lift of an edge through a Kan fibration can be changed at both ends to prescribed vertices in the original fibre components without changing the edge downstairs."
+    - source: "Proposition 12.3, surjectivity on labelled cells"
+      lean: "WeakUnits.Pasting.Arc.Pairs.onto"
+      module: "WeakUnits.TransportPairs"
+      comparator_config: "comparator/transport.json"
+      status: "adapted"
+      note: "For two families of labels covering all components over the two ends of a fixed base path, pairs linked by lifts of that path project onto both families."
+    - source: "Proposition 12.3, graph of the top comparison"
+      lean: "WeakUnits.Pasting.Arc.Pairs.bijection"
+      module: "WeakUnits.TransportPairs"
+      comparator_config: "comparator/transport.json"
+      status: "adapted"
+      note: "For labels classifying the components on both sides of a Kan fibration, the relation defined by lifts of the specified path is the graph of a bijection. This is a fibrewise assertion."
     - source: "Section 13, comparison of relative nerves"
       lean: "WeakUnits.Coreflection.nerve_equivalence"
       module: "WeakUnits.Coreflection"
