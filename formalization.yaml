@@ -81,7 +81,11 @@ project:
     identify the category of active refinements and prove that prescribed
     paths extend exactly when the principal obstruction is nullhomotopic.
     The construction respects substitution of labels and keeps all
-    specified endpoints and proper factors fixed.
+    specified endpoints and proper factors fixed. We identify the
+    obstruction target with a path space in the starting cell fibre.
+    Completeness and top hom truncation give the successive truncation
+    bounds. These transfer to all lower restrictions of a single
+    fibrant replacement on the pure site.
     For injectively fibrant diagrams we derive strict natural path
     extensions from acyclic extension spaces for each indexing arrow.
     On the pure positive site we prove the Segal equivalence for the
@@ -391,8 +395,8 @@ fidelity:
     diagram over the punctured index must have acyclic entries and
     Kan projections to the common base. We prove both properties for
     pure presheaf attachments over a family closed under proper factors.
-    It remains to derive the required truncation, instantiate the
-    presentation nerves for free terms, construct the labelled padding
+    It remains to instantiate the presentation nerves for free terms,
+    establish their connectivity, construct the labelled padding
     substitution and vary generator paths. For Section 12 we assume the lower comparison
     path, a Segal fibrant target, strict nerves on the pure site and
     fibre labels classifying components in the highest dimension.

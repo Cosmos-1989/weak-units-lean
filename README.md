@@ -1294,9 +1294,35 @@ proves independence of the auxiliary cone and the three tests above.
 pullback formula for substitutions of labels carrying old terms to old
 terms. [PureNullSubstitution](WeakUnits/PureNullSubstitution.lean) applies
 this formula with only proper-factor data at the substituted term.
-The dimension-specific applications still require the truncation of the
-principal path space and the connectivity or contraction of the indexing
-category for the relevant free nerves.
+[SubstitutedPaths](WeakUnits/SubstitutedPaths.lean) specializes this result
+to the two-dimensional path problem and the minimal closed family of
+proper factors.
+
+[MovingPathSpace](WeakUnits/MovingPathSpace.lean) transports along the
+boundary edge, identifying the space of lifts with a path space in the
+initial fibre. [TransportedObstruction](WeakUnits/TransportedObstruction.lean)
+gives the resulting obstruction map. The construction factors through
+the acyclic space of lifts with just the final vertex prescribed.
+[IteratedTruncation](WeakUnits/IteratedTruncation.lean) defines higher
+truncation recursively using strict Kan path fibres and proves invariance
+under homotopy equivalence.
+
+[UnitComparison](WeakUnits/UnitComparison.lean) identifies object paths
+with the equivalence components in the hom space. For a complete
+Θₙ-space with 0-truncated top homs it gives an n-truncated object space.
+[GlobeLayers](WeakUnits/GlobeLayers.lean) computes the level n−d for
+the d-cell fibres. [GlobularBound](WeakUnits/GlobularBound.lean) handles
+arbitrary boundary labels. [BoundaryTransfer](WeakUnits/BoundaryTransfer.lean)
+uses the same diagram of proper inert faces to transfer this bound to
+the pure site. [ShortSite](WeakUnits/ShortSite.lean) proves that restricting
+along the lower pure sieve preserves injective fibrancy.
+[CommonReplacement](WeakUnits/CommonReplacement.lean) obtains all four
+bounds from a single replacement of the four-dimensional target.
+
+[PathDegrees](WeakUnits/PathDegrees.lean) proves automatic extension in
+degree three and the loop criterion in degree two on a connected
+presentation category. Applying the single-cell results to the free
+nerves requires the corresponding connectivity and contraction theorems.
 
 ### Relative comparison (Theorem 11.2)
 
