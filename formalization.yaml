@@ -74,6 +74,11 @@ project:
     n-fold Segal spaces with 0-truncated top homs gives equivalences of
     ordinary localizations and vertical homotopy inverses on relative
     Rezk nerves in all dimensions.
+    For diagrams of contractible Kan complexes over a common Kan base
+    we prove the constant-cone obstruction and the loop criterion for
+    a 1-type. A nullhomotopic change of index kills the obstruction.
+    For injectively fibrant diagrams we derive strict natural path
+    extensions from acyclic extension spaces for each indexing arrow.
     On the pure positive site we prove the Segal equivalence for the
     union of the core and the lower skeleton of a binary shape. Given
     a comparison on the lower nerve we construct a strict Segal middle
@@ -175,6 +180,13 @@ status:
     pasting on wreath shapes, active subdivision isomorphisms, the
     three pasting comparisons with their fibrewise contractions on mapping spaces,
     lifting for obstruction towers and calculations on relative nerves.
+    We compute the homotopy fibre of the constant inclusion into a
+    function complex on a connected nerve at a nullhomotopic map to a
+    1-type by evaluating the diagram of path spaces. We prove the loop
+    criterion via transport of lifts around edge zigzags. We apply the
+    substitution test to projected flags. The naturality argument of
+    Lemma 12.1 is proved for specified ends and boundary, including
+    contractibility of the space of strict natural solutions.
     We construct the diagonal of equivalence diagrams over any wreath
     representable in a Segal fibrant presheaf. We prove relative outer
     horn lifting with fixed equivalences at the vertices and the Kan
@@ -370,9 +382,12 @@ fidelity:
     is independent of the geometric argument in Section 11.
     The relative lifting criterion requires a well-founded tower, local
     positive boundary and edge lifts, and a way to obtain one local lift
-    from smaller auxiliary terms. Its application to the actual pure
-    presheaf attachments, including substitution and change of generator
-    paths, is missing. For Section 12 we assume the lower comparison
+    from smaller auxiliary terms. For the obstruction criterion the
+    diagram over the punctured index must have acyclic entries and
+    Kan projections to the common base. We still need to realize this
+    setup by the actual pure presheaf attachments, derive the required
+    truncation, and implement geometric substitution and change of
+    generator paths. For Section 12 we assume the lower comparison
     path, a Segal fibrant target, strict nerves on the pure site and
     fibre labels classifying components in the highest dimension.
     We have not constructed the marked comparison span from the data

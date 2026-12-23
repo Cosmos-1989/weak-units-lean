@@ -81,6 +81,10 @@ binary Segal equivalence in Lemma 12.2. Given the comparison on the
 lower nerve, [MatchingLower](WeakUnits/MatchingLower.lean) constructs
 the strict middle presheaf and proves the fixed-boundary projection
 test in the last degree.
+[LoopObstruction](WeakUnits/LoopObstruction.lean) proves the loop
+criterion for a coherent limit over a 1-type. [NaturalPaths](WeakUnits/NaturalPaths.lean)
+derives strict natural extensions from the extension property for each
+arrow of the index category in Lemma 12.1.
 The strict-side comparison in Theorem 1.2 and Corollary 15.2 and the
 path extension assertion in Theorem 11.2 remain open. The [statement map](formalization.yaml)
 records which hypotheses and conclusions have been adapted. No missing
@@ -1233,6 +1237,39 @@ mapping spaces, as in the local lifting presentation. This proof
 works directly with the lifting presentation and does not construct
 a model structure or the full infinity category of its localization.
 
+### The obstruction on a punctured diagram (§9)
+
+Let P be a contravariant diagram of contractible Kan complexes on a
+small category J with a natural family of Kan fibrations to a common
+target Z. A section of its [based limit](WeakUnits/BasedLimit.lean)
+is a coherent cone and a single value in Z to which that cone projects.
+[ConnectedConstants](WeakUnits/ConnectedConstants.lean) proves that the
+ordinary coherent limit of P is contractible. [ConeObstruction](WeakUnits/ConeObstruction.lean)
+proves that the based limit has a point exactly when the map from the
+nerve of J to Z obtained from any cone is homotopic to a constant.
+
+[ObstructionDegrees](WeakUnits/ObstructionDegrees.lean) gives three tests
+for contractibility of the based limit. It suffices that the index nerve
+be contractible, or that J be connected and Z be a 0-type. For connected
+J and a 1-type Z, one point in the based limit suffices. The proofs give
+extensions from every simplicial subset. [PathCones](WeakUnits/PathCones.lean)
+interchanges paths from a chosen constant with coherent cones of paths.
+[ConstantPathFibres](WeakUnits/ConstantPathFibres.lean) checks the fibres
+of the resulting comparison by evaluating a diagram of 0-types.
+
+[LoopObstruction](WeakUnits/LoopObstruction.lean) proves the 1-type
+criterion at any base vertex. It uses the pullback of the fibration of
+paths starting at the image of that vertex. A lifted edge zigzag starting
+with the stationary path and returning over the vertex must end in the
+stationary component of the fibre. [MonodromyFibre](WeakUnits/MonodromyFibre.lean)
+then gives a trivial fibration on the selected component of the pullback.
+[NerveObstruction](WeakUnits/NerveObstruction.lean) proves functoriality
+under substitution. [PaddedObstruction](WeakUnits/PaddedObstruction.lean)
+applies the criterion to the projected flag map in the padding model.
+The geometric input still needed for Lemma 9.2 is a comparison of the
+prescribed path extension problem on pure presentations with this based
+limit, including the truncation test on the globe.
+
 ### Relative comparison (Theorem 11.2)
 
 [Relative.Tower](WeakUnits/Relative.lean) orders the dependencies by a
@@ -1257,6 +1294,17 @@ requires the actual attaching pairs, geometric substitution, comparison
 of obstruction spaces and change of generator paths.
 
 ### The pure site and diagram comparisons (§12)
+
+[NaturalPaths](WeakUnits/NaturalPaths.lean) proves the naturality step
+in Lemma 12.1 for any small indexing category. Given an injectively
+fibrant diagram of targets and compatible ends and boundary path, it
+suffices to solve the extension problem from the source to the target
+specified by each arrow, with contractible choices. [SpecifiedEnd](WeakUnits/SpecifiedEnd.lean)
+uses only these particular lifting problems. [IncomingResolution](WeakUnits/IncomingResolution.lean)
+and [IndexedRectification](WeakUnits/IndexedRectification.lean) give a
+strict natural solution. [NaturalFillers](WeakUnits/NaturalFillers.lean)
+extends the argument to arbitrary simplicial parameters. The hypotheses
+on individual arrows still require Theorem 11.2 in the paper's application.
 
 [PureSupportSystem](WeakUnits/PureSupportSystem.lean) constructs the
 category of pure shapes with positive maps, with a formal terminal
@@ -1673,8 +1721,8 @@ audit covers them. They supplement the twenty-two Comparator selections.
   transport is trivial. Between two cones the compatible comparison is
   unique. The proof of `factorization` uses the padded transport theorem,
   assuming a flat padded diagram and a comparison with its restriction.
-  The square example has an integer obstruction of period one. The geometric attaching
-  square and the general mapping-space construction of §§9–11 remain open.
+  The square example has an integer obstruction of period one. The simplicial
+  criterion and the remaining geometric input are described under §9 above.
 * [Translation](WeakUnits/Translation.lean) proves the selector-independence
   calculation of §14 in a category of maps, given a selector, invertible
   projections, idempotent translations and the realization triangles.
