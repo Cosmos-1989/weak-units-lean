@@ -248,3 +248,21 @@ theorem bijection (i : Separates p f) (j : Separates p g) :
 end Pairs
 end Arc
 end WeakUnits.Pasting
+
+namespace WeakUnits.Pasting.Arc
+variable {X Y Z : Simp} {p : Map X Y} {q : Map Y Z} {a b c d : X.obj 0}
+  {g h : Y.obj 1}
+
+/-- For a path over a constant lower boundary, the given endpoints
+    admit an extension of the specified path. -/
+def Realizes (p : Map X Y) (q : Map Y Z) (a b : X.obj 0) :=
+  ∀ w, atEnd w (Fin.castSucc (Fin.last 0)) = p.app a →
+    atEnd w (Fin.last 1) = p.app b → Still q w → Joins p w a b
+
+theorem change_generators (k : KanFibration p) (m : KanFibration q)
+    (e : p.app a = atEnd g 0) (f : p.app b = atEnd g 1)
+    (same : q.app g = q.app h) (l : Rel q (p.app a) (p.app c))
+    (left : Realizes p q a c) (right : Realizes p q b d) (new : Joins p h c d) :
+    Joins p g a b := by sorry
+
+end WeakUnits.Pasting.Arc

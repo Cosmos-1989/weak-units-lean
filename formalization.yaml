@@ -85,7 +85,12 @@ project:
     obstruction target with a path space in the starting cell fibre.
     Completeness and top hom truncation give the successive truncation
     bounds. These transfer to all lower restrictions of a single
-    fibrant replacement on the pure site.
+    fibrant replacement on the pure site. For a well-founded family
+    of pure terms, we lift arbitrary parameter inclusions using the
+    single-term criteria. We prove the change of generators under
+    hypotheses on representatives of relative path classes. The
+    simultaneous induction uses a bijection on nontrivial presentations
+    for naming and a null map of presentation nerves for padding.
     For injectively fibrant diagrams we derive strict natural path
     extensions from acyclic extension spaces for each indexing arrow.
     On the pure positive site we prove the Segal equivalence for the
@@ -165,13 +170,13 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Twenty-two separate Comparator configurations select 70 statements. The root
+    Twenty-two separate Comparator configurations select 71 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
     four-cell components and units. The other twenty-one files in comparator/
     select four results on drawings and regions (wires.json), four on
     cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), three on ordinary
     localization and one on word selectors (ordinary.json), one on strict selectors in
-    dimension three (selector.json), three on path transport (transport.json),
+    dimension three (selector.json), four on path transport (transport.json),
     three on collapses (collapse.json), three on
     cuts and refinement orders (cuts.json), four on homotopy ends and limits (ends.json), five
     on Kan fibrations (kan.json), three on attachment and diagonal lifting (filling.json), three
@@ -397,7 +402,8 @@ fidelity:
     pure presheaf attachments over a family closed under proper factors.
     It remains to instantiate the presentation nerves for free terms,
     establish their connectivity, construct the labelled padding
-    substitution and vary generator paths. For Section 12 we assume the lower comparison
+    substitution and realize the representatives of generator path
+    classes by strict cells. For Section 12 we assume the lower comparison
     path, a Segal fibrant target, strict nerves on the pure site and
     fibre labels classifying components in the highest dimension.
     We have not constructed the marked comparison span from the data
@@ -787,6 +793,12 @@ alignment:
       comparator_config: "comparator/collapse.json"
       status: "adapted"
       note: "When the label preserves nondegeneracy, a map into its shape factors through the split epimorphism of the labelled section with the stated reduced label. The proofs of dimension preservation for actual computad nerves on Θ₂ and Θ₃ are in ComputadNerve."
+    - source: "Lemma 11.1, change of generators by lifting a square"
+      lean: "WeakUnits.Pasting.Arc.change_generators"
+      module: "WeakUnits.GeneratorSquare"
+      comparator_config: "comparator/transport.json"
+      status: "adapted"
+      note: "For successive Kan fibrations, a change of endpoints preserves existence of a lift when the two base paths agree on lower data, the initial endpoints are relatively connected and both endpoint changes realize paths over constant lower boundaries."
     - source: "Theorem 11.2, inverse limit argument"
       lean: "WeakUnits.Relative.Tower.lift"
       module: "WeakUnits.Relative"

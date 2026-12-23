@@ -106,10 +106,10 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `propext`, `Classical.choice` and `Quot.sound`.
 
 There are twenty-two independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 70 deliberate `sorry` markers are confined to
+Each imports only Std. The 71 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all twenty-two statement files and prints the 70
+A default `lake build` includes all twenty-two statement files and prints the 71
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -124,7 +124,7 @@ expected warnings.
 | Homotopy ends and reflective restriction | [EndsChallenge](EndsChallenge.lean) | [comparator/ends.json](comparator/ends.json) | 4 |
 | Localization and translations | [LocalizationChallenge](LocalizationChallenge.lean) | [comparator/localization.json](comparator/localization.json) | 3 |
 | Ordinary localization and the two-dimensional selector | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 4 |
-| Transport of cell labels over a boundary path | [TransportChallenge](TransportChallenge.lean) | [comparator/transport.json](comparator/transport.json) | 3 |
+| Transport of cell labels over a boundary path | [TransportChallenge](TransportChallenge.lean) | [comparator/transport.json](comparator/transport.json) | 4 |
 | Three-dimensional selector on positive powers | [SelectorChallenge](SelectorChallenge.lean) | [comparator/selector.json](comparator/selector.json) | 1 |
 | One-dimensional pasting | [PastingChallenge](PastingChallenge.lean) | [comparator/pasting.json](comparator/pasting.json) | 1 |
 | Positive restriction, left Kan extension and markings | [PositiveChallenge](PositiveChallenge.lean) | [comparator/positive.json](comparator/positive.json) | 4 |
@@ -1326,6 +1326,40 @@ nerves requires the corresponding connectivity and contraction theorems.
 
 ### Relative comparison (Theorem 11.2)
 
+[PureFiltration](WeakUnits/PureFiltration.lean) uses the total term of
+each section to identify its first stage between two downward closed
+families. [FactorFiltration](WeakUnits/FactorFiltration.lean) glues
+labels over all proper factors, including at limit stages.
+[FixedMapFibration](WeakUnits/FixedMapFibration.lean) and
+[VariableParameter](WeakUnits/VariableParameter.lean) allow the path
+on smaller terms to vary over the parameter while the endpoints stay
+fixed. [FamilyPaths](WeakUnits/FamilyPaths.lean) obtains a trivial
+fibration on paths from the single-term tests.
+
+[GeneratingGlobes](WeakUnits/GeneratingGlobes.lean) attaches the
+generators along their boundaries. [GlobePathProduct](WeakUnits/GlobePathProduct.lean)
+identifies the relative path space with the product of the individual
+globe problems, even for an infinite generating set. For Lemma 11.1,
+[GeneratorClasses](WeakUnits/GeneratorClasses.lean) uses representatives
+covering the relative path classes together with simultaneous extensions
+of these representatives. [GeneratorSquare](WeakUnits/GeneratorSquare.lean)
+chooses the right side of the comparison square and lifts it backwards.
+The latter step is independently checked in the transport configuration.
+
+[NamedOccurrences](WeakUnits/NamedOccurrences.lean) reduces descent
+after separating occurrences to bijectivity on nontrivial presentations
+of the whole word. Different old factors can have the same image.
+[ExcisionSolutions](WeakUnits/ExcisionSolutions.lean) proves a strict
+isomorphism of the relative solution spaces in this situation.
+[SubstitutionSeed](WeakUnits/SubstitutionSeed.lean) uses data on the
+proper factors of the padded word and the nullhomotopy of substitution.
+[SeedInduction](WeakUnits/SeedInduction.lean) restores the exact path on
+the proper factors of the original word.
+[SimultaneousWords](WeakUnits/SimultaneousWords.lean) combines these
+steps over different alphabets with a common well-founded measure.
+[ComparisonDegrees](WeakUnits/ComparisonDegrees.lean) gives the resulting
+three criteria for a single four-dimensional target.
+
 [Relative.Tower](WeakUnits/Relative.lean) orders the dependencies by a
 well-founded relation. `lift` turns local boundary lifting outside a fixed
 family into lifting for restriction of section spaces. `simultaneous`
@@ -1344,8 +1378,9 @@ mapping spaces on subdivisions with a terminal object.
 [RelativeCones](WeakUnits/RelativeCones.lean) proves a tower comparison
 for varying groupoid diagrams with compatible assignments and reductions
 of their obstructions. The full application to the pure Θ-site still
-requires the free-nerve instances of the attaching pairs, the geometric
-padding substitution with its labels, and change of generator paths.
+requires the free-nerve connectivity and contraction proofs, the
+geometric padding substitution with its labels, and the construction
+of simultaneous representatives from the strict cells.
 
 ### The pure site and diagram comparisons (§12)
 
