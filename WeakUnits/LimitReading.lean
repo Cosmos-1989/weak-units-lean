@@ -65,10 +65,9 @@ theorem collect_eq :
         (((extended R).obj S).act u t)))
 
 include O in
-theorem spine_equiv (k : Fibrant R) (h : Segal R)
+theorem spine_of_collect (c : HEquiv (collectRows O S))
     (e : ∀ t, KanFibration ((boundary R).endpoint t)) :
     HEquiv ((boundary R).spine S).map := by
-  have c := collect_equiv O S k h
   rw [collect_eq, factor_interval] at c
   have d := HEquiv.cancel_right (.of_iso (Ran.forgetPoint
     (barBase (boundary R) (idC C) S))) c
@@ -76,6 +75,12 @@ theorem spine_equiv (k : Fibrant R) (h : Segal R)
   have f := Pasting.Over.Equiv.forget
     (family_equiv (boundary R) (idC C) S fun j => identity_dense _ _)
   exact HEquiv.cancel_right f (HEquiv.cancel_right g d)
+
+include O in
+theorem spine_equiv (k : Fibrant R) (h : Segal R)
+    (e : ∀ t, KanFibration ((boundary R).endpoint t)) :
+    HEquiv ((boundary R).spine S).map :=
+  spine_of_collect O S (collect_equiv O S k h) e
 
 end Prolong
 end

@@ -71,17 +71,20 @@ def verticesIso (P : Space (Unital.outer C)) (I : Type) :
   left _ := Record.ext rfl (fun _ => rfl)
   right _ := rfl
 
-theorem intervals_equiv (k : Fibrant R) (h : Segal R) : HEquiv (readRows O S).onLimit := by
-  refine (readRows O S).equiv (fun a => Probes.object_kan k a.val.src) (fun a => ?_)
+theorem intervals_equiv_of (k : ∀ x, KanObject (R.obj x))
+    (l : Fibrant (extended R)) (h : Segal R) : HEquiv (readRows O S).onLimit := by
+  refine (readRows O S).equiv (fun a => k a.val.src) (fun a => ?_)
     (fun a => ((h _ _).comp (.of_iso (frame O _ _).symm)).comp
       (.of_iso (coordinates (boundary R) a)))
   let p := extended R
-  have l : Fibrant (extended R) := fibrant R k
   intro X U V i h
   exact KanFibration.domain (p := (bars (boundary R) a).proj)
     (bars_kan _ (endpoint_fibration l _))
     (KanFibration.domain (TrivialFibration.kan (verticesIso p _).trivial)
       (Pasting.Families.kan (fun _ => Probes.object_kan l (pt C)))) i h
+
+theorem intervals_equiv (k : Fibrant R) (h : Segal R) : HEquiv (readRows O S).onLimit :=
+  intervals_equiv_of O S (Probes.object_kan k) (fibrant R k) h
 
 end Prolong
 end

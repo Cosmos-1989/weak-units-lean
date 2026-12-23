@@ -69,9 +69,11 @@ project:
     Paths for the unit labels imply product stability at the new level.
     We carry out the induction for all four layers from the discrete base.
     The resulting tests impose no product or hom comparison hypothesis.
-    We construct the ordinary truncation of
-    recursive Tamsamani diagrams and compare them by relative nerves
-    and ordinary localization with a class defined by strict tuple fibres.
+    We construct the ordinary truncation and the functorial completion
+    of recursive Tamsamani diagrams. The comparison with complete
+    n-fold Segal spaces with 0-truncated top homs gives equivalences of
+    ordinary localizations and vertical homotopy inverses on relative
+    Rezk nerves in all dimensions.
     We characterize strict operations on four-cell components over fixed
     boundaries and recognize weak units on hom classes. For an already strict
     nonunital globular four-category we construct a resolution free through
@@ -92,7 +94,11 @@ project:
     to a common target. In the marked model of Section 7 we construct
     the representation of each complete target with truncated top fibres,
     including its recursive hom objects, composition, weak units and the
-    equivalence after completion. The higher localization comparison
+    equivalence after completion. In each finite dimension we construct
+    a comparison of complete theta spaces with complete n-fold Segal
+    spaces by rectangular restriction and right Kan extension. The
+    comparison preserves and reflects top hom truncation. The higher
+    localization comparison of Section 13
     remains open in this development.
   authors: ["Zhenyu Sun"]
   responsible_maintainers: ["Zhenyu Sun"]
@@ -136,7 +142,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Twenty separate Comparator configurations select 64 statements. The root
+    Twenty separate Comparator configurations select 65 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
     four-cell components and units. The other nineteen files in comparator/
     select four results on drawings and regions (wires.json), four on
@@ -146,7 +152,7 @@ status:
     on Kan fibrations (kan.json), three on attachment and diagonal lifting (filling.json), three
     on localization and translations (localization.json), one
     on proper subpastings (support.json), one on paths (pasting.json),
-    three on towers of simplicial sets (relative.json), two on relative
+    three on towers of simplicial sets (relative.json), three on relative
     nerves (rezk.json), one on free strict structures over words (strict.json),
     three on Θ categories, boundaries and repetitions (theta.json), one on descent to
     components (component.json), four on positive extension and markings (positive.json), and four on globular
@@ -215,8 +221,21 @@ status:
     simplicial preorder tests admit a right inverse on this model.
     The strict resolutions are functorial. Their
     source subcategory and the ambient algebraic category also have
-    equivalent ordinary localizations. Theorems 1.2 and 11.2, Proposition 15.1
-    and Corollary 15.2 remain unproved in their full stated generality.
+    equivalent ordinary localizations. For complete theta spaces and
+    complete n-fold Segal spaces we construct natural pointwise weak
+    comparisons in both directions after the two round trips, with
+    vertical homotopies on the relative nerves. We prove the relative
+    lifting property at the vertices of each row and compare the
+    fixed-tuple hom fibres with the theta hom diagrams. This identifies
+    the two tests for 0-truncated top homs and gives the representation
+    and the relative section for complete four-fold targets.
+    We construct both relative functors of Proposition 15.1 and prove
+    that they preserve and reflect equivalences. Their round trips
+    admit natural weak zigzags. These give homotopy inverse maps of the
+    relative Rezk nerves, also on the bisimplicial mapping objects into
+    arbitrary targets. The strict four-dimensional source maps to the
+    Tamsamani category with a relative section up to a natural zigzag.
+    Theorems 1.2 and 11.2 and Corollary 15.2 remain open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -337,10 +356,16 @@ fidelity:
     dimension zero. Its intermediate relative category uses the discrete
     component diagram to recognize object classes. The ordinary truncation
     and essential surjectivity criterion are proved for recursive discrete
-    diagrams. The comparison with complete n-fold Segal spaces, the
-    agreement of strict and homotopy fibres and identification of weak
-    equivalences after completion remain open. The ordinary
-    localization criteria assume relative functors and comparison zigzags.
+    diagrams. We compare complete models on the two index categories.
+    The recursive completion is constructed by applying inner completion
+    in each outer degree, then comparing the outer Segal object to its
+    theta completion via pushout and injective replacement. We prove its
+    equivalence criterion and both comparisons of Proposition 15.1 at
+    the level of relative categories and classifying diagrams. We do not
+    independently formalize the general theorem identifying the complete
+    Segal space presented by a relative Rezk nerve with its infinity
+    categorical localization. The ordinary localization criteria assume
+    relative functors and comparison zigzags.
     These inputs are constructed for coherent strict structures and their
     resolutions and for the intermediate multisimplicial model in all
     dimensions. On the target side of Section 13 we construct the global
@@ -730,6 +755,12 @@ alignment:
       comparator_config: "comparator/rezk.json"
       status: "adapted"
       note: "For relative endofunctors a vertical nerve homotopy exists exactly when there is a natural transformation with weak components. Identities are weak and the marking satisfies composition and right cancellation."
+    - source: "Section 13 and Proposition 15.1, natural comparisons on both sides"
+      lean: "WeakUnits.Rezk.relative_nerve"
+      module: "WeakUnits.RezkHomotopyEquivalence"
+      comparator_config: "comparator/rezk.json"
+      status: "adapted"
+      note: "For two relative functors whose composites are connected to the respective identity functors by zigzags of natural weak maps, the maps of classifying diagrams are vertical homotopy equivalences. Only closure of weak arrows under composition is required. The proof library applies this to Tamsamani completion and discretization."
     - source: "Proposition 15.1, construction of H"
       lean: "WeakUnits.Tamsamani.globular_H"
       module: "WeakUnits.Tamsamani"

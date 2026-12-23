@@ -4,7 +4,7 @@ public import Std
 @[expose] public section
 
 /-!
-# Functorial resolutions on relative nerves
+# Relative nerves, resolutions and homotopy inverses
 For a full subcategory containing the image of a relative endofunctor,
 a natural weak comparison to the identity gives explicit homotopies
 on the two bisimplicial nerves. The comparison must be natural on all
@@ -47,6 +47,12 @@ def RelFun.identity (C : Relative) : RelFun C C where
   one _ := rfl
   mul _ _ := rfl
   weak _ w := w
+def RelFun.follow {E : Relative} (F : RelFun C D) (G : RelFun D E) : RelFun C E where
+  obj x := G.obj (F.obj x)
+  map f := G.map (F.map f)
+  one x := by rw [F.one,G.one]
+  mul f g := by rw [F.mul,G.mul]
+  weak f h := G.weak _ (F.weak f h)
 /-- An arrow with its two endpoints. -/
 structure Edge (C : Relative) where
   a : C.Obj
@@ -140,9 +146,7 @@ structure Hom (X : Space.{u} n) (Y : Space.{v} n) where
   nat : ∀ {p q k l} (a : Op p q) (s : Delta k l) (x : X.pt q l),
     app (X.res a s x) = Y.res a s (app x)
 namespace Hom
-/-- Identity transformation. -/
 def id (X : Space n) : Hom X X := ⟨fun x => x,fun _ _ _ => rfl⟩
-/-- Vertical composition of natural transformations, in execution order. -/
 def comp (f : Hom X Y) (g : Hom Y Z) : Hom X Z :=
   ⟨fun x => g.app (f.app x),fun a s x => by rw [f.nat,g.nat]⟩
 end Hom
@@ -154,6 +158,9 @@ def cylinder (B : Space n) : Space n where
   ident x := Prod.ext rfl (B.ident x.2)
   comp b c s t x := Prod.ext rfl (B.comp b c s t x.2)
 end Transfer
+def Recursive.Closed (C : Ordinary.Relative.{u,v}) : Prop :=
+  ∀ {a b c} {f : C.Hom a b} {g : C.Hom b c},
+    C.weak f → C.weak g → C.weak (C.mul f g)
 end WeakUnits.Tamsamani
 
 namespace WeakUnits.Rezk
@@ -207,6 +214,12 @@ structure WeakLaws (C : Ordinary.Relative) : Prop where
     C.weak f → C.weak g → C.weak (C.mul f g)
   cancel : ∀ {a b c} {f : C.Hom a b} {g : C.Hom b c},
     C.weak g → C.weak (C.mul f g) → C.weak f
+inductive NaturalChain : RelFun D D → RelFun D D → Prop
+  | step {F G} : Leg (restrict F (fun _ => True)) (restrict G (fun _ => True)) →
+      NaturalChain F G
+  | refl (F) : NaturalChain F F
+  | rev {F G} : NaturalChain F G → NaturalChain G F
+  | join {F G H} : NaturalChain F G → NaturalChain G H → NaturalChain F H
 end WeakUnits.Rezk
 
 namespace WeakUnits.Coreflection
@@ -265,3 +278,19 @@ theorem nerve_homotopy_iff (laws : WeakLaws D) (one : ∀ x, D.weak (D.one x)) :
     Nonempty (Leg (restrict F (fun _ => True)) (restrict G (fun _ => True))) :=
   by sorry
 end WeakUnits.Coreflection
+namespace WeakUnits.Rezk
+open Ordinary Tamsamani Coreflection
+universe u v w z
+variable {X : Space.{u} 1} {Y : Space.{v} 1} {C : Relative.{u,v}} {D : Relative.{w,z}}
+inductive VPath : Hom X Y → Hom X Y → Prop
+  | step {a b} : VerticalHomotopy a b → VPath a b
+  | refl (a) : VPath a a
+  | symm {a b} : VPath a b → VPath b a
+  | trans {a b c} : VPath a b → VPath b c → VPath a c
+def VerticalEquivalence (f : Hom X Y) : Prop :=
+  ∃ q : Hom Y X, VPath (Hom.id X) (f.comp q) ∧ VPath (Hom.id Y) (q.comp f)
+/-- Two natural weak zigzags give homotopy inverse maps on the entire nerves. -/
+theorem relative_nerve (a : Recursive.Closed C) (b : Recursive.Closed D) {F : RelFun C D} {Q : RelFun D C}
+    (l : NaturalChain (.identity C) (F.follow Q))
+    (r : NaturalChain (.identity D) (Q.follow F)) : VerticalEquivalence (nerveMap F) := by sorry
+end WeakUnits.Rezk

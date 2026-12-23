@@ -58,9 +58,21 @@ conditions on each layer, preservation of lower units by composition
 and existence of a weak unit at each object. It derives the four hom
 comparisons without assuming them. [RecursiveSection](WeakUnits/RecursiveSection.lean)
 identifies this class with the source of the relative functor above.
-Theorems 1.2 and 11.2, Proposition 15.1 and Corollary 15.2
-remain open in their full generality in Lean. In particular, the project
-does not establish Simpson's conjecture. The [statement map](formalization.yaml)
+[FoldComparison](WeakUnits/FoldComparison.lean) and
+[FoldedTruncation](WeakUnits/FoldedTruncation.lean) compare complete Θₙ
+and complete n-fold models in every dimension, including the condition
+on top homs. [FoldedSection](WeakUnits/FoldedSection.lean) transfers the
+representation and relative section to complete four-fold targets.
+[TamTwoSided](WeakUnits/TamTwoSided.lean) and
+[TamNerveEquivalence](WeakUnits/TamNerveEquivalence.lean) give the two
+relative functors of Proposition 15.1, equivalences of ordinary
+localizations and homotopy inverse maps of the entire relative Rezk
+nerves. The interpretation of the classifying diagram as a presentation
+of the infinity-categorical localization is external to this library.
+[TamFourSection](WeakUnits/TamFourSection.lean) supplies the composite
+to the Tamsamani model and a section up to natural weak equivalence.
+The strict-side comparison in Theorem 1.2 and Corollary 15.2 and the
+path extension assertion in Theorem 11.2 remain open. The [statement map](formalization.yaml)
 records which hypotheses and conclusions have been adapted. No missing
 theorem of the paper is declared as an axiom.
 
@@ -80,10 +92,10 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `propext`, `Classical.choice` and `Quot.sound`.
 
 There are twenty independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 64 deliberate `sorry` markers are confined to
+Each imports only Std. The 65 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all twenty statement files and prints the 64
+A default `lake build` includes all twenty statement files and prints the 65
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -103,7 +115,7 @@ expected warnings.
 | Planar histories and contraction | [WiresChallenge](WiresChallenge.lean) | [comparator/wires.json](comparator/wires.json) | 4 |
 | Cubes and event orders | [ReplacementsChallenge](ReplacementsChallenge.lean) | [comparator/replacements.json](comparator/replacements.json) | 4 |
 | Relative extension | [RelativeChallenge](RelativeChallenge.lean) | [comparator/relative.json](comparator/relative.json) | 3 |
-| Homotopy of relative nerves | [RezkChallenge](RezkChallenge.lean) | [comparator/rezk.json](comparator/rezk.json) | 2 |
+| Homotopy of relative nerves | [RezkChallenge](RezkChallenge.lean) | [comparator/rezk.json](comparator/rezk.json) | 3 |
 | Free three-category and planar letters | [StrictChallenge](StrictChallenge.lean) | [comparator/strict.json](comparator/strict.json) | 1 |
 | Proper subpastings | [SupportChallenge](SupportChallenge.lean) | [comparator/support.json](comparator/support.json) | 1 |
 | Wreath coordinates and globe boundaries | [ThetaChallenge](ThetaChallenge.lean) | [comparator/theta.json](comparator/theta.json) | 3 |
@@ -1275,9 +1287,61 @@ classes. [NerveComparison](WeakUnits/NerveComparison.lean) proves
 bijectivity on vertical components. Its positive-degree result requires
 groups with transport and sufficient free representatives. Realizing
 these as actual homotopy groups, proving the approximation and completion
-steps and constructing the comparisons for the paper's categories U₄
-and T₄ remain open. The ordinary cospan criterion alone does not imply
-the corollary for those categories.
+steps and constructing the strict-side comparisons for the paper's
+category U₄ remain open. For T₄ the comparison is global, so there is a
+direct proof using homotopy inverse maps of bisimplicial sets. The induced
+functor from U₄ to T₄ detects DK equivalences and is essentially surjective
+on ordinary localizations. Its section is faithful on ordinary localizations.
+The comparison of the other composite with the identity on U₄ is still
+required for the corollary.
+
+### Complete Θ spaces and complete n-fold Segal spaces
+
+The comparison in this section uses the full simplex categories,
+including the degeneracy operators. [FoldedSegal](WeakUnits/FoldedSegal.lean)
+defines `Rect.Multi.Fold n` recursively. The diagram is injectively
+fibrant. Its object row is homotopically constant, its Segal maps are
+equivalences, the outer axis is complete, and its rows satisfy the inner
+conditions. In dimension zero the condition is injective fibrancy on
+the one-object category.
+
+[RectangleDegeneracies](WeakUnits/RectangleDegeneracies.lean) classifies
+the reduced arrows out of a uniform shape. [FullRestriction](WeakUnits/FullRestriction.lean)
+uses this classification to commute the right extension with omission
+of degeneracies. [GlobularCounit](WeakUnits/GlobularCounit.lean) and
+[FullCounit](WeakUnits/FullCounit.lean) prove recovery of each rectangular
+value, even when the object row is only homotopically constant.
+[CompleteRectangle](WeakUnits/CompleteRectangle.lean) proves the converse
+after injective replacement. [InnerStrings](WeakUnits/InnerStrings.lean)
+shows that extension in the inner directions preserves the outer Segal
+condition by computing strings inside coherent limits.
+
+[FoldComparison](WeakUnits/FoldComparison.lean) proves the comparison
+in every finite dimension. One functor restricts along the rectangular
+index and takes a functorial injective replacement. Its inverse is
+given by right Kan extension. The unit and the evaluation from the
+restriction of the extension are pointwise homotopy equivalences.
+[AxisMorphisms](WeakUnits/AxisMorphisms.lean) proves naturality and
+detection of equivalences. [FoldedLocalization](WeakUnits/FoldedLocalization.lean)
+gives inverse ordinary localizations and vertical homotopies on the
+relative bisimplicial nerves.
+
+[RowBoundaryLift](WeakUnits/RowBoundaryLift.lean) proves the inner
+injective lifting property of the map to all vertices of a row.
+[TupleFibrant](WeakUnits/TupleFibrant.lean) gives the presheaf on each
+fixed tuple. [TupleHoms](WeakUnits/TupleHoms.lean) identifies the
+two-vertex fibres with the corresponding Θ homs up to pointwise
+equivalence. [FoldedTruncation](WeakUnits/FoldedTruncation.lean) compares
+the recursive condition on these fibres to the globe-boundary definition
+of top truncation. The localization comparison restricts to these full
+subcategories.
+
+[FoldedSection](WeakUnits/FoldedSection.lean) constructs a recursive
+strict model for a complete four-fold target with 0-truncated top homs.
+It gives a direct pointwise equivalence from the rectangular model of
+its realization to the target. The relative section and Dwyer–Kan
+criterion also transfer. The opposite composite on strict sources
+requires the separate comparison of §13.
 
 ### The Tamsamani comparison (Proposition 15.1)
 
@@ -1315,15 +1379,41 @@ identify the relation generated by inverse triangles with isomorphism
 in this category and recover the ordinary essential surjectivity test
 together with recursive hom equivalences.
 
-The [comparison](WeakUnits/TamRecComparison.lean) gives inverse
-equivalences of ordinary localizations and three vertical homotopies
-on relative nerves, via the natural span through H. The space side
-uses strict tuple fibres, recursive boundary filling and a marking
-whose object classes are computed by D. The comparison with fibrant
-complete n-fold Segal spaces still requires homotopy fibres, inner and
-outer completion, and a proof that the geometric marking agrees with
-the one used here. The infinity-categorical conclusion of Proposition
-15.1 and the rectangular comparison in Corollary 15.2 remain open.
+The [intermediate comparison](WeakUnits/TamRecComparison.lean) factors
+through H. For a complete n-fold diagram with truncated top homs,
+[TamCompleteInput](WeakUnits/TamCompleteInput.lean) checks the tuple
+and lifting hypotheses of that comparison.
+[TamDiscretization](WeakUnits/TamDiscretization.lean) identifies the
+equivalence test on these objects with the one after applying D.
+
+In the other direction, [TamLevelUnit](WeakUnits/TamLevelUnit.lean)
+iterates inner completion in each outer degree. The
+[outer step](WeakUnits/OuterReindexing.lean) uses extension to theta
+diagrams, completion, a pushout and injective replacement. Its
+[comparison](WeakUnits/OuterUnitHoms.lean) covers the object components
+and identifies the homs on the original objects. In
+[TamTuplePullback](WeakUnits/TamTuplePullback.lean), the sum of the
+fibres over tuples of original vertices is an actual pullback.
+[TamTupleRestriction](WeakUnits/TamTupleRestriction.lean) restricts
+the comparison to each tuple, with empty summands allowed.
+[TamSpineTest](WeakUnits/TamSpineTest.lean) and
+[TamOuterSegal](WeakUnits/TamOuterSegal.lean) recover the outer Segal
+condition by testing those fibres and moving the base points.
+[TamGlobularComparison](WeakUnits/TamGlobularComparison.lean) proves
+the induction for globular inputs. [TamCompletionMaps](WeakUnits/TamCompletionMaps.lean)
+proves preservation and reflection of equivalences.
+
+The relative functor [realize](WeakUnits/TamRealization.lean) has
+[discretize](WeakUnits/TamCompleteInput.lean) as inverse up to
+[objectwise weak natural zigzags](WeakUnits/TamTwoSided.lean).
+The maps of relative Rezk nerves have vertical homotopy inverses
+natural in the horizontal degree. The same holds after precomposition
+into any bisimplicial target and postcomposition from any bisimplicial
+parameter. See [the exponential adjunction](WeakUnits/RezkAdjunction.lean)
+and [all_targets](WeakUnits/TamNerveEquivalence.lean). This is a
+comparison of presentations in the Rezk model. No separate theorem
+identifying this model with a different construction of infinity
+categorical localization is assumed in the proofs.
 
 ## The ten statements in the default configuration
 
