@@ -71,7 +71,12 @@ nerves. The interpretation of the classifying diagram as a presentation
 of the infinity-categorical localization is external to this library.
 [TamFourSection](WeakUnits/TamFourSection.lean) supplies the composite
 to the Tamsamani model and a section up to natural weak equivalence.
-The strict-side comparison in Theorem 1.2 and Corollary 15.2 and the
+[PointResolutions](WeakUnits/PointResolutions.lean) and
+[PureTwoCriterion](WeakUnits/PureTwoCriterion.lean) give a cellwise
+translation test through ambient dimension three. In dimension four
+[PureThreeTest](WeakUnits/PureThreeTest.lean) gives both implications
+for each strict selector supplied to it. The construction of that selector,
+the strict-side comparison in Theorem 1.2 and Corollary 15.2 and the
 path extension assertion in Theorem 11.2 remain open. The [statement map](formalization.yaml)
 records which hypotheses and conclusions have been adapted. No missing
 theorem of the paper is declared as an axiom.
@@ -92,10 +97,10 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `propext`, `Classical.choice` and `Quot.sound`.
 
 There are twenty independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 65 deliberate `sorry` markers are confined to
+Each imports only Std. The 66 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all twenty statement files and prints the 65
+A default `lake build` includes all twenty statement files and prints the 66
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -109,7 +114,7 @@ expected warnings.
 | Kan fibrations and simplicial homotopy | [KanChallenge](KanChallenge.lean) | [comparator/kan.json](comparator/kan.json) | 5 |
 | Homotopy ends and reflective restriction | [EndsChallenge](EndsChallenge.lean) | [comparator/ends.json](comparator/ends.json) | 4 |
 | Localization and translations | [LocalizationChallenge](LocalizationChallenge.lean) | [comparator/localization.json](comparator/localization.json) | 3 |
-| Ordinary localization | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 3 |
+| Ordinary localization and the two-dimensional selector | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 4 |
 | One-dimensional pasting | [PastingChallenge](PastingChallenge.lean) | [comparator/pasting.json](comparator/pasting.json) | 1 |
 | Positive restriction, left Kan extension and markings | [PositiveChallenge](PositiveChallenge.lean) | [comparator/positive.json](comparator/positive.json) | 4 |
 | Planar histories and contraction | [WiresChallenge](WiresChallenge.lean) | [comparator/wires.json](comparator/wires.json) | 4 |
@@ -1342,6 +1347,40 @@ It gives a direct pointwise equivalence from the rectangular model of
 its realization to the target. The relative section and Dwyer–Kan
 criterion also transfer. The opposite composite on strict sources
 requires the separate comparison of §13.
+
+### Testing units by strict translations (§14)
+
+[PointTower](WeakUnits/PointTower.lean) and
+[PointResolutions](WeakUnits/PointResolutions.lean) construct the point
+resolutions through dimension three. Each lower positive layer is free
+on one generator for each parallel pair. The top layer has one cell per
+boundary. The maps to the point are equivalences and the marked cells
+are exactly the loops. [MixedRecursion](WeakUnits/MixedRecursion.lean)
+compares products of nerves from different towers. In particular the two
+projections that discard a point resolution are weak equivalences.
+
+For dimension zero [NativeZeroSelection](WeakUnits/NativeZeroSelection.lean)
+reduces translation to two families of bijections. For dimension one
+[OneIntrinsic](WeakUnits/OneIntrinsic.lean) uses the chosen identity
+in the ordinary hom category. At dimension two, tensoring on the right
+by a weak unit is fully faithful. Given a reduction of its square to
+itself, [TensorReductionArrows](WeakUnits/TensorReductionArrows.lean)
+constructs the unique arrows compatible with reductions of positive
+words. They preserve both products. [TensorWords](WeakUnits/TensorWords.lean)
+states the argument for lengths in any strictly associative semimonoidal
+category. Index zero represents length one. [PureTwoSelector](WeakUnits/PureTwoSelector.lean)
+works on the actual free layer and proves preservation of every mark.
+
+[BinaryCriterion](WeakUnits/BinaryCriterion.lean) restricts a binary
+operation to all pairs of fixed boundaries. The proof uses the comparison
+on hom diagrams and density of the named vertices. At the last layer
+[BinarySets](WeakUnits/BinarySets.lean) tests ordinary bijectivity.
+[PureTwoCriterion](WeakUnits/PureTwoCriterion.lean) proves the existential
+and universal forms of Proposition 14.2 for two-dimensional homs.
+[PureThreeSelector](WeakUnits/PureThreeSelector.lean) specifies a strict
+selector entirely in terms of cells. [PureThreeTest](WeakUnits/PureThreeTest.lean)
+proves the cell criterion for any such selector. At this dimension the
+existence assertion of Lemma 14.1 remains open.
 
 ### The Tamsamani comparison (Proposition 15.1)
 

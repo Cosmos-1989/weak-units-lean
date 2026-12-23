@@ -4,7 +4,7 @@ public import Std
 @[expose] public section
 
 /-!
-# Finite comparisons and ordinary localization
+# Ordinary categories, localization and word selectors
 The finite and global zigzag hypotheses are explicit. Applying these tests
 to the specific models of §15 requires further geometric constructions.
 -/
@@ -259,4 +259,35 @@ theorem ordinary_cospan {E : Relative} (G : RelFun E D) (R : RelFun D E)
     (left : FiniteTest F Q) (right : GlobalTest F Q)
     (left' : FiniteTest G R) (right' : GlobalTest G R) :
     ∃ k : Fun C.loc E.loc, Equivalence k := by sorry
+end WeakUnits.Ordinary
+
+namespace WeakUnits.Ordinary
+universe u v
+/-- Associativity is strict. No tensor unit is assumed. -/
+structure Tensor (C : Category.{u,v}) where
+  obj : C.Obj → C.Obj → C.Obj
+  map : ∀ {a b c d}, C.Hom a b → C.Hom c d → C.Hom (obj a c) (obj b d)
+  one : ∀ a b, map (C.one a) (C.one b) = C.one (obj a b)
+  mul : ∀ {a b c d e f} (r : C.Hom a b) (s : C.Hom b c) (t : C.Hom d e) (v : C.Hom e f),
+    map (C.mul r s) (C.mul t v) = C.mul (map r t) (map s v)
+  assoc : ∀ a b c, obj (obj a b) c = obj a (obj b c)
+  assoc_map : ∀ {a b c d e f} (p : C.Hom a b) (q : C.Hom c d) (r : C.Hom e f),
+    HEq (map (map p q) r) (map p (map q r))
+
+namespace Tensor
+variable {C : Category.{u,v}}
+def Cancellable (T : Tensor C) (e : C.Obj) : Prop :=
+  ∀ a b, Function.Injective (fun f : C.Hom a b => T.map f (C.one e)) ∧
+    Function.Surjective (fun f : C.Hom a b => T.map f (C.one e))
+
+/-- Index i denotes the word of length i+1. The arrows form the strict image
+of the indiscrete category on these words, compatible with concatenation. -/
+theorem word_selector (T : Tensor C) (e : C.Obj) (m : Iso C (T.obj e e) e)
+    (k : T.Cancellable e) :
+    ∃ (w : Nat → C.Obj) (f : ∀ i j, C.Hom (w i) (w j)),
+      w 0 = e ∧ (∀ i j, w (i+j+1) = T.obj (w i) (w j)) ∧
+      (∀ i, f i i = C.one (w i)) ∧
+      (∀ i j k, C.mul (f i j) (f j k) = f i k) ∧
+      ∀ i j r s, HEq (T.map (f i j) (f r s)) (f (i+r+1) (j+s+1)) := by sorry
+end Tensor
 end WeakUnits.Ordinary

@@ -74,6 +74,9 @@ project:
     n-fold Segal spaces with 0-truncated top homs gives equivalences of
     ordinary localizations and vertical homotopy inverses on relative
     Rezk nerves in all dimensions.
+    We construct the free point resolutions through dimension three and
+    strict selectors through dimension two. We give the cellwise translation
+    test for each strict selector in all four ambient dimensions.
     We characterize strict operations on four-cell components over fixed
     boundaries and recognize weak units on hom classes. For an already strict
     nonunital globular four-category we construct a resolution free through
@@ -142,12 +145,12 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Twenty separate Comparator configurations select 65 statements. The root
+    Twenty separate Comparator configurations select 66 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
     four-cell components and units. The other nineteen files in comparator/
     select four results on drawings and regions (wires.json), four on
     cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), three on ordinary
-    localization (ordinary.json), three on collapses (collapse.json), three on
+    localization and one on word selectors (ordinary.json), three on collapses (collapse.json), three on
     cuts and refinement orders (cuts.json), four on homotopy ends and limits (ends.json), five
     on Kan fibrations (kan.json), three on attachment and diagonal lifting (filling.json), three
     on localization and translations (localization.json), one
@@ -347,6 +350,11 @@ fidelity:
     from the translation tests and closure under composition, identifying
     the markers by the preceding induction steps. These statements use
     the positive nerve and complete marked realization throughout.
+    The selector theorem for positive word lengths assumes a strictly
+    associative semimonoidal category and a cancellable object with an
+    isomorphism from its square. We derive these inputs for two-dimensional
+    homs. The cell criterion for three-dimensional homs uses a given
+    strict selector and its existence for general inputs remains open.
     The relative lifting criterion requires a well-founded tower, local
     positive boundary and edge lifts, and a way to obtain one local lift
     from smaller auxiliary terms. Its application to the actual pure
@@ -395,6 +403,12 @@ review:
 alignment:
   namespace: "WeakUnits"
   statements:
+    - source: "Section 14, Lemma 14.1, the algebraic construction for dimension two"
+      lean: "WeakUnits.Ordinary.Tensor.word_selector"
+      module: "WeakUnits.TensorWords"
+      comparator_config: "comparator/ordinary.json"
+      status: "adapted"
+      note: "In a strictly associative semimonoidal category let an object be isomorphic to its square, with right tensoring fully faithful. Its positive powers admit one chosen arrow between each pair preserving identities, composition and tensor strictly. The proof library derives the assumptions for the ordinary endomorphism category and implements the selector on the free layer."
     - source: "Section 7, functorial localization and the Segal conditions"
       lean: "WeakUnits.Theta.Positive.Entire.Localization.functorial"
       module: "WeakUnits.InjectiveLocalization"

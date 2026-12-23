@@ -4,7 +4,8 @@
   "theorem_names": [
     "WeakUnits.Ordinary.ordinary_section",
     "WeakUnits.Ordinary.ordinary_comparison",
-    "WeakUnits.Ordinary.ordinary_cospan"
+    "WeakUnits.Ordinary.ordinary_cospan",
+    "WeakUnits.Ordinary.Tensor.word_selector"
   ],
   "permitted_axioms": [
     "propext",
