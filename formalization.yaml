@@ -87,7 +87,13 @@ project:
     bounds. These transfer to all lower restrictions of a single
     fibrant replacement on the pure site. For a well-founded family
     of pure terms, we lift arbitrary parameter inclusions using the
-    single-term criteria. We prove the change of generators under
+    single-term criteria. We construct the pure positive nerve of a
+    free extension and prove strict decrease in arity for every proper
+    factor and connectedness of the nontrivial presentations of each
+    nongenerator. The finest positive edge string is terminal in
+    degree one. We prove relative comparison in degrees one and three,
+    including all factor-closed families containing the generators.
+    We prove the change of generators under
     hypotheses on representatives of relative path classes. The
     simultaneous induction uses a bijection on nontrivial presentations
     for naming and a null map of presentation nerves for padding.
@@ -272,7 +278,7 @@ status:
     relative Rezk nerves, also on the bisimplicial mapping objects into
     arbitrary targets. The strict four-dimensional source maps to the
     Tamsamani category with a relative section up to a natural zigzag.
-    Theorems 1.2 and 11.2 and Corollary 15.2 remain open.
+    Theorem 1.2, degree two of Theorem 11.2 and Corollary 15.2 remain open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -400,9 +406,11 @@ fidelity:
     diagram over the punctured index must have acyclic entries and
     Kan projections to the common base. We prove both properties for
     pure presheaf attachments over a family closed under proper factors.
-    It remains to instantiate the presentation nerves for free terms,
-    establish their connectivity, construct the labelled padding
-    substitution and realize the representatives of generator path
+    Lemma 9.1 uses the positive graph nerve for the one-dimensional
+    contraction and the iterated nerve of the actual free top layer
+    for connectedness in higher dimensions. In degree two it remains
+    to relate the cut models to labelled presentations, construct the
+    padding substitution and realize the representatives of generator path
     classes by strict cells. For Section 12 we assume the lower comparison
     path, a Segal fibrant target, strict nerves on the pure site and
     fibre labels classifying components in the highest dimension.
