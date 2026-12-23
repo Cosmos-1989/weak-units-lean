@@ -74,9 +74,10 @@ project:
     n-fold Segal spaces with 0-truncated top homs gives equivalences of
     ordinary localizations and vertical homotopy inverses on relative
     Rezk nerves in all dimensions.
-    We construct the free point resolutions through dimension three and
-    strict selectors through dimension two. We give the cellwise translation
-    test for each strict selector in all four ambient dimensions.
+    We construct the free point resolutions and strict selectors through
+    dimension three. Existence and universal quantification over strict
+    selectors give equivalent tests for weak units. We characterize the
+    recursive source in all four ambient dimensions using only cell data.
     We characterize strict operations on four-cell components over fixed
     boundaries and recognize weak units on hom classes. For an already strict
     nonunital globular four-category we construct a resolution free through
@@ -145,12 +146,13 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Twenty separate Comparator configurations select 66 statements. The root
+    Twenty-one separate Comparator configurations select 67 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
-    four-cell components and units. The other nineteen files in comparator/
+    four-cell components and units. The other twenty files in comparator/
     select four results on drawings and regions (wires.json), four on
     cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), three on ordinary
-    localization and one on word selectors (ordinary.json), three on collapses (collapse.json), three on
+    localization and one on word selectors (ordinary.json), one on strict selectors in
+    dimension three (selector.json), three on collapses (collapse.json), three on
     cuts and refinement orders (cuts.json), four on homotopy ends and limits (ends.json), five
     on Kan fibrations (kan.json), three on attachment and diagonal lifting (filling.json), three
     on localization and translations (localization.json), one
@@ -160,7 +162,7 @@ status:
     three on Θ categories, boundaries and repetitions (theta.json), one on descent to
     components (component.json), four on positive extension and markings (positive.json), and four on globular
     restriction and lifting (tamsamani.json). Each configuration checks only
-    its own selection against Solution. The deliberate holes in the twenty
+    its own selection against Solution. The deliberate holes in the twenty-one
     independent challenge modules are excluded from the proof counts.
     Library results outside these selections include refinement of history
     factorizations, contractions on flags, ordinary truncations, horizontal
@@ -353,8 +355,13 @@ fidelity:
     The selector theorem for positive word lengths assumes a strictly
     associative semimonoidal category and a cancellable object with an
     isomorphism from its square. We derive these inputs for two-dimensional
-    homs. The cell criterion for three-dimensional homs uses a given
-    strict selector and its existence for general inputs remains open.
+    homs. In dimension three we pass to invertible top cells with
+    two lower products. At a weak unit, right translation supplies the
+    required cancellation and lifting. We prove existence of coherent
+    actions on all powers and unique action-preserving top comparisons.
+    The library evaluates them on the two free layers and constructs
+    a strict marked selector. This algebraic proof of the point lemma
+    is independent of the geometric argument in Section 11.
     The relative lifting criterion requires a well-founded tower, local
     positive boundary and edge lifts, and a way to obtain one local lift
     from smaller auxiliary terms. Its application to the actual pure
@@ -396,13 +403,19 @@ review:
     Agents reviewed the statement interfaces against the paper and checked
     the hypotheses on fixed boundaries, strict targets, lifting, tuple
     fibres, support, collapse and localization tests. The review covered the
-    scope of the twenty configurations and their correspondence to the proof
+    scope of the configurations and their correspondence to the proof
     modules. Agents contributing to the development also reviewed these
     interfaces. Kernel checking concerns the Lean
     statements. Human review of the translation remains unconfirmed.
 alignment:
   namespace: "WeakUnits"
   statements:
+    - source: "Section 14, Lemma 14.1, the algebraic construction for dimension three"
+      lean: "WeakUnits.Tiles.power_selector"
+      module: "WeakUnits.TileSelector"
+      comparator_config: "comparator/selector.json"
+      status: "adapted"
+      note: "In a groupoid of invertible top cells with two strict lower products, assume a marked unit, an equivalence reducing its square at the object level, and a fully faithful and essentially surjective right action. There is a system of faces over all positive powers, with generators for each pair, marked loops and coherent comparisons respecting all three products. The proof library derives the hypotheses, applies the construction to free layers and proves both quantifier forms of Proposition 14.2."
     - source: "Section 14, Lemma 14.1, the algebraic construction for dimension two"
       lean: "WeakUnits.Ordinary.Tensor.word_selector"
       module: "WeakUnits.TensorWords"

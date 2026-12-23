@@ -1,0 +1,12 @@
+{
+  "challenge_module": "SelectorChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Tiles.power_selector"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

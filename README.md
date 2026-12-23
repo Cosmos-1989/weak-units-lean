@@ -72,11 +72,11 @@ of the infinity-categorical localization is external to this library.
 [TamFourSection](WeakUnits/TamFourSection.lean) supplies the composite
 to the Tamsamani model and a section up to natural weak equivalence.
 [PointResolutions](WeakUnits/PointResolutions.lean) and
-[PureTwoCriterion](WeakUnits/PureTwoCriterion.lean) give a cellwise
-translation test through ambient dimension three. In dimension four
-[PureThreeTest](WeakUnits/PureThreeTest.lean) gives both implications
-for each strict selector supplied to it. The construction of that selector,
-the strict-side comparison in Theorem 1.2 and Corollary 15.2 and the
+[ThreeIntrinsic](WeakUnits/ThreeIntrinsic.lean) give the cellwise
+translation test in all four ambient dimensions, including existence of
+the three-dimensional selector. [IntrinsicRecovery](WeakUnits/IntrinsicRecovery.lean)
+proves that the four tests on cells characterize the recursive source.
+The strict-side comparison in Theorem 1.2 and Corollary 15.2 and the
 path extension assertion in Theorem 11.2 remain open. The [statement map](formalization.yaml)
 records which hypotheses and conclusions have been adapted. No missing
 theorem of the paper is declared as an axiom.
@@ -96,11 +96,11 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `WeakUnits` namespace, including private auxiliaries. It permits only
 `propext`, `Classical.choice` and `Quot.sound`.
 
-There are twenty independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 66 deliberate `sorry` markers are confined to
+There are twenty-one independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
+Each imports only Std. The 67 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all twenty statement files and prints the 66
+A default `lake build` includes all twenty-one statement files and prints the 67
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -115,6 +115,7 @@ expected warnings.
 | Homotopy ends and reflective restriction | [EndsChallenge](EndsChallenge.lean) | [comparator/ends.json](comparator/ends.json) | 4 |
 | Localization and translations | [LocalizationChallenge](LocalizationChallenge.lean) | [comparator/localization.json](comparator/localization.json) | 3 |
 | Ordinary localization and the two-dimensional selector | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 4 |
+| Three-dimensional selector on positive powers | [SelectorChallenge](SelectorChallenge.lean) | [comparator/selector.json](comparator/selector.json) | 1 |
 | One-dimensional pasting | [PastingChallenge](PastingChallenge.lean) | [comparator/pasting.json](comparator/pasting.json) | 1 |
 | Positive restriction, left Kan extension and markings | [PositiveChallenge](PositiveChallenge.lean) | [comparator/positive.json](comparator/positive.json) | 4 |
 | Planar histories and contraction | [WiresChallenge](WiresChallenge.lean) | [comparator/wires.json](comparator/wires.json) | 4 |
@@ -1377,10 +1378,38 @@ on hom diagrams and density of the named vertices. At the last layer
 [BinarySets](WeakUnits/BinarySets.lean) tests ordinary bijectivity.
 [PureTwoCriterion](WeakUnits/PureTwoCriterion.lean) proves the existential
 and universal forms of Proposition 14.2 for two-dimensional homs.
-[PureThreeSelector](WeakUnits/PureThreeSelector.lean) specifies a strict
-selector entirely in terms of cells. [PureThreeTest](WeakUnits/PureThreeTest.lean)
-proves the cell criterion for any such selector. At this dimension the
-existence assertion of Lemma 14.1 remains open.
+For the last case of Lemma 14.1 the proof uses an algebraic construction.
+At a chosen object, the two-cell homs are ordinary categories with
+three-cells as arrows. [EndFrameGenerator](WeakUnits/EndFrameGenerator.lean)
+obtains a reduction of a weak unit's square and full faithfulness and
+essential surjectivity of right translation from the two-dimensional
+criterion. These are the inputs to the following construction.
+
+* [TileActionPowers](WeakUnits/TileActionPowers.lean) assigns actions to
+  positive powers. [TileLiftAfter](WeakUnits/TileLiftAfter.lean) extends a
+  comparison evaluated at the unit to a family of comparisons compatible
+  with the actions on both ends of a two-cell.
+* [BalancedLaws](WeakUnits/BalancedLaws.lean) proves associativity and
+  interchange for these families. [UniqueMatching](WeakUnits/UniqueMatching.lean)
+  proves that parallel families have a unique compatible isomorphism.
+  Uniqueness gives strict compatibility of these isomorphisms with
+  both products. [TileSelector](WeakUnits/TileSelector.lean) states the
+  resulting theorem for arbitrary positive word lengths.
+* [BandLayer](WeakUnits/BandLayer.lean) evaluates the actual free
+  two-dimensional layer. [TileFrameGenuine](WeakUnits/TileFrameGenuine.lean)
+  excludes the auxiliary symbol for mismatched boundaries by composing
+  with a reverse face and applying the loop condition.
+  [EndFrameChoice](WeakUnits/EndFrameChoice.lean) constructs `choose3`,
+  a strict marked selector at every object.
+
+[ThreeIntrinsic](WeakUnits/ThreeIntrinsic.lean) proves Proposition 14.2
+for three-dimensional homs with both quantifiers, on cells and on marked
+maps. [IntrinsicFour](WeakUnits/IntrinsicFour.lean) defines a predicate
+on four layers of cells. [IntrinsicRecovery](WeakUnits/IntrinsicRecovery.lean)
+proves `intrinsic_iff` and `intrinsic_comparisons`.
+[IntrinsicSection](WeakUnits/IntrinsicSection.lean) applies the tests
+to the relative section, strict maps and their equivalences. No selector
+is added to the data of a morphism.
 
 ### The Tamsamani comparison (Proposition 15.1)
 
@@ -1547,7 +1576,7 @@ categorical localization is assumed in the proofs.
 ## Other checked results and limits
 
 The following results belong to the solution library. The full library
-audit covers them. They supplement the twenty Comparator selections.
+audit covers them. They supplement the twenty-one Comparator selections.
 
 * [Factorizations](WeakUnits/Factorizations.lean) completes the cut
   classification in the decorated history model of Theorem 3.2. Fix a
