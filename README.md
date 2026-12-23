@@ -1266,9 +1266,37 @@ then gives a trivial fibration on the selected component of the pullback.
 [NerveObstruction](WeakUnits/NerveObstruction.lean) proves functoriality
 under substitution. [PaddedObstruction](WeakUnits/PaddedObstruction.lean)
 applies the criterion to the projected flag map in the padding model.
-The geometric input still needed for Lemma 9.2 is a comparison of the
-prescribed path extension problem on pure presentations with this based
-limit, including the truncation test on the globe.
+
+[PureFactors](WeakUnits/PureFactors.lean) defines proper factors using all
+proper subpastings in all presentations and closes this relation under
+iteration. For a pure set presheaf and a cell whose proper factors are
+already present, [FactorOverlap](WeakUnits/FactorOverlap.lean) computes
+the intersection with each new shape. On the principal globe this gives
+the lower boundary. [TermPresentations](WeakUnits/TermPresentations.lean)
+identifies the remaining new sections and their maps with the category
+of nonglobular presentations of that cell and active refinements.
+
+[WeightedContraction](WeakUnits/WeightedContraction.lean) uses the initial
+factorization of each new section to contract the simplicial replacement
+over it. [CoherentSolutions](WeakUnits/CoherentSolutions.lean) descends
+coherent labels to strict labels relative to the prescribed data.
+[RelativeAssembly](WeakUnits/RelativeAssembly.lean) also treats arbitrary
+simplicial parameters and their prescribed subobjects.
+[PrincipalFibration](WeakUnits/PrincipalFibration.lean) proves the Kan
+lifting condition on the projections to the principal value. The
+proper-part test gives acyclic entries in [StageObstruction](WeakUnits/StageObstruction.lean).
+
+For Segal fibrant targets, [PurePathCriterion](WeakUnits/PurePathCriterion.lean)
+characterizes extension with both endpoints fixed by nullhomotopy on the
+actual presentation nerve. [PureObstruction](WeakUnits/PureObstruction.lean)
+proves independence of the auxiliary cone and the three tests above.
+[SubstitutionObstruction](WeakUnits/SubstitutionObstruction.lean) gives the
+pullback formula for substitutions of labels carrying old terms to old
+terms. [PureNullSubstitution](WeakUnits/PureNullSubstitution.lean) applies
+this formula with only proper-factor data at the substituted term.
+The dimension-specific applications still require the truncation of the
+principal path space and the connectivity or contraction of the indexing
+category for the relevant free nerves.
 
 ### Relative comparison (Theorem 11.2)
 
@@ -1290,8 +1318,8 @@ mapping spaces on subdivisions with a terminal object.
 [RelativeCones](WeakUnits/RelativeCones.lean) proves a tower comparison
 for varying groupoid diagrams with compatible assignments and reductions
 of their obstructions. The full application to the pure Θ-site still
-requires the actual attaching pairs, geometric substitution, comparison
-of obstruction spaces and change of generator paths.
+requires the free-nerve instances of the attaching pairs, the geometric
+padding substitution with its labels, and change of generator paths.
 
 ### The pure site and diagram comparisons (§12)
 

@@ -77,6 +77,11 @@ project:
     For diagrams of contractible Kan complexes over a common Kan base
     we prove the constant-cone obstruction and the loop criterion for
     a 1-type. A nullhomotopic change of index kills the obstruction.
+    On a pure presheaf we construct the single-term attaching pair,
+    identify the category of active refinements and prove that prescribed
+    paths extend exactly when the principal obstruction is nullhomotopic.
+    The construction respects substitution of labels and keeps all
+    specified endpoints and proper factors fixed.
     For injectively fibrant diagrams we derive strict natural path
     extensions from acyclic extension spaces for each indexing arrow.
     On the pure positive site we prove the Segal equivalence for the
@@ -384,10 +389,11 @@ fidelity:
     positive boundary and edge lifts, and a way to obtain one local lift
     from smaller auxiliary terms. For the obstruction criterion the
     diagram over the punctured index must have acyclic entries and
-    Kan projections to the common base. We still need to realize this
-    setup by the actual pure presheaf attachments, derive the required
-    truncation, and implement geometric substitution and change of
-    generator paths. For Section 12 we assume the lower comparison
+    Kan projections to the common base. We prove both properties for
+    pure presheaf attachments over a family closed under proper factors.
+    It remains to derive the required truncation, instantiate the
+    presentation nerves for free terms, construct the labelled padding
+    substitution and vary generator paths. For Section 12 we assume the lower comparison
     path, a Segal fibrant target, strict nerves on the pure site and
     fibre labels classifying components in the highest dimension.
     We have not constructed the marked comparison span from the data
