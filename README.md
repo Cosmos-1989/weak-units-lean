@@ -88,7 +88,9 @@ arrow of the index category in Lemma 12.1.
 [WordPathTheorem](WeakUnits/WordPathTheorem.lean) and
 [FreeThreeComparison](WeakUnits/FreeThreeComparison.lean) prove relative
 comparison in degrees one and three, including factor-closed families.
-The degree-two case of Theorem 11.2 and the strict-side comparison in
+[HorizontalComparison](WeakUnits/HorizontalComparison.lean) also
+proves the relative lifting step for all words admitting a horizontal product.
+The general degree-two case of Theorem 11.2 and the strict-side comparison in
 Theorem 1.2 and Corollary 15.2 remain open. The [statement map](formalization.yaml)
 records which hypotheses and conclusions have been adapted. No missing
 theorem of the paper is declared as an axiom.
@@ -1354,6 +1356,29 @@ a presentation and all its presentations are connected.
 For positive paths in a directed graph, [PureStringTerminal](WeakUnits/PureStringTerminal.lean)
 gives the stronger contraction to the finest string.
 
+### Horizontal cuts and vertical strings (§10)
+
+[PositiveWidths](WeakUnits/PositiveWidths.lean) and
+[EdgeSpelling](WeakUnits/EdgeSpelling.lean) derive unique cutting of the
+lower arrows from the path model of the free graph. A horizontal product
+of two nonempty words gives a seam. [ExpressionSeams](WeakUnits/ExpressionSeams.lean)
+tracks these seams through the equations on terms, including interchange.
+[ActualSeams](WeakUnits/ActualSeams.lean) proves uniqueness at each input
+position and distributes a seam over a vertical product.
+
+[PanelCategory](WeakUnits/PanelCategory.lean) uses the labelled pure
+presentations of the original nerve. [SeamLift](WeakUnits/SeamLift.lean)
+inserts a column boundary, splitting every affected row. It proves the
+universal property against refinements that expose this seam.
+[SeamContraction](WeakUnits/SeamContraction.lean) obtains a contraction
+by comparing with the two-column presentation.
+[VerticalCategory](WeakUnits/VerticalCategory.lean) gives inverse functors
+to the poset of labelled vertical strings when there is no seam.
+[HorizontalComparison](WeakUnits/HorizontalComparison.lean) thus reduces
+the remaining extension problem to words admitting no horizontal product.
+The geometric characterization of these words by port connectivity is
+separate from the algebraic dichotomy used here.
+
 ### Relative comparison (Theorem 11.2)
 
 [PureWordComparison](WeakUnits/PureWordComparison.lean) and
@@ -1422,7 +1447,7 @@ mapping spaces on subdivisions with a terminal object.
 for varying groupoid diagrams with compatible assignments and reductions
 of their obstructions. The degree-two case on the pure Θ-site still
 requires the geometric padding substitution with its labels, the
-comparison of pure presentations to the cut models, and the construction
+comparison of labelled vertical strings to the padded cut model, and the construction
 of simultaneous representatives from the strict cells.
 
 ### The pure site and diagram comparisons (§12)

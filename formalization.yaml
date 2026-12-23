@@ -93,6 +93,10 @@ project:
     nongenerator. The finest positive edge string is terminal in
     degree one. We prove relative comparison in degrees one and three,
     including all factor-closed families containing the generators.
+    For free graph paths in degree two we project each horizontal
+    seam through every equation of the free top layer. A word with
+    such a seam has contractible presentation nerve. The remaining
+    presentation categories are posets of labelled vertical strings.
     We prove the change of generators under
     hypotheses on representatives of relative path classes. The
     simultaneous induction uses a bijection on nontrivial presentations
@@ -409,7 +413,8 @@ fidelity:
     Lemma 9.1 uses the positive graph nerve for the one-dimensional
     contraction and the iterated nerve of the actual free top layer
     for connectedness in higher dimensions. In degree two it remains
-    to relate the cut models to labelled presentations, construct the
+    to relate port connectivity to horizontal indecomposability,
+    compare the cut models with labelled vertical strings, construct the
     padding substitution and realize the representatives of generator path
     classes by strict cells. For Section 12 we assume the lower comparison
     path, a Segal fibrant target, strict nerves on the pure site and
