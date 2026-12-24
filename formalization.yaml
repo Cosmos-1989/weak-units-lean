@@ -105,7 +105,13 @@ project:
     the word is horizontally indecomposable. We prove that no address
     is used twice and construct the bijection of presentations for
     occurrence separation, with its map on the pure nerve and comparison
-    endpoints. We prove the change of generators under
+    endpoints. We construct a common well-founded rank on words and
+    prove strict descent on all proper factors. For the second
+    coordinate we minimize the exterior unary cost on one directed
+    route of maximum branch depth. We prove that naming preserves
+    this rank and derive descent after substitutions preserving
+    the branch codes and a minimizing route's exterior cost.
+    We prove the change of generators under
     hypotheses on representatives of relative path classes. The
     simultaneous induction uses a bijection on nontrivial presentations
     for naming and a null map of presentation nerves for padding.

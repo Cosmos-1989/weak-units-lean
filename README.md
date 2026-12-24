@@ -1504,6 +1504,35 @@ requires the geometric padding substitution with its labels, the
 comparison of labelled vertical strings to the padded cut model, and the construction
 of simultaneous representatives from the strict cells.
 
+### A measure for the simultaneous induction (§§10–11)
+
+[PureSubwords](WeakUnits/PureSubwords.lean) treats arbitrary iterated
+proper factors of a free two-dimensional word, allowing independent
+row intervals in its columns. [DirectedPaths](WeakUnits/DirectedPaths.lean)
+shows that directed routes with specified endpoint ports and ordered
+box labels are invariant under associativity and interchange.
+[BranchBridge](WeakUnits/BranchBridge.lean) proves that a connected word
+with at least two branches has a route through two branches.
+
+We use an alternative second coordinate in the lexicographic measure.
+For positive branch count we minimize the **sum of the two exterior unary
+runs on a single route** among the routes of maximum branch depth.
+The paper minimizes a sum over all exterior arms of a pair of branches.
+The other coordinates are the branch count and the total number of boxes.
+[RouteTrimming](WeakUnits/RouteTrimming.lean) shortens optimal routes
+when all branches survive a restriction. For a proper factor of a
+seamless word of positive branch count at least one step is lost.
+[RouteGrade](WeakUnits/RouteGrade.lean) proves well-foundedness and strict
+descent on proper factors, including those of a word padded without
+increasing the second coordinate.
+
+[RouteSignatures](WeakUnits/RouteSignatures.lean) transports route codes
+through substitutions. [ImageSeams](WeakUnits/ImageSeams.lean) recovers
+every horizontal cut of a substitution by seamless words.
+[PadRank](WeakUnits/PadRank.lean) proves that separating occurrences
+preserves the measure and gives descent for all factors after a
+substitution satisfying the branch and protected-route conditions.
+
 ### The pure site and diagram comparisons (§12)
 
 [NaturalPaths](WeakUnits/NaturalPaths.lean) proves the naturality step
