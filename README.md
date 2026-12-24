@@ -1378,8 +1378,17 @@ by comparing with the two-column presentation.
 to the poset of labelled vertical strings when there is no seam.
 [HorizontalComparison](WeakUnits/HorizontalComparison.lean) thus reduces
 the remaining extension problem to words admitting no horizontal product.
-The geometric characterization of these words by port connectivity is
-separate from the algebraic dichotomy used here.
+[PortGraph](WeakUnits/PortGraph.lean) defines the incidence graph on
+named wires. Two wires are adjacent if they touch a common box. A colour
+constant on every box propagates through a vertical product. A change
+between neighbouring input colours determines a horizontal seam by
+[BoundaryChanges](WeakUnits/BoundaryChanges.lean) and
+[PortConnectivity](WeakUnits/PortConnectivity.lean). Conversely, the
+two sides of a seam have disjoint sets of descendants.
+[HorizontalLemma](WeakUnits/HorizontalLemma.lean) proves the dichotomy
+for free graph paths. Disconnected words have contractible presentation
+nerves. For connected words the actual category of nontrivial presentations
+is isomorphic to the poset of labelled vertical strings.
 
 ### Words with at most one branch (§10)
 
@@ -1448,6 +1457,20 @@ The latter step is independently checked in the transport configuration.
 [NamedOccurrences](WeakUnits/NamedOccurrences.lean) reduces descent
 after separating occurrences to bijectivity on nontrivial presentations
 of the whole word. Different old factors can have the same image.
+[PlanarSubstitution](WeakUnits/PlanarSubstitution.lean) implements the
+substitution as a natural map on the actual pure nerve.
+[ColourInterchange](WeakUnits/ColourInterchange.lean) and
+[ColourTransport](WeakUnits/ColourTransport.lean) allow a pair of labellings
+to be read in either direction using the same ordered colours on the wires.
+[PortNaming](WeakUnits/PortNaming.lean) assigns addresses to successive wires
+from the input ports. [DistinctAddresses](WeakUnits/DistinctAddresses.lean)
+proves that no box name repeats. [NamedPresentations](WeakUnits/NamedPresentations.lean)
+proves that every presentation of the original connected word has a unique
+lift, preserving the shape, total cell and projected labels.
+[NamedSource](WeakUnits/NamedSource.lean) pulls back the endpoints on an
+arbitrary closed family. [DistinctComparison](WeakUnits/DistinctComparison.lean)
+reduces the degree-two problem to words with distinct names and at least two
+branches, and constructs the naming data of the simultaneous induction.
 [ExcisionSolutions](WeakUnits/ExcisionSolutions.lean) proves a strict
 isomorphism of the relative solution spaces in this situation.
 [SubstitutionSeed](WeakUnits/SubstitutionSeed.lean) uses data on the

@@ -101,7 +101,11 @@ project:
     every composite with at most one branch by locating a marked cut
     and proving its universal refinement property. This gives relative
     comparison on the subpresheaf of these words and the generators.
-    We prove the change of generators under
+    The incidence graph on the named wires is connected exactly when
+    the word is horizontally indecomposable. We prove that no address
+    is used twice and construct the bijection of presentations for
+    occurrence separation, with its map on the pure nerve and comparison
+    endpoints. We prove the change of generators under
     hypotheses on representatives of relative path classes. The
     simultaneous induction uses a bijection on nontrivial presentations
     for naming and a null map of presentation nerves for padding.
@@ -418,9 +422,9 @@ fidelity:
     contraction and the iterated nerve of the actual free top layer
     for connectedness in higher dimensions. We reduce the remaining
     degree-two extension tests to horizontally indecomposable words
-    with at least two branches. In the geometric argument it remains
-    to relate port connectivity to horizontal indecomposability,
-    compare the cut models with labelled vertical strings, construct the
+    with at least two branches and pairwise distinct occurrences.
+    It remains to compare the cut models with labelled vertical
+    strings, construct the
     padding substitution and realize the representatives of generator path
     classes by strict cells. For Section 12 we assume the lower comparison
     path, a Segal fibrant target, strict nerves on the pure site and
