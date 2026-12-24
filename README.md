@@ -1500,9 +1500,9 @@ mapping spaces on subdivisions with a terminal object.
 [RelativeCones](WeakUnits/RelativeCones.lean) proves a tower comparison
 for varying groupoid diagrams with compatible assignments and reductions
 of their obstructions. The degree-two case on the pure Θ-site still
-requires the geometric padding substitution with its labels, the
-comparison of labelled vertical strings to the padded cut model, and the construction
-of simultaneous representatives from the strict cells.
+requires a nullhomotopy on the labelled vertical strings of the padded
+word, comparison paths for the weak units and simultaneous representatives
+from the strict cells.
 
 ### A measure for the simultaneous induction (§§10–11)
 
@@ -1532,6 +1532,32 @@ every horizontal cut of a substitution by seamless words.
 [PadRank](WeakUnits/PadRank.lean) proves that separating occurrences
 preserves the measure and gives descent for all factors after a
 substitution satisfying the branch and protected-route conditions.
+
+### The labelled substitution of Lemma 10.3
+
+[UnaryRows](WeakUnits/UnaryRows.lean) constructs one unary operation on
+each edge of any nonempty lower path. [SheetCuts](WeakUnits/SheetCuts.lean)
+proves the horizontal and vertical cut formulas for rectangles of arbitrary
+positive height. [OptionalSheets](WeakUnits/OptionalSheets.lean) leaves the
+term unchanged at height zero. [AdjoinUnary](WeakUnits/AdjoinUnary.lean)
+enlarges the alphabet with generators indexed by old occurrence, side,
+layer, port and edge. Its substitution is defined on the pure nerve.
+
+[SpliceRoutes](WeakUnits/SpliceRoutes.lean) splices routes at a named
+box. [ProtectedBranches](WeakUnits/ProtectedBranches.lean) proves
+minimality and maximality among all branches of the word for the
+two selected branches. Every other box on their protected arms is unary.
+[WholeSides](WeakUnits/WholeSides.lean) proves that exposure at the boundary
+is uniform on each side. [ShieldAgreement](WeakUnits/ShieldAgreement.lean)
+checks that the two ends of every internal wire agree on protection.
+Unprotected internal wires receive M letters at each end. An unprotected
+exterior wire receives 2M at its only port.
+
+[RealPadding](WeakUnits/RealPadding.lean) and
+[ConcreteDescent](WeakUnits/ConcreteDescent.lean) prove that for every
+M this substitution gives a connected composite and every proper factor
+of its image has smaller rank than the original word. The homotopy on
+projected flags still has to be lifted to the labelled presentations.
 
 ### The pure site and diagram comparisons (§12)
 

@@ -110,7 +110,9 @@ project:
     coordinate we minimize the exterior unary cost on one directed
     route of maximum branch depth. We prove that naming preserves
     this rank and derive descent after substitutions preserving
-    the branch codes and a minimizing route's exterior cost.
+    the branch codes and a minimizing route's exterior cost. We
+    construct the labelled unary padding on the pure nerve and
+    prove descent for all factors of this specific substitution.
     We prove the change of generators under
     hypotheses on representatives of relative path classes. The
     simultaneous induction uses a bijection on nontrivial presentations
@@ -327,8 +329,10 @@ fidelity:
     active subdivision classification for both concrete nerves. The join
     comparison uses relative Kan extensions over a cylinder of nerves.
     It does not state a homotopy equivalence of geometric realizations.
-    The padding argument projects away protected stacks and does not lift
-    arbitrary flags to labelled pure terms. Theorem 1.3 is implemented with
+    The grading argument uses a maximum-depth path instead of summing
+    over all arms of a pair of branches. The substitution keeps all
+    protected stacks. The proof of nullhomotopy on the projected
+    flags still needs a lift to labelled pure terms. Theorem 1.3 is implemented with
     the explicit free word and history model. Injective fibrancy uses
     objectwise monomorphisms with the parametric Kan test on their images.
     Segal locality uses trivial fibrations on core restriction. The proof
@@ -430,9 +434,8 @@ fidelity:
     degree-two extension tests to horizontally indecomposable words
     with at least two branches and pairwise distinct occurrences.
     It remains to compare the cut models with labelled vertical
-    strings, construct the
-    padding substitution and realize the representatives of generator path
-    classes by strict cells. For Section 12 we assume the lower comparison
+    strings, extend the generator paths to the additional weak units
+    and realize the representatives of path classes by strict cells. For Section 12 we assume the lower comparison
     path, a Segal fibrant target, strict nerves on the pure site and
     fibre labels classifying components in the highest dimension.
     We have not constructed the marked comparison span from the data
