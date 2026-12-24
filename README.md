@@ -90,6 +90,8 @@ arrow of the index category in Lemma 12.1.
 comparison in degrees one and three, including factor-closed families.
 [HorizontalComparison](WeakUnits/HorizontalComparison.lean) also
 proves the relative lifting step for all words admitting a horizontal product.
+[BranchComparison](WeakUnits/BranchComparison.lean) proves the same
+comparison in degree two on the subpresheaf of words with at most one branch.
 The general degree-two case of Theorem 11.2 and the strict-side comparison in
 Theorem 1.2 and Corollary 15.2 remain open. The [statement map](formalization.yaml)
 records which hypotheses and conclusions have been adapted. No missing
@@ -1378,6 +1380,35 @@ to the poset of labelled vertical strings when there is no seam.
 the remaining extension problem to words admitting no horizontal product.
 The geometric characterization of these words by port connectivity is
 separate from the algebraic dichotomy used here.
+
+### Words with at most one branch (§10)
+
+[BranchCounting](WeakUnits/BranchCounting.lean) counts non-unary boxes.
+[FactorWeight](WeakUnits/FactorWeight.lean) proves that **every** nonnegative
+additive weight decreases weakly under all iterated proper factors. The
+proof gives a positive arity by adding the total box count to a sufficiently
+large multiple of the weight.
+
+[UnaryBands](WeakUnits/UnaryBands.lean) shows that a word with no branches
+splits at each internal wire. Removing a unary band from a word without a
+horizontal seam leaves a word without a seam.
+[FocusDescent](WeakUnits/FocusDescent.lean) locates the cut before or after
+the first marked box. The construction records both labelled factors and
+respects the defining equations. It can fail when the mark lies inside a
+horizontal product. [SingleBranch](WeakUnits/SingleBranch.lean) proves
+that one of the two cuts is defined and interior on every composite without
+a seam and with at most one branch. In the unary case we mark every box.
+
+[RowLift](WeakUnits/RowLift.lean) proves the universal property of inserting
+the chosen cut. The same construction applied to the one-row strip gives
+the two-row base of a contraction.
+[SmallContraction](WeakUnits/SmallContraction.lean) proves contractibility
+for the nontrivial presentation category of the original word.
+[SmallComparison](WeakUnits/SmallComparison.lean) gives relative comparison
+on any factor-closed family of these words containing the generators.
+[BranchComparison](WeakUnits/BranchComparison.lean) specializes this to a
+common replacement and reduces general comparison to extension on words
+without a seam and with at least two branches.
 
 ### Relative comparison (Theorem 11.2)
 

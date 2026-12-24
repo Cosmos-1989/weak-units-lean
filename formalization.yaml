@@ -97,6 +97,10 @@ project:
     seam through every equation of the free top layer. A word with
     such a seam has contractible presentation nerve. The remaining
     presentation categories are posets of labelled vertical strings.
+    We prove contractibility of the nontrivial presentations of
+    every composite with at most one branch by locating a marked cut
+    and proving its universal refinement property. This gives relative
+    comparison on the subpresheaf of these words and the generators.
     We prove the change of generators under
     hypotheses on representatives of relative path classes. The
     simultaneous induction uses a bijection on nontrivial presentations
@@ -412,7 +416,9 @@ fidelity:
     pure presheaf attachments over a family closed under proper factors.
     Lemma 9.1 uses the positive graph nerve for the one-dimensional
     contraction and the iterated nerve of the actual free top layer
-    for connectedness in higher dimensions. In degree two it remains
+    for connectedness in higher dimensions. We reduce the remaining
+    degree-two extension tests to horizontally indecomposable words
+    with at least two branches. In the geometric argument it remains
     to relate port connectivity to horizontal indecomposability,
     compare the cut models with labelled vertical strings, construct the
     padding substitution and realize the representatives of generator path
