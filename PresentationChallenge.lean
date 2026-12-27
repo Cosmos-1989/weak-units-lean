@@ -520,6 +520,12 @@ structure Intrinsic (U : Four.{0}) : Prop where
   thirdTest : AtOne.Test (by decide) (by decide) U.four
   secondTest : AtTwo.Test (by decide) (by decide) (by decide) U.four
   firstTest : AtThree.Test (by decide) (by decide) (by decide) (by decide) U.four
+/-- Invariance under surjective strict covers with bijective top fibres. -/
+theorem intrinsic_cover {A B : Four.{0}} (f : StrictMap A B)
+    (h : Function.Surjective f.obj) (p : ∀ w, Function.Surjective (f.one.val w))
+    (q : ∀ w, Function.Surjective (f.two.val w)) (r : ∀ w, Function.Surjective (f.three.val w))
+    (s : ∀ w, Function.Injective (f.four.val w) ∧ Function.Surjective (f.four.val w)) :
+    (Intrinsic A ↔ Intrinsic B) ∧ StrictMap.Unital f ∧ (Intrinsic B → StrictMap.Weak f) := by sorry
 end WeakUnits.Cells.Native.FourNerve
 /-! ## Relative categories and zigzags over a fixed index -/
 namespace WeakUnits.Ordinary

@@ -2,7 +2,8 @@
   "challenge_module": "PresentationChallenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "WeakUnits.Cells.Algebraic.presentation_diagrams"
+    "WeakUnits.Cells.Algebraic.presentation_diagrams",
+    "WeakUnits.Cells.Native.FourNerve.intrinsic_cover"
   ],
   "permitted_axioms": [
     "propext",

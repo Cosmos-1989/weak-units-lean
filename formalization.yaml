@@ -231,7 +231,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Twenty-seven separate Comparator configurations select 79 statements. The root
+    Twenty-seven separate Comparator configurations select 80 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
     four-cell components and units. The other twenty-six files in comparator/
     select four results on drawings and regions (wires.json), four on
@@ -251,7 +251,8 @@ status:
     components (component.json), four on positive extension and markings (positive.json), four on globular
     restriction and lifting (tamsamani.json), the two global comparisons in every finite
     dimension (folded.json), the joint representation and localization
-    statement in the four-fold model (presentation.json), and the comparison of
+    statement in the four-fold model and descent along strict covers
+    (presentation.json), and the comparison of
     the strict and Tamsamani models in dimension four (corollary.json). Each configuration checks only
     its own selection against Solution. The deliberate holes in the twenty-seven
     independent challenge modules are excluded from the proof counts.
@@ -283,6 +284,11 @@ status:
     graph under all four directions of composition. CoverRecursive
     lifts the recursive weak unit tests along a strict comparison
     surjective in all lower fibres and bijective in the last.
+    ImageRecursive proves the converse by descending both translations
+    and the compatibility of units with all lower products. PureIntrinsic
+    deduces recursive weak units from a pure comparison. PureLabelRelations
+    identifies the kernel of every map to components. ChangingTwoCells
+    proves Lemma 11.1 for changes by cells equivalent in the iterated hom.
     ModelDiagram.span constructs both strict natural weak equivalences
     in the relative source of the realization functor.
     We construct the diagonal of equivalence diagrams over any wreath
@@ -631,6 +637,12 @@ alignment:
       comparator_config: "comparator/presentation.json"
       status: "adapted"
       note: "Both relative functors reflect weak equivalences. The two composites admit diagram comparisons, with a global zigzag on the complete four-fold side. A representative and its realization come with inverse maps up to homotopy at every shape. The comparison to the given space commutes with each morphism up to such homotopy. PresentationLocalization deduces both localization equivalences. The proof library treats the original complete Θ₄ target in CellwiseRepresentation and CellwiseSection, with homotopies in presheaf mapping spaces."
+    - source: "Proposition 12.3 and the intrinsic test of Section 14, passage along cellular covers"
+      lean: "WeakUnits.Cells.Native.FourNerve.intrinsic_cover"
+      module: "WeakUnits.IntrinsicDescent"
+      comparator_config: "comparator/presentation.json"
+      status: "adapted"
+      note: "For a strict map surjective on objects and in every lower fibre and bijective in the top fibres, the intrinsic unit conditions are equivalent on source and target. The map preserves units and is a weak equivalence whenever the target satisfies the conditions. This extends the cover argument for the legs of the comparison span."
     - source: "Proposition 15.1, Tamsamani objects and complete n-fold Segal spaces"
       lean: "WeakUnits.Tamsamani.proposition_diagrams"
       module: "WeakUnits.DirectComparison"

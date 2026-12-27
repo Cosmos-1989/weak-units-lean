@@ -184,15 +184,15 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `propext`, `Classical.choice` and `Quot.sound`.
 
 There are twenty-seven independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 79 deliberate `sorry` markers are confined to
+Each imports only Std. The 80 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all twenty-seven statement files and prints the 79
+A default `lake build` includes all twenty-seven statement files and prints the 80
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
 | --- | --- | --- | ---: |
-| Strict and complete four-fold models | [PresentationChallenge](PresentationChallenge.lean) | [comparator/presentation.json](comparator/presentation.json) | 1 |
+| Strict and complete four-fold models | [PresentationChallenge](PresentationChallenge.lean) | [comparator/presentation.json](comparator/presentation.json) | 2 |
 | Tamsamani and complete n-fold models | [FoldedChallenge](FoldedChallenge.lean) | [comparator/folded.json](comparator/folded.json) | 1 |
 | Strict and Tamsamani models in dimension four | [CorollaryChallenge](CorollaryChallenge.lean) | [comparator/corollary.json](comparator/corollary.json) | 1 |
 | Orders, padding, components and units | [Challenge](Challenge.lean) | [comparator.json](comparator.json) | 10 |
@@ -481,6 +481,37 @@ identifies the two tests for weak equivalence.
 [FourLabelRecognition](WeakUnits/FourLabelRecognition.lean) and
 [FourLabelSquares](WeakUnits/FourLabelSquares.lean) apply the coherent
 criterion to the actual four-layer source and its marked realization.
+
+### Recognition and descent on the pure site
+
+[PureLabelRelations](WeakUnits/PureLabelRelations.lean) identifies the
+fibres of all five maps to components. At each prescribed boundary the
+maps identify two cells exactly when they are equivalent by the
+recursive test. At dimension four this means equality.
+[DetectFour](WeakUnits/DetectFour.lean) proves the calculation for the
+canonical label. [RecognizeAcrossSpan](WeakUnits/RecognizeAcrossSpan.lean)
+transports it between comparisons using pairs of generators lifted
+over the same boundary path. [ComparisonPaths](WeakUnits/ComparisonPaths.lean)
+also proves invariance of the hypotheses under a homotopy of labellings.
+
+[IntrinsicDescent](WeakUnits/IntrinsicDescent.lean) proves the second
+statement in [PresentationChallenge](PresentationChallenge.lean).
+Suppose a strict map is surjective on objects and in every fixed
+boundary fibre through degree three, and bijective in degree four.
+The intrinsic unit conditions hold on one side exactly when they hold
+on the other. The map preserves units and, whenever the conditions hold,
+is a weak equivalence. [LiftJoints](WeakUnits/LiftJoints.lean) lifts
+composable boundaries with the same middle cell, [WeakUnitImages](WeakUnits/WeakUnitImages.lean)
+transports the witnesses to both translations, and
+[ImageRecursive](WeakUnits/ImageRecursive.lean) descends the tests one
+layer at a time. [PureIntrinsic](WeakUnits/PureIntrinsic.lean) applies
+this to a pure comparison with an arbitrary strict source. The component
+tests already force the existence of recursive weak units.
+
+[PureStrictMapping](WeakUnits/PureStrictMapping.lean) compares the strict
+mapping spaces into a full Segal target and its replacement on the pure
+site. [ReadingPureLabels](WeakUnits/ReadingPureLabels.lean) lifts a pure
+labelling of the native nerve to the positive site up to a path.
 
 ### The induction on a strict positive representative
 
@@ -1876,6 +1907,14 @@ below gives the nullhomotopy on **labelled** presentations for all the
 remaining words.
 
 ### From three-cells to relative paths (Lemma 11.1)
+
+[ChangingTwoCells](WeakUnits/ChangingTwoCells.lean) gives the lemma
+with the hypothesis in the iterated hom. Each new cell is an actual
+cell of the strict target. [EquivalentSubstitutions](WeakUnits/EquivalentSubstitutions.lean)
+proves that this hypothesis is equivalent to the one on relative
+paths. [ExtensionByEquivalents](WeakUnits/ExtensionByEquivalents.lean)
+deduces an equivalence of the two extension problems with fixed endpoints
+on the generator subpresheaf.
 
 [ChangeOnSubpresheaves](WeakUnits/ChangeOnSubpresheaves.lean)
 proves the change of generators on every subpresheaf containing the
