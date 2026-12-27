@@ -756,6 +756,25 @@ proves that the horizontal inclusion is a categorical equivalence.
 extends maps on the horizontal row to the diagonal with exact
 agreement on that row.
 
+### Localization tested by functor quasicategories
+
+For a relative category `C : Ordinary.Relative.{1,0}` with multiplicative
+weak arrows, [QuasiUniversalProperty](Geometry/Geometry/QuasiUniversalProperty.lean)
+proves that `quasiUnit C` exhibits the horizontal row of the complete
+Segal presentation as the localization of the ordinary nerve. For every
+quasicategory `T : SSet.{1}`, restriction has a strict section and is a
+categorical equivalence onto the full subquasicategory of diagrams
+sending the marked arrows to equivalences. The proof tests extensions
+with values in diagram quasicategories and uses pointwise detection
+of equivalences to pass to families.
+
+[UniversalComparison](Geometry/Geometry/UniversalComparison.lean)
+applies the result to the actual relative functors of Theorem 1.2,
+Proposition 15.1 in each finite dimension and Corollary 15.2.
+The localization squares in both directions commute strictly.
+Precomposition in the two directions gives inverse equivalences of
+the full subquasicategories for every such target.
+
 ### Complete Θₙ-spaces as Mathlib simplicial presheaves
 
 [SmallInternalHom](Geometry/Geometry/SmallInternalHom.lean) identifies

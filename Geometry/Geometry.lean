@@ -31,3 +31,4 @@ public import Geometry.RestrictionIsofibration
 public import Geometry.SpineAnodyne
 public import Geometry.RectangularCompletion
 public import Geometry.HorizontalTesting
+public import Geometry.UniversalComparison

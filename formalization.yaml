@@ -769,6 +769,14 @@ fidelity:
     inclusion with the identity by two homotopies. DiagonalFilling
     proves inner horn extension. DiagonalEquivalence identifies the
     two quasicategories, with strict extension in HorizontalTesting.
+    QuasiUniversalProperty proves the localization property of the
+    marked ordinary nerve map into the horizontal row. For every
+    quasicategory of the same universe, restriction admits a strict
+    section and is a categorical equivalence onto the full
+    subquasicategory of inverting functors. UniversalComparison
+    supplies both commuting squares and the inverse equivalences
+    on these full subquasicategories for Theorem 1.2, Proposition
+    15.1 and Corollary 15.2.
     PresheafResults uses full subcategories of Mathlib simplicial
     presheaves for the complete targets. Weak equivalences are tested
     objectwise by internal homs into all Mathlib Kan complexes. The
