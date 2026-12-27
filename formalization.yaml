@@ -133,6 +133,9 @@ project:
     maps on all words with the directly induced strict maps.
     We carry out the well-founded induction for arbitrary
     factor-closed families assuming the labelled contraction.
+    We realize flags with labelled intervals as actual divisions.
+    A compatible displacement on subwords induces a zigzag of natural
+    transformations and a nullhomotopy on the labelled nerve.
     For injectively fibrant diagrams we derive strict natural path
     extensions from acyclic extension spaces for each indexing arrow.
     On the pure positive site we prove the Segal equivalence for the
@@ -449,8 +452,10 @@ fidelity:
     for connectedness in higher dimensions. We reduce the remaining
     degree-two extension tests to horizontally indecomposable words
     with at least two branches and pairwise distinct occurrences.
-    The simultaneous comparison in degree two assumes nullhomotopy
-    on the labelled presentation nerves after padding. For the
+    The simultaneous comparison in degree two uses nullhomotopy
+    on the labelled presentation nerves after padding. We derive it
+    from the local equations in TileSlide. Verifying these equations
+    for the specific padding substitution remains open. For the
     strict inputs we use only the two middle surjectivity
     hypotheses of recognition, stated over the specified parallel
     pairs in the four-fold rectangular restriction.

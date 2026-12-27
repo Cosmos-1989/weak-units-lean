@@ -98,6 +98,9 @@ contraction. Its inputs are the two strict maps, the common complete
 target with its replacement, and the degree-two and degree-three
 rectangular fibre conditions from recognition. The labels on changes
 and the deformation are constructed in Lean.
+[SlidingHomotopy](WeakUnits/SlidingHomotopy.lean) constructs the
+required homotopy on the labelled nerve from a compatible displacement
+of cuts. Verifying this displacement for the padding substitution is open.
 The general degree-two case of Theorem 11.2 and the strict-side comparison in
 Theorem 1.2 and Corollary 15.2 remain open. The [statement map](formalization.yaml)
 records which hypotheses and conclusions have been adapted. No missing
@@ -1564,9 +1567,10 @@ this action from the globe coverage of the homotopy.
 
 [ComparisonWithUnits](WeakUnits/ComparisonWithUnits.lean) can use chosen
 unit letters. [ComparisonFromCoverage](WeakUnits/ComparisonFromCoverage.lean)
-eliminates that choice. The step still needed for the relative comparison
-is the nullhomotopy on **labelled** presentations. Projection to the poset
-of flags alone does not give the labelled nullhomotopy.
+eliminates that choice. The remaining step is to construct compatible
+displacements for padded words with at least two branches. The next
+sections describe the equations and the passage to a nullhomotopy on
+**labelled** presentations.
 
 ### From three-cells to relative paths (Lemma 11.1)
 
@@ -1691,8 +1695,38 @@ exterior wire receives 2M at its only port.
 [RealPadding](WeakUnits/RealPadding.lean) and
 [ConcreteDescent](WeakUnits/ConcreteDescent.lean) prove that for every
 M this substitution gives a connected composite and every proper factor
-of its image has smaller rank than the original word. The homotopy on
-projected flags still has to be lifted to the labelled presentations.
+of its image has smaller rank than the original word.
+
+### From local products to the labelled homotopy (§10)
+
+[LabelledCuts](WeakUnits/LabelledCuts.lean) decorates every strict
+interval in a finite ordered set of cuts by its actual product.
+[CutsOfDivision](WeakUnits/CutsOfDivision.lean) takes the prefix areas
+of a vertical presentation as indices. [CoarseningCuts](WeakUnits/CoarseningCuts.lean)
+and [RecoverDivision](WeakUnits/RecoverDivision.lean) realize labelled
+flags as divisions, verify all coarsening maps and recover the input
+division exactly.
+
+[TileSlide](WeakUnits/TileSlide.lean) gives local equations on nonempty
+subwords. A suffix determines the initial part removed from its image
+and the remaining tile. For a pair of nested suffixes the equations
+specify the label between the displaced cuts. These labels compose
+along triples, including the last interval of the division.
+[AssembleSlide](WeakUnits/AssembleSlide.lean) handles repeated cuts.
+[SlidingIntervals](WeakUnits/SlidingIntervals.lean) keeps original and
+displaced cuts together at a moving threshold and proves positivity and
+multiplicativity of every strict interval in the resulting flag.
+
+[WindowRefinements](WeakUnits/WindowRefinements.lean) proves naturality
+in both the input and the threshold. [SlidingCone](WeakUnits/SlidingCone.lean)
+gives a common two-factor coarsening at the final threshold.
+[SlidingComparison](WeakUnits/SlidingComparison.lean) identifies the
+initial functor on objects and arrows of the actual presentation category.
+[SlidingHomotopy](WeakUnits/SlidingHomotopy.lean) obtains the homotopy
+as a finite zigzag of natural transformations on nerves.
+[SlidingPadding](WeakUnits/SlidingPadding.lean) applies this criterion
+to the substitution of Lemma 10.3. Construction of its local products
+with the required equations remains open.
 
 ### The pure site and diagram comparisons (§12)
 
