@@ -253,6 +253,10 @@ status:
     degrees from the strict span with natural labels. WalkNerveIso
     identifies the generator subobjects of the two first-layer nerves.
     In degree two the rectangular tests are needed only at objects.
+    PairedTower constructs a strict natural span through dimension
+    three with all the prescribed restriction equations. On an
+    arbitrary small diagram, PairedTower.through_three also gives
+    surjectivity on objects and every prescribed lower boundary.
     We construct the diagonal of equivalence diagrams over any wreath
     representable in a Segal fibrant presheaf. We prove relative outer
     horn lifting with fixed equivalences at the vertices and the Kan
@@ -470,12 +474,12 @@ fidelity:
     pairs in the four-fold rectangular restriction.
     For Lemma 12.1 we assume a path on the actual generators and
     lower skeleton. The common target diagram is split over its slice
-    resolution, as follows from diagram injectivity. For the top
-    matching construction of Proposition 12.3 we assume the lower
-    comparison path, a Segal fibrant target, strict nerves on the pure site and
-    fibre labels classifying components in the highest dimension.
-    We have not constructed the marked comparison span from the data
-    alone. The multisimplicial construction assumes boundary
+    resolution, as follows from diagram injectivity. Proposition 12.3
+    uses two labelled strict diagrams, coverage for objects and arrows,
+    the two middle rectangular tests and top fibre labels classifying
+    components. We construct the lower comparison path from these data.
+    Assembly of the marked comparison span remains open.
+    The multisimplicial construction assumes boundary
     filling in each component of every iterated strict tuple fibre at
     dimension zero. Its intermediate relative category uses the discrete
     component diagram to recognize object classes. The ordinary truncation

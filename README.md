@@ -80,7 +80,9 @@ proves that the four tests on cells characterize the recursive source.
 binary Segal equivalence in Lemma 12.2. Given the comparison on the
 lower nerve, [MatchingLower](WeakUnits/MatchingLower.lean) constructs
 the strict middle presheaf and proves the fixed-boundary projection
-test in the last degree.
+test in the last degree. [PairedTowerCoverage](WeakUnits/PairedTowerCoverage.lean)
+constructs the lower comparison itself on arbitrary small diagrams and
+proves surjectivity over every prescribed lower boundary.
 [LoopObstruction](WeakUnits/LoopObstruction.lean) proves the loop
 criterion for a coherent limit over a 1-type. [NaturalPaths](WeakUnits/NaturalPaths.lean)
 derives strict natural extensions from the extension property for each
@@ -1848,10 +1850,26 @@ proves the strict Segal property of this presheaf in every arity.
 restriction and proves both projections bijective on each top fibre
 when the two labels classify the respective fibre components.
 [MatchingNaturality](WeakUnits/MatchingNaturality.lean) proves strict
-functoriality and naturality of the projections. The remaining work
-for Proposition 12.3 includes constructing the lower paths naturally
-from the free generators, deriving the fibre tests from the concrete
-comparisons, and recovering the span in the marked source category.
+functoriality and naturality of the projections.
+
+[ObjectPairs](WeakUnits/ObjectPairs.lean) starts the strict span with
+all pairs of objects linked by an edge in the common target. At each of
+the next three levels [PairedGenerators](WeakUnits/PairedGenerators.lean)
+retains all pairs of cells and lifts of the prescribed boundary path.
+[FreelyPaired](WeakUnits/FreelyPaired.lean) makes this a free layer with
+natural projections. [NaturalSeeds](WeakUnits/NaturalSeeds.lean) glues
+the generator paths to the old path on the full lower skeleton. Applying
+Lemma 12.1 successively gives [PairedTower](WeakUnits/PairedTower.lean),
+including the restriction equations at every stage.
+[PrescribedRim](WeakUnits/PrescribedRim.lean) evaluates the path on a
+formal disk for every parallel boundary, even one without a filler.
+[LevelCoverage](WeakUnits/LevelCoverage.lean) and
+[MiddleCoverage](WeakUnits/MiddleCoverage.lean) transfer coverage of
+components to surjectivity for both projections. Thus
+`PairedTower.through_three` needs the common target, object and arrow
+coverage, and the two middle rectangular tests. The remaining steps
+include assembling the strict fourth layer, deriving the tests for the
+concrete comparisons, and passing to the marked source category.
 
 ### Localization (Theorem 1.2, §13 and Corollary 15.2)
 
