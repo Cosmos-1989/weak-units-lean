@@ -32,3 +32,4 @@ public import Geometry.SpineAnodyne
 public import Geometry.RectangularCompletion
 public import Geometry.HorizontalTesting
 public import Geometry.UniversalComparison
+public import Geometry.WordComponents

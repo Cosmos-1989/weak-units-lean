@@ -777,6 +777,13 @@ fidelity:
     supplies both commuting squares and the inverse equivalences
     on these full subquasicategories for Theorem 1.2, Proposition
     15.1 and Corollary 15.2.
+    HomotopyWords proves the canonical equivalence between words
+    and the homotopy category of the localized quasicategory.
+    WordComponents computes the components of every localized
+    mapping space between original objects by words, compatibly
+    with composition and relative functors. DiagramSaturation and
+    ExactLocalization show that the four model classes have exactly
+    the original weak arrows inverted, in every finite dimension.
     PresheafResults uses full subcategories of Mathlib simplicial
     presheaves for the complete targets. Weak equivalences are tested
     objectwise by internal homs into all Mathlib Kan complexes. The

@@ -775,6 +775,32 @@ The localization squares in both directions commute strictly.
 Precomposition in the two directions gives inverse equivalences of
 the full subquasicategories for every such target.
 
+### Ordinary words and components of the localized mapping spaces
+
+[HomotopyWords](Geometry/Geometry/HomotopyWords.lean) proves that the
+canonical functor `fromWords C` from the quotient by the word relations
+to the homotopy category of the horizontal quasicategory is an
+equivalence. Its inverse is obtained by extending the nerve of the
+word inclusion. The composite starting from words is the identity
+strictly. The composite in the other direction is naturally isomorphic
+to the identity. This makes the original functor `intoHo C` a
+Mathlib localization.
+
+[WordComponents](Geometry/Geometry/WordComponents.lean) identifies words
+from `x` to `y` modulo the defining equations with the components of
+the localized mapping space. The identification preserves identities
+and composition and is natural for every relative functor.
+
+[DiagramSaturation](WeakUnits/DiagramSaturation.lean) uses evaluation
+in the category of simplicial homotopy classes to detect invertibility.
+[ExactLocalization](Geometry/Geometry/ExactLocalization.lean) applies
+this test in each finite dimension to the strict, Θ, complete
+multisimplicial and Tamsamani models. For each original arrow, being
+weak is equivalent to invertibility in the word localization, to
+invertibility in the homotopy category, to having a coherent inverse
+after localization and to inversion by every marked diagram in a
+quasicategory of the stated universe.
+
 ### Complete Θₙ-spaces as Mathlib simplicial presheaves
 
 [SmallInternalHom](Geometry/Geometry/SmallInternalHom.lean) identifies

@@ -2896,3 +2896,6 @@ public import WeakUnits.DiagonalSlide
 public import WeakUnits.FaceRetractions
 public import WeakUnits.LayerwiseResolution
 public import WeakUnits.SharedFace
+public import WeakUnits.DiagramSaturation
+public import WeakUnits.SimplicialClasses
+public import WeakUnits.WordSaturation
