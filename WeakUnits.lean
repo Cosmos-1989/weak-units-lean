@@ -2901,3 +2901,6 @@ public import WeakUnits.SimplicialClasses
 public import WeakUnits.WordSaturation
 public import WeakUnits.TransposedDiagonal
 public import WeakUnits.PresentedRetracts
+public import WeakUnits.DerivedModelTest
+public import WeakUnits.DiagramKanModel
+public import WeakUnits.DiagramWeakDetection

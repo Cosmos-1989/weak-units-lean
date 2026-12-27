@@ -853,6 +853,59 @@ proves Corollary 15.2 through the common full subquasicategory in
 dimension four and compares both directions with the original functors
 by explicit walking isomorphisms.
 
+### Localizing all simplicial presheaves
+
+[DiagramKanModel](WeakUnits/DiagramKanModel.lean) takes a functorial Kan
+replacement at each index. [DiagramWeakDetection](WeakUnits/DiagramWeakDetection.lean)
+then applies injective replacement. A map of arbitrary diagrams is an
+objectwise weak equivalence exactly when restriction on mapping spaces
+is a homotopy equivalence for every injectively fibrant target.
+[DerivedModelTest](WeakUnits/DerivedModelTest.lean) detects local objects
+on any injectively fibrant representative of that weak homotopy type.
+
+[ReflectiveLocalization](Geometry/Geometry/ReflectiveLocalization.lean)
+applies the reflection test to diagrams valued in functor quasicategories.
+[ReflectedArrows](Geometry/Geometry/ReflectedArrows.lean) proves the test
+for a relative reflection sending its unit to weak equivalences. Inverting
+just the unit components, the original arrows sent to weak equivalences,
+or all edges sent to isomorphisms gives the same localization.
+[FullReflection](Geometry/Geometry/FullReflection.lean) identifies its
+projection to the full essential image.
+
+[PresheafWeakMaps](Geometry/Geometry/PresheafWeakMaps.lean) and
+[PresheafImage](Geometry/Geometry/PresheafImage.lean) start with the
+objectwise localization of the entire functor category.
+[PresheafLocalization](Geometry/Geometry/PresheafLocalization.lean)
+realizes the local diagrams as a full subquasicategory and proves the
+universal property of its reflector at the specified mapping tests.
+This applies to Θₙ-spaces and to top truncation among complete models.
+[GridPresheaves](Geometry/Geometry/GridPresheaves.lean) and
+[GridProjection](Geometry/Geometry/GridProjection.lean) do the same on
+the actual product of simplex categories. Theorem 1.2 and Proposition
+15.1 therefore also have targets inside these two unrestricted diagram
+localizations.
+
+### Morphism classes computed in the original mapping spaces
+
+[PresheafWords](Geometry/Geometry/PresheafWords.lean) and
+[PresheafWordReduction](Geometry/Geometry/PresheafWordReduction.lean)
+reduce every localized word with local target to a single natural
+transformation. Two such representatives agree after localization
+exactly when they lie in the same component of the mapping space.
+[LocalMappingComponents](Geometry/Geometry/LocalMappingComponents.lean)
+and [ModelHomotopyClasses](Geometry/Geometry/ModelHomotopyClasses.lean)
+identify these components with those of the localized mapping spaces,
+preserving identities and composition. The functor taking components
+is itself an ordinary localization on the full subcategory of models.
+[SourceMappingClasses](Geometry/Geometry/SourceMappingClasses.lean)
+transports this calculation along a functor fully faithful on localized
+words and checks compatibility with the induced map of homotopy fibres.
+[RealizedMorphisms](Geometry/Geometry/RealizedMorphisms.lean) applies
+it to both strict sources in dimension four and the Tamsamani source
+in every dimension. It also proves Corollary 15.2 through the full
+image inside all multisimplicial spaces. The comparison with the original
+enriched mapping spaces here is on π₀.
+
 ### Complete Θₙ-spaces as Mathlib simplicial presheaves
 
 [SmallInternalHom](Geometry/Geometry/SmallInternalHom.lean) identifies

@@ -797,6 +797,16 @@ fidelity:
     FullTargetComparison proves the comparison of Corollary 15.2
     through this full subquasicategory and identifies its two
     directions with the original induced maps up to isomorphism.
+    DiagramWeakDetection identifies objectwise weak equivalences
+    on arbitrary presheaves by testing all injectively fibrant
+    targets. PresheafLocalization and GridProjection place the
+    full targets inside the objectwise localizations of all diagrams.
+    The projection has the functor quasicategory universal property
+    for the local mapping tests. PresheafWordReduction gives single
+    map representatives into every local target. ModelHomotopyClasses
+    and RealizedMorphisms compute the morphisms of the homotopy
+    categories directly as components of the original enriched
+    mapping spaces, with compatibility under composition.
     PresheafResults uses full subcategories of Mathlib simplicial
     presheaves for the complete targets. Weak equivalences are tested
     objectwise by internal homs into all Mathlib Kan complexes. The

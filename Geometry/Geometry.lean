@@ -35,3 +35,4 @@ public import Geometry.UniversalComparison
 public import Geometry.WordComponents
 public import Geometry.LocalizationCriteria
 public import Geometry.FullTargetComparison
+public import Geometry.RealizedMorphisms
