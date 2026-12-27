@@ -126,9 +126,13 @@ project:
     at every top position. We prove completeness on these shapes
     by induction and test equivalence on the generating letters.
     We derive the homotopy on all words from ordinary three-cell
-    labels with fixed faces. We carry out the well-founded
-    induction over all alphabets, closed families and assignments
-    over fixed graph paths under the remaining hypotheses.
+    labels with fixed faces. We construct those labels from the
+    strict maps into four-dimensional targets and prove both
+    coverage tests using the degree-two and degree-three
+    rectangular fibre conditions of recognition. We identify the
+    maps on all words with the directly induced strict maps.
+    We carry out the well-founded induction for arbitrary
+    factor-closed families assuming the labelled contraction.
     For injectively fibrant diagrams we derive strict natural path
     extensions from acyclic extension spaces for each indexing arrow.
     On the pure positive site we prove the Segal equivalence for the
@@ -446,11 +450,10 @@ fidelity:
     degree-two extension tests to horizontally indecomposable words
     with at least two branches and pairwise distinct occurrences.
     The simultaneous comparison in degree two assumes nullhomotopy
-    on the labelled presentation nerves after padding, coverage
-    on components of the two-cell fibres over loop boundaries
-    and natural change labels covering ordinary three-cells
-    over parallel pairs. Constructing the labels and deriving
-    the two coverage hypotheses from strict comparisons is open.
+    on the labelled presentation nerves after padding. For the
+    strict inputs we use only the two middle surjectivity
+    hypotheses of recognition, stated over the specified parallel
+    pairs in the four-fold rectangular restriction.
     For Section 12 we assume the lower comparison
     path, a Segal fibrant target, strict nerves on the pure site and
     fibre labels classifying components in the highest dimension.

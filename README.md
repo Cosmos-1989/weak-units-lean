@@ -92,11 +92,12 @@ comparison in degrees one and three, including factor-closed families.
 proves the relative lifting step for all words admitting a horizontal product.
 [BranchComparison](WeakUnits/BranchComparison.lean) proves the same
 comparison in degree two on the subpresheaf of words with at most one branch.
-[ComparisonByReplacements](WeakUnits/ComparisonByReplacements.lean)
-carries out the simultaneous induction given the labelled contraction,
-coverage at loop boundaries and natural labels covering three-cells at
-fixed parallel pairs. Completeness gives the diagram of equivalences,
-its relative deformation and the coverage of path classes.
+[ComparisonForStrictMaps](WeakUnits/ComparisonForStrictMaps.lean)
+reduces the general case in degree two to the labelled padding
+contraction. Its inputs are the two strict maps, the common complete
+target with its replacement, and the degree-two and degree-three
+rectangular fibre conditions from recognition. The labels on changes
+and the deformation are constructed in Lean.
 The general degree-two case of Theorem 11.2 and the strict-side comparison in
 Theorem 1.2 and Corollary 15.2 remain open. The [statement map](formalization.yaml)
 records which hypotheses and conclusions have been adapted. No missing
@@ -1563,11 +1564,9 @@ this action from the globe coverage of the homotopy.
 
 [ComparisonWithUnits](WeakUnits/ComparisonWithUnits.lean) can use chosen
 unit letters. [ComparisonFromCoverage](WeakUnits/ComparisonFromCoverage.lean)
-eliminates that choice. For the application to the paper we still need
-the nullhomotopy on **labelled** presentations and the construction
-from the strict comparisons of the evaluations, loop coverage and
-change labels described below. Projection to the poset of flags alone
-does not give the labelled nullhomotopy.
+eliminates that choice. The step still needed for the relative comparison
+is the nullhomotopy on **labelled** presentations. Projection to the poset
+of flags alone does not give the labelled nullhomotopy.
 
 ### From three-cells to relative paths (Lemma 11.1)
 
@@ -1612,9 +1611,33 @@ uses binary charts and induction on free words to test membership in
 the equivalence components on letters alone. [LabelsOnWords](WeakUnits/LabelsOnWords.lean)
 restricts ordinary replacement labels to these components while
 retaining coverage at each fixed boundary. [ComparisonByReplacements](WeakUnits/ComparisonByReplacements.lean)
-therefore needs no choice of deformation or diagram of changes. We
-still need to construct the ordinary labels and prove their coverage
-from the strict comparisons.
+therefore needs no choice of deformation or diagram of changes.
+
+### Comparison from strict maps (§11)
+
+[MovingSystems](WeakUnits/MovingSystems.lean) extends a product-preserving
+map with a change of shapes through a wreath step. [MovingFaces](WeakUnits/MovingFaces.lean)
+shows compatibility with a family of faces. [ThreeLayerNerve](WeakUnits/ThreeLayerNerve.lean)
+includes the first three layers into the strict four-dimensional nerve.
+[ThreeLayerReadout](WeakUnits/ThreeLayerReadout.lean) computes this inclusion on globes.
+
+For each strict map on objects and wires, [StrictAlphabet](WeakUnits/StrictAlphabet.lean)
+takes all two-cells at the prescribed boundaries as letters.
+[StrictRaisedWords](WeakUnits/StrictRaisedWords.lean) applies both products to
+three-cells, and [StrictReplacements](WeakUnits/StrictReplacements.lean)
+proves both face identities on arbitrary diagrams by the free universal property.
+[RecognitionFibres](WeakUnits/RecognitionFibres.lean) takes the two required
+surjectivity tests on components of the rectangular fibres at
+`(1,1,0,0)` and `(1,1,1,0)`. [StrictCoverage](WeakUnits/StrictCoverage.lean)
+deduces coverage of the required loops and changes at the whole fixed boundary.
+
+[StrictInput](WeakUnits/StrictInput.lean) identifies the map induced directly
+by a strict map on the free source with evaluation by its generator values.
+[ComparisonForStrictMaps](WeakUnits/ComparisonForStrictMaps.lean) proves
+`StrictInput.relative` for every factor-closed domain and
+`StrictInput.comparison₂` for the full nerve, conditional on
+`ContractsPadding`. The latter conclusion gives all simplicial boundary
+fillers in the fibre at each prescribed path.
 
 ### A measure for the simultaneous induction (§§10–11)
 
