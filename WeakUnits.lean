@@ -2769,3 +2769,5 @@ public import WeakUnits.RelativeProbes
 public import WeakUnits.SingleGlobeColumn
 public import WeakUnits.SubsiteDerived
 public import WeakUnits.SubsiteExtensionFibrant
+public import WeakUnits.GlobularInverses
+public import WeakUnits.TransportDiagramInverses

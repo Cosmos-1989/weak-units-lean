@@ -677,6 +677,14 @@ fidelity:
     the specified maps at all basepoints. This gives independent tests
     on simplicial classes and topological groups without identifying
     their two models of spheres.
+    GlobularInverses proves both directions on the original recursive
+    source. In Geometry, the word construction satisfies Mathlib's
+    universal property for ordinary localization. Both given functors
+    induce a single equivalence on any such localizations. The grid
+    diagram is naturally isomorphic as a bisimplicial set to the
+    diagram of Mathlib nerves of strings and objectwise weak natural
+    transformations. StandardComparisons gives the topological tests
+    above for the actual maps on these nerves in both directions.
     For Corollary 15.2 the comparison statement gives relative functors
     and natural zigzags. The source is defined by the intrinsic
     selector tests of Proposition 14.2. The equivalence of the source
