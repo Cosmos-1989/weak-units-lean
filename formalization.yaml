@@ -231,10 +231,11 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Twenty-eight separate Comparator configurations select 81 statements. The root
+    Twenty-nine separate Comparator configurations select 83 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
     four-cell components and units. The remaining files in comparator/
-    select four results on drawings and regions (wires.json), four on
+    select five results on port histories, drawings and regions (wires.json), one
+    on simultaneous contexts (contexts.json), four on
     cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), three on ordinary
     localization and one on word selectors (ordinary.json), one on strict selectors in
     dimension three (selector.json), four on path transport (transport.json),
@@ -255,7 +256,7 @@ status:
     statement in the four-fold model and descent along strict covers
     (presentation.json), and the comparison of
     the strict and Tamsamani models in dimension four (corollary.json). Each configuration checks only
-    its own selection against Solution. The deliberate holes in the twenty-eight
+    its own selection against Solution. The deliberate holes in the twenty-nine
     independent challenge modules are excluded from the proof counts.
     Library results outside these selections include refinement of history
     factorizations, contractions on flags, ordinary truncations, horizontal
@@ -807,12 +808,24 @@ alignment:
       comparator_config: "comparator/wires.json"
       status: "adapted"
       note: "Every legal positive word history admits a drawing whose strict wire order gives the histories bijectively as linear extensions. Edge incidence at different objects is outside the signature."
+    - source: "Lemma 2.1, port incidence and rigidity"
+      lean: "WeakUnits.Rewriting.Connections.port_history"
+      module: "WeakUnits.PortOrderSpecification"
+      comparator_config: "comparator/wires.json"
+      status: "adapted"
+      note: "In a legal positive history, the reachability order of individual port connections classifies readings, including repeated box labels. Any endomorphism preserving the incoming wires from the ordered boundary and the internal port connections is the identity."
     - source: "Theorem 1.1, fullness of the selected diagrams in Section 8"
       lean: "WeakUnits.Rewriting.Built.full"
       module: "WeakUnits.BuiltDiagrams"
       comparator_config: "comparator/wires.json"
       status: "adapted"
       note: "A history generated from boxes by horizontal and vertical products and exchange has no untouched input wire, contains a box, and has nonempty input and output. Cell.selected_iff identifies these histories with the selected planar cells."
+    - source: "Lemmas 2.2 and 2.3, arbitrary prescribed supports"
+      lean: "WeakUnits.Rewriting.PortContexts.contexts"
+      module: "WeakUnits.ContextSpecification"
+      comparator_config: "comparator/contexts.json"
+      status: "adapted"
+      note: "Positive histories and their port connections specify placements of arbitrary full fillings. Existence gives uniqueness modulo exchange. The two characterizations use single placements and acyclicity after disjoint contraction, or single placements and all pair placements."
     - source: "Lemma 2.2"
       lean: "WeakUnits.Rewriting.Block.determined"
       module: "WeakUnits.BlockIdentity"

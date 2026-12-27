@@ -5,7 +5,8 @@
     "WeakUnits.Rewriting.planar_order",
     "WeakUnits.Rewriting.Block.determined",
     "WeakUnits.Rewriting.Partition.schedules",
-    "WeakUnits.Rewriting.Built.full"
+    "WeakUnits.Rewriting.Built.full",
+    "WeakUnits.Rewriting.Connections.port_history"
   ],
   "permitted_axioms": [
     "propext",

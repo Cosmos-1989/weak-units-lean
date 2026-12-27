@@ -192,11 +192,11 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `WeakUnits` namespace, including private auxiliaries. It permits only
 `propext`, `Classical.choice` and `Quot.sound`.
 
-There are twenty-eight independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 81 deliberate `sorry` markers are confined to
+There are twenty-nine independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
+Each imports only Std. The 83 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all twenty-eight statement files and prints the 81
+A default `lake build` includes all twenty-nine statement files and prints the 83
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -219,7 +219,8 @@ expected warnings.
 | Computad pasting on Θ₄ | [ComputadChallenge](ComputadChallenge.lean) | [comparator/computad.json](comparator/computad.json) | 1 |
 | One-dimensional pasting | [PastingChallenge](PastingChallenge.lean) | [comparator/pasting.json](comparator/pasting.json) | 1 |
 | Positive restriction, left Kan extension and markings | [PositiveChallenge](PositiveChallenge.lean) | [comparator/positive.json](comparator/positive.json) | 4 |
-| Planar histories and contraction | [WiresChallenge](WiresChallenge.lean) | [comparator/wires.json](comparator/wires.json) | 4 |
+| Planar histories and contraction | [WiresChallenge](WiresChallenge.lean) | [comparator/wires.json](comparator/wires.json) | 5 |
+| Simultaneous substitution | [ContextsChallenge](ContextsChallenge.lean) | [comparator/contexts.json](comparator/contexts.json) | 1 |
 | Cubes and event orders | [ReplacementsChallenge](ReplacementsChallenge.lean) | [comparator/replacements.json](comparator/replacements.json) | 4 |
 | Relative extension | [RelativeChallenge](RelativeChallenge.lean) | [comparator/relative.json](comparator/relative.json) | 3 |
 | Large classifying diagrams and their reflections | [ClassifyingChallenge](ClassifyingChallenge.lean) | [comparator/classifying.json](comparator/classifying.json) | 3 |
@@ -1345,6 +1346,24 @@ arity and coarity.
   uniqueness of ordinary linear contexts. Its proof first names all the
   singletons, then erases the auxiliary names. [Tracking](WeakUnits/Tracking.lean)
   identifies each fibre of the map forgetting passive box labels.
+* [PortOrderSpecification](WeakUnits/PortOrderSpecification.lean) states
+  Lemma 2.1 using numbered input and output ports alone. External inputs and
+  the output port of each box determine the next consumer or the external
+  output. [FeedingGraph](WeakUnits/FeedingGraph.lean) recovers exactly the
+  directed edges of a drawing. [PortRigidity](WeakUnits/PortRigidity.lean)
+  proves that every endomorphism preserving the input positions and the
+  internal port connections is the identity. [ReadPortHistory](WeakUnits/ReadPortHistory.lean)
+  reconstructs a history from the ordered input, incidence, rules and schedule.
+* [ContractionCriterion](WeakUnits/ContractionCriterion.lean) and
+  [TwoHoleContexts](WeakUnits/TwoHoleContexts.lean) apply Lemmas 2.2 and 2.3
+  to prescribed full regions. Boxes outside the named regions can remain
+  ordinary. A simultaneous context is unique for the prescribed supports.
+  [PortContraction](WeakUnits/PortContraction.lean) uses the directed edges
+  defined directly on ports in its contraction test.
+  [ContextSpecification](WeakUnits/ContextSpecification.lean) checks both
+  criteria on the input history. A one-hole or two-hole witness is a
+  linear history with the specified expanded supports. Uniqueness is up to
+  exchanges of disjoint steps, with the given hole names kept fixed.
 * [CubeAssembly](WeakUnits/CubeAssembly.lean) constructs the unique cube
   from pairwise compatible signed replacements at a common vertex.
   [Braid](WeakUnits/Braid.lean) proves both braid routes by using two
@@ -2925,7 +2944,7 @@ categorical localization is assumed in the proofs.
 ## Other checked results and limits
 
 The following results belong to the solution library. The full library
-audit covers them. They supplement the twenty-eight Comparator selections.
+audit covers them. They supplement the twenty-nine Comparator selections.
 
 * [Factorizations](WeakUnits/Factorizations.lean) completes the cut
   classification in the decorated history model of Theorem 3.2. Fix a

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "ContextsChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Rewriting.PortContexts.contexts"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

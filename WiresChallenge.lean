@@ -8,7 +8,7 @@ public import Std
 
 A gap is a unit interval on the horizontal axis. A tile covers the gaps between
 its left and right endpoints. The slices recover the immediate wire relation.
-The final statement verifies fullness for diagrams generated without identities.
+Port numbers give an independent description without coordinates.
 -/
 namespace WeakUnits.Orders
 
@@ -213,5 +213,66 @@ inductive Built : Word P → History P → Word P → Prop where
 
 theorem Built.full {l : History P} {x y : Word P} (h : Built x l y) :
     Run x l y ∧ Full x l ∧ x ≠ [] ∧ y ≠ [] := by sorry
+
+namespace Connections
+
+/-- The input positions in the interval consumed by a step, indexed
+from the left starting at zero. -/
+def Enters (s : Step P) (i j : Nat) :=
+  i = s.left.length + j ∧ j < (P.input s.rule).length
+
+/-- Trace an input wire forward to a box and its input port or to
+a particular output of the whole diagram. -/
+inductive Follow : List E → History P → Nat → Option E → Nat → Prop where
+  | boundary (i : Nat) : Follow [] [] i none i
+  | enter {p : List E} {l : History P} {a : E} {s : Step P} {i j : Nat} : Enters s i j →
+      Follow (a :: p) (s :: l) i (some a) j
+  | pass {p : List E} {l : History P} {a : E} {b : Option E} {s : Step P} {i j k : Nat} :
+      s.bypass i j → Follow p l j b k → Follow (a :: p) (s :: l) i b k
+
+/-- The wires leaving the output ports of named boxes. -/
+inductive Leads : List E → History P → E → Nat → Option E → Nat → Prop where
+  | here {p : List E} {l : History P} {a : E} {b : Option E} {s : Step P} {j k : Nat} :
+      j < (P.output s.rule).length → Follow p l (s.left.length + j) b k →
+      Leads (a :: p) (s :: l) a j b k
+  | later {p : List E} {l : History P} {a e : E} {b : Option E} {s : Step P} {i j : Nat} :
+      Leads p l a i b j → Leads (e :: p) (s :: l) a i b j
+
+/-- The graph on boxes obtained by forgetting only the port
+indices of the actual output-to-input connections. -/
+def Feeds (p : List E) (l : History P) (a b : E) := ∃ i j, Leads p l a i (some b) j
+
+/-- Equality of the entire port wiring on named diagrams with
+ordered boundary of input length w. The value none denotes the
+external output. No vertical coordinates occur in this relation. -/
+structure Same (w : Nat) (p : List E) (l : History P) (q : List E) (m : History P) : Prop where
+  inputs : ∀ i, i < w → ∀ b j, Follow p l i b j ↔ Follow q m i b j
+  outputs : ∀ a i b j, Leads p l a i b j ↔ Leads q m a i b j
+
+/-- A scheduled reading with the specified labels, ordered boundary
+and all individual output-to-input connections. -/
+def Recorded (x y : Word P) (l : History P) (p : List E) (name : E → P.Box)
+    (q : List E) (m : History P) :=
+  p.Perm q ∧ Run x m y ∧ m.map Step.rule = q.map name ∧ Same x.length p l q m
+
+/-- The order is defined directly by port reachability. The two
+relations in the rigidity assertion fix all external input positions
+and preserve each port number. -/
+theorem port_history {x y : Word P} {l : History P} (h : Run x l y) :
+    let p := List.finRange l.length
+    let R := Relation.TransGen (Feeds p l)
+    ∃ name : Fin l.length → P.Box,
+      l.map Step.rule = p.map name ∧ (∀ a, ¬ R a a) ∧
+      (∀ a b c, R a b → R b c → R a c) ∧
+      (∀ q, p.Perm q ∧ Orders.Extends R q ↔
+        ∃ m, Recorded x y l p name q m ∧ ∀ n, Recorded x y l p name q n → n = m) ∧
+      (∀ m, Exchange l m ↔
+        ∃ q, Recorded x y l p name q m ∧ ∀ r, Recorded x y l p name r m → r = q) ∧
+      ∀ σ : Fin l.length → Fin l.length,
+        (∀ a i j, Follow p l i (some a) j → Follow p l i (some (σ a)) j) →
+        (∀ a b i j, Leads p l a i (some b) j → Leads p l (σ a) i (some (σ b)) j) →
+        σ = id := by sorry
+
+end Connections
 
 end WeakUnits.Rewriting

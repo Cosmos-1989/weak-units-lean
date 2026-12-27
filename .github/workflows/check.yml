@@ -31,6 +31,7 @@ jobs:
           - comparator/tamsamani.json
           - comparator/theta.json
           - comparator/wires.json
+          - comparator/contexts.json
           - comparator/replacements.json
           - comparator/strict.json
           - comparator/selector.json
