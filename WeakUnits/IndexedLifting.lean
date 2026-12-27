@@ -28,18 +28,22 @@ def Local : Prop :=
     (top.constant j n) (base.constant j n)
 
 /-- Only the two prescribed maps occur in the local problems. -/
-theorem lift (h : Injective T) (e : top.pre i = base.sub u) (k : Local i u top base) :
+theorem lift_split (h : T.Splitting) (e : top.pre i = base.sub u) (k : Local i u top base) :
     ∃ d : Family M T V, d.sub u = top ∧ d.pre i = base := by
   have d (n) (p : Bar.String J n) : Square.Extends ((restrict i T).on p) u n
       (Square.provided top.coherent p) (Square.provided base.coherent p) := by
     rw [Family.provided,Family.provided]
     exact k p.long n
   obtain ⟨q,r,s⟩ := (square i u top base e).specified (fun p => d _ p)
-  obtain ⟨l⟩ := Target.splits h
+  let l := h
   refine ⟨(Family.rectify q).post l.map,?_,?_⟩
   · exact (congrArg (fun z => Family.post z l.map)
       (Family.rectify_sub top.coherent u (s := q) r)).trans (top.unresolve l)
   exact (congrArg (fun z => Family.post z l.map)
     (Family.rectify_pre q i (s := base.coherent) s)).trans (base.unresolve l)
+
+theorem lift (h : Injective T) (e : top.pre i = base.sub u) (k : Local i u top base) :
+    ∃ d : Family M T V, d.sub u = top ∧ d.pre i = base := by
+  exact lift_split i u top base (Classical.choice (Target.splits h)) e k
 
 end WeakUnits.Theta.Indexed

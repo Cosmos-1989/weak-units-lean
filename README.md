@@ -84,7 +84,8 @@ test in the last degree.
 [LoopObstruction](WeakUnits/LoopObstruction.lean) proves the loop
 criterion for a coherent limit over a 1-type. [NaturalPaths](WeakUnits/NaturalPaths.lean)
 derives strict natural extensions from the extension property for each
-arrow of the index category in Lemma 12.1.
+arrow of the index category. [NaturalComparison](WeakUnits/NaturalComparison.lean)
+supplies this property in all three degrees of Lemma 12.1.
 [WordPathTheorem](WeakUnits/WordPathTheorem.lean) and
 [FreeThreeComparison](WeakUnits/FreeThreeComparison.lean) prove relative
 comparison in degrees one and three, including factor-closed families.
@@ -1789,8 +1790,27 @@ uses only these particular lifting problems. [IncomingResolution](WeakUnits/Inco
 and [IndexedRectification](WeakUnits/IndexedRectification.lean) give a
 strict natural solution. [NaturalFillers](WeakUnits/NaturalFillers.lean)
 extends the argument to arbitrary simplicial parameters. The hypotheses
-on individual arrows are supplied by Theorem 11.2 once they are
-identified with the indicated free sources and labelled endpoints.
+on individual arrows are verified in
+[NaturalComparison](WeakUnits/NaturalComparison.lean). Its three theorems
+`Span.paths`, `Span.planes` and `Span.volumes` each give an actual natural
+path and a contraction of the space of such extensions. The index acts
+contravariantly. The hypotheses are a common diagram with a presentation
+at each object, a diagram of free sources with generator-preserving
+strict arrows, two natural strict projections, natural labels and a
+specified path with the given endpoints on the generators and lower
+skeleton. In degree two the labels must cover the two middle rectangular
+fibres as in Theorem 11.2.
+
+[IndexedLower](WeakUnits/IndexedLower.lean) restricts a splitting of
+the slice resolution to each lower height. Injective fibrancy gives
+this splitting in height four. [IndexedProjections](WeakUnits/IndexedProjections.lean)
+checks stability of the generator subpresheaf from the action on the
+actual generators alone. [WalkNerveIso](WeakUnits/WalkNerveIso.lean)
+identifies the first free layer in the strict diagram with the positive
+graph nerve, including the generator subpresheaf. In degree two,
+`Span.across_value` identifies the endpoint for each arrow with the
+label of the composite of the transition map and the appropriate
+strict projection. There is no separate lifting hypothesis on arrows.
 
 [PureSupportSystem](WeakUnits/PureSupportSystem.lean) constructs the
 category of pure shapes with positive maps, with a formal terminal

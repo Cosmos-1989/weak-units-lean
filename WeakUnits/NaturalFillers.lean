@@ -20,7 +20,7 @@ def Arrowwise : Prop :=
   ∀ {a b} (j : J.Hom a b), Acyclic (Pasting.Fillers.space (along (i.val b) (T.obj a))
     (top.post (cross M T j)) (base.post (cross L T j)))
 
-theorem extend (h : Injective T) (g : Arrowwise i top base) :
+theorem extend_split (h : T.Splitting) (g : Arrowwise i top base) :
     Extensible (project i T) top base := by
   intro H W t e
   let d := Family.unpack t
@@ -36,12 +36,21 @@ theorem extend (h : Injective T) (g : Arrowwise i top base) :
       ⟨fun x y m => congrArg (cross M T j).app (e.1 x y m),
         fun z k => congrArg (cross L T j).app (e.2 z k)⟩
     exact extend_frame (extensible (g j)) fixed n
-  obtain ⟨v,f,l⟩ := lift i u d q h w k
+  obtain ⟨v,f,l⟩ := lift_split i u d q h w k
   exact ⟨v.pack,congrArg Family.pack f,fun z => Pasting.val_eq
     (congrArg Family.pack l) z trivial⟩
 
+theorem extend (h : Injective T) (g : Arrowwise i top base) :
+    Extensible (project i T) top base := by
+  exact extend_split i top base (Classical.choice (Target.splits h)) g
+
 /-- The statement includes the empty parameter boundary, hence a vertex,
 and gives extension of every parameter family relative to any subobject. -/
+theorem natural_split (h : T.Splitting) (e : top.post (project i T) = base.restr (inc U))
+    (g : Arrowwise i top base) :
+    Acyclic (Pasting.Fillers.space (project i T) top base) :=
+  acyclic e (extend_split i top base h g)
+
 theorem natural (h : Injective T) (e : top.post (project i T) = base.restr (inc U))
     (g : Arrowwise i top base) :
     Acyclic (Pasting.Fillers.space (project i T) top base) :=

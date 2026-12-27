@@ -2236,3 +2236,17 @@ public import WeakUnits.WidenBridge
 public import WeakUnits.WidenOuter
 public import WeakUnits.WideningBands
 public import WeakUnits.WideningProducts
+public import WeakUnits.IndexedAction
+public import WeakUnits.IndexedGenerators
+public import WeakUnits.IndexedLabelsByHeight
+public import WeakUnits.IndexedLower
+public import WeakUnits.IndexedProjections
+public import WeakUnits.IndexedStrictMaps
+public import WeakUnits.NativePathComparison
+public import WeakUnits.NaturalComparison
+public import WeakUnits.NerveInclusions
+public import WeakUnits.NerveLevels
+public import WeakUnits.TruncatedComparisons
+public import WeakUnits.WalkCoordinates
+public import WeakUnits.WalkNerveIso
+public import WeakUnits.WalkSpelling

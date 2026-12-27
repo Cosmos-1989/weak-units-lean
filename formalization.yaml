@@ -249,6 +249,10 @@ status:
     substitution test to projected flags. The naturality argument of
     Lemma 12.1 is proved for specified ends and boundary, including
     contractibility of the space of strict natural solutions.
+    NaturalComparison supplies the arrowwise tests in all three
+    degrees from the strict span with natural labels. WalkNerveIso
+    identifies the generator subobjects of the two first-layer nerves.
+    In degree two the rectangular tests are needed only at objects.
     We construct the diagonal of equivalence diagrams over any wreath
     representable in a Segal fibrant presheaf. We prove relative outer
     horn lifting with fixed equivalences at the vertices and the Kan
@@ -464,8 +468,11 @@ fidelity:
     inputs we use only the two middle surjectivity
     hypotheses of recognition, stated over the specified parallel
     pairs in the four-fold rectangular restriction.
-    For Section 12 we assume the lower comparison
-    path, a Segal fibrant target, strict nerves on the pure site and
+    For Lemma 12.1 we assume a path on the actual generators and
+    lower skeleton. The common target diagram is split over its slice
+    resolution, as follows from diagram injectivity. For the top
+    matching construction of Proposition 12.3 we assume the lower
+    comparison path, a Segal fibrant target, strict nerves on the pure site and
     fibre labels classifying components in the highest dimension.
     We have not constructed the marked comparison span from the data
     alone. The multisimplicial construction assumes boundary

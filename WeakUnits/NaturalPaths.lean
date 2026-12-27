@@ -40,6 +40,21 @@ theorem edge {X Y : Simp} {p : Map X Y} {e : Fin 2 → X.obj 0} {g : Y.obj 1}
 
 /-- Lemma 12.1. The input for each arrow is the conclusion of the path
 theorem for the indicated source and target with these exact data. -/
+theorem natural_paths_split (i : SourceMap L M) (e : Fin 2 → (maps M T).obj 0)
+    (g : (maps L T).obj 1) (h : T.Splitting)
+    (ends : ∀ j, (project i T).app (e j) = atEnd g j)
+    (local_paths : ∀ {a b} (f : J.Hom a b),
+      Acyclic (Extensions (along (i.val b) (T.obj a))
+        (fun j => (cross M T f).app (e j)) ((cross L T f).app g))) :
+    (∃ q : (maps M T).obj 1, (∀ j, atEnd q j = e j) ∧ (project i T).app q = g) ∧
+    Nonempty (Pasting.Contraction (terminate (Extensions (project i T) e g))) := by
+  have k : Acyclic (Extensions (project i T) e g) := by
+    apply natural_split i (border e) (across g) h (Pasting.Arc.over _ _ _ ends)
+    intro a b f
+    rw [endpoints,image]
+    exact local_paths f
+  exact ⟨edge (Classical.choice k.point),k.contraction⟩
+
 theorem natural_paths (i : SourceMap L M) (e : Fin 2 → (maps M T).obj 0)
     (g : (maps L T).obj 1) (h : Injective T)
     (ends : ∀ j, (project i T).app (e j) = atEnd g j)
@@ -48,11 +63,6 @@ theorem natural_paths (i : SourceMap L M) (e : Fin 2 → (maps M T).obj 0)
         (fun j => (cross M T f).app (e j)) ((cross L T f).app g))) :
     (∃ q : (maps M T).obj 1, (∀ j, atEnd q j = e j) ∧ (project i T).app q = g) ∧
     Nonempty (Pasting.Contraction (terminate (Extensions (project i T) e g))) := by
-  have k : Acyclic (Extensions (project i T) e g) := by
-    apply natural i (border e) (across g) h (Pasting.Arc.over _ _ _ ends)
-    intro a b f
-    rw [endpoints,image]
-    exact local_paths f
-  exact ⟨edge (Classical.choice k.point),k.contraction⟩
+  exact natural_paths_split i e g (Classical.choice (Target.splits h)) ends local_paths
 
 end WeakUnits.Theta.Indexed
