@@ -1,0 +1,13 @@
+{
+  "challenge_module": "PartitionChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Cutting.ordered_partitions",
+    "WeakUnits.Cutting.drop_empty"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -2808,3 +2808,13 @@ public import WeakUnits.PresentedLocalization
 public import WeakUnits.PresentedReflection
 public import WeakUnits.PulledGenerators
 public import WeakUnits.SpineGenerators
+public import WeakUnits.BlockOrdinals
+public import WeakUnits.ComputadPartitions
+public import WeakUnits.CutBlocks
+public import WeakUnits.PartitionCuts
+public import WeakUnits.PartitionDiagram
+public import WeakUnits.PartitionOrder
+public import WeakUnits.PartitionTheorems
+public import WeakUnits.RankedColumns
+public import WeakUnits.RankedPartitions
+public import WeakUnits.SurvivingBlocks

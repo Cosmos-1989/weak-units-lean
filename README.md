@@ -216,11 +216,11 @@ in `WeakUnits.Geometry`. Omit `--cache` with an existing build. The
 geometry statements are checked in their own CI job and lie outside the
 Comparator selections.
 
-There are twenty-nine independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 83 deliberate `sorry` markers are confined to
+There are thirty independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
+Each imports only Std. The 85 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all twenty-nine statement files and prints the 83
+A default `lake build` includes all thirty statement files and prints the 85
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -233,6 +233,7 @@ expected warnings.
 | Collapses | [CollapseChallenge](CollapseChallenge.lean) | [comparator/collapse.json](comparator/collapse.json) | 3 |
 | Strict Segal descent to components | [ComponentChallenge](ComponentChallenge.lean) | [comparator/component.json](comparator/component.json) | 1 |
 | Active maps and refinement orders | [CutsChallenge](CutsChallenge.lean) | [comparator/cuts.json](comparator/cuts.json) | 3 |
+| Ordered partitions and active ordinal maps | [PartitionChallenge](PartitionChallenge.lean) | [comparator/partitions.json](comparator/partitions.json) | 2 |
 | Functorial attachment and diagonal lifting | [FillingChallenge](FillingChallenge.lean) | [comparator/filling.json](comparator/filling.json) | 3 |
 | Kan fibrations and simplicial homotopy | [KanChallenge](KanChallenge.lean) | [comparator/kan.json](comparator/kan.json) | 5 |
 | Homotopy ends and reflective restriction | [EndsChallenge](EndsChallenge.lean) | [comparator/ends.json](comparator/ends.json) | 4 |
@@ -1860,6 +1861,32 @@ the ordered triangulation of a simplex times an interval, including
 degenerate simplices and both endpoints. [PrismTopology](Geometry/Geometry/PrismTopology.lean)
 descends the resulting continuous maps using a compact quotient.
 
+[Ordered partitions](WeakUnits/PartitionTheorems.lean) recover the
+slot description of Lemma 4.1. A block labelling is a surjection onto
+a finite ordinal, monotone along precedence. Its initial segments give
+all the cuts, including the empty and full ideals. Refinement amounts
+to a monotone surjection of block indices. On restriction to a smaller
+slot the [surviving indices](WeakUnits/SurvivingBlocks.lean) are exactly
+the blocks meeting that slot, in their original order.
+[ComputadPartitions](WeakUnits/ComputadPartitions.lean) proves in both
+dimensions that a specified Θ map is active and preserves the labelling
+if and only if its components count completed fine blocks over the
+corresponding base refinement.
+
+[ActivePresentations](Geometry/Geometry/ActivePresentations.lean) keeps
+the Θ maps as morphisms. Rigidity gives an inverse to the functor to the
+refinement preorder, also on the full subcategory of proper subdivisions.
+[GeometricPartitions](Geometry/Geometry/GeometricPartitions.lean)
+identifies the two active categories with Mathlib Grothendieck
+constructions on the ordered partition diagrams. The two functors
+compose to the identities, and the projection recovers the erased base.
+[SubdivisionCategories](Geometry/Geometry/SubdivisionCategories.lean)
+shows that the collapse to Mathlib's categorical join induces a
+homotopy equivalence of classifying spaces. Its proof identifies the
+forward map using [naturality of the nerve](Geometry/Geometry/ThinCategories.lean).
+For nongenerators the classifying spaces of the proper active categories
+are contractible in dimensions one through three.
+
 ### Pasting (Theorem 1.3 and §5)
 
 [Geometry.theorem_1_3](Geometry/Geometry/GeometricPasting.lean)
@@ -3467,7 +3494,7 @@ categorical localization is assumed in the proofs.
 ## Other checked results and limits
 
 The following results belong to the solution library. The full library
-audit covers them. They supplement the twenty-nine Comparator selections.
+audit covers them. They supplement the thirty Comparator selections.
 
 * [Factorizations](WeakUnits/Factorizations.lean) completes the cut
   classification in the decorated history model of Theorem 3.2. Fix a

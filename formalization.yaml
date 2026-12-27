@@ -243,7 +243,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Twenty-nine separate Comparator configurations select 83 statements. The root
+    Thirty separate Comparator configurations select 85 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
     four-cell components and units. The remaining files in comparator/
     select five results on port histories, drawings and regions (wires.json), one
@@ -252,7 +252,8 @@ status:
     localization and one on word selectors (ordinary.json), one on strict selectors in
     dimension three (selector.json), four on path transport (transport.json),
     three on collapses (collapse.json), three on
-    cuts and refinement orders (cuts.json), four on homotopy ends and limits (ends.json), five
+    cuts and refinement orders (cuts.json), two on slot partitions
+    and their active maps (partitions.json), four on homotopy ends and limits (ends.json), five
     on Kan fibrations (kan.json), three on attachment and diagonal lifting (filling.json), three
     on localization and translations (localization.json), one
     on proper subpastings (support.json), one on paths (pasting.json),
@@ -268,7 +269,7 @@ status:
     statement in the four-fold model and descent along strict covers
     (presentation.json), and the comparison of
     the strict and Tamsamani models in dimension four (corollary.json). Each configuration checks only
-    its own selection against Solution. The deliberate holes in the twenty-nine
+    its own selection against Solution. The deliberate holes in the thirty
     independent challenge modules are excluded from the proof counts.
     Library results outside these selections include refinement of history
     factorizations, contractions on flags, ordinary truncations, horizontal
@@ -460,6 +461,12 @@ fidelity:
     square and cube laws, classify readings and top strings at the given
     endpoints and identify antichain cells with the free two-category on
     the enlarged alphabet. Its universal property allows maps of the graph.
+    We also give the ordered partition description with explicit block
+    counts for active maps. Geometry compares the actual categories of
+    active maps with the Mathlib Grothendieck constructions by strict
+    category isomorphisms. On the proper full subcategories the collapse
+    to the categorical join induces a homotopy equivalence on classifying
+    spaces, including when a factor is empty.
     The event bijections for both lower products are independent of the
     derivation through iterated substitutions, including interchange and
     units. We prove the active subdivision classification for both
@@ -765,6 +772,18 @@ review:
 alignment:
   namespace: "WeakUnits"
   statements:
+    - source: "Lemma 4.1, ordered slot partitions and refinement"
+      lean: "WeakUnits.Cutting.ordered_partitions"
+      module: "WeakUnits.PartitionTheorems"
+      comparator_config: "comparator/partitions.json"
+      status: "adapted"
+      note: "For a finite event set, ordered blocks and flags of ideals determine each other uniquely. Inclusion of flags is equivalent to a monotone surjection of block indices."
+    - source: "Lemma 4.1, restriction to a slot and the active map"
+      lean: "WeakUnits.Cutting.drop_empty"
+      module: "WeakUnits.PartitionTheorems"
+      comparator_config: "comparator/partitions.json"
+      status: "adapted"
+      note: "The strictly increasing enumeration of surviving indices skips precisely the empty intersections. Refinement in the new slot is equivalent to existence of the unique active ordinal map counting completed blocks. ComputadPartitions applies the formula to actual Θ arrows."
     - source: "Theorems 1.1 and 1.2, representation and localization in the complete four-fold model"
       lean: "WeakUnits.Cells.Algebraic.presentation_diagrams"
       module: "WeakUnits.FourPresentation"
