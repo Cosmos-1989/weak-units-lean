@@ -103,6 +103,9 @@ comparison in degrees one and three, including factor-closed families.
 proves the relative lifting step for all words admitting a horizontal product.
 [BranchComparison](WeakUnits/BranchComparison.lean) proves the same
 comparison in degree two on the subpresheaf of words with at most one branch.
+[SquareNerve](WeakUnits/SquareNerve.lean) computes a nonzero integral
+first homology class of the actual presentation nerve in Example 10.2.
+[SquarePadding](WeakUnits/SquarePadding.lean) proves its image vanishes.
 [LabelledPadding](WeakUnits/LabelledPadding.lean) proves the labelled
 nullhomotopy of Lemma 10.3 with a linear padding bound and a modified
 well-founded measure. [ComparisonForStrictMaps](WeakUnits/ComparisonForStrictMaps.lean)
@@ -1591,6 +1594,40 @@ two sides of a seam have disjoint sets of descendants.
 for free graph paths. Disconnected words have contractible presentation
 nerves. For connected words the actual category of nontrivial presentations
 is isomorphic to the poset of labelled vertical strings.
+
+### The square in the full presentation nerve (Example 10.2)
+
+[SquareAlphabet](WeakUnits/SquareAlphabet.lean) uses the twelve edges
+and nine generators over the free positive path layer. The four
+[interchange calculations](WeakUnits/SquareRows.lean) yield one word.
+The only possible horizontal cuts on the input and output go through
+different objects. [SquareStrand](WeakUnits/SquareStrand.lean) counts
+A, J and D and proves that every row acts on their strand. Thus
+[every proper division](WeakUnits/SquareHeight.lean) has two or three
+rows, and every composable pair of refinements contains an identity.
+[SquareDivisions](WeakUnits/SquareDivisions.lean) constructs the eight
+arrows from the labelled two-row strings to the three-row strings and
+separates their eight endpoints by their lengths and box counts.
+
+[FirstHomology](WeakUnits/FirstHomology.lean) takes integral one-cycles
+modulo boundaries of arbitrary finite integer sums of two-simplices.
+Chains are tested by all integer cochains, including the coefficient of
+each simplex. [HomologyPrism](WeakUnits/HomologyPrism.lean) proves
+homotopy invariance using both triangles of each edge prism.
+[SquarePeriod](WeakUnits/SquarePeriod.lean) exhibits an integer cocycle
+on the whole division nerve whose value on the eight-edge loop is one.
+[SquareNerve](WeakUnits/SquareNerve.lean) transports the class to the
+original proper presentation nerve by Lemma 10.1. The period proves
+noncontractibility and gives a retraction onto the integers.
+
+[NamingIsomorphism](WeakUnits/NamingIsomorphism.lean) lifts the active
+arrows as well as their endpoints. The original class stays nonzero
+after naming. [SquarePadding](WeakUnits/SquarePadding.lean) proves that
+the labelled substitution with parameter 11 kills it.
+[SquareSummand](WeakUnits/SquareSummand.lean) gives a split injection
+of the integers into first homology whose entire image lies in the
+kernel of the induced map. No classification of other components or
+cycles is needed for this conclusion.
 
 ### Words with at most one branch (§10)
 

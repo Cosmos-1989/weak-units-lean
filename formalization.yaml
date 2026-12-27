@@ -10,6 +10,12 @@ project:
     linear extensions, and positive factorizations with chains of cuts. We realize chains of ideals, contract the poset
     of proper nonempty ideals when there is a comparable pair, and prove
     trivial monodromy after unary padding in a projected cut model.
+    For Example 10.2 we construct the actual typed free word and
+    all eight refinements. An integral cocycle of period one on the
+    full presentation nerve detects the eight-edge cycle. Naming
+    preserves this class and labelled padding kills its multiples.
+    The proof of Cells.Plane.SquareExample.summand uses the functorial
+    quotient of integral cycles by two-simplex boundaries.
     For a free path category we prove a pasting result by testing maps into
     simplicial spaces satisfying spine and deformation retract lifting.
     On every iterated wreath category we construct least supports and
