@@ -521,14 +521,17 @@ fidelity:
     intervals by a reflector and a pair of simplicial homotopies over
     prescribed boundaries. We contract the vertex indices, lift the
     contraction through a Kan fibration and identify the fixed-vertex
-    space with simultaneous edge limits. This proves rectangular
-    density under recursive spine and endpoint lifting hypotheses,
-    which we derive for restrictions of injectively fibrant Segal
-    presheaves. On pure shapes the recursive hypotheses need only
-    hold there. An auxiliary right extension gives the intrinsic version
-    on the pure site. We compare marked homotopy ends under restriction.
-    The canonical comparison to Mathlib's right Kan extension is computed
-    after injective replacement of the restricted objectwise Kan diagram.
+    space with simultaneous edge limits. On both positive sites we
+    index the generating globes by inert arrows and inert factorizations.
+    Compatible assignments are the iterated fibre product of columns
+    with joint boundaries. The comparison to the coherent cone is an
+    equivalence for injectively fibrant diagrams on the globes. We prove
+    that the intrinsic Segal condition is equivalent after replacement
+    to the recursive spine and endpoint tests. We compare marked
+    homotopy ends under restriction. Geometry.lemma_7_2_intrinsic uses
+    arbitrary simplicial presheaves, functorial Kan models and injective
+    replacement on the restricted site. Both its Segal condition and its
+    conclusion use the derived unit of Mathlib's right Kan extension.
     The chosen Mathlib left Kan extension on the positive inclusion
     preserves monomorphisms and objectwise weak equivalences. Its
     comparison from the bar construction is natural and becomes a

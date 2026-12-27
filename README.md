@@ -1199,11 +1199,26 @@ include all simplex operators and arbitrary vertical parameters.
   derives all recursive spine and endpoint lifting tests from the
   injective and core tests using [suspended sieves](WeakUnits/SuspendedLifting.lean).
 
-For positive presheaves the [recursive formulation](WeakUnits/RectangularDensity.lean)
-uses outer spine trivial fibrations and endpoint Kan fibrations at
-every suspension. Testing only at pure shapes gives the comparison
-there. [PureSite](WeakUnits/PureSite.lean) works with intrinsic
-presheaves on the pure site via an auxiliary right extension.
+[GlobeDensity](WeakUnits/GlobeDensity.lean) proves
+`Theta.Positive.Globes.lemma_7_2` in every finite dimension on both
+positive sites. The Segal tests use the homotopy limit over inert
+globes in a shape, with inert factorizations as arrows. On the pure
+site every object and arrow of the test belongs to that site.
+
+* [GlobeFamilies](WeakUnits/GlobeFamilies.lean) identifies compatible
+  assignments with the iterated fibre product of vertex and column
+  data. The proof includes the empty row and keeps both endpoints
+  fixed when gluing a column.
+* [GlobeComma](WeakUnits/GlobeComma.lean) identifies these data with the
+  ordinary limit over the incidence category. [SubsiteDerived](WeakUnits/SubsiteDerived.lean)
+  compares its unit with the coherent cone when the diagram on globes
+  is injectively fibrant.
+* [GlobeCriterion](WeakUnits/GlobeCriterion.lean) proves both directions
+  of the equivalence with the recursive spine and endpoint conditions
+  on injectively fibrant diagrams. [JointSpineLifts](WeakUnits/JointSpineLifts.lean)
+  derives the necessary lifting properties. Replacement and homotopy
+  invariance give the result for arbitrary Kan-valued diagrams.
+
 [PureMapping](WeakUnits/PureMapping.lean) compares marked mapping
 spaces by actual restriction of coherent transformations.
 
@@ -1219,6 +1234,15 @@ proves the equivalence for the two recursive tests on objectwise Kan
 presheaves. On restrictions of a fibrant Segal Θ target the result on
 both sites requires only the full target hypotheses. The comparison is
 [natural in the presheaf](Geometry/Geometry/NaturalRightUnit.lean).
+
+[Geometry.lemma_7_2_intrinsic](Geometry/Geometry/IntrinsicDensity.lean)
+is the version for arbitrary Mathlib simplicial presheaves. It first
+takes [functorial Kan models](Geometry/Geometry/DiagramKanModel.lean).
+The Segal condition and the conclusion both test the natural map into
+Mathlib's pointwise right Kan extension of a fibrant replacement. The
+[unit calculation](Geometry/Geometry/DerivedDensityTest.lean) identifies
+the mate of the replacement and proves that the canonical map realizes
+to a homotopy equivalence at every shape.
 
 ### Positive left Kan extension (Lemma 7.3)
 

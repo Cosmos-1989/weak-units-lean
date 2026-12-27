@@ -10,3 +10,4 @@ public import Geometry.BinaryFamilies
 public import Geometry.ProperRestriction
 public import Geometry.FixedBoundary
 public import Geometry.RectangularDerived
+public import Geometry.IntrinsicDensity
