@@ -17,10 +17,10 @@ universe u
 
 /-- A pair of consecutive steps carries every two-sided identity action to
 a two-sided identity action for the target relation. -/
-def Keeps {B C : Type u} {d : Nat} {S : Signature B d} {T : Signature C d}
+def Keeps {B C : Type u} {d directions : Nat} {S : Signature B d directions} {T : Signature C d directions}
     {b : FaceMap S T} {X : Layer S} {Y : Layer T}
     {U : Layer X.next} {V : Layer Y.next} (p : Step b X Y) (q : Step p.next U V)
-    (i : Fin 4) (h : i.val = d) (R : Parallel U) (R' : Parallel V) : Prop :=
+    (i : Fin directions) (h : i.val = d) (R : Parallel U) (R' : Parallel V) : Prop :=
   ∀ a (x : X.X a) (e : Hom U x x), Acts U i h R e →
     Acts V i h R' (x := p.val a x) (q.val _ e)
 

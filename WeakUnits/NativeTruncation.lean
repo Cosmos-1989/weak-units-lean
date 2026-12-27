@@ -6,8 +6,8 @@ public import WeakUnits.NativeRecognition
 /-! # Descent of the component tests from point diagrams to globular cells -/
 namespace WeakUnits.Cells
 open Theta Theta.Site Theta.Strings Theta.Collapse.Wreath Fibres
-variable {B C : Type} {n d : Nat} {S : Signature B d} {T : Signature C d}
-    {f : FaceMap S T} {i j : Fin 4} {a b c : B}
+variable {B C : Type} {n d directions : Nat} {S : Signature B d directions} {T : Signature C d directions}
+    {f : FaceMap S T} {i j : Fin directions} {a b c : B}
 noncomputable section
 
 open Theta.Positive Family
@@ -19,7 +19,7 @@ open Disks (globes)
 open Realization (insert realize send marked Pointwise)
 namespace Labels
 variable {A : Layer S} {N : System A.next (site n)}
-    {h : d < 4} {A' : Layer T} {N' : System A'.next (site n)}
+    {h : d < directions} {A' : Layer T} {N' : System A'.next (site n)}
     {p : Step f A A'} {m : Map p.next N N'} {x y : A.X a}
 open Outer.DK (sends onHom onHomAt)
 
@@ -40,9 +40,9 @@ def reflCover (A : Layer S) : (FaceMap.ident S).Cover A where
   mult _ _ _ := rfl
   onto _ v := ⟨v,rfl⟩
 
-variable {L : Layer A.next} {K : System L.next (site n)} {j' : d+1 < 4}
+variable {L : Layer A.next} {K : System L.next (site n)} {j' : d+1 < directions}
 
-def pointCover (K : System L.next (site n)) (j' : d+1 < 4) :
+def pointCover (K : System L.next (site n)) (j' : d+1 < directions) :
     (reflCover A).next.Cover (atoms (n := n+1) (extend j' K)) where
   src := L
   val _ := String.point K

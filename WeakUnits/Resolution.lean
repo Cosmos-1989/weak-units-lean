@@ -20,17 +20,17 @@ namespace WeakUnits.Cells
 open WeakUnits.Fibres
 
 universe u
-variable {B C : Type u} {d : Nat} {S : Signature B d} {T : Signature C d}
+variable {B C : Type u} {d directions : Nat} {S : Signature B d directions} {T : Signature C d directions}
 
 /-- A map on boundaries preserving their products in every direction. -/
-structure FaceMap (S : Signature B d) (T : Signature C d) where
+structure FaceMap (S : Signature B d directions) (T : Signature C d directions) where
   map : B → C
   joint : ∀ {i a b c}, S.P i a b c → T.P i (map a) (map b) (map c)
 
 namespace FaceMap
 variable (f : FaceMap S T)
 
-def ident (S : Signature B d) : FaceMap S S := ⟨id, fun h => h⟩
+def ident (S : Signature B d directions) : FaceMap S S := ⟨id, fun h => h⟩
 
 def pull (Y : Layer T) : Layer S where
   X a := Y.X (f.map a)

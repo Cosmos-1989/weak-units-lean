@@ -6,8 +6,8 @@ public import WeakUnits.NativeStrings
 /-! # Nonempty intervals of a positive diagram and concatenation at a cut -/
 namespace WeakUnits.Cells
 open Theta Theta.Site Theta.Strings Theta.Collapse.Wreath Fibres
-variable {B C : Type} {n d : Nat} {S : Signature B d} {T : Signature C d}
-    {f : FaceMap S T} {i j : Fin 4} {a b c : B}
+variable {B C : Type} {n d directions : Nat} {S : Signature B d directions} {T : Signature C d directions}
+    {f : FaceMap S T} {i j : Fin directions} {a b c : B}
 noncomputable section
 
 open Theta.Positive
@@ -15,7 +15,7 @@ namespace Native
 variable {J : Cat} {W : Wide J} {X Y Z : Shape J} {x y z : J.Obj}
     {A : Layer S} {A' : Layer T}
 
-variable {N : System A.next W} {M : System A'.next W} {h : d < 4}
+variable {N : System A.next W} {M : System A'.next W} {h : d < directions}
 
 namespace String
 variable {l m u : Nat}
@@ -27,7 +27,7 @@ def Pick.clip (e : Pick W X x l u) {l' u' : Nat} (p : l ≤ l') (q : u' ≤ u) :
     Pick W X x l' u' :=
   fun k a b => e k (Nat.le_trans p a) (Nat.lt_of_lt_of_le b q)
 
-variable (r : String N a X) (h : d < 4)
+variable (r : String N a X) (h : d < directions)
 
 def entry (k : Fin X.len) (f : {p : J.hom x (X.slot k) // W.has p}) :=
   (N.pull f.val f.property).val _ (r.cell k)

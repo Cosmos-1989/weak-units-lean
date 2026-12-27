@@ -7,8 +7,8 @@ public import WeakUnits.PositiveSpaces
 /-! # Positive presheaves of globular layers with all lower products -/
 namespace WeakUnits.Cells
 open Theta Theta.Site Theta.Strings Theta.Collapse.Wreath Fibres
-variable {B C : Type} {n d : Nat} {S : Signature B d} {T : Signature C d}
-    {f : FaceMap S T} {i j : Fin 4} {a b c : B}
+variable {B C : Type} {n d directions : Nat} {S : Signature B d directions} {T : Signature C d directions}
+    {f : FaceMap S T} {i j : Fin directions} {a b c : B}
 noncomputable section
 
 open Theta.Positive
@@ -36,7 +36,7 @@ theorem rect_heq (A : Layer S) {l e g r h m t : B} (ij : i < j)
   exact heq_of_eq (A.laws.2 ij ab cl eg ac bl rh x y z w)
 
 /-- A family of nerves on the positive site with strictly commuting products. -/
-structure System (S : Signature B d) (W : Wide J) where
+structure System (S : Signature B d directions) (W : Wide J) where
   atShape : J.Obj → Layer S
   pull : ∀ {x y} (g : J.hom x y), W.has g → Step (FaceMap.ident S) (atShape y) (atShape x)
   unit : ∀ {x a} (v : (atShape x).X a), (pull _ (W.unit x)).val a v = v

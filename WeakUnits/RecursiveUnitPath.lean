@@ -6,8 +6,8 @@ public import WeakUnits.LabelledComposition
 /-! # Identity paths over fixed object names in the recursively realized target -/
 namespace WeakUnits.Cells
 open Theta Theta.Site Theta.Strings Theta.Collapse.Wreath Fibres
-variable {B C : Type} {n d : Nat} {S : Signature B d} {T : Signature C d}
-    {f : FaceMap S T} {i j : Fin 4} {a b c : B}
+variable {B C : Type} {n d directions : Nat} {S : Signature B d directions} {T : Signature C d directions}
+    {f : FaceMap S T} {i j : Fin directions} {a b c : B}
 noncomputable section
 
 open Theta.Positive Family
@@ -19,7 +19,7 @@ open Disks (globes)
 open Realization (insert realize send marked Pointwise)
 namespace Labels
 variable {A : Layer S} {N : System A.next (site n)}
-    {h : d < 4} {T : Pre (theta (n+1))} {e : A.Ends}
+    {h : d < directions} {T : Pre (theta (n+1))} {e : A.Ends}
     {R H : (theta n).Obj}
 
 namespace Arrays

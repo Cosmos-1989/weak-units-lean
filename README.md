@@ -34,9 +34,9 @@ Segal replacement on every Θₙ.
 statement of Theorem 1.1 in the marked mapping-space model of §7. For every
 complete Segal Θ₄-space with 0-truncated top fibres, the selected strict
 four-category has recursive weak units and its completed realization is
-homotopy equivalent to the target. [RecursiveRealization](WeakUnits/RecursiveRealization.lean)
-proves the four-dimensional realization result of Proposition 7.4 for
-recursive sources in this marked Θ model. The comparison to external
+homotopy equivalent to the target. [FiniteMapping](WeakUnits/FiniteMapping.lean)
+proves the realization and mapping-space results of Proposition 7.4
+for recursive sources in every finite dimension in this marked Θ model. The comparison to external
 models of enriched categories is outside this result.
 [SectionLemma](WeakUnits/SectionLemma.lean) constructs the relative functor
 Q and the global comparison of §13 for its chosen positive nerves.
@@ -639,6 +639,37 @@ an appeal to a general unitalization theorem. This entry point is
 checked with the library. The independent Kan statement file also
 checks the fibre theorem used here.
 
+### Realization in arbitrary finite dimension
+
+[FiniteTower](WeakUnits/FiniteTower.lean) defines a tower of layers over
+a boundary signature. The root `Globular n` has exactly n directions.
+The same construction works over the boundary of any family of homs.
+At zero remaining directions its nerve is constant. At a successor it
+takes strings labelled in the lower nerves, including the empty strings.
+[FiniteTowerMaps](WeakUnits/FiniteTowerMaps.lean) and
+[FiniteTowerLaws](WeakUnits/FiniteTowerLaws.lean) prove the strict
+map laws and functoriality at all shapes.
+
+[FiniteTowerMarks](WeakUnits/FiniteTowerMarks.lean) marks the identity
+classes determined by the preceding realization. No choice of units enters
+the object. [FiniteTowerRecursion](WeakUnits/FiniteTowerRecursion.lean)
+tests existence by idempotence and the two translations and requires
+composition to preserve the inner marks. Induction gives the canonical
+hom comparisons, compatibility with finite products of labelled homs,
+and 0-truncation over all top boundaries.
+[FinitePreservation](WeakUnits/FinitePreservation.lean) proves that the
+maps preserving this marking are precisely those preserving weak units
+at each boundary. [FiniteTowerCodes](WeakUnits/FiniteTowerCodes.lean)
+encodes them by nested pairs of functions to obtain small hom sets.
+
+[FiniteTowerDK](WeakUnits/FiniteTowerDK.lean) proves both the one-step
+hom test and the iterated criterion with bijections in top dimension.
+[FiniteRealization](WeakUnits/FiniteRealization.lean) constructs the
+relative functor to complete Θₙ-spaces with truncated top homs, proves
+naturality of the labels, and reflects weak equivalences.
+[FiniteMapping](WeakUnits/FiniteMapping.lean) gives the two derived
+mapping equivalences and their factorization through the pure site.
+
 ### The positive nerve of a nonunital four-category
 
 [NativeSystem](WeakUnits/NativeSystem.lean) starts with an arbitrary
@@ -976,10 +1007,11 @@ their composite are simplicial homotopy equivalences. The maps are
   restricts the equivalence to the required unions of components.
 
 This uses the local completeness test on globes.
-[RecursiveRealization](WeakUnits/RecursiveRealization.lean) composes
-these equivalences with the completed marked adjunction for the
-four-dimensional positive nerve. Its recursive input is defined by
-families of triangles for translations, inside the same Θ model.
+[FiniteMapping](WeakUnits/FiniteMapping.lean) composes these equivalences
+with the completed marked adjunction. [RecursiveRealization](WeakUnits/RecursiveRealization.lean)
+also gives the four-dimensional version in the original coordinates
+used to construct the relative section. The translations are tested by
+families of triangles in the same Θ model.
 No identification with an independently implemented Haugseng or
 Bergner–Rezk model is used or claimed.
 

@@ -9,20 +9,20 @@ public import Std
 Think of a colour as a parallel pair of 3-cells. The relation P records the
 boundary calculus. A filler witnesses a possible output, with no function of
 chosen composites in the input. All component relations stay over one colour.
-The two small pastings use all four directions, including composition at 3.
+The number of directions is arbitrary, including the four used in §6.
 -/
 
 namespace WeakUnits.Fibres
 
 universe u v
-variable {B : Type u} {X : B → Type v} {P : Fin 4 → B → B → B → Prop}
+variable {B : Type u} {X : B → Type v} {directions : Nat} {P : Fin directions → B → B → B → Prop}
 
 /-- A binary filler relates two top cells to a possible output in the prescribed fibre. -/
-abbrev Fill (X : B → Type v) (P : Fin 4 → B → B → B → Prop) :=
+abbrev Fill (X : B → Type v) (P : Fin directions → B → B → B → Prop) :=
   ∀ {i a b c}, P i a b c → X a → X b → X c → Prop
 
 /-- An operation at every allowed boundary, with no values required on unmatched inputs. -/
-abbrev Ops (Y : B → Type v) (P : Fin 4 → B → B → B → Prop) :=
+abbrev Ops (Y : B → Type v) (P : Fin directions → B → B → B → Prop) :=
   ∀ {i a b c}, P i a b c → Y a → Y b → Y c
 
 /-- Associativity and interchange on every typed triple and rectangle, in execution order. -/

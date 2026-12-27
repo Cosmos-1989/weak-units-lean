@@ -6,8 +6,8 @@ public import WeakUnits.NativeSystem
 /-! # Action of strict maps on positive diagrams and their restrictions -/
 namespace WeakUnits.Cells
 open Theta Theta.Site Theta.Strings Theta.Collapse.Wreath Fibres
-variable {B C : Type} {n d : Nat} {S : Signature B d} {T : Signature C d}
-    {f : FaceMap S T} {i j : Fin 4} {a b c : B}
+variable {B C : Type} {n d directions : Nat} {S : Signature B d directions} {T : Signature C d directions}
+    {f : FaceMap S T} {i j : Fin directions} {a b c : B}
 noncomputable section
 
 open Theta.Positive
@@ -15,7 +15,7 @@ namespace Native
 variable {J : Cat} {W : Wide J} {X Y Z : Shape J} {x y z : J.Obj}
     {A : Layer S} {A' : Layer T}
 
-variable {N : System A.next W} {M : System A'.next W} {h : d < 4}
+variable {N : System A.next W} {M : System A'.next W} {h : d < directions}
 
 namespace String
 variable {l m u : Nat}
@@ -40,7 +40,7 @@ def mapStep (X : Shape J) : Step f (layer N X) (layer M X) where
     intro j
     exact mul_heq (q.atShape _) (low t _ _ _ _) (low (f.joint t) _ _ _ _) (r.cell j) (s.cell j)
 
-variable (h : d < 4) (r : String N a X)
+variable (h : d < directions) (r : String N a X)
 theorem read_map (t : l < u) (w : u ≤ X.len) (e : Pick W X x l u) :
     (q.atShape _).val _ (r.read h l u t w e) = (map q r).read h l u t w e := by
   induction t with
@@ -54,7 +54,7 @@ theorem read_map (t : l < u) (w : u ≤ X.len) (e : Pick W X x l u) :
       (ih (Nat.le_of_lt w) (e.clip (Nat.le_refl l) (Nat.le_succ j)))
       (q.natural _ _ (r.cell ⟨j,w⟩))
 
-def extendMap (h : d < 4) : Map f (extend h N) (extend h M) where
+def extendMap (h : d < directions) : Map f (extend h N) (extend h M) where
   atShape X := mapStep q X
   natural := by
     intro X Y a g t r

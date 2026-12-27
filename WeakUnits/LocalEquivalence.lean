@@ -20,7 +20,7 @@ universe u
 namespace Step
 open StrictMap
 
-variable {B C : Type u} {d : Nat} {S : Signature B d} {T : Signature C d}
+variable {B C : Type u} {d directions : Nat} {S : Signature B d directions} {T : Signature C d directions}
     {f : FaceMap S T} {X : Layer S} {X' : Layer T} (p : Step f X X')
 
 /-- Preservation of the relation on each parallel family. -/
@@ -32,7 +32,7 @@ def OntoMod (M : Parallel X') : Prop :=
   ∀ a (y : X'.X (f.map a)), ∃ x, M _ (p.val a x) y
 
 variable {Y : Layer X.next} {Y' : Layer X'.next} (q : Step p.next Y Y')
-    {i : Fin 4} {h : i.val = d} {R : Parallel Y} {R' : Parallel Y'}
+    {i : Fin directions} {h : i.val = d} {R : Parallel Y} {R' : Parallel Y'}
 
 /-- The arrow map uses the actual pair of endpoints. -/
 def onHom {a} {x y : X.X a} (s : Hom Y x y) : Hom Y' (p.val a x) (p.val a y) :=

@@ -7,8 +7,8 @@ public import WeakUnits.SelectedBinary
 /-! # The two short legs of an elementary pasting diagram -/
 namespace WeakUnits.Cells
 open Theta Theta.Site Theta.Strings Theta.Collapse.Wreath Fibres
-variable {B C : Type} {n d : Nat} {S : Signature B d} {T : Signature C d}
-    {f : FaceMap S T} {i j : Fin 4} {a b c : B}
+variable {B C : Type} {n d directions : Nat} {S : Signature B d directions} {T : Signature C d directions}
+    {f : FaceMap S T} {i j : Fin directions} {a b c : B}
 noncomputable section
 
 open Theta.Positive
@@ -16,7 +16,7 @@ namespace Native
 variable {J : Cat} {W : Wide J} {X Y Z : Shape J} {x y z : J.Obj}
     {A : Layer S} {A' : Layer T}
 
-variable {N : System A.next W} {M : System A'.next W} {h : d < 4}
+variable {N : System A.next W} {M : System A'.next W} {h : d < directions}
 
 namespace String
 variable {l m u : Nat}
@@ -28,7 +28,7 @@ def bin : String N a (rep x 2) where
   node k _ := if k = 0 then u else if k = 1 then v else w
   cell := Fin.cases s (Fin.cases t (fun j => Fin.elim0 j))
 
-variable (h : d < 4)
+variable (h : d < directions)
 theorem fst :
     (bin (N := N) s t).along h (leg x .fst) (positive_leg W _ _) = bead (N := N) s := by
   refine ext ?_ ?_

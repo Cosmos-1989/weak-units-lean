@@ -7,8 +7,8 @@ public import WeakUnits.OutputMarks
 /-! # A row of the strict positive nerve as a tuple of hom diagrams -/
 namespace WeakUnits.Cells
 open Theta Theta.Site Theta.Strings Theta.Collapse.Wreath Fibres
-variable {B C : Type} {n d : Nat} {S : Signature B d} {T : Signature C d}
-    {f : FaceMap S T} {i j : Fin 4} {a b c : B}
+variable {B C : Type} {n d directions : Nat} {S : Signature B d directions} {T : Signature C d directions}
+    {f : FaceMap S T} {i j : Fin directions} {a b c : B}
 noncomputable section
 
 open Theta.Positive Family
@@ -20,7 +20,7 @@ open Disks (globes)
 open Realization (insert realize send marked Pointwise)
 namespace Labels
 variable {A : Layer S} {N : System A.next (site n)}
-    {h : d < 4} {T : Pre (theta (n+1))} {e : A.Ends}
+    {h : d < directions} {T : Pre (theta (n+1))} {e : A.Ends}
     {R H : (theta n).Obj} {k : Nat}
 
 namespace Arrays
@@ -51,7 +51,7 @@ theorem pack_inj (s : Names (A.X a) l) {v w : Content N s t}
     (e : pack s v = pack s w) : v = w :=
   eq_of_heq (String.mk.inj e).2
 
-variable (h : d < 4)
+variable (h : d < directions)
 theorem admissible (u : Face l m) {f : (theta n).hom r t} (p : (site n).has f) :
     (site n).step.has (uniform u.val f) := ⟨u.property,fun _ _ _ => p⟩
 

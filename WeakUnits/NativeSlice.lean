@@ -7,8 +7,8 @@ public import WeakUnits.Detection
 /-! # The ordinary truncation restricted to one boundary -/
 namespace WeakUnits.Cells
 open Theta Theta.Site Theta.Strings Theta.Collapse.Wreath Fibres
-variable {B C : Type} {n d : Nat} {S : Signature B d} {T : Signature C d}
-    {f : FaceMap S T} {i j : Fin 4} {a b c : B}
+variable {B C : Type} {n d directions : Nat} {S : Signature B d directions} {T : Signature C d directions}
+    {f : FaceMap S T} {i j : Fin directions} {a b c : B}
 noncomputable section
 
 open Theta.Positive
@@ -18,14 +18,14 @@ variable {J : Cat} {W : Wide J} {X Y Z : Shape J} {x y z : J.Obj}
 
 namespace Slice
 
-def signature (d : Nat) : Signature Unit d where
+def signature (d : Nat) : Signature Unit d directions where
   P _ _ _ _ := False
   below h := False.elim h
   unique h := False.elim h
   triple h := False.elim h
   rect _ h := False.elim h
 
-def atWall (S : Signature B d) (a : B) : FaceMap (signature d) S :=
+def atWall (S : Signature B d directions) (a : B) : FaceMap (signature (directions := directions) d) S :=
   ⟨fun _ => a,fun h => False.elim h⟩
 
 abbrev nodes (A : Layer S) (a : B) := (atWall S a).pull A

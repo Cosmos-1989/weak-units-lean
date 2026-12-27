@@ -23,11 +23,11 @@ open Boundary
 variable {X : Pre (wreath C)} {Z : Simp} {A : Boundary (restrict W.step X) Z}
 
 open Cells
-variable {B : Type} {d : Nat} {S : Signature B d} {U : Layer S}
-  {L : Layer U.next} {i : Fin 4} {hi : i.val = d} {R : Parallel L} {a : B} {x y z : U.X a}
+variable {B : Type} {d directions : Nat} {S : Signature B d directions} {U : Layer S}
+  {L : Layer U.next} {i : Fin directions} {hi : i.val = d} {R : Parallel L} {a : B} {x y z : U.X a}
 
 structure Comparison (A : Boundary (restrict W.step X) Z) (L : Layer U.next)
-    (i : Fin 4) (hi : i.val = d) where
+    (i : Fin directions) (hi : i.val = d) where
   point : ∀ {a}, U.X a → (ob X).obj 0
   label : ∀ {p}, L.X p → (arr X).obj 0
   source : ∀ {a} {x y : U.X a} (t : Cells.Hom L x y), (dom X).app (label t) = point x

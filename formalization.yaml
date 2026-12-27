@@ -314,9 +314,14 @@ status:
     the functor Q in Section 13. For its selected marked nerves, the
     realization and the identity are joined by four natural weak maps
     giving vertical homotopies on the relative nerves.
-    We construct the positive nerve and marked realization of any
-    nonunital four-category, including their action on maps preserving
-    the unit images. The original vertices meet every component.
+    We construct the positive nerve and marked realization in arbitrary
+    finite dimension, including their action on strict maps. Induction
+    on the tower of boundary families gives the hom comparisons and
+    finite product comparisons from the recursive composition and
+    translation tests. Preserving the marking is equivalent to preserving
+    weak units at every level. Realization preserves and reflects the
+    recursive Dwyer-Kan equivalences and has 0-truncated top homs.
+    The original vertices meet every component.
     We construct the four canonical comparisons of realized homs and
     prove their naturality up to homotopy relative to the labels.
     We derive all four comparisons for any strict four-category satisfying
@@ -813,7 +818,7 @@ alignment:
       module: "WeakUnits.Fibres"
       comparator_config: "comparator.json"
       status: "adapted"
-      note: "Component descent for a prescribed boundary relation."
+      note: "Component descent for a prescribed boundary relation and an arbitrary finite set of directions indexed by Fin."
     - source: "Lemma 6.1, descent to components"
       lean: "WeakUnits.Theta.Support.component_descent"
       module: "WeakUnits.ComponentDescent"

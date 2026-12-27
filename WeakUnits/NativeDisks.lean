@@ -7,8 +7,8 @@ public import WeakUnits.GlobeCollapses
 /-! # Suspending globes and computing the positive maps on cells -/
 namespace WeakUnits.Cells
 open Theta Theta.Site Theta.Strings Theta.Collapse.Wreath Fibres
-variable {B C : Type} {n d : Nat} {S : Signature B d} {T : Signature C d}
-    {f : FaceMap S T} {i j : Fin 4} {a b c : B}
+variable {B C : Type} {n d directions : Nat} {S : Signature B d directions} {T : Signature C d directions}
+    {f : FaceMap S T} {i j : Fin directions} {a b c : B}
 noncomputable section
 
 open Theta.Positive
@@ -16,7 +16,7 @@ namespace Native
 variable {J : Cat} {W : Wide J} {X Y Z : Shape J} {x y z : J.Obj}
     {A : Layer S} {A' : Layer T}
 
-variable {N : System A.next W} {M : System A'.next W} {h : d < 4}
+variable {N : System A.next W} {M : System A'.next W} {h : d < directions}
 
 namespace String
 variable {l m u : Nat}

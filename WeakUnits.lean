@@ -2449,3 +2449,16 @@ public import WeakUnits.SmallKanReplacement
 public import WeakUnits.SubdivisionJoin
 public import WeakUnits.SubdivisionTypes
 public import WeakUnits.ThinKanNerves
+public import WeakUnits.FiniteTower
+public import WeakUnits.FiniteTowerFunctor
+public import WeakUnits.FiniteTowerLaws
+public import WeakUnits.FiniteTowerMaps
+public import WeakUnits.FiniteTowerMarks
+public import WeakUnits.FiniteTowerRecursion
+public import WeakUnits.FiniteMapping
+public import WeakUnits.FinitePreservation
+public import WeakUnits.FiniteRealization
+public import WeakUnits.FiniteTowerCategory
+public import WeakUnits.FiniteTowerCodes
+public import WeakUnits.FiniteTowerDK
+public import WeakUnits.FiniteUnitMaps

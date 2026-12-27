@@ -20,11 +20,11 @@ the geometric realization theorem of the paper.
 namespace WeakUnits.Cells
 universe u
 
-variable {B C : Type u} {d : Nat} {S : Signature B d} {T : Signature C d}
+variable {B C : Type u} {d directions : Nat} {S : Signature B d directions} {T : Signature C d directions}
 
 abbrev Parallel (A : Layer S) := ∀ b, A.X b → A.X b → Prop
 
-variable {X : Layer S} (Y : Layer X.next) (i : Fin 4) (h : i.val = d)
+variable {X : Layer S} (Y : Layer X.next) (i : Fin directions) (h : i.val = d)
 
 abbrev Hom (Y : Layer X.next) {a} (x y : X.X a) := Y.X ⟨a,x,y⟩
 

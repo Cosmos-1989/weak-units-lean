@@ -20,11 +20,16 @@ open Pasting (Simp Map Arrow HEquiv)
 variable {F : Family S (n+1)} {A : Layer S} (M : Mark F A) (G : Grids M.inside)
     (h : d < 4) {I : Type} (l : I → B) {x y : (theta n).Obj} {k r : Nat}
 
+section
+variable {directions : Nat} {S : Signature B d directions} {A : Layer S}
+
 abbrev Points (A : Layer S) (l : I → B) := ∀ i, A.X (l i)
 abbrev Tags (A : Layer S) (l : I → B) (k : Nat) := Fin (k+1) → Points A l
 
 abbrev bounds (s : Tags A l k) (w : I × Fin k) : A.Ends :=
-  Ends (s w.2.castSucc w.1) (s w.2.succ w.1)
+  ⟨_,s w.2.castSucc w.1,s w.2.succ w.1⟩
+
+end
 
 abbrev slots (s : Tags A l k) := prod (fun w => G.diagrams (bounds l s w))
 

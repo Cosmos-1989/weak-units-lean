@@ -10,9 +10,9 @@ identify the recursive comparison with geometric realization.
 -/
 namespace WeakUnits.Fibres
 universe u v
-variable {B : Type u} {X : B → Type v} {P : Fin 4 → B → B → B → Prop}
+variable {B : Type u} {X : B → Type v} {directions : Nat} {P : Fin directions → B → B → B → Prop}
 /-- An operation at every allowed boundary, with no values required on unmatched inputs. -/
-abbrev Ops (Y : B → Type v) (P : Fin 4 → B → B → B → Prop) :=
+abbrev Ops (Y : B → Type v) (P : Fin directions → B → B → B → Prop) :=
   ∀ {i a b c}, P i a b c → Y a → Y b → Y c
 /-- Associativity and interchange on every typed triple and rectangle, in execution order. -/
 def Strict {Y : B → Type v} (m : Ops Y P) : Prop :=
@@ -30,29 +30,29 @@ open WeakUnits.Fibres
 universe u
 /-- Products on boundaries, specified by their graph. Given just the
 adjacent matches, the two evaluations must have a common output. -/
-structure Signature (B : Type u) (d : Nat) where
-  P : Fin 4 → B → B → B → Prop
+structure Signature (B : Type u) (d : Nat) (directions : Nat := 4) where
+  P : Fin directions → B → B → B → Prop
   below : ∀ {i a b c}, P i a b c → i.val < d
   unique : ∀ {i a b c f}, P i a b c → P i a b f → c = f
   triple : ∀ {i a b c e f}, P i a b e → P i b c f →
     ∃ g, P i e c g ∧ P i a f g
   rect : ∀ {i j a b c d e f g h}, i < j → P j a b e → P j c d f →
     P i a c g → P i b d h → ∃ k, P i e f k ∧ P j g h k
-variable {B : Type u} {d : Nat} {S : Signature B d}
+variable {B : Type u} {d directions : Nat} {S : Signature B d directions}
 /-- Cells over a prescribed boundary with all strict product laws. -/
-structure Layer (S : Signature B d) where
+structure Layer (S : Signature B d directions) where
   X : B → Type u
   op : Ops X S.P
   laws : Strict (P := S.P) (Y := X) op
 /-- No products of objects are required in degree zero. -/
-def initial : Signature PUnit.{u+1} 0 where
+def initial (directions : Nat := 4) : Signature PUnit.{u+1} 0 directions where
   P _ _ _ _ := False
   below h := False.elim h
   unique h := False.elim h
   triple h := False.elim h
   rect _ h := False.elim h
 /-- Each object lies over the unique empty boundary. -/
-def objects (O : Type u) : Layer initial where
+def objects (O : Type u) (directions : Nat := 4) : Layer (initial directions) where
   X _ := O
   op h := False.elim h
   laws := ⟨fun h => False.elim h,fun _ h => False.elim h⟩
@@ -65,10 +65,10 @@ structure Ends where
   src : A.X wall
   tgt : A.X wall
 /-- Boundary composition in the next dimension. -/
-inductive Join : Fin 4 → A.Ends → A.Ends → A.Ends → Prop
+inductive Join : Fin directions → A.Ends → A.Ends → A.Ends → Prop
   | low {i a b c} (p : S.P i a b c) (x x' : A.X a) (y y' : A.X b) :
     Join i ⟨a,x,x'⟩ ⟨b,y,y'⟩ ⟨c,A.op p x y,A.op p x' y'⟩
-  | top {i : Fin 4} (hi : i.val = d) {a} (x y z : A.X a) :
+  | top {i : Fin directions} (hi : i.val = d) {a} (x y z : A.X a) :
     Join i ⟨a,x,y⟩ ⟨a,y,z⟩ ⟨a,x,z⟩
 
 theorem bound {i a b c} (p : A.Join i a b c) : i.val < d+1 := by
@@ -141,7 +141,7 @@ theorem rect {i j a b c e f g h l} (ij : i < j) (ab : A.Join j a b f)
           cases S.unique r s
           exact ⟨_,.low r _ _ _ _,.top h _ _ _⟩
 /-- The signature on parallel pairs, with the two boundary composition rules. -/
-def next : Signature A.Ends (d+1) :=
+def next : Signature A.Ends (d+1) directions :=
   ⟨A.Join,A.bound,A.unique,A.triple,A.rect⟩
 end Layer
 /-- A map over the fixed lower skeleton. -/
@@ -152,16 +152,16 @@ end WeakUnits.Cells
 namespace WeakUnits.Cells
 open WeakUnits.Fibres
 universe u
-variable {B C : Type u} {d : Nat} {S : Signature B d} {T : Signature C d}
+variable {B C : Type u} {d directions : Nat} {S : Signature B d directions} {T : Signature C d directions}
 /-- A map on boundaries preserving their products in every direction. -/
-structure FaceMap (S : Signature B d) (T : Signature C d) where
+structure FaceMap (S : Signature B d directions) (T : Signature C d directions) where
   map : B → C
   joint : ∀ {i a b c}, S.P i a b c → T.P i (map a) (map b) (map c)
 
 namespace FaceMap
 variable (f : FaceMap S T)
 /-- The identity map on boundaries. -/
-def ident (S : Signature B d) : FaceMap S S := ⟨id, fun h => h⟩
+def ident (S : Signature B d directions) : FaceMap S S := ⟨id, fun h => h⟩
 /-- Restrict a layer to the indicated boundary labels. -/
 def pull (Y : Layer T) : Layer S where
   X a := Y.X (f.map a)
@@ -232,10 +232,10 @@ theorem resolution_exists (X : Four) : Nonempty (Resolution X) := by sorry
 end WeakUnits.Cells
 namespace WeakUnits.Cells
 universe u
-variable {B C : Type u} {d : Nat} {S : Signature B d} {T : Signature C d}
+variable {B C : Type u} {d directions : Nat} {S : Signature B d directions} {T : Signature C d directions}
 /-- A family of binary relations on parallel cells. -/
 abbrev Parallel (A : Layer S) := ∀ b, A.X b → A.X b → Prop
-variable {X : Layer S} (Y : Layer X.next) (i : Fin 4) (h : i.val = d)
+variable {X : Layer S} (Y : Layer X.next) (i : Fin directions) (h : i.val = d)
 /-- Cells whose immediate faces are x and y. -/
 abbrev Hom (Y : Layer X.next) {a} (x y : X.X a) := Y.X ⟨a,x,y⟩
 /-- Top-direction product at a literal common face. -/

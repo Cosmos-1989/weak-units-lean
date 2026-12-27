@@ -6,8 +6,8 @@ public import WeakUnits.NativeLayers
 /-! # Positive wreath diagrams of arbitrary nonunital strict categories -/
 namespace WeakUnits.Cells
 open Theta Theta.Site Theta.Strings Theta.Collapse.Wreath Fibres
-variable {B C : Type} {n d : Nat} {S : Signature B d} {T : Signature C d}
-    {f : FaceMap S T} {i j : Fin 4} {a b c : B}
+variable {B C : Type} {n d directions : Nat} {S : Signature B d directions} {T : Signature C d directions}
+    {f : FaceMap S T} {i j : Fin directions} {a b c : B}
 noncomputable section
 
 open Theta.Positive
@@ -15,14 +15,14 @@ namespace Native
 variable {J : Cat} {W : Wide J} {X Y Z : Shape J} {x y z : J.Obj}
     {A : Layer S} {A' : Layer T}
 
-variable {N : System A.next W} {M : System A'.next W} {h : d < 4}
+variable {N : System A.next W} {M : System A'.next W} {h : d < directions}
 abbrev bd (u v : A.X a) : A.Ends := ⟨a,u,v⟩
 
 abbrev low (p : S.P i a b c) (r s : A.X a) (t u : A.X b) :
     A.next.P i (bd r s) (bd t u) (bd (A.op p r t) (A.op p s u)) :=
   Layer.Join.low p r s t u
 
-abbrev high (h : d < 4) (p q r : A.X a) :
+abbrev high (h : d < directions) (p q r : A.X a) :
     A.next.P ⟨d,h⟩ (bd p q) (bd q r) (bd p r) :=
   Layer.Join.top (A := A) (i := ⟨d,h⟩) rfl p q r
 

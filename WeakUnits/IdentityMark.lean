@@ -22,8 +22,8 @@ open Boundary
 variable {X : Pre (wreath C)} {Z : Simp} {A : Boundary (restrict W.step X) Z}
 
 open Cells
-variable {B : Type} {d : Nat} {S : Signature B d} {U : Layer S}
-  {L : Layer U.next} {i : Fin 4} {hi : i.val = d} {R : Parallel L} {a : B} {x y z : U.X a}
+variable {B : Type} {d directions : Nat} {S : Signature B d directions} {U : Layer S}
+  {L : Layer U.next} {i : Fin directions} {hi : i.val = d} {R : Parallel L} {a : B} {x y z : U.X a}
 
 namespace Comparison
 variable (M : Comparison A L i hi)
@@ -44,7 +44,7 @@ theorem recognition (d : A.Good J.wreathSystem) (r : M.Detects R) (s : Cells.Hom
     ((Action.marked_idempotent d ((M.idempotent d r s).mp q)).mp e)
 
 /-- Take the image of all identity representatives, with no choices of units. -/
-def unitImage (L : Layer U.next) (i : Fin 4) (hi : i.val = d)
+def unitImage (L : Layer U.next) (i : Fin directions) (hi : i.val = d)
     (R : Parallel L) {T : Type} (j : ∀ {b}, L.X b → T) (v : T) : Prop :=
   ∃ a, ∃ x : U.X a, ∃ s : Cells.Hom L x x, Acts L i hi R s ∧ j s = v
 

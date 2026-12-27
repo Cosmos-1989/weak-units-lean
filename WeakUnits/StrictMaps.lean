@@ -14,8 +14,8 @@ any condition on units.
 namespace WeakUnits.Cells
 universe u
 
-variable {B C E : Type u} {d : Nat} {S : Signature B d}
-    {T : Signature C d} {U : Signature E d}
+variable {B C E : Type u} {d directions : Nat} {S : Signature B d directions}
+    {T : Signature C d directions} {U : Signature E d directions}
 
 def FaceMap.seq (f : FaceMap S T) (g : FaceMap T U) : FaceMap S U :=
   ⟨fun x => g.map (f.map x),fun h => g.joint (f.joint h)⟩

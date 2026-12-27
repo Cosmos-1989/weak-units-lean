@@ -7,8 +7,8 @@ public import WeakUnits.GridStep
 /-! # Simultaneous products of positive nerves and their row decomposition -/
 namespace WeakUnits.Cells
 open Theta Theta.Site Theta.Strings Theta.Collapse.Wreath Fibres
-variable {B C : Type} {n d : Nat} {S : Signature B d} {T : Signature C d}
-    {f : FaceMap S T} {i j : Fin 4} {a b c : B}
+variable {B C : Type} {n d directions : Nat} {S : Signature B d directions} {T : Signature C d directions}
+    {f : FaceMap S T} {i j : Fin directions} {a b c : B}
 noncomputable section
 
 open Theta.Positive Family
@@ -21,7 +21,7 @@ open Realization (insert realize send marked Pointwise)
 namespace Labels
 variable {A : Layer S} {N : System A.next (site n)}
 
-    {h : d < 4} {I : Type} (l : I → B) {x y : (theta n).Obj} {k r : Nat}
+    {h : d < directions} {I : Type} (l : I → B) {x y : (theta n).Obj} {k r : Nat}
 
 namespace Joint
 open Family.Mark (Tags Points bounds jointTarget UnitPath)
@@ -38,18 +38,18 @@ variable {T : B → Pre (theta (n+1))}
 variable (N)
 abbrev slots (s : Tags A l k) := prod (fun w => N.space (bounds l s w))
 
-abbrev joint (h : d < 4) := prod (fun i => (extend h N).space (l i))
+abbrev joint (h : d < directions) := prod (fun i => (extend h N).space (l i))
 
 def assemble (s : Tags A l k) (v : ((slots N l s).obj x).obj r)
     (i : I) : String N (l i) (block k x) where
   node a b := s ⟨a,Nat.lt_succ_of_le b⟩ i
   cell j := v (i,j)
 
-def separate (h : d < 4) (v : ((joint N l h).obj (block k x)).obj r) :
+def separate (h : d < directions) (v : ((joint N l h).obj (block k x)).obj r) :
     ((sum (slots N l (k := k))).obj x).obj r :=
   ⟨fun j i => (v i).node j.val (Nat.le_of_lt_succ j.isLt),fun w => (v w.1).cell w.2⟩
 
-def combine (h : d < 4) (k : Nat) :
+def combine (h : d < directions) (k : Nat) :
     Mor (sum (slots N l (k := k))) (horizontal (joint N l h) k) where
   val _ := ⟨fun v => assemble N l v.1 v.2,fun _ _ => rfl⟩
   natural := by
@@ -61,11 +61,11 @@ def combine (h : d < 4) (k : Nat) :
       (l := j.val) j.isLt
         (String.picked _ (Arrays.admissible (Row.ord.one k) u) j)).symm
 
-theorem combine_weak (h : d < 4) (k : Nat) : (combine N l h k).Weak :=
+theorem combine_weak (h : d < directions) (k : Nat) : (combine N l h k).Weak :=
   fun _ => HEquiv.of_iso ⟨_,⟨fun v => separate N l h v,fun _ _ => rfl⟩,
     fun _ => rfl,fun _ => rfl⟩
 
-theorem column (h : d < 4) (s : Tags A l k) (v : ((slots N l s).obj x).obj r)
+theorem column (h : d < directions) (s : Tags A l k) (v : ((slots N l s).obj x).obj r)
     (w : I × Fin k) :
     (assemble N l s v w.1).along h (Strings.column (block k x) w.2)
       (Boundary.column_mem (site n) _ _) = String.bead (N := N) (b := bounds l s w) (v w) := by

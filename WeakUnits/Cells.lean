@@ -11,7 +11,7 @@ Boundaries at degree d+1 are actual pairs of d-cells over the same
 The product at d is defined exactly at a literal common face. Starting
 from one empty boundary, this gives the same-dimensional globular
 operations in the introduction, without default products on unmatched
-cells or chosen units. Directions live in Fin 4 throughout.
+cells or chosen units. The number of directions defaults to four for the concrete model.
 -/
 namespace WeakUnits.Cells
 open WeakUnits.Fibres
@@ -20,8 +20,8 @@ universe u
 
 /-- Products on boundaries, specified by their graph. Given just the
 adjacent matches, the two evaluations must have a common output. -/
-structure Signature (B : Type u) (d : Nat) where
-  P : Fin 4 → B → B → B → Prop
+structure Signature (B : Type u) (d : Nat) (directions : Nat := 4) where
+  P : Fin directions → B → B → B → Prop
   below : ∀ {i a b c}, P i a b c → i.val < d
   unique : ∀ {i a b c f}, P i a b c → P i a b f → c = f
   triple : ∀ {i a b c e f}, P i a b e → P i b c f →
@@ -29,23 +29,23 @@ structure Signature (B : Type u) (d : Nat) where
   rect : ∀ {i j a b c d e f g h}, i < j → P j a b e → P j c d f →
     P i a c g → P i b d h → ∃ k, P i e f k ∧ P j g h k
 
-variable {B : Type u} {d : Nat} {S : Signature B d}
+variable {B : Type u} {d directions : Nat} {S : Signature B d directions}
 
 /-- Cells over a prescribed boundary with all strict product laws. -/
-structure Layer (S : Signature B d) where
+structure Layer (S : Signature B d directions) where
   X : B → Type u
   op : Ops X S.P
   laws : Strict (P := S.P) (Y := X) op
 
 /-- No products of objects are required in degree zero. -/
-def initial : Signature PUnit.{u+1} 0 where
+def initial (directions : Nat := 4) : Signature PUnit.{u+1} 0 directions where
   P _ _ _ _ := False
   below h := False.elim h
   unique h := False.elim h
   triple h := False.elim h
   rect _ h := False.elim h
 
-def objects (O : Type u) : Layer initial where
+def objects (O : Type u) (directions : Nat := 4) : Layer (initial directions) where
   X _ := O
   op h := False.elim h
   laws := ⟨fun h => False.elim h,fun _ h => False.elim h⟩
@@ -60,10 +60,10 @@ structure Ends where
   tgt : A.X wall
 
 /-- Boundary composition in the next dimension. -/
-inductive Join : Fin 4 → A.Ends → A.Ends → A.Ends → Prop
+inductive Join : Fin directions → A.Ends → A.Ends → A.Ends → Prop
   | low {i a b c} (p : S.P i a b c) (x x' : A.X a) (y y' : A.X b) :
     Join i ⟨a,x,x'⟩ ⟨b,y,y'⟩ ⟨c,A.op p x y,A.op p x' y'⟩
-  | top {i : Fin 4} (hi : i.val = d) {a} (x y z : A.X a) :
+  | top {i : Fin directions} (hi : i.val = d) {a} (x y z : A.X a) :
     Join i ⟨a,x,y⟩ ⟨a,y,z⟩ ⟨a,x,z⟩
 
 theorem bound {i a b c} (p : A.Join i a b c) : i.val < d+1 := by
@@ -136,7 +136,7 @@ theorem rect {i j a b c e f g h l} (ij : i < j) (ab : A.Join j a b f)
           cases S.unique r s
           exact ⟨_,.low r _ _ _ _,.top h _ _ _⟩
 
-def next : Signature A.Ends (d+1) :=
+def next : Signature A.Ends (d+1) directions :=
   ⟨A.Join,A.bound,A.unique,A.triple,A.rect⟩
 
 end Layer
@@ -144,7 +144,7 @@ end Layer
 
 /-- An extension in a single degree uses only products of like-dimensional
 cells. A term has no nullary operation. -/
-inductive Term (S : Signature B d) (G : B → Type u) : B → Type u
+inductive Term (S : Signature B d directions) (G : B → Type u) : B → Type u
   | gen {a} (x : G a) : Term S G a
   | mul {i a b c} (p : S.P i a b c) : Term S G a → Term S G b → Term S G c
 
@@ -166,7 +166,7 @@ inductive Eqn : ∀ {a}, Term S G a → Term S G a → Prop
       (x : Term S G a) (y : Term S G b) (z : Term S G c) (w : Term S G d) :
     Eqn (.mul r (.mul p x y) (.mul q z w)) (.mul u (.mul s x z) (.mul t y w))
 
-def laws (S : Signature B d) (G : B → Type u) (a : B) : Setoid (Term S G a) :=
+def laws (S : Signature B d directions) (G : B → Type u) (a : B) : Setoid (Term S G a) :=
   ⟨Eqn,⟨.same,.sym,.seq⟩⟩
 
 def node {i a b c} (p : S.P i a b c) :
@@ -175,7 +175,7 @@ def node {i a b c} (p : S.P i a b c) :
     (fun _ _ _ _ h k => Quotient.sound (Eqn.cong p h k))
 
 /-- The free nonunital layer on generators at all prescribed boundaries. -/
-def free (S : Signature B d) (G : B → Type u) : Layer S where
+def free (S : Signature B d directions) (G : B → Type u) : Layer S where
   X a := Quotient (laws S G a)
   op p := node p
   laws := by
@@ -187,7 +187,7 @@ def free (S : Signature B d) (G : B → Type u) : Layer S where
       exact Quotient.inductionOn₃ x y z fun _ _ _ =>
         Quotient.sound (Eqn.exchange ij p q r s t u _ _ _ w)
 
-def includeGen (S : Signature B d) {a} (x : G a) : (free S G).X a :=
+def includeGen (S : Signature B d directions) {a} (x : G a) : (free S G).X a :=
   Quotient.mk (laws S G a) (.gen x)
 
 variable (Y : Layer S) (v : ∀ a, G a → Y.X a)

@@ -16,23 +16,23 @@ levels. No geometric completion is used here.
 namespace WeakUnits.Cells
 open WeakUnits.Ordinary
 universe u
-variable {B C : Type u} {d : Nat} {S : Signature B d} {T : Signature C d}
+variable {B C : Type u} {d directions : Nat} {S : Signature B d directions} {T : Signature C d directions}
 
 structure Congruent {A : Layer S} (R : Parallel A) : Prop where
   eqv : ∀ a, _root_.Equivalence (R a)
   op : ∀ {i a b c} (p : S.P i a b c) {x x' y y'},
     R a x x' → R b y y' → R c (A.op p x y) (A.op p x' y')
 
-variable {X : Layer S} {Y : Layer X.next} {i : Fin 4} {h : i.val = d} {R : Parallel Y}
+variable {X : Layer S} {Y : Layer X.next} {i : Fin directions} {h : i.val = d} {R : Parallel Y}
 
 /-- The nonunital composition functors carry pairs of inner identity
 classes to identity classes. The two incoming boundaries need not agree. -/
-def CompatibleUnits (Y : Layer X.next) (i : Fin 4) (h : i.val = d) (R : Parallel Y) : Prop :=
+def CompatibleUnits (Y : Layer X.next) (i : Fin directions) (h : i.val = d) (R : Parallel Y) : Prop :=
   ∀ {j a b c} (p : S.P j a b c) (x : X.X a) (y : X.X b)
     (e : Hom Y x x) (f : Hom Y y y), Acts Y i h R e → Acts Y i h R f →
       Acts Y i h R (x := X.op p x y) (Y.op (.low p x x y y) e f)
 
-structure Input (Y : Layer X.next) (i : Fin 4) (h : i.val = d) (R : Parallel Y) : Prop where
+structure Input (Y : Layer X.next) (i : Fin directions) (h : i.val = d) (R : Parallel Y) : Prop where
   congr : Congruent R
   units : HasUnits Y i h R
   paired : CompatibleUnits Y i h R

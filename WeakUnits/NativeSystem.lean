@@ -6,8 +6,8 @@ public import WeakUnits.NativeFunctoriality
 /-! # Compatibility with lower products and the positive nerve step -/
 namespace WeakUnits.Cells
 open Theta Theta.Site Theta.Strings Theta.Collapse.Wreath Fibres
-variable {B C : Type} {n d : Nat} {S : Signature B d} {T : Signature C d}
-    {f : FaceMap S T} {i j : Fin 4} {a b c : B}
+variable {B C : Type} {n d directions : Nat} {S : Signature B d directions} {T : Signature C d directions}
+    {f : FaceMap S T} {i j : Fin directions} {a b c : B}
 noncomputable section
 
 open Theta.Positive
@@ -15,12 +15,12 @@ namespace Native
 variable {J : Cat} {W : Wide J} {X Y Z : Shape J} {x y z : J.Obj}
     {A : Layer S} {A' : Layer T}
 
-variable {N : System A.next W} {M : System A'.next W} {h : d < 4}
+variable {N : System A.next W} {M : System A'.next W} {h : d < directions}
 
 namespace String
 variable {l m u : Nat}
 
-variable (h : d < 4) (p : S.P i a b c) (r : String N a X) (s : String N b X)
+variable (h : d < directions) (p : S.P i a b c) (r : String N a X) (s : String N b X)
 
 theorem entry_mul (k : Fin X.len) (e : {f : J.hom x (X.slot k) // W.has f}) :
     (mul p r s).entry k e = (N.atShape x).op (low p _ _ _ _) (r.entry k e) (s.entry k e) :=
@@ -47,7 +47,7 @@ def pull (N : System A.next W) (g : Theta.Hom X Y) (q : W.step.has g) :
 
 end String
 
-def extend (h : d < 4) (N : System A.next W) : System S W.step where
+def extend (h : d < directions) (N : System A.next W) : System S W.step where
   atShape := String.layer N
   pull g q := String.pull h N g q
   unit r := String.along_unit h r

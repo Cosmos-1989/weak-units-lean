@@ -6,8 +6,8 @@ public import WeakUnits.NativeFlagIdentity
 /-! # Transport of the strict compatibility tests to the vertices of the nerve -/
 namespace WeakUnits.Cells
 open Theta Theta.Site Theta.Strings Theta.Collapse.Wreath Fibres
-variable {B C : Type} {n d : Nat} {S : Signature B d} {T : Signature C d}
-    {f : FaceMap S T} {i j : Fin 4} {a b c : B}
+variable {B C : Type} {n d directions : Nat} {S : Signature B d directions} {T : Signature C d directions}
+    {f : FaceMap S T} {i j : Fin directions} {a b c : B}
 noncomputable section
 
 open Theta.Positive Family
@@ -19,7 +19,7 @@ open Disks (globes)
 open Realization (insert realize send marked Pointwise)
 namespace Labels
 variable {A : Layer S} {N : System A.next (site n)}
-    {h : d < 4} {T : Pre (theta (n+1))} {e : A.Ends}
+    {h : d < directions} {T : Pre (theta (n+1))} {e : A.Ends}
     {R H : (theta n).Obj}
 
 namespace Arrays
@@ -39,7 +39,7 @@ variable {U : FamilyOf (n := n+1) (extend h N)} {k : ProductCompatible (down U)}
 open Native.String (bead bead_mul as_bead)
 open Disks (globes)
 
-variable {L : Layer A.next} {K : System L.next (site n)} {j' : d+1 < 4}
+variable {L : Layer A.next} {K : System L.next (site n)} {j' : d+1 < directions}
     {F : FamilyOf (n := n+2) (extend h (extend j' K))} {R' : Parallel L}
 
 theorem point_pairs (e : Related (n := n) (A := L) (down F) = R') :

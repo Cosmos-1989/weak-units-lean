@@ -6,8 +6,8 @@ public import WeakUnits.NativeIntervals
 /-! # The action of positive wreath operators without unit operations -/
 namespace WeakUnits.Cells
 open Theta Theta.Site Theta.Strings Theta.Collapse.Wreath Fibres
-variable {B C : Type} {n d : Nat} {S : Signature B d} {T : Signature C d}
-    {f : FaceMap S T} {i j : Fin 4} {a b c : B}
+variable {B C : Type} {n d directions : Nat} {S : Signature B d directions} {T : Signature C d directions}
+    {f : FaceMap S T} {i j : Fin directions} {a b c : B}
 noncomputable section
 
 open Theta.Positive
@@ -15,7 +15,7 @@ namespace Native
 variable {J : Cat} {W : Wide J} {X Y Z : Shape J} {x y z : J.Obj}
     {A : Layer S} {A' : Layer T}
 
-variable {N : System A.next W} {M : System A'.next W} {h : d < 4}
+variable {N : System A.next W} {M : System A'.next W} {h : d < directions}
 
 namespace String
 variable {l m u : Nat}
@@ -28,7 +28,7 @@ def picked (g : Theta.Hom X Y) (p : W.step.has g) (j : Fin X.len) :
       (g.outer.atV (j.val+1) j.isLt) :=
   fun k e u => ⟨g.inner j k ⟨e,u⟩,p.2 _ _ _⟩
 
-variable (h : d < 4)
+variable (h : d < directions)
 def along (g : Theta.Hom X Y) (p : W.step.has g) (r : String N a Y) : String N a X where
   node k hk := r.node _ (g.outer.bound k hk)
   cell j := r.read h _ _ (p.1.step j) (g.outer.bound _ j.isLt) (picked g p j)
