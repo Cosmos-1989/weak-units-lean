@@ -67,8 +67,9 @@ representation and relative section to complete four-fold targets.
 [TamNerveEquivalence](WeakUnits/TamNerveEquivalence.lean) give the two
 relative functors of Proposition 15.1, equivalences of ordinary
 localizations and homotopy inverse maps of the entire relative Rezk
-nerves. The interpretation of the classifying diagram as a presentation
-of the infinity-categorical localization is external to this library.
+nerves. [RezkLocalization](WeakUnits/RezkLocalization.lean) proves the
+localization property of their complete Segal reflections by testing
+the full mapping spaces into arbitrary complete Segal spaces.
 [TamFourSection](WeakUnits/TamFourSection.lean) supplies the composite
 to the Tamsamani model and a section up to natural weak equivalence.
 [PointResolutions](WeakUnits/PointResolutions.lean) and
@@ -2034,19 +2035,19 @@ degeneracies and faces.
 
 #### Restriction to functors inverting the weak arrows
 
-The input for [LocalizationMapping](WeakUnits/LocalizationMapping.lean)
+The input for [RezkLocalization](WeakUnits/RezkLocalization.lean)
 is a large locally small category with a marking containing the
 identities. [HorizontalNerve](WeakUnits/HorizontalNerve.lean) includes
 its ordinary nerve as the vertically constant strings. For a target
 `Z`, the subspace of [inverting functors](WeakUnits/InvertingFunctors.lean)
 consists of all components sending each marked edge to the component
 of a degenerate edge. Restriction to the ordinary nerve is a trivial
-fibration onto this subspace when `Z` is vertically fibrant and
-`Intervals Z` holds. The same result for the **completed** relative
-nerve also assumes the complete Segal tests. The interval hypothesis
-says that insertion of constant strings into the space of arrows in
-the equivalence components has a vertical homotopy inverse, naturally
-in the horizontal parameter.
+fibration onto this subspace for **every complete Segal space** `Z`.
+This holds both before reflection (`MG.relative`) and after reflection
+(`MG.localization`). For the proof, [LocalizationMapping](WeakUnits/LocalizationMapping.lean)
+first reduces to a statement about the interval. Insertion of constant
+strings into the space of arrows in the identity components must have
+a vertical homotopy inverse, naturally in the horizontal parameter.
 
 * [HorizontalLifts](WeakUnits/HorizontalLifts.lean) and
   [LayerwiseBridge](WeakUnits/LayerwiseBridge.lean) assemble levelwise
@@ -2076,8 +2077,29 @@ test to descend the spine once the edge is strictly degenerate.
 overlaps, and [IntervalPrismLift](WeakUnits/IntervalPrismLift.lean)
 attaches the prism simplices in decreasing order of their switching
 vertices. This gives extension relative to a prescribed side and initial
-face for every vertical parameter. The remaining input is to derive
-`Saturated Z` from the walking-isomorphism and Segal tests.
+face for every vertical parameter.
+
+The proof of `MG.saturation` derives the condition on source evaluation
+from the two complete Segal tests.
+
+* [ForkRestriction](WeakUnits/ForkRestriction.lean) starts with a strictly
+  degenerate first edge and the face omitting vertex one.
+  [OuterFiltration](WeakUnits/OuterFiltration.lean) attaches simplices in
+  pairs with their zeroth faces. [PinnedOuterHorn](WeakUnits/PinnedOuterHorn.lean)
+  uses induction on dimension to prove the relative lifting property
+  for the zeroth outer horn.
+* [AlternatingRigidity](WeakUnits/AlternatingRigidity.lean) identifies
+  the new simplices in each alternating binary string. This gives a
+  filtration of the walking isomorphism starting with one directed edge.
+  [WalkingExtension](WeakUnits/WalkingExtension.lean) applies the same
+  outer horn argument with the entire vertical parameter retained.
+* [VerticalCellTests](WeakUnits/VerticalCellTests.lean) reduces general
+  lifting to parameter subcomplexes of simplices. Transport along paths
+  extends the result to all identity components. The map from the
+  walking-isomorphism mapping space to these edges is a trivial
+  fibration by [WalkingComponents](WeakUnits/WalkingComponents.lean).
+  Evaluation at the initial object is a homotopy equivalence by
+  completeness, giving the required conclusion by cancellation.
 
 ### Complete Θ spaces and complete n-fold Segal spaces
 
