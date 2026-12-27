@@ -16,13 +16,7 @@ variable {J : Category.{0,0}} {R : Target (opposite J) (siteCat 4)}
 
 open Native Native.FreeSource Native.Levels Plane
 
-/-- Lemma 12.1, with the hypotheses on the common diagram and both
-labellings. The strict source of each chart may be any free computad.
-Only the stated generator preservation is needed for its transitions.
-The conclusion includes extension over any nested pair of stable
-factor-closed families, relative to the full given natural path. -/
-theorem lemma_12_1 (B : Sides R) (i : Injective R) (p : PresentsEach R)
-    (c : ∀ j a, ComponentComparison ((B.labelled j).mark a)) :
+abbrev NaturalPaths (B : Sides R) : Prop :=
     (∀ {O : J.Obj → Type} {E : ∀ a, (objects (O a)).Ends → Type}
       {M : StrictAction (J := opposite J) (fun a => free₁ (E a))} (P : Indexed.Span B M)
       (h : Preserves₁ M),
@@ -37,7 +31,15 @@ theorem lemma_12_1 (B : Sides R) (i : Injective R) (p : PresentsEach R)
       {K : ∀ a, (free (PathCode.paths (E a)).next (G a)).Ends → Type}
       {M : StrictAction (J := opposite J) (fun a => free₃ (K a))} (P : Indexed.Span B M)
       (h : Preserves₃ M),
-      Action.Comparison (J := opposite J) (fun a => letters₃ (K a)) h.action (Z := R.at₃) P.ends₃) := by
+      Action.Comparison (J := opposite J) (fun a => letters₃ (K a)) h.action (Z := R.at₃) P.ends₃)
+
+/-- Lemma 12.1, with the hypotheses on the common diagram and both
+labellings. The strict source of each chart may be any free computad.
+Only the stated generator preservation is needed for its transitions.
+The conclusion includes extension over any nested pair of stable
+factor-closed families, relative to the full given natural path. -/
+theorem lemma_12_1 (B : Sides R) (i : Injective R) (p : PresentsEach R)
+    (c : ∀ j a, ComponentComparison ((B.labelled j).mark a)) : NaturalPaths B := by
   obtain ⟨H⟩ := common_of_presentations p i
   exact ⟨fun P h => first_families H P h,
     fun P h => plane_families H P h (fun j a => (c j a).coverage),

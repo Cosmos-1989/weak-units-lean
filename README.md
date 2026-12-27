@@ -74,8 +74,10 @@ for recursive sources in every finite dimension in this marked Θ model.
 [GlobularRecognition](WeakUnits/GlobularRecognition.lean) proves Lemma 8.1
 for coherent rectangular labellings, including
 [labellings given by spans](WeakUnits/SpanRecognition.lean).
-The comparison to external
-models of enriched categories is outside this result.
+[SectionNine](WeakUnits/SectionNine.lean) identifies the rectangular
+hypothesis with the five component tests on the pure site in dimension
+four. The comparison to external models of enriched categories is
+outside this result.
 [SectionLemma](WeakUnits/SectionLemma.lean) constructs the relative functor
 Q and the global comparison of §13 for its chosen positive nerves.
 [NativeRepresentative](WeakUnits/NativeRepresentative.lean) verifies
@@ -512,6 +514,36 @@ tests already force the existence of recursive weak units.
 mapping spaces into a full Segal target and its replacement on the pure
 site. [ReadingPureLabels](WeakUnits/ReadingPureLabels.lean) lifts a pure
 labelling of the native nerve to the positive site up to a path.
+
+[InducingPureMaps](WeakUnits/InducingPureMaps.lean) proves an equivalence
+for a prescribed pure label. The five component tests hold exactly when
+the strict source has recursive weak units and a pointwise equivalence
+from its realization induces the given label. All inducing maps are then
+equivalences, and any two are homotopic. [ReadingHoms](WeakUnits/ReadingHoms.lean)
+and [TowerFromPure](WeakUnits/TowerFromPure.lean) recover the tests on
+the iterated homs from the fixed-boundary fibres.
+
+[PureRows](WeakUnits/PureRows.lean) compares mapping spaces in all
+dimensions by restricting a labelling to the rectangular probes.
+[MatchesRectangles](WeakUnits/MatchesRectangles.lean) proves that in
+dimension four the tests agree for any two labels corresponding under
+this comparison. [PureRowSquares](WeakUnits/PureRowSquares.lean) gives the
+same equivalence for the commutativity of squares. Thus the criterion in
+[SectionNine](WeakUnits/SectionNine.lean) is independent of the choice
+of complete presentation and the rectangular representative.
+
+For a natural label on raw four-dimensional cell data,
+[PresentedArrows](WeakUnits/PresentedArrows.lean) derives preservation
+of units from lifts of the arrows up to homotopy.
+[PointwiseOnPure](WeakUnits/PointwiseOnPure.lean) detects weak equivalences
+on the pure target alone. [RecoverComparisonDiagram](WeakUnits/RecoverComparisonDiagram.lean)
+constructs a homotopy natural equivalence inducing all prescribed labels,
+unique up to objectwise homotopy, when a complete diagram is given.
+[ComparisonConsequences](WeakUnits/ComparisonConsequences.lean) derives
+the relative extension theorem, natural comparison and strict span
+directly from the rectangular hypothesis of §9. On every leg of the
+span the maps are surjective in degrees zero to three and bijective
+on each top fibre.
 
 ### The induction on a strict positive representative
 

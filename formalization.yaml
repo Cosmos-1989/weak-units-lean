@@ -289,6 +289,13 @@ status:
     deduces recursive weak units from a pure comparison. PureLabelRelations
     identifies the kernel of every map to components. ChangingTwoCells
     proves Lemma 11.1 for changes by cells equivalent in the iterated hom.
+    SectionNine identifies the rectangular comparison hypothesis with
+    the five pure component tests. InducingPureMaps proves recognition
+    and uniqueness up to homotopy for a specified pure label. Given
+    lifts of the transition arrows up to homotopy, PresentedArrows
+    derives unit preservation on raw strict diagrams. The conclusions
+    of Theorem 11.2, Lemma 12.1 and Proposition 12.3 are combined in
+    ComparisonConsequences under the rectangular hypothesis.
     ModelDiagram.span constructs both strict natural weak equivalences
     in the relative source of the realization functor.
     We construct the diagonal of equivalence diagrams over any wreath
