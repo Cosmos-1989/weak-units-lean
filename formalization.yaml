@@ -784,6 +784,12 @@ fidelity:
     with composition and relative functors. DiagramSaturation and
     ExactLocalization show that the four model classes have exactly
     the original weak arrows inverted, in every finite dimension.
+    HorizontalDescent and RecoverPresentation compare the two
+    presentations in both directions. LocalizationCriteria proves
+    that for an arbitrary complete candidate the complete Segal test
+    is equivalent to the full functor quasicategory test on the
+    horizontal row. It also tests general relative functors by
+    precomposition on the full subquasicategories.
     PresheafResults uses full subcategories of Mathlib simplicial
     presheaves for the complete targets. Weak equivalences are tested
     objectwise by internal homs into all Mathlib Kan complexes. The

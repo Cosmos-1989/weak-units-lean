@@ -801,6 +801,30 @@ invertibility in the homotopy category, to having a coherent inverse
 after localization and to inversion by every marked diagram in a
 quasicategory of the stated universe.
 
+### Independence of the complete Segal presentation
+
+[HorizontalDescent](Geometry/Geometry/HorizontalDescent.lean)
+proves that maps from a vertically fibrant object to a complete Segal
+space are detected up to homotopy on the horizontal row. Every map of
+horizontal rows lifts up to a walking isomorphism. The proof turns the
+vertical coordinate into a diagram direction, applies the comparison
+of the two diagonals and uses completeness to convert walking
+isomorphisms into vertical homotopies. Between complete Segal spaces
+a map is a homotopy equivalence exactly when its horizontal row is a
+categorical equivalence.
+
+[RecoverPresentation](Geometry/Geometry/RecoverPresentation.lean)
+recovers the complete Segal space from the rectangular nerve of its
+horizontal row, with the comparison fixed on that row and natural up
+to homotopy. [LocalizationCriteria](Geometry/Geometry/LocalizationCriteria.lean)
+proves the equivalence of the marked complete Segal presentation test
+and the functor quasicategory test for any complete candidate and any
+source marking containing identities. For arbitrary relative functors
+between the multiplicatively marked categories, it also proves that
+the comparison is an equivalence exactly when precomposition induces
+categorical equivalences on the full inverting functor quasicategories
+for every target.
+
 ### Complete Θₙ-spaces as Mathlib simplicial presheaves
 
 [SmallInternalHom](Geometry/Geometry/SmallInternalHom.lean) identifies

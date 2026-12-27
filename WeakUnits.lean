@@ -2899,3 +2899,4 @@ public import WeakUnits.SharedFace
 public import WeakUnits.DiagramSaturation
 public import WeakUnits.SimplicialClasses
 public import WeakUnits.WordSaturation
+public import WeakUnits.TransposedDiagonal
