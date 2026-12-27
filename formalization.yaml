@@ -88,6 +88,10 @@ project:
     For diagrams of contractible Kan complexes over a common Kan base
     we prove the constant-cone obstruction and the loop criterion for
     a 1-type. A nullhomotopic change of index kills the obstruction.
+    Geometry proves the converse from the topological fundamental
+    group at any one vertex of the realization of the connected source.
+    A permutation cocycle on fibre components is detected by continuous
+    path lifting in a covering constructed for arbitrary discrete groups.
     On a pure presheaf we construct the single-term attaching pair,
     identify the category of active refinements and prove that prescribed
     paths extend exactly when the principal obstruction is nullhomotopic.
@@ -459,9 +463,9 @@ fidelity:
     contractibility of the realized ordinary nerves in dimensions one
     through three. These results have separate kernel and dependency
     checks outside the Comparator configurations.
-    The grading argument uses a maximum-depth path instead of summing
-    over all arms of a pair of branches. The substitution keeps all
-    protected stacks. The labelled nullhomotopy uses displacements
+    We prove both the grading by all exterior arms of a pair of branches
+    and an alternative using a maximum-depth path. The substitution
+    keeps all protected stacks. The labelled nullhomotopy uses displacements
     determined by strict predecessors of the first branch.
     Theorem 1.3 is implemented with
     the explicit free word and history model. Injective fibrancy uses
@@ -564,7 +568,11 @@ fidelity:
     free layers. Lemma 9.2 uses an explicit map into paths in the
     starting fibre, compares transport choices and proves the
     extension and contraction tests for a single complete target
-    with its pure presentation. We reduce the remaining
+    with its pure presentation. In Geometry we prove the equivalence
+    with continuous nullhomotopy of the realized obstruction map. Its
+    target is the realization of the simplicial path space with both
+    endpoints fixed. The comparison between these two models of path
+    lifting uses the ordered prism and monodromy in Mathlib. We reduce the
     degree-two extension tests to horizontally indecomposable words
     with at least two branches and pairwise distinct occurrences.
     The simultaneous comparison in degree two uses the nullhomotopy

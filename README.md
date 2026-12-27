@@ -1774,6 +1774,42 @@ transport choices. [ObstructionCriterion](WeakUnits/ObstructionCriterion.lean)
 gives the vanishing test, the based loop test in degree two, automatic
 extension in degree three and a contraction whenever an extension exists.
 
+[Geometry.lemma_9_2](Geometry/Geometry/FreeObstruction.lean) gives the
+criterion on geometric realizations. For any prescribed comparison on
+the old part, extension is equivalent to topological nullhomotopy of
+the obstruction map. The space of extensions, when nonempty, is
+contractible. In degree two it suffices to check the induced homomorphism
+on the ordinary fundamental group at one chosen vertex. In degrees one
+and three the proof gives an extension unconditionally.
+[ExtensionSpaces](Geometry/Geometry/ExtensionSpaces.lean) compares all
+choices of transports by continuous homotopy equivalences.
+
+Here is the argument recovering simplicial extension from the loop test.
+
+* [RealizedComponents](Geometry/Geometry/RealizedComponents.lean) identifies
+  the path components of a realization with its discrete edge components,
+  naturally in the simplicial set.
+* [FibreClasses](Geometry/Geometry/FibreClasses.lean) transports components
+  of a Kan fibre along edges. Fixing coordinates in one base component
+  gives a [permutation cocycle](Geometry/Geometry/TransportCocycle.lean).
+  Its triangle law follows by lifting the whole simplex at a specified
+  vertex. The base need not be Kan.
+* [ProfileCover](Geometry/Geometry/ProfileCover.lean) constructs a covering
+  for any discrete group. The [chart](Geometry/Geometry/InitialMass.lean)
+  of a simplex records the mass of each label on every initial interval
+  of its ordered barycentric subdivision into intervals. A sufficiently
+  short interval has a unique majority label. This produces an open
+  neighborhood disjoint from all its nonidentity translates.
+* The [classifying map](Geometry/Geometry/CocycleCharts.lean) respects all
+  simplex operators. [DetectedEdges](Geometry/Geometry/DetectedEdges.lean)
+  computes lifted endpoints for arbitrary zigzags. If a loop has trivial
+  image in the fundamental group, the two lifts agree at the endpoint.
+  [TopologicalLoops](Geometry/Geometry/TopologicalLoops.lean) concludes
+  that transport fixes the fibre component. Applied to the path fibration,
+  [OneTypeDetection](Geometry/Geometry/OneTypeDetection.lean) shows that
+  realization reflects nullhomotopy for maps from a connected simplicial
+  set to a Kan one-type.
+
 ### Pure presentations of a free extension (Lemma 9.1)
 
 [PresentationSpaces](Geometry/Geometry/PresentationSpaces.lean) proves
