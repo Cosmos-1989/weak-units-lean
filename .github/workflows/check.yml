@@ -13,7 +13,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Retry transient HTTP failures during toolchain installation
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean-curl"
+          printf 'retry = 4\nretry-max-time = 75\n' > "$RUNNER_TEMP/lean-curl/.curlrc"
       - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
+        env:
+          CURL_HOME: ${{ runner.temp }}/lean-curl
         with:
           auto-config: false
           build: false
@@ -61,7 +67,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Retry transient HTTP failures during toolchain installation
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean-curl"
+          printf 'retry = 4\nretry-max-time = 75\n' > "$RUNNER_TEMP/lean-curl/.curlrc"
       - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
+        env:
+          CURL_HOME: ${{ runner.temp }}/lean-curl
         with:
           auto-config: false
           build: false

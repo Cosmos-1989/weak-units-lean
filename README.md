@@ -1207,6 +1207,19 @@ presheaves on the pure site via an auxiliary right extension.
 [PureMapping](WeakUnits/PureMapping.lean) compares marked mapping
 spaces by actual restriction of coherent transformations.
 
+[DerivedRightUnit](WeakUnits/DerivedRightUnit.lean) gives the mate of
+the replacement map under the ordinary right Kan adjunction. It is
+weak exactly when the original coherent cone comparison is weak, for
+objectwise Kan values on the restricted diagram.
+[PositiveRan](Geometry/Geometry/PositiveRan.lean) verifies the pointwise
+universal property in Mathlib. [MathlibRightUnit](Geometry/Geometry/MathlibRightUnit.lean)
+identifies the actual comparison to Mathlib's chosen right Kan extension
+after injective replacement. [Geometry.lemma_7_2](Geometry/Geometry/RectangularDerived.lean)
+proves the equivalence for the two recursive tests on objectwise Kan
+presheaves. On restrictions of a fibrant Segal Θ target the result on
+both sites requires only the full target hypotheses. The comparison is
+[natural in the presheaf](Geometry/Geometry/NaturalRightUnit.lean).
+
 ### Positive left Kan extension (Lemma 7.3)
 
 The [inductive construction](WeakUnits/PositiveNormalForms.lean) works
@@ -1233,6 +1246,18 @@ and prove its naturality in both variables. [PositiveDerived](WeakUnits/Positive
 exhibits an objectwise simplicial deformation retraction over the
 colimit using the [initial-object contraction](WeakUnits/BarContraction.lean).
 No naturality in the shape is required of the reverse section.
+
+[PositiveWeakMaps](WeakUnits/PositiveWeakMaps.lean) proves that both
+the explicit extension and the bar construction preserve arbitrary
+objectwise weak equivalences, using the two ends of a mapping cylinder.
+[Geometry.lemma_7_3](Geometry/Geometry/WeakKanExtension.lean) applies to
+any Mathlib simplicial presheaf on the positive subcategory. The
+[coproduct formula](Geometry/Geometry/PositiveKan.lean) satisfies
+the pointwise universal property. The [chosen left Kan extension](Geometry/Geometry/KanMonomorphisms.lean)
+preserves monomorphisms and objectwise weak equivalences. The natural
+[bar augmentation](Geometry/Geometry/KanColimits.lean) has a deformation
+over each target after geometric realization, stable under arbitrary
+topological base change.
 
 ### Marked realization before fibrant replacement (§7, Proposition 7.4)
 

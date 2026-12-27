@@ -527,6 +527,12 @@ fidelity:
     presheaves. On pure shapes the recursive hypotheses need only
     hold there. An auxiliary right extension gives the intrinsic version
     on the pure site. We compare marked homotopy ends under restriction.
+    The canonical comparison to Mathlib's right Kan extension is computed
+    after injective replacement of the restricted objectwise Kan diagram.
+    The chosen Mathlib left Kan extension on the positive inclusion
+    preserves monomorphisms and objectwise weak equivalences. Its
+    comparison from the bar construction is natural and becomes a
+    fibrewise deformation after realization at each shape.
     Positive left Kan extension uses the diagonal of the last-vertex
     simplicial replacement to compute the homotopy colimit. The
     independent extension statement assumes the normal form property.

@@ -2748,3 +2748,5 @@ public import WeakUnits.OccurrenceAssembly
 public import WeakUnits.SubstitutionCoherence
 public import WeakUnits.TopStringFlags
 public import WeakUnits.UnmarkedUnits
+public import WeakUnits.DerivedRightUnit
+public import WeakUnits.PositiveWeakMaps
