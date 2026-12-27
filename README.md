@@ -92,11 +92,11 @@ comparison in degrees one and three, including factor-closed families.
 proves the relative lifting step for all words admitting a horizontal product.
 [BranchComparison](WeakUnits/BranchComparison.lean) proves the same
 comparison in degree two on the subpresheaf of words with at most one branch.
-[ComparisonByCells](WeakUnits/ComparisonByCells.lean) carries out the
-simultaneous induction given the labelled contraction, coverage of
-loop boundaries and three-cell labels on a diagram of changes with
-an objectwise equivalence from a common identity diagram. We derive
-the relative homotopy and its coverage of path classes.
+[ComparisonByReplacements](WeakUnits/ComparisonByReplacements.lean)
+carries out the simultaneous induction given the labelled contraction,
+coverage at loop boundaries and natural labels covering three-cells at
+fixed parallel pairs. Completeness gives the diagram of equivalences,
+its relative deformation and the coverage of path classes.
 The general degree-two case of Theorem 11.2 and the strict-side comparison in
 Theorem 1.2 and Corollary 15.2 remain open. The [statement map](formalization.yaml)
 records which hypotheses and conclusions have been adapted. No missing
@@ -1596,8 +1596,25 @@ a single three-globe. [TracksFromCells](WeakUnits/TracksFromCells.lean)
 derives simultaneous paths and their coverage from natural labels
 with the correct faces and coverage by three-cells over fixed pairs.
 [ComparisonByCells](WeakUnits/ComparisonByCells.lean) uses a single
-homotopy for both evaluations. Constructing this diagram, its identity
-equivalence and the labels from the strict comparisons remains open.
+homotopy for both evaluations.
+
+[ThickenedShapes](WeakUnits/ThickenedShapes.lean) inserts an interval at
+every top position. [StringSaturation](WeakUnits/StringSaturation.lean)
+propagates equivalence onto the union of identity components along
+strings. [ThickeningCompleteness](WeakUnits/ThickeningCompleteness.lean)
+iterates this argument over wreath shapes starting from completeness
+on the globe. [CanonicalChangeDiagram](WeakUnits/CanonicalChangeDiagram.lean)
+constructs the diagram and the deformation relative to lower dimensions.
+
+[ThickenedPorts](WeakUnits/ThickenedPorts.lean) identifies the inserted
+positions with the original top ports. [EquivalenceOnWords](WeakUnits/EquivalenceOnWords.lean)
+uses binary charts and induction on free words to test membership in
+the equivalence components on letters alone. [LabelsOnWords](WeakUnits/LabelsOnWords.lean)
+restricts ordinary replacement labels to these components while
+retaining coverage at each fixed boundary. [ComparisonByReplacements](WeakUnits/ComparisonByReplacements.lean)
+therefore needs no choice of deformation or diagram of changes. We
+still need to construct the ordinary labels and prove their coverage
+from the strict comparisons.
 
 ### A measure for the simultaneous induction (§§10–11)
 

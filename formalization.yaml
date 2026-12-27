@@ -122,9 +122,11 @@ project:
     the padding sheets. We identify the fibre of equivalence
     three-cells over a parallel pair with the space of relative
     paths via any homotopy of the two faces over the base. We
-    derive the homotopy on all words from agreement after an
-    objectwise equivalence and natural three-cell labels on a
-    diagram of changes. We carry out the well-founded
+    construct the diagram of changes by inserting one interval
+    at every top position. We prove completeness on these shapes
+    by induction and test equivalence on the generating letters.
+    We derive the homotopy on all words from ordinary three-cell
+    labels with fixed faces. We carry out the well-founded
     induction over all alphabets, closed families and assignments
     over fixed graph paths under the remaining hypotheses.
     For injectively fibrant diagrams we derive strict natural path
@@ -446,10 +448,9 @@ fidelity:
     The simultaneous comparison in degree two assumes nullhomotopy
     on the labelled presentation nerves after padding, coverage
     on components of the two-cell fibres over loop boundaries
-    and natural change labels covering equivalence three-cells
-    over parallel pairs. The diagram of changes requires an
-    objectwise equivalence equalizing its two face maps. The
-    construction of this diagram and the strict labels is open.
+    and natural change labels covering ordinary three-cells
+    over parallel pairs. Constructing the labels and deriving
+    the two coverage hypotheses from strict comparisons is open.
     For Section 12 we assume the lower comparison
     path, a Segal fibrant target, strict nerves on the pure site and
     fibre labels classifying components in the highest dimension.
