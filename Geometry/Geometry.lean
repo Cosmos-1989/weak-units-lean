@@ -17,3 +17,4 @@ public import Geometry.MarkedUniversalProperty
 public import Geometry.LocalizationResults
 public import Geometry.PresheafResults
 public import Geometry.GridResults
+public import Geometry.AmbientComparison

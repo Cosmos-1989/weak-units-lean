@@ -2773,3 +2773,15 @@ public import WeakUnits.GlobularInverses
 public import WeakUnits.TransportDiagramInverses
 public import WeakUnits.LiftAlongPair
 public import WeakUnits.VerticalHornLift
+public import WeakUnits.AmbientTheta
+public import WeakUnits.BoundaryComponents
+public import WeakUnits.BoundaryTransport
+public import WeakUnits.FibreBoundaries
+public import WeakUnits.HigherBoundaries
+public import WeakUnits.HigherFrames
+public import WeakUnits.SkeletonBoundaryTests
+public import WeakUnits.TopDetection
+public import WeakUnits.TopGenerators
+public import WeakUnits.TopReflector
+public import WeakUnits.TopRestriction
+public import WeakUnits.ZeroBoundary

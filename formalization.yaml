@@ -705,6 +705,14 @@ fidelity:
     CompletionGenerators. The top fibre is a simplicial subcomplex,
     tested by its projection to the discrete set of π₀ classes.
     The product site uses the recursive product of simplex categories.
+    TopRestriction identifies zero-truncated top fibres with lifting
+    against the top globe boundary tensored by simplicial boundary
+    inclusions of dimension at least two. TopReflector constructs a
+    functorial replacement of arbitrary Θ-presheaves. Restriction along
+    its unit is a trivial fibration on mapping spaces into every target
+    satisfying both conditions. AmbientComparison and TruncatedLocalization
+    prove the comparisons for the whole presheaf category localized at
+    the maps detected by those targets.
     GridResults transports both relative categories to the common
     product Fin n → SimplexCategory. CompletionFactorization identifies
     R with discrete inclusion followed by completion, and D in recursive

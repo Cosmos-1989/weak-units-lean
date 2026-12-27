@@ -605,6 +605,39 @@ isomorphic to the corresponding models in the core library.
   Θ₄ and the four-fold diagrams. The iterated diagram condition uses
   the recursive row, spine and top hom tests on the product site.
 
+### Reflection from all Θ-presheaves (§13)
+
+The target of Theorem 1.2 can also be presented by localizing the
+whole category of Θ₄-presheaves. The construction works for every
+finite dimension, with a separate verification in dimension zero.
+
+* [ZeroBoundary](WeakUnits/ZeroBoundary.lean) proves that a Kan complex
+  has a trivial fibration to its discrete set of components exactly when
+  every boundary of dimension at least two has a filler.
+  [FibreBoundaries](WeakUnits/FibreBoundaries.lean) proves the relative
+  version for Kan fibrations. [HigherFrames](WeakUnits/HigherFrames.lean)
+  proves the corresponding lifting result with simplicial parameters.
+* [TopRestriction](WeakUnits/TopRestriction.lean) identifies this
+  restriction test with zero-truncation over every parallel pair of
+  top faces. [TopGenerators](WeakUnits/TopGenerators.lean) adds the
+  pushout products of the top globe boundary with the simplicial
+  boundaries in dimensions at least two to the complete Segal tests.
+* [TopReflector](WeakUnits/TopReflector.lean) applies the small object
+  construction to this family. For every diagram `X`, the unit
+  `X → R X` is monic. For every complete truncated target `T`,
+  `Map(R X, T) → Map(X, T)` is a trivial fibration.
+  [TopDetection](WeakUnits/TopDetection.lean) identifies the maps
+  inverted by these tests with the maps that become objectwise homotopy
+  equivalences under replacement.
+* [TruncatedReflection](Geometry/Geometry/TruncatedReflection.lean)
+  gives the functor and natural transformation on Mathlib presheaves.
+  [TruncatedLocalization](Geometry/Geometry/TruncatedLocalization.lean)
+  identifies the ordinary localization with the category of complete
+  truncated objects with morphisms given by `π₀` of the mapping spaces.
+  [AmbientComparison](Geometry/Geometry/AmbientComparison.lean) proves
+  the two-sided comparison on relative nerves and localization mapping
+  spaces, including the composite from strict four-categories.
+
 ### Standard multisimplicial diagrams (Proposition 15.1 and Corollary 15.2)
 
 [ProductSimplex](Geometry/Geometry/ProductSimplex.lean) and
