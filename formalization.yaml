@@ -299,12 +299,15 @@ status:
     detects all globe markings on the projections. We derive a
     sufficient condition for the universal comparison in terms of
     presentations of the source rows and coverage of outer units.
-    For arbitrary finite towers with a strict positive labelling we
-    prove the recognition criterion of Lemma 8.1 from the stated tests
-    on components. A path relative to both faces detects the identity
+    For arbitrary finite towers we prove Lemma 8.1 for coherent
+    rectangular labellings, including spans with a backwards objectwise
+    equivalence. We read the tests on components by homotopy right
+    extension, prove invariance under changes of representative and
+    reduce to a strict positive labelling. A path relative to both faces detects the identity
     class, and composition of such paths proves the inner closure
     condition. We derive the recursive tests and a pointwise equivalence
-    respecting the labels. Compatible strict maps preserve weak units.
+    respecting the labels, unique up to homotopy. Homotopy commuting
+    squares preserve weak units and induce natural comparisons.
     We establish the presentation conditions for the selected four-category by
     simultaneous induction on products of hom presentations. Theorem 1.1
     is proved in this model by Representative.representation, including
@@ -842,7 +845,7 @@ alignment:
       module: "WeakUnits.Units"
       comparator_config: "comparator.json"
       status: "adapted"
-      note: "Recognition under bijections on hom classes. The library theorem Cells.Native.Recognition.recognize handles strict positive labellings over arbitrary finite towers using just the layerwise component tests and the target hypotheses."
+      note: "Recognition under bijections on hom classes. The full coherent rectangular statement for all finite dimensions is Cells.Native.Recognition.Rectangular.lemma_8_1 in the library. Span.recognize and Span.Morphism.preserves in the same namespace cover the span presentation."
     - source: "Theorem 1.1 and Section 8"
       lean: "WeakUnits.Cells.resolution_exists"
       module: "WeakUnits.Resolution"

@@ -36,7 +36,11 @@ complete Segal Θ₄-space with 0-truncated top fibres, the selected strict
 four-category has recursive weak units and its completed realization is
 homotopy equivalent to the target. [FiniteMapping](WeakUnits/FiniteMapping.lean)
 proves the realization and mapping-space results of Proposition 7.4
-for recursive sources in every finite dimension in this marked Θ model. The comparison to external
+for recursive sources in every finite dimension in this marked Θ model.
+[GlobularRecognition](WeakUnits/GlobularRecognition.lean) proves Lemma 8.1
+for coherent rectangular labellings, including
+[labellings given by spans](WeakUnits/SpanRecognition.lean).
+The comparison to external
 models of enriched categories is outside this result.
 [SectionLemma](WeakUnits/SectionLemma.lean) constructs the relative functor
 Q and the global comparison of §13 for its chosen positive nerves.
@@ -345,7 +349,37 @@ In dimension four its restriction includes the eight actual
   coverage required for recognition. It uses the strict laws and
   the chosen grids above.
 
-### Recognition from a strict positive labelling (Lemma 8.1)
+### Recognition from a coherent rectangular labelling (Lemma 8.1)
+
+The single-category statement is
+[Rectangular.lemma_8_1](WeakUnits/GlobularRecognition.lean). It takes a
+vertex of the two-sided homotopy end on the positive rectangular index,
+with no strict lift supplied. It gives the recursive weak-unit structure
+and an inducing pointwise equivalence, unique up to homotopy.
+
+* [CoherentCoverage](WeakUnits/CoherentCoverage.lean) reads the labelling
+  on globes using the homotopy right Kan extension. Each successive hom
+  fixes the two endpoint labels. [PairedLifting](WeakUnits/PairedLifting.lean)
+  and [PositiveHomLifting](WeakUnits/PositiveHomLifting.lean) give the
+  fibrations used to compute these fibres. Coverage is invariant under
+  [pointwise equivalence](WeakUnits/PositiveCoverage.lean) and
+  [a path of labellings](WeakUnits/CoveragePaths.lean).
+* [CoherentRecognition](WeakUnits/CoherentRecognition.lean) uses rectangular
+  density to obtain a strict positive representative and transfers the
+  component tests to it. [InducedUniqueness](WeakUnits/InducedUniqueness.lean)
+  proves that every inducing map is an equivalence.
+* [MovingUnitFaces](WeakUnits/MovingUnitFaces.lean) transports paths to
+  degeneracies as the two faces move. Consequently a
+  [homotopy commuting square](WeakUnits/CoherentUnitPreservation.lean)
+  preserves weak units and induces a natural square up to homotopy.
+* [RectangularSpans](WeakUnits/RectangularSpans.lean) inverts a backwards
+  objectwise equivalence in the homotopy end. The tests are
+  [independent of refinement](WeakUnits/RefiningSpans.lean).
+  [SpanRecognition](WeakUnits/SpanRecognition.lean) and
+  [SpanSquares](WeakUnits/SpanSquares.lean) give recognition, uniqueness,
+  preservation and naturality directly for these spans.
+
+### The induction on a strict positive representative
 
 [TowerRecognition](WeakUnits/TowerRecognition.lean) starts with an
 arbitrary finite globular tower, a complete target with 0-truncated top
