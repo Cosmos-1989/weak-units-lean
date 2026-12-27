@@ -92,9 +92,10 @@ comparison in degrees one and three, including factor-closed families.
 proves the relative lifting step for all words admitting a horizontal product.
 [BranchComparison](WeakUnits/BranchComparison.lean) proves the same
 comparison in degree two on the subpresheaf of words with at most one branch.
-[FreeTwoInduction](WeakUnits/FreeTwoInduction.lean) carries out the
-simultaneous induction under the labelled contraction, unit and
-change-of-generators tests specified below.
+[ComparisonFromCoverage](WeakUnits/ComparisonFromCoverage.lean) carries
+out the simultaneous induction given the labelled contraction, coverage
+of loop boundaries and a comparison homotopy on changes of generators.
+The unit paths and both actions of weak units are proved below.
 The general degree-two case of Theorem 11.2 and the strict-side comparison in
 Theorem 1.2 and Corollary 15.2 remain open. The [statement map](formalization.yaml)
 records which hypotheses and conclusions have been adapted. No missing
@@ -1532,11 +1533,40 @@ all alphabets, factor-closed families and assignments over fixed graph
 paths. It recurses on proper factors of both the named and the padded
 word. [FreeTwoInduction](WeakUnits/FreeTwoInduction.lean) gives the
 conditional result for a common replacement, including the full pure
-nerve. The remaining tests are the nullhomotopy on **labelled**
-presentations, the unit paths on generating wires, and the construction
-from strict cells of the homotopies with the globe coverage and unit
-action properties. The projected flag homotopy alone does not discharge
-the first test.
+nerve.
+
+### Weak units in the comparison (§11)
+
+[TransportSection](WeakUnits/TransportSection.lean) transports a section
+along a homotopy equivalence of Kan complexes and controls its class
+over every original vertex. [TransportIdentities](WeakUnits/TransportIdentities.lean)
+applies this to the two equal faces of a globe. An identity class
+consists of cells joined to an actual degeneracy by a path on which
+both faces move together. [IdentityAtSource](WeakUnits/IdentityAtSource.lean)
+also recognizes such paths before replacement.
+[WireCoverage](WeakUnits/WireCoverage.lean) chooses a letter in the
+identity class at every generating wire from surjectivity on components
+at those loop boundaries. [UnitsOnWires](WeakUnits/UnitsOnWires.lean)
+joins the two choices over *any* prescribed path on that wire.
+
+[BinaryDegeneration](WeakUnits/BinaryDegeneration.lean) treats a binary
+diagram whose lower restriction factors through a collapse.
+[HorizontalUnitChart](WeakUnits/HorizontalUnitChart.lean) and
+[VerticalChart](WeakUnits/VerticalChart.lean) verify the restrictions
+for the actual planar products. [BinaryUnitLaws](WeakUnits/BinaryUnitLaws.lean)
+proves horizontal closure and both vertical actions in the fixed
+boundary fibre. [UnitSheets](WeakUnits/UnitSheets.lean) iterates these
+laws for every sheet in the substitution.
+[ActingUnits](WeakUnits/ActingUnits.lean) obtains a representative for
+this action from the globe coverage of the homotopy.
+
+[ComparisonWithUnits](WeakUnits/ComparisonWithUnits.lean) can use chosen
+unit letters. [ComparisonFromCoverage](WeakUnits/ComparisonFromCoverage.lean)
+eliminates that choice. For the application to the paper we still need
+the nullhomotopy on **labelled** presentations and the construction
+from the strict comparisons of the evaluations, loop coverage and
+change homotopies covering the relative globe classes. Projection to
+the poset of flags alone does not give the labelled nullhomotopy.
 
 ### A measure for the simultaneous induction (§§10–11)
 

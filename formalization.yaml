@@ -114,10 +114,14 @@ project:
     construct the labelled unary padding on the pure nerve and
     prove descent for all factors of this specific substitution.
     We identify the old generating globes by multiplicity and
-    extend their paths to the enlarged alphabet given a unit path
-    test on each generating wire. A homotopy on one alphabet of
-    changes with a class test on individual globes supplies
-    simultaneous representatives. We carry out the well-founded
+    extend their paths to the enlarged alphabet. Coverage of
+    components at loop boundaries supplies unit letters and we
+    prove compatibility over arbitrary paths on the wires. We
+    verify the horizontal closure and both vertical actions of
+    these letters on binary diagrams, then iterate the laws on
+    the padding sheets. A homotopy on one alphabet of changes
+    with a class test on individual globes supplies simultaneous
+    representatives. We carry out the well-founded
     induction over all alphabets, closed families and assignments
     over fixed graph paths under the remaining hypotheses.
     For injectively fibrant diagrams we derive strict natural path
@@ -437,10 +441,10 @@ fidelity:
     degree-two extension tests to horizontally indecomposable words
     with at least two branches and pairwise distinct occurrences.
     The simultaneous comparison in degree two assumes nullhomotopy
-    on the labelled presentation nerves after padding, paths for
-    the units on generating wires and homotopies on the alphabets of
-    changes with the globe coverage and unit action properties. The
-    construction from the strict cells is open.
+    on the labelled presentation nerves after padding, coverage
+    on components of the two-cell fibres over loop boundaries and
+    homotopies on the alphabets of changes covering relative path
+    classes on globes. The construction from the strict cells is open.
     For Section 12 we assume the lower comparison
     path, a Segal fibrant target, strict nerves on the pure site and
     fibre labels classifying components in the highest dimension.
