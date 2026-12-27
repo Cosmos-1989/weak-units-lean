@@ -729,6 +729,12 @@ fidelity:
     give simplicial homotopy equivalences, bijections on components,
     equivalences of fundamental groupoids and the induced maps on all
     based homotopy groups after geometric realization.
+    FixedSegalMap proves the Segal lifting property on the fixed
+    fibres. DiscreteRow proves Mathlib's strict Segal condition on
+    their simplicial set of components. HomotopyComparison computes
+    the hom sets of its homotopy category as the components of the
+    mapping spaces and proves equivalences for the two indicated
+    functors, with natural isomorphisms from the vertical homotopies.
     PresheafResults uses full subcategories of Mathlib simplicial
     presheaves for the complete targets. Weak equivalences are tested
     objectwise by internal homs into all Mathlib Kan complexes. The

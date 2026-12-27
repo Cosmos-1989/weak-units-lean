@@ -2870,3 +2870,9 @@ public import WeakUnits.TupleInvariance
 public import WeakUnits.TupleTube
 public import WeakUnits.VertexEvaluation
 public import WeakUnits.VertexFibration
+public import WeakUnits.FixedSegalMap
+public import WeakUnits.FixedSpineFamilies
+public import WeakUnits.SpineDecomposition
+public import WeakUnits.SpineValues
+public import WeakUnits.WalkingClasses
+public import WeakUnits.WalkingPath

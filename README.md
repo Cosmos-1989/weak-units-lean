@@ -597,6 +597,29 @@ and realizes to a homotopy equivalence with the indicated maps on all
 based homotopy groups. These mapping spaces are computed inside the
 complete Segal localizations of the relative categories.
 
+### The homotopy categories of the localizations
+
+[FixedSegalMap](WeakUnits/FixedSegalMap.lean) proves that restricting a
+simplex to its consecutive edges is a trivial fibration on each strict
+tuple fibre. It derives the hypothesis of the one-dimensional
+discretization theorem from the complete Segal tests.
+[DiscreteRow](Geometry/Geometry/DiscreteRow.lean) then proves Mathlib’s
+`IsStrictSegal` and `Quasicategory` for the horizontal simplicial set
+of the components of those fibres.
+
+[QuasiHomotopyCategory](Geometry/Geometry/QuasiHomotopyCategory.lean)
+identifies Mathlib’s path and single-edge constructions on every
+2-truncated quasicategory. A strict Segal simplicial set has exactly one
+edge representing each morphism. In the present construction these edges
+are precisely π₀ of the corresponding mapping space.
+[ClassNaturality](Geometry/Geometry/ClassNaturality.lean) proves that
+the bijections commute with the given functors. Vertical homotopies
+give natural isomorphisms by extension along the two vertices of the
+walking isomorphism. [HomotopyComparison](Geometry/Geometry/HomotopyComparison.lean)
+constructs the equivalences on homotopy categories in Theorem 1.2,
+Proposition 15.1 and Corollary 15.2. The theorem `map_hom` includes
+the endpoint identifications for the original objects.
+
 ### Complete Θₙ-spaces as Mathlib simplicial presheaves
 
 [SmallInternalHom](Geometry/Geometry/SmallInternalHom.lean) identifies
