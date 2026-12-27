@@ -303,11 +303,17 @@ status:
     rectangular labellings, including spans with a backwards objectwise
     equivalence. We read the tests on components by homotopy right
     extension, prove invariance under changes of representative and
-    reduce to a strict positive labelling. A path relative to both faces detects the identity
-    class, and composition of such paths proves the inner closure
+    reduce to a strict positive labelling. A path relative to both
+    faces detects the identity class, and composition of such paths proves the inner closure
     condition. We derive the recursive tests and a pointwise equivalence
     respecting the labels, unique up to homotopy. Homotopy commuting
     squares preserve weak units and induce natural comparisons.
+    Conversely, the canonical label of a recursive tower satisfies
+    the tests. Unit-preserving maps induce compatible maps on complete
+    targets, unique up to homotopy, detecting the Dwyer-Kan condition.
+    In dimension four we identify the tower marking with the explicit
+    classes of units computed by adjacency, compare both recursive
+    predicates and identify the strict maps and weak equivalences.
     We establish the presentation conditions for the selected four-category by
     simultaneous induction on products of hom presentations. Theorem 1.1
     is proved in this model by Representative.representation, including

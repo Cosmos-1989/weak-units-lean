@@ -379,6 +379,34 @@ and an inducing pointwise equivalence, unique up to homotopy.
   [SpanSquares](WeakUnits/SpanSquares.lean) give recognition, uniqueness,
   preservation and naturality directly for these spans.
 
+The converse holds as well.
+[CanonicalCoverage](WeakUnits/CanonicalCoverage.lean) proves the tests
+for the canonical label by induction on the hom comparisons.
+[RecognitionConverse](WeakUnits/RecognitionConverse.lean) characterizes
+recursive towers by the existence of a covered labelling. Given two
+covered labellings, [RecognizedFunctors](WeakUnits/RecognizedFunctors.lean)
+characterizes preservation of weak units by the existence of a
+compatible map on targets. This map is unique up to homotopy, and
+[RecognizedEquivalences](WeakUnits/RecognizedEquivalences.lean)
+detects the Dwyer–Kan condition on it.
+
+### Specialization to the four explicit layers
+
+[FourAsTower](WeakUnits/FourAsTower.lean) keeps the cells, the strict
+maps and the positive nerve. [FourIntrinsicMarks](WeakUnits/FourIntrinsicMarks.lean)
+identifies the inductively defined markings with the four classes of
+identity representatives by computing each successive relation on
+adjacent cells. [FourAdmissibility](WeakUnits/FourAdmissibility.lean)
+proves equivalence of the recursive predicates and equality of the
+realizations. [ReadingFourDisks](WeakUnits/ReadingFourDisks.lean)
+recovers a cell with its full boundary from each disk. Thus
+[FourUnitMaps](WeakUnits/FourUnitMaps.lean) obtains unit preservation in
+both directions. [FourTowerEquivalence](WeakUnits/FourTowerEquivalence.lean)
+identifies the two tests for weak equivalence.
+[FourLabelRecognition](WeakUnits/FourLabelRecognition.lean) and
+[FourLabelSquares](WeakUnits/FourLabelSquares.lean) apply the coherent
+criterion to the actual four-layer source and its marked realization.
+
 ### The induction on a strict positive representative
 
 [TowerRecognition](WeakUnits/TowerRecognition.lean) starts with an

@@ -2497,3 +2497,17 @@ public import WeakUnits.RefiningSpans
 public import WeakUnits.SpanRecognition
 public import WeakUnits.SpanSquares
 public import WeakUnits.SuspendedOverlaps
+public import WeakUnits.CanonicalCoverage
+public import WeakUnits.ComparisonSquares
+public import WeakUnits.FourAdmissibility
+public import WeakUnits.FourAsTower
+public import WeakUnits.FourIntrinsicMarks
+public import WeakUnits.FourLabelRecognition
+public import WeakUnits.FourLabelSquares
+public import WeakUnits.FourTowerEquivalence
+public import WeakUnits.FourUnitMaps
+public import WeakUnits.IntrinsicTowerMarks
+public import WeakUnits.ReadingFourDisks
+public import WeakUnits.RecognitionConverse
+public import WeakUnits.RecognizedEquivalences
+public import WeakUnits.RecognizedFunctors
