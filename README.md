@@ -644,6 +644,26 @@ marked edges and factors the resulting functor through the ordinary
 localization by words. The mapping universal property used here is
 formulated for complete Segal targets.
 
+### Comparing the two homotopy categories
+
+The horizontal simplicial set maps naturally to the simplicial set of
+components of the fixed tuple fibres. For a vertical path between two
+edges with stationary endpoints, [FixedPathTriangle](WeakUnits/FixedPathTriangle.lean)
+deforms the long edge of a degenerate triangle while fixing its two
+short edges. The resulting triangle proves equality in Mathlib's
+homotopy category. Conversely the map to fibre components distinguishes
+the classes, since the target is strict Segal.
+
+[HorizontalCategory](Geometry/Geometry/HorizontalCategory.lean)
+proves that this functor is bijective on objects and on every hom set.
+[QuasiHomSets](Geometry/Geometry/QuasiHomSets.lean) identifies the hom
+sets between the original objects in the *zero row* with π₀ of their
+localized mapping spaces. It proves compatibility with both the
+discretization equivalence and the action of each relative functor.
+[QuasiWordSquare](Geometry/Geometry/QuasiWordSquare.lean) gives the
+strictly commuting square between the induced functors on words and
+on the zero-row homotopy categories.
+
 ### Complete Θₙ-spaces as Mathlib simplicial presheaves
 
 [SmallInternalHom](Geometry/Geometry/SmallInternalHom.lean) identifies

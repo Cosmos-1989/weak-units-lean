@@ -741,6 +741,11 @@ fidelity:
     untruncated zero rows by testing internal homs into arbitrary
     quasicategories. QuasiUnit inverts the original weak arrows
     in the homotopy category and gives a functor from words.
+    FixedPathFaces converts vertical paths in strict fibres to
+    horizontal identity triangles. HorizontalCategory proves the
+    projection to components is bijective on objects and hom sets.
+    QuasiHomSets and QuasiWordSquare compute the functorial action on
+    the zero-row homotopy categories and its restriction to words.
     PresheafResults uses full subcategories of Mathlib simplicial
     presheaves for the complete targets. Weak equivalences are tested
     objectwise by internal homs into all Mathlib Kan complexes. The

@@ -2883,3 +2883,5 @@ public import WeakUnits.SegalInnerHorns
 public import WeakUnits.SingleHomotopy
 public import WeakUnits.SpineAttachment
 public import WeakUnits.ThickFaces
+public import WeakUnits.FixedPathFaces
+public import WeakUnits.FixedPathTriangle
