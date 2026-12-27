@@ -1392,6 +1392,23 @@ arity and coarity.
   in a directed graph, with unique extension for assignments of values
   indexed by legal boundaries. This argument uses relative sections over
   the cell model.
+* [BasedSquares](WeakUnits/BasedSquares.lean) and
+  [BasedOrder](WeakUnits/BasedOrder.lean) prove Lemma 3.1 and Theorem 3.2
+  for the many-object computad. The same numbered occurrences index
+  the legal readings and the flags of ideals. [TopStringFlags](WeakUnits/TopStringFlags.lean)
+  identifies these flags with composable lists at the specified endpoints.
+  Identities correspond exactly to an empty event set.
+* [OccurrenceAssembly](WeakUnits/OccurrenceAssembly.lean) records changes
+  of presentations inside iterated substitutions, including both unit
+  laws, associativity and middle-four interchange. Tagging individual
+  generators distinguishes repeated letters. [IntrinsicProductOrder](WeakUnits/IntrinsicProductOrder.lean)
+  proves Lemma 3.3 with a unique induced bijection in both directions
+  for every presentation of the product.
+* [FreeAntichains](WeakUnits/FreeAntichains.lean) proves Lemma 3.4 for the
+  original directed graph. The inverse maps preserve endpoints, identities,
+  both kinds of generating letters and both products. The extension theorem
+  allows maps of the underlying graph and arbitrary values on the added
+  generators with the required faces.
 
 ### Active subdivisions and contraction of top strings (§4)
 

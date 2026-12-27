@@ -433,12 +433,15 @@ automation:
     written by AI agents. No human verification of the code is asserted.
 fidelity:
   divergences: >-
-    The strict initiality statement fixes the alphabet of edges and works
-    over all edge words. The library constructs both lower products and
-    identifies discrete three-arrows with planar cells over the enlarged
-    alphabet. The many-object version uses legal walks and proves a relative
-    extension property for values indexed by their endpoints. We prove the
-    active subdivision classification for both concrete nerves. For
+    We prove strict initiality over words and construct the successive
+    free extensions over a directed graph. For many objects we prove the
+    square and cube laws, classify readings and top strings at the given
+    endpoints and identify antichain cells with the free two-category on
+    the enlarged alphabet. Its universal property allows maps of the graph.
+    The event bijections for both lower products are independent of the
+    derivation through iterated substitutions, including interchange and
+    units. We prove the active subdivision classification for both
+    concrete nerves. For
     Lemma 4.2 we prove a simplicial homotopy equivalence after functorial
     Kan replacement and identify the categorical and simplicial joins
     before replacement. The Kan model of the proper nerve in Proposition
