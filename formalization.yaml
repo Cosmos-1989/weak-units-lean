@@ -16,6 +16,11 @@ project:
     preserves this class and labelled padding kills its multiples.
     The proof of Cells.Plane.SquareExample.summand uses the functorial
     quotient of integral cycles by two-simplex boundaries.
+    Geometry.SquareLoop.example_10_2 computes the winding number via
+    the real covering of the circle. It proves that the loop has
+    infinite order in the topological fundamental group before and
+    after naming and that padding induces the trivial homomorphism
+    at every basepoint.
     For a free path category we prove a pasting result by testing maps into
     simplicial spaces satisfying spine and deformation retract lifting.
     On every iterated wreath category we construct least supports and

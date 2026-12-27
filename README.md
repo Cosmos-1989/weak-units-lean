@@ -9,9 +9,9 @@ The library develops the combinatorics of pasting, strict globular
 resolutions, path extension, ordinary localization, relative nerves and
 the multisimplicial construction in the final section. Numbering follows v1.
 The [geometry package](Geometry/Geometry.lean) proves the join and
-contractibility results of §4 on ordinary geometric realizations and
-computes the induced isomorphisms of homotopy groups in the comparisons
-of §§13 and 15.
+contractibility results of §4 on ordinary geometric realizations,
+detects infinite order in the fundamental group of Example 10.2 and
+computes the induced isomorphisms of homotopy groups in §§13 and 15.
 
 **Representation and localization.** [CellwiseSection](WeakUnits/CellwiseSection.lean)
 uses a single pair of relative functors between the intrinsic strict
@@ -1867,6 +1867,20 @@ the labelled substitution with parameter 11 kills it.
 of the integers into first homology whose entire image lies in the
 kernel of the induced map. No classification of other components or
 cycles is needed for this conclusion.
+
+The [circle map](Geometry/Geometry/CircleCocycle.lean) sends a simplex
+to the weighted average of the heights of its vertices modulo one.
+Restriction changes the origin of the heights by an integer, so this
+works for all faces and degeneracies. [LiftedEdges](Geometry/Geometry/LiftedEdges.lean)
+computes the displacement of a lift from any point of the covering
+fibre. [SquareLoop](Geometry/Geometry/SquareLoop.lean) adds the eight
+signed displacements and gets one. Hence all integer powers of the
+loop are distinct in Mathlib's fundamental group of the realization.
+[SquareLoop.example_10_2](Geometry/Geometry/SquarePadding.lean)
+transports this conclusion to both the original and the named
+presentations. The same substitution of height 11 gives a continuous
+nullhomotopy and annihilates the fundamental group at every basepoint
+and the full integral first homology defined above.
 
 ### Words with at most one branch (§10)
 
