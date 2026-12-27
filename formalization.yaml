@@ -121,7 +121,10 @@ project:
     branches and counts all boxes. We prove that naming preserves
     this rank, that padding preserves its first two coordinates and
     that every proper factor of the padded word has strictly smaller
-    rank than the original. An independent proof uses the two outer
+    rank than the original. In Geometry we realize the paths of
+    Lemma 9.1, the vertical homeomorphism and contractions of
+    Lemmas 10.1 and 10.4, and the nullhomotopy of Lemma 10.3
+    with this same all-arms rank. An independent proof uses the two outer
     runs of a single route of maximum branch depth. We
     construct the labelled unary padding on the pure nerve and
     prove descent for all factors of this specific substitution.
