@@ -243,7 +243,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Thirty separate Comparator configurations select 85 statements. The root
+    Thirty separate Comparator configurations select 86 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
     four-cell components and units. The remaining files in comparator/
     select five results on port histories, drawings and regions (wires.json), one
@@ -257,7 +257,8 @@ status:
     on Kan fibrations (kan.json), three on attachment and diagonal lifting (filling.json), three
     on localization and translations (localization.json), one
     on proper subpastings (support.json), one on paths (pasting.json),
-    one covering all three free attachments on Θ₄ (computad.json),
+    two covering the three free attachments and dimension-preserving
+    reductions on Θ₄ (computad.json),
     three on towers of simplicial sets (relative.json), three on relative
     nerves (rezk.json), three on large classifying diagrams and their
     reflections (classifying.json), two on the universal mapping property
@@ -467,6 +468,11 @@ fidelity:
     category isomorphisms. On the proper full subcategories the collapse
     to the categorical join induces a homotopy equivalence on classifying
     spaces, including when a factor is empty.
+    FreeTower compares arbitrary skeletons given by the three successive
+    universal properties with a single computad. FreeDimensions proves
+    the equivalence of nondegeneracy with preserving the dimensions of
+    inert globes for those models. UniversalSubdivisions transports the
+    category comparisons to their restrictions along Θⱼ → Θ₄.
     The event bijections for both lower products are independent of the
     derivation through iterated substitutions, including interchange and
     units. We prove the active subdivision classification for both
@@ -1177,6 +1183,19 @@ alignment:
         into injectively fibrant Segal objects. NerveFullness identifies
         the three-column test on both sides of each three-generator with
         absence of an untouched input wire and presence of a box.
+    - source: "Lemma 5.2, dimension-preserving reduction on every free skeleton"
+      lean: "WeakUnits.Theta.GlobularTest.lemma_5_2"
+      module: "WeakUnits.FreeCollapseTest"
+      comparator_config: "comparator/computad.json"
+      status: "adapted"
+      note: >-
+        The statement uses the same site, faces, generators and universal
+        properties as Theorem 1.3. Dimension bounds are factorizations
+        through globes. Preservation on inert globes implies preservation
+        of every globular dimension bound. The active split quotient
+        and reduced presentation are unique in the skeletal site. The
+        same quotient reduces any factorization through another such
+        presentation. PrincipalReduction also identifies the total cell.
     - source: "Theorem 1.3, dimension one"
       lean: "WeakUnits.Pasting.Graph.pasting_mapping"
       module: "WeakUnits.PastingDiagram"

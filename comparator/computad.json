@@ -2,7 +2,8 @@
   "challenge_module": "ComputadChallenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "WeakUnits.Theta.GlobularTest.theorem_1_3"
+    "WeakUnits.Theta.GlobularTest.theorem_1_3",
+    "WeakUnits.Theta.GlobularTest.lemma_5_2"
   ],
   "permitted_axioms": [
     "propext",

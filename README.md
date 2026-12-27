@@ -33,7 +33,8 @@ the two localization results from them. The configuration is
 **Pasting.** [ComputadChallenge](ComputadChallenge.lean) states Theorem 1.3
 in dimensions one through three, allowing any choice of the previous
 free strict skeleton. [ComputadSpecification](WeakUnits/ComputadSpecification.lean)
-constructs the sites, globes and extensions. See
+constructs the sites, globes and extensions. The same statement file
+includes the dimension and unique collapse tests of Lemma 5.2. See
 [comparator/computad.json](comparator/computad.json) for the selection.
 
 **A comparison of both models.** [CorollaryChallenge](CorollaryChallenge.lean)
@@ -217,10 +218,10 @@ geometry statements are checked in their own CI job and lie outside the
 Comparator selections.
 
 There are thirty independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 85 deliberate `sorry` markers are confined to
+Each imports only Std. The 86 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all thirty statement files and prints the 85
+A default `lake build` includes all thirty statement files and prints the 86
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -241,7 +242,7 @@ expected warnings.
 | Ordinary localization and the two-dimensional selector | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 4 |
 | Transport of cell labels over a boundary path | [TransportChallenge](TransportChallenge.lean) | [comparator/transport.json](comparator/transport.json) | 4 |
 | Three-dimensional selector on positive powers | [SelectorChallenge](SelectorChallenge.lean) | [comparator/selector.json](comparator/selector.json) | 1 |
-| Computad pasting on Θ₄ | [ComputadChallenge](ComputadChallenge.lean) | [comparator/computad.json](comparator/computad.json) | 1 |
+| Computad pasting on Θ₄ | [ComputadChallenge](ComputadChallenge.lean) | [comparator/computad.json](comparator/computad.json) | 2 |
 | One-dimensional pasting | [PastingChallenge](PastingChallenge.lean) | [comparator/pasting.json](comparator/pasting.json) | 1 |
 | Positive restriction, left Kan extension and markings | [PositiveChallenge](PositiveChallenge.lean) | [comparator/positive.json](comparator/positive.json) | 4 |
 | Planar histories and contraction | [WiresChallenge](WiresChallenge.lean) | [comparator/wires.json](comparator/wires.json) | 5 |
@@ -1886,6 +1887,41 @@ homotopy equivalence of classifying spaces. Its proof identifies the
 forward map using [naturality of the nerve](Geometry/Geometry/ThinCategories.lean).
 For nongenerators the classifying spaces of the proper active categories
 are contractible in dimensions one through three.
+
+#### Changing the free presentation (§§4–5)
+
+[FreeTower](WeakUnits/FreeTower.lean) starts from the three free
+extensions specified by their universal properties on Θ₄. It constructs
+one computad and three natural isomorphisms commuting with all the
+inclusions and carrying each generator to the specified cell.
+[RestrictedPresentation](WeakUnits/RestrictedPresentation.lean) tracks
+the old subobject and each generator through the truncation counit.
+[FreeArrows](WeakUnits/FreeArrows.lean) tests whether an arrow of the
+given degree lies outside the previous skeleton and outside the list
+of generators. [NoGeneratorCuts](WeakUnits/NoGeneratorCuts.lean)
+proves that a genuine arrow admits a proper subdivision exactly when
+it is a nongenerator.
+
+[CellDimension](WeakUnits/CellDimension.lean) gives the least dimension
+of a globe through which a cell factors. For the free nerves,
+[DimensionPreserving](WeakUnits/DimensionPreserving.lean) and
+[FreeDimensions](WeakUnits/FreeDimensions.lean) identify the test on
+inert globes with nondegeneracy. Every globular composite then retains
+its dimension. [PrincipalReduction](WeakUnits/PrincipalReduction.lean)
+gives the unique collapse of every label and identifies the same
+collapse for maps into any such presentation. [FreeCollapseTest](WeakUnits/FreeCollapseTest.lean)
+proves the version of Lemma 5.2 in the independent computad statement,
+including all three stages on the common ambient site.
+
+In [FreeFibreCategories](Geometry/Geometry/FreeFibreCategories.lean)
+objects correspond bijectively to dimension-preserving labellings
+with the prescribed principal cell. The globe is initial. Its deletion
+leaves an empty category for generators and a category with contractible
+classifying space for genuine composites.
+[UniversalSubdivisions](Geometry/Geometry/UniversalSubdivisions.lean)
+gives the Grothendieck construction and the map to the categorical join
+for these arbitrary free models. The isomorphism to the concrete nerve
+acts identically on shapes and shape maps.
 
 ### Pasting (Theorem 1.3 and §5)
 

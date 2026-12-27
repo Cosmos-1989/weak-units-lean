@@ -2818,3 +2818,17 @@ public import WeakUnits.PartitionTheorems
 public import WeakUnits.RankedColumns
 public import WeakUnits.RankedPartitions
 public import WeakUnits.SurvivingBlocks
+public import WeakUnits.CellDimension
+public import WeakUnits.ChangeLabelling
+public import WeakUnits.DimensionPreserving
+public import WeakUnits.FreeArrows
+public import WeakUnits.FreeCollapseTest
+public import WeakUnits.FreeDimensions
+public import WeakUnits.FreeSubdivisions
+public import WeakUnits.FreeTower
+public import WeakUnits.GlobularReductions
+public import WeakUnits.NoGeneratorCuts
+public import WeakUnits.PrincipalReduction
+public import WeakUnits.ReducedRestriction
+public import WeakUnits.RestrictedPresentation
+public import WeakUnits.StepComparison

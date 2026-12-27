@@ -487,3 +487,68 @@ theorem theorem_1_3 :
         (r : ThreeColumns (w 3) x), Tower r d f g := by sorry
 
 end WeakUnits.Theta.GlobularTest
+
+namespace WeakUnits.Theta
+
+def Split {C : Cat} {x y} (p : C.hom x y) : Prop :=
+  ∃ s, C.mul s p = C.unit y
+
+end WeakUnits.Theta
+
+namespace WeakUnits.Theta.GlobularTest
+open Site
+variable {C D : Cat} {S : Support C} {R : Support D}
+    {w : Coordinates S R} {x : C.Obj} {v y u : D.Obj}
+
+/-- Factorization through a globe of dimension at most d. -/
+def AtMost (S : Support C) (X : SetPre C) {x} (a : X.obj x) (d : Nat) :=
+  ∃ y, S.globe y ∧ S.size y ≤ d ∧ ∃ (f : C.hom x y) (b : X.obj y), X.res f b = a
+
+/-- No generating globe is sent to a lower dimension. -/
+def KeepsGenerators (S : Support C) (X : SetPre C) {x} (a : X.obj x) :=
+  ∀ {g} (f : C.hom g x), S.globe g → S.inert f → ∀ d,
+    AtMost S X (X.res f a) d → S.size g ≤ d
+
+def ReductionTest (S : Support C) (X : SetPre C) :=
+  (∀ {x} (a : X.obj x), KeepsGenerators S X a →
+    ∀ {g} (f : C.hom g x), S.globe g → ∀ d,
+      AtMost S X (X.res f a) d ↔ AtMost S (yo x) f d) ∧
+  ∀ {x} (a : X.obj x), ∃ (y : C.Obj) (p : C.hom x y) (b : X.obj y),
+    Split p ∧ S.active p ∧ KeepsGenerators S X b ∧ X.res p b = a ∧
+    (∀ {w} (q : C.hom x w) (c : X.obj w), Split q → KeepsGenerators S X c →
+      X.res q c = a → y = w ∧ HEq p q ∧ HEq b c) ∧
+    ∀ {z} (c : X.obj z) (f : C.hom x z), KeepsGenerators S X c → X.res f c = a →
+      ∃ g : C.hom y z, C.mul p g = f ∧ X.res g c = b ∧ KeepsGenerators S (yo z) g ∧
+        ∀ {w} (q : C.hom x w) (e : C.hom w z), Split q →
+          KeepsGenerators S (yo z) e → C.mul q e = f → y = w ∧ HEq p q ∧ HEq g e
+
+def FreeReductions (r : ThreeColumns w x)
+    (d : GlobeFaces R v y) (f : GlobeFaces R y (w.form (columnRow x 1)))
+    (g : GlobeFaces R (w.form (columnRow x 1)) u) :=
+  ∀ {O E I J : Type} {a : E → Bool → O}
+    {L : SetPre D} {l : NatMap (discrete D O) L} {t : E → L.obj y}, Free d l t a →
+    ∀ {b : I → Bool → L.obj y}, Positive d l b →
+    ∀ {H : SetPre D} {m : NatMap L H} {s : I → H.obj (w.form (columnRow x 1))},
+    Free f m s b → ∀ {c : J → Bool → H.obj (w.form (columnRow x 1))},
+    Admissible r f l m c → ∀ {T : SetPre D} {k : NatMap H T} {p : J → T.obj u},
+    Free g k p c → ReductionTest R L ∧ ReductionTest R H ∧ ReductionTest R T
+
+/-- Lemma 5.2 on the same Θ₄ as all three pasting assertions.
+The size of a globe is determined by the dimension of the suspension. -/
+theorem lemma_5_2 :
+    ∃ (C : Nat → Cat) (S : ∀ n, Support (C n))
+      (w : ∀ n, Coordinates (S n) (S (n+1))),
+      (∀ x : (C 0).Obj, x = (C 0).pt) ∧ (S 0).globe (C 0).pt ∧
+      (∀ {x y} (f : (C 0).hom x y), (S 0).active f ∧ (S 0).inert f) ∧
+      (∀ n, (C (n+1)).pt = (w n).form (columnRow (C n).pt 0)) ∧
+      let susp := fun (n : Nat) (x : (C n).Obj) => (w n).form (columnRow x 1)
+      (∀ n, (S n).size (C n).pt = 0) ∧
+      (∀ n x, (S (n+1)).size (susp n x) = (S n).size x + 1) ∧
+      let y := susp 3 (C 3).pt
+      let x := susp 2 (C 2).pt
+      let u := susp 3 (susp 2 (susp 1 (C 1).pt))
+      ∃ (d : GlobeFaces (S 4) (C 4).pt y)
+        (f : GlobeFaces (S 4) y (susp 3 x)) (g : GlobeFaces (S 4) (susp 3 x) u)
+        (r : ThreeColumns (w 3) x), Tower r d f g ∧ FreeReductions r d f g := by sorry
+
+end WeakUnits.Theta.GlobularTest
