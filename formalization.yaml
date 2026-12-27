@@ -746,6 +746,13 @@ fidelity:
     projection to components is bijective on objects and hom sets.
     QuasiHomSets and QuasiWordSquare compute the functorial action on
     the zero-row homotopy categories and its restriction to words.
+    SpecialHorn proves relative first outer horn filling when the
+    leading edge represents an isomorphism. CoherentInverses and
+    DetectEquivalences identify the three tests by coherent maps,
+    homotopy category isomorphisms and the original weak edges.
+    CategoricalCriterion recovers simplicial inverses from the internal
+    hom test. QuasiFunctorResults gives the two pairs on the functor
+    quasicategories of the localizations.
     PresheafResults uses full subcategories of Mathlib simplicial
     presheaves for the complete targets. Weak equivalences are tested
     objectwise by internal homs into all Mathlib Kan complexes. The

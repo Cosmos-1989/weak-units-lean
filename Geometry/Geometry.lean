@@ -26,3 +26,4 @@ public import Geometry.MappingResults
 public import Geometry.HomotopyComparison
 public import Geometry.QuasiUnit
 public import Geometry.QuasiWordSquare
+public import Geometry.QuasiFunctorResults

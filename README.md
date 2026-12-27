@@ -664,6 +664,36 @@ discretization equivalence and the action of each relative functor.
 strictly commuting square between the induced functors on words and
 on the zero-row homotopy categories.
 
+### Equivalences and coherent inverses in quasicategories
+
+[SpecialHorn](Geometry/Geometry/SpecialHorn.lean) proves Joyal's first
+outer horn lifting theorem for inner fibrations between quasicategories.
+It suffices for the leading edge to be an isomorphism in the homotopy
+category. The proof uses the right fibration argument in
+[Rezk, *Stuff about quasicategories*, §28](https://ncatlab.org/nlab/files/RezkQuasicategories.pdf#page=67).
+It adjoins a final vertex to the ordinal indexing a simplex. Forgetting
+that vertex, including the relative construction, gives a right
+fibration. Iterating this operation reduces the problem to lifting
+an isomorphism with specified source.
+
+[CoherentInverses](Geometry/Geometry/CoherentInverses.lean) proves that
+an edge is an isomorphism in the homotopy category exactly when it
+extends across Mathlib's `SSet.coherentIso`. It lifts such extensions
+over a specified base diagram. The alternating simplex argument uses
+the parity and rigidity lemmas of the proof library.
+[DetectEquivalences](Geometry/Geometry/DetectEquivalences.lean) deduces
+that the weak edges in the complete Segal model coincide with these
+isomorphisms on the horizontal row.
+
+[CategoricalCriterion](Geometry/Geometry/CategoricalCriterion.lean)
+makes the internal hom test equivalent to having a simplicial inverse
+up to two families parametrized by the walking isomorphism. Mathlib's
+inner anodyne pushout product theorem supplies the quasicategory
+structure on the internal homs.
+[QuasiFunctorResults](Geometry/Geometry/QuasiFunctorResults.lean)
+gives the two-sided comparisons on functor quasicategories in both
+variables for Theorem 1.2, Proposition 15.1 and Corollary 15.2.
+
 ### Complete Θₙ-spaces as Mathlib simplicial presheaves
 
 [SmallInternalHom](Geometry/Geometry/SmallInternalHom.lean) identifies
