@@ -2462,3 +2462,14 @@ public import WeakUnits.FiniteTowerCategory
 public import WeakUnits.FiniteTowerCodes
 public import WeakUnits.FiniteTowerDK
 public import WeakUnits.FiniteUnitMaps
+public import WeakUnits.FibreMotions
+public import WeakUnits.FixedUnitCriterion
+public import WeakUnits.FixedUnitLabels
+public import WeakUnits.FixedUnitProducts
+public import WeakUnits.LabelledArrowClasses
+public import WeakUnits.LabelledBinaryFaces
+public import WeakUnits.RecognizedComponents
+public import WeakUnits.RecognizedHoms
+public import WeakUnits.RecognizedIdentities
+public import WeakUnits.RecognizedMaps
+public import WeakUnits.TowerRecognition

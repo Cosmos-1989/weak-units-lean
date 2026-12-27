@@ -345,6 +345,32 @@ In dimension four its restriction includes the eight actual
   coverage required for recognition. It uses the strict laws and
   the chosen grids above.
 
+### Recognition from a strict positive labelling (Lemma 8.1)
+
+[TowerRecognition](WeakUnits/TowerRecognition.lean) starts with an
+arbitrary finite globular tower, a complete target with 0-truncated top
+fibres, and a map of positive diagrams. `Recognition.Covers` asks for
+surjectivity on components over each prescribed lower boundary, and
+bijectivity in the last dimension. At dimension zero there is only the
+bijection. From these assumptions `Recognition.recognize` derives all
+recursive tests of Definition 7.1. `Recognition.realization` constructs
+a pointwise homotopy equivalence whose composite with the canonical
+labelling is the given map.
+
+* [FixedUnitLabels](WeakUnits/FixedUnitLabels.lean) requires the two
+  faces to agree in the source and the path to a degeneracy to fix
+  both faces. [FibreMotions](WeakUnits/FibreMotions.lean) proves that
+  the path lies in the required hom.
+* [FixedUnitProducts](WeakUnits/FixedUnitProducts.lean) composes such
+  paths by lifting a pair of columns with both faces prescribed.
+  [RecognizedIdentities](WeakUnits/RecognizedIdentities.lean) identifies
+  the corresponding cells with precisely the recursively marked units.
+  This proves closure under composition without a separate assumption.
+* [RecognizedHoms](WeakUnits/RecognizedHoms.lean) recovers the canonical
+  comparison on hom objects. [RecognizedMaps](WeakUnits/RecognizedMaps.lean)
+  proves preservation of weak units for strictly commuting maps of
+  labellings and naturality up to a homotopy relative to the labels.
+
 ### Strict labelling and recognition of identity classes (§8)
 
 [RelativeTrack](WeakUnits/RelativeTrack.lean) descends the comparison span

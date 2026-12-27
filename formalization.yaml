@@ -299,7 +299,13 @@ status:
     detects all globe markings on the projections. We derive a
     sufficient condition for the universal comparison in terms of
     presentations of the source rows and coverage of outer units.
-    We establish these conditions for the selected four-category by
+    For arbitrary finite towers with a strict positive labelling we
+    prove the recognition criterion of Lemma 8.1 from the stated tests
+    on components. A path relative to both faces detects the identity
+    class, and composition of such paths proves the inner closure
+    condition. We derive the recursive tests and a pointwise equivalence
+    respecting the labels. Compatible strict maps preserve weak units.
+    We establish the presentation conditions for the selected four-category by
     simultaneous induction on products of hom presentations. Theorem 1.1
     is proved in this model by Representative.representation, including
     a homotopy inverse and transport of the top truncation condition.
@@ -836,7 +842,7 @@ alignment:
       module: "WeakUnits.Units"
       comparator_config: "comparator.json"
       status: "adapted"
-      note: "Recognition under bijections on hom classes."
+      note: "Recognition under bijections on hom classes. The library theorem Cells.Native.Recognition.recognize handles strict positive labellings over arbitrary finite towers using just the layerwise component tests and the target hypotheses."
     - source: "Theorem 1.1 and Section 8"
       lean: "WeakUnits.Cells.resolution_exists"
       module: "WeakUnits.Resolution"
