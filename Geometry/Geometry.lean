@@ -14,3 +14,4 @@ public import Geometry.IntrinsicDensity
 public import Geometry.GeometricRecognition
 public import Geometry.StandardComparisons
 public import Geometry.MarkedUniversalProperty
+public import Geometry.LocalizationResults

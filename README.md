@@ -546,6 +546,32 @@ variables.
   weak arrow to the same Mathlib `π₀` class as an identity in degree one.
   The equalities on the original family and on K are strict.
 
+### Homotopy categories and the two comparison maps
+
+[VerticalCategory](Geometry/Geometry/VerticalCategory.lean) constructs a
+category of simplicial spaces with hom sets `SSet.π₀ (Mapping A B)`.
+[ProjectLocalization](Geometry/Geometry/ProjectLocalization.lean)
+proves that the projection localizes at vertical homotopy equivalences.
+[ReflectionAdjunction](Geometry/Geometry/ReflectionAdjunction.lean)
+then constructs the left adjoint to the full inclusion of complete
+objects. For the composite, [CompleteTests](Geometry/Geometry/CompleteTests.lean)
+proves Mathlib’s `Functor.IsLocalization` with the following class of
+maps. A map A → B belongs to this class exactly when restriction
+Map(B,Z) → Map(A,Z) is a homotopy equivalence for every complete Z.
+[EqualityOnCompleteTests](Geometry/Geometry/EqualityOnCompleteTests.lean)
+also detects equality in the localization by homotopy of the induced
+maps on each of these simplicial sets.
+
+[LocalizationResults](Geometry/Geometry/LocalizationResults.lean) gives
+both inverse identities for the specified comparisons of Theorem 1.2,
+Proposition 15.1 and Corollary 15.2. The ordinary localization of
+simplicial spaces records equalities of morphisms. At the level of
+mapping spaces the identities are witnessed by homotopies, on the
+weak-arrow-inverting subcomplexes, on maps from the classifying
+diagrams into complete targets, and on maps from their completions
+into arbitrary targets. The higher universal property is the one in
+[MarkedUniversalProperty](Geometry/Geometry/MarkedUniversalProperty.lean).
+
 ### Recognition from a coherent rectangular labelling (Lemma 8.1)
 
 The single-category statement is

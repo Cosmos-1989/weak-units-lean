@@ -694,6 +694,10 @@ fidelity:
     The weak-arrow condition is expressed with Mathlib π₀ in degree one.
     Completeness uses the injective fibrancy, spine and walking
     isomorphism tests in the complete Segal model of this project.
+    CompleteTests proves the Mathlib localization of simplicial spaces
+    detected by mapping into all complete targets. LocalizationResults
+    proves both inverse identities there and supplies the corresponding
+    homotopies of the three simplicial mapping spaces.
     For Corollary 15.2 the comparison statement gives relative functors
     and natural zigzags. The source is defined by the intrinsic
     selector tests of Proposition 14.2. The equivalence of the source
