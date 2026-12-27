@@ -344,6 +344,28 @@ dimension. Completeness of X is unnecessary for this step.
   the corresponding fibre of X. [FixedNatural](WeakUnits/FixedNatural.lean)
   proves naturality of both arrows of the span and of the lower isomorphism.
 
+[Geometry.lemma_6_1](Geometry/Geometry/FixedBoundary.lean) realizes the
+two legs as natural transformations of Mathlib topological presheaves.
+The identification of the discrete target commutes with every operator
+of the site by [DiscretePresheaves](Geometry/Geometry/DiscretePresheaves.lean).
+[BoundaryCells](Geometry/Geometry/BoundaryCells.lean) identifies the
+four-cells over each parallel pair with the path components of the closed
+subspace cut out by the two topological face equations. The quotient
+onto this discrete set has a continuous section and a deformation
+stationary on it. Each path component is contractible. All positive
+homotopy groups vanish at every point, as proved in
+[BoundarySpaces](Geometry/Geometry/BoundarySpaces.lean).
+
+The key comparison [SupportPullbacks](Geometry/Geometry/SupportPullbacks.lean)
+commutes realization with inverse images of simplicial subsets and
+arbitrary intersections. On each simplex the positive barycentric
+coordinates select a face. Membership can be checked there, including
+for degenerate representatives. [SubspaceDetection](Geometry/Geometry/SubspaceDetection.lean)
+proves independence of representatives, and
+[ClosedEmbeddings](Geometry/Geometry/ClosedEmbeddings.lean) uses a finite
+union of closed pieces in each simplex to prove closedness of the
+realized inclusion.
+
 ### Strict nerve and construction from the target (§§6, 8)
 
 [StrictNerve](WeakUnits/StrictNerve.lean) proves a characterization in
@@ -1605,6 +1627,10 @@ The following steps explain which geometry enters the theorem.
    [Support.proper_test](WeakUnits/ProperTest.lean) describes the core by
    factorization through embedded globes and the proper part by failure
    of activity. It uses Segal and deformation retract lifting.
+   [Geometry.lemma_5_1](Geometry/Geometry/ProperRestriction.lean)
+   gives the simultaneous extension result for realized mapping spaces,
+   label spaces and evaluation at the shape. It includes all topological
+   changes of base and the contractibility of the strict extension fibres.
 2. [Collapse.decompose and Collapse.unique](WeakUnits/ThetaCollapse.lean)
    give a unique nondegenerate reduction along a split epimorphism for
    every set-valued presheaf on a site satisfying the collapse laws.

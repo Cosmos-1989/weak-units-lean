@@ -478,6 +478,12 @@ fidelity:
     The fixed-boundary construction takes a strict Segal set presheaf
     as the lower nerve. We prove the Segal property directly and use
     trivial fibrations to discrete components to express 0-truncation.
+    For Lemma 6.1 we identify the realized fixed-boundary fibre with
+    the closed subspace defined by the two realized face maps. This uses
+    preservation of arbitrary intersections and pullback along simplicial
+    inclusions. The topological component projection admits a continuous
+    section and a strong deformation onto it over the set of strict cells.
+    The span is natural as a diagram of topological presheaves.
     The independent component_descent statement isolates the propagation
     from globes to all shapes. The library identifies strict nerves with
     recursive category objects in set presheaves with constant objects.

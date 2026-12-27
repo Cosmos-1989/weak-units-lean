@@ -7,3 +7,5 @@ public import Geometry.FreeObstruction
 public import Geometry.GeometricPasting
 public import Geometry.NaturalExtensions
 public import Geometry.BinaryFamilies
+public import Geometry.ProperRestriction
+public import Geometry.FixedBoundary
