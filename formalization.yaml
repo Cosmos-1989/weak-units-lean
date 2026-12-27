@@ -386,6 +386,15 @@ status:
     weak units at every level. Realization preserves and reflects the
     recursive Dwyer-Kan equivalences and has 0-truncated top homs.
     The original vertices meet every component.
+    Geometry.proposition_7_4 identifies the marked subspaces by
+    continuous evaluation and paths to degeneracy images. The comparisons
+    are natural homotopy equivalences on the realized mapping spaces
+    with strict factorization through the pure site. Geometry.lemma_8_1
+    uses path components of the simultaneous endpoint fibres at every
+    prescribed boundary. For a recursive source the map on subspaces
+    from pointwise equivalences to labellings passing the tests is a
+    homotopy equivalence. Geometry.theorem_1_1 applies this to the
+    selected four-dimensional model.
     We construct the four canonical comparisons of realized homs and
     prove their naturality up to homotopy relative to the labels.
     We derive all four comparisons for any strict four-category satisfying
@@ -553,6 +562,11 @@ fidelity:
     maps on rectangles by a homotopy end. We prove the comparison using
     the injective fibrancy of the homotopy right extension and restrict it
     to the marked components by evaluation at constant strings.
+    In Geometry the mapping spaces are realizations of simplicial
+    mapping objects and homotopy ends. We take path components of the
+    simultaneous fibres of the continuous endpoint maps at the given
+    vertices. Every point of the labelling space lies in the component
+    of a vertex and the boundary tests are independent of its choice.
     The separate algebraic component argument assumes total fillers with
     a determined output component. The resolution starts with strict operations already present,
     uses only equal-dimensional composition, and detects recursively defined

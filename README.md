@@ -520,6 +520,21 @@ compatible map on targets. This map is unique up to homotopy, and
 [RecognizedEquivalences](WeakUnits/RecognizedEquivalences.lean)
 detects the Dwyer–Kan condition on it.
 
+[BoundaryCoverage](Geometry/Geometry/BoundaryCoverage.lean) reads each
+test on the path components of the simultaneous topological fibre of
+the two face maps. The recursion ends with a bijection. For dimension
+zero it tests the object map alone. These conditions cut out a
+[clopen subspace](Geometry/Geometry/RecognitionLocus.lean) of the
+realized homotopy end. A point of the subspace determines an inducing
+equivalence up to a path of presheaf maps.
+[EquivalenceLocus](Geometry/Geometry/EquivalenceLocus.lean) proves the
+space-level statement for every recursive source. Evaluation on its
+canonical label is a homotopy equivalence from the union of components
+of pointwise equivalences onto the space of labellings passing the
+tests. It restricts the homotopy inverse and both inverse homotopies
+to these subspaces. [GeometricRecognition](Geometry/Geometry/GeometricRecognition.lean)
+applies this result to the representative of Theorem 1.1.
+
 ### Specialization to the four explicit layers
 
 [FourAsTower](WeakUnits/FourAsTower.lean) keeps the cells, the strict
@@ -1342,6 +1357,20 @@ used to construct the relative section. The translations are tested by
 families of triangles in the same Θ model.
 No identification with an independently implemented Haugseng or
 Bergner–Rezk model is used or claimed.
+
+[MarkedSubspaces](Geometry/Geometry/MarkedSubspaces.lean) describes the
+marked components on geometric realization by continuous evaluation and
+paths to the degeneracy images. The projection to the strict marked
+mapping space has a fibrewise contraction stable under arbitrary base
+change. [MarkedComparison](Geometry/Geometry/MarkedComparison.lean)
+gives the homotopy equivalences from there through the positive, pure
+and rectangular spaces. The comparison along the pure site agrees with
+direct restriction as a continuous map. The squares for changing the
+source and target commute at each step by
+[MarkedNaturality](Geometry/Geometry/MarkedNaturality.lean).
+[HomComponentCriterion](Geometry/Geometry/HomComponentCriterion.lean)
+tests the Dwyer–Kan condition on the maps of path components of the
+successive realized homs.
 
 ### Dwyer–Kan equivalences and labelled maps (§§7, 8 and 13)
 

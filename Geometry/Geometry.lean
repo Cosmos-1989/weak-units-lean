@@ -11,3 +11,4 @@ public import Geometry.ProperRestriction
 public import Geometry.FixedBoundary
 public import Geometry.RectangularDerived
 public import Geometry.IntrinsicDensity
+public import Geometry.GeometricRecognition
