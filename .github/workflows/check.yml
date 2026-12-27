@@ -35,6 +35,8 @@ jobs:
       matrix:
         config:
           - comparator.json
+          - comparator/core.json
+          - comparator/theta_grid.json
           - comparator/cells.json
           - comparator/collapse.json
           - comparator/component.json

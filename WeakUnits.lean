@@ -2904,3 +2904,8 @@ public import WeakUnits.PresentedRetracts
 public import WeakUnits.DerivedModelTest
 public import WeakUnits.DiagramKanModel
 public import WeakUnits.DiagramWeakDetection
+public import WeakUnits.ThetaAxisTests
+public import WeakUnits.ThetaPresentation
+public import WeakUnits.ThetaTestShapes
+public import WeakUnits.ThetaToGrid
+public import WeakUnits.ThetaTopTests

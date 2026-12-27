@@ -1,0 +1,12 @@
+{
+  "challenge_module": "ThetaGridChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Theta.Direct.theta_grid"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

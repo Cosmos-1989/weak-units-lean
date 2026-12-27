@@ -21,6 +21,19 @@ Both comparisons are homotopy natural and their composites are homotopic
 to the identities in the presheaf mapping spaces. Theorem 1.2 gives the
 two-sided equivalence of localizations for this same pair.
 
+The default [StrictThetaChallenge](StrictThetaChallenge.lean) states both
+results together on the iterated wreath category Θ₄. Its source uses the
+intrinsic tests of §14. Its target uses [inert globe inclusions](WeakUnits/ThetaTestShapes.lean),
+[axis completeness](WeakUnits/ThetaAxisTests.lean) and
+[iterated hom fibres](WeakUnits/ThetaTopTests.lean). The proof of
+[strict_theta](WeakUnits/ThetaPresentation.lean) identifies this definition
+with the recursive model. It supplies functors detecting weak equivalences,
+comparisons on every small source diagram and inverse maps on the target
+natural up to homotopy. In every finite dimension,
+[ThetaGridChallenge](ThetaGridChallenge.lean) gives the two relative
+functors and the three natural weak equivalences comparing this target
+with the complete n-fold model. See [ThetaToGrid](WeakUnits/ThetaToGrid.lean).
+
 [PresentationChallenge](PresentationChallenge.lean) states a joint version
 of Theorems 1.1 and 1.2 for complete four-fold spaces. It specifies the
 categories, both relative functors up to existence, reflection of weak
@@ -218,19 +231,21 @@ in `WeakUnits.Geometry`. Omit `--cache` with an existing build. The
 geometry statements are checked in their own CI job and lie outside the
 Comparator selections.
 
-There are thirty independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 87 deliberate `sorry` markers are confined to
+There are thirty-two independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
+Each imports only Std. The 89 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all thirty statement files and prints the 87
+A default `lake build` includes all thirty-two statement files and prints the 89
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
 | --- | --- | --- | ---: |
+| Strict and complete Θ₄ models | [StrictThetaChallenge](StrictThetaChallenge.lean) | [comparator.json](comparator.json) | 1 |
+| Complete Θₙ and n-fold models | [ThetaGridChallenge](ThetaGridChallenge.lean) | [comparator/theta_grid.json](comparator/theta_grid.json) | 1 |
 | Strict and complete four-fold models | [PresentationChallenge](PresentationChallenge.lean) | [comparator/presentation.json](comparator/presentation.json) | 2 |
 | Tamsamani and complete n-fold models | [FoldedChallenge](FoldedChallenge.lean) | [comparator/folded.json](comparator/folded.json) | 1 |
 | Strict and Tamsamani models in dimension four | [CorollaryChallenge](CorollaryChallenge.lean) | [comparator/corollary.json](comparator/corollary.json) | 1 |
-| Orders, padding, components and units | [Challenge](Challenge.lean) | [comparator.json](comparator.json) | 10 |
+| Orders, padding, components and units | [Challenge](Challenge.lean) | [comparator/core.json](comparator/core.json) | 10 |
 | Globular resolutions | [CellsChallenge](CellsChallenge.lean) | [comparator/cells.json](comparator/cells.json) | 2 |
 | Collapses | [CollapseChallenge](CollapseChallenge.lean) | [comparator/collapse.json](comparator/collapse.json) | 3 |
 | Strict Segal descent to components | [ComponentChallenge](ComponentChallenge.lean) | [comparator/component.json](comparator/component.json) | 1 |
@@ -261,13 +276,12 @@ expected warnings.
 Each configuration selects its own declarations. A Palomar submission
 would select **one** configuration, the repository root and the shared
 [metadata](formalization.yaml) at a fixed public commit. The default
-configuration selects the ten results in [Challenge](Challenge.lean).
-The two statements for §15 and the joint statement for Theorems 1.1 and
-1.2 include their relative categories in full. Those three and the
-computad statement exceed the preferred count of 300 lines.
-The Corollary and Presentation files also exceed
-32 KiB. All files fit the hard limits of 1,000 lines and 100 KiB.
-The other statement files fit the preferred limits.
+configuration selects the joint Θ₄ statement for Theorems 1.1 and 1.2.
+The two joint statements, the Θₙ comparison, both §15 comparisons and the
+computad statement include their definitions and exceed the preferred
+300 lines. The two joint statements, the Θₙ comparison and Corollary 15.2
+also exceed 32 KiB. All files fit the hard limits of 1,000 lines and
+100 KiB. The other statement files fit the preferred limits.
 
 On Linux with bubblewrap, Python 3 and user namespaces, run each comparison
 in a fresh checkout without a .lake directory. This loop uses clean archives
@@ -3824,7 +3838,7 @@ comparison of presentations in the Rezk model. No separate theorem
 identifying this model with a different construction of infinity
 categorical localization is assumed in the proofs.
 
-## The ten statements in the default configuration
+## The ten statements in comparator/core.json
 
 ### From planar supports to schedules
 
@@ -3919,7 +3933,7 @@ categorical localization is assumed in the proofs.
 ## Other checked results and limits
 
 The following results belong to the solution library. The full library
-audit covers them. They supplement the thirty Comparator selections.
+audit covers them. They supplement the thirty-two Comparator selections.
 
 * [Factorizations](WeakUnits/Factorizations.lean) completes the cut
   classification in the decorated history model of Theorem 3.2. Fix a
