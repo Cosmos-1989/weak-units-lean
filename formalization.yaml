@@ -721,6 +721,14 @@ fidelity:
     detected by mapping into all complete targets. LocalizationResults
     proves both inverse identities there and supplies the corresponding
     homotopies of the three simplicial mapping spaces.
+    MappingComparisons adds fixed-vertex full faithfulness and
+    essential surjectivity in the complete Segal presentations.
+    SegalVertexFibration identifies the fixed tuples as pullbacks
+    along Kan fibrations. LocalizedMappingSpaces and MappingResults
+    compare the actual restrictions to localized hom spaces. They
+    give simplicial homotopy equivalences, bijections on components,
+    equivalences of fundamental groupoids and the induced maps on all
+    based homotopy groups after geometric realization.
     PresheafResults uses full subcategories of Mathlib simplicial
     presheaves for the complete targets. Weak equivalences are tested
     objectwise by internal homs into all Mathlib Kan complexes. The

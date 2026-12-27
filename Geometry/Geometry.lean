@@ -22,3 +22,4 @@ public import Geometry.GridDetection
 public import Geometry.GlobalComparison
 public import Geometry.SlotwiseProjection
 public import Geometry.AmbientPartitions
+public import Geometry.MappingResults

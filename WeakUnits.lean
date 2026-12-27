@@ -2859,3 +2859,14 @@ public import WeakUnits.RaisedFibres
 public import WeakUnits.SkeletonEmbedding
 public import WeakUnits.SubdivisionTest
 public import WeakUnits.TotalDimension
+public import WeakUnits.CompleteFullFaithful
+public import WeakUnits.FibrantTuples
+public import WeakUnits.GraphProjections
+public import WeakUnits.HomotopyOnTuples
+public import WeakUnits.LocalizedHoms
+public import WeakUnits.MappingComparisons
+public import WeakUnits.TupleFrame
+public import WeakUnits.TupleInvariance
+public import WeakUnits.TupleTube
+public import WeakUnits.VertexEvaluation
+public import WeakUnits.VertexFibration

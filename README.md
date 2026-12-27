@@ -575,6 +575,28 @@ diagrams into complete targets, and on maps from their completions
 into arbitrary targets. The higher universal property is the one in
 [MarkedUniversalProperty](Geometry/Geometry/MarkedUniversalProperty.lean).
 
+### Localized morphisms with both endpoints fixed
+
+[MappingComparisons](WeakUnits/MappingComparisons.lean) compares
+the spaces of arrows from the image of x to the image of y. The proof
+factors an equivalence of fibrant diagrams through its mapping path
+object. Both trivial projections remain equivalences on every fixed
+tuple of vertices. The same argument applies to any two complete
+presentations satisfying the marked universal property.
+
+[SegalVertexFibration](Geometry/Geometry/SegalVertexFibration.lean)
+exhibits the joint vertex map as a Kan fibration and its fibre as a
+Mathlib pullback. [LocalizedMappingSpaces](Geometry/Geometry/LocalizedMappingSpaces.lean)
+identifies the comparison on that fibre with the restriction of the
+specified functor. [MappingResults](Geometry/Geometry/MappingResults.lean)
+applies this to Theorem 1.2, Proposition 15.1 and Corollary 15.2 in
+both directions. For each pair of objects and for strings of every
+length the induced map is a simplicial homotopy equivalence, gives
+a bijection on components and an equivalence of fundamental groupoids,
+and realizes to a homotopy equivalence with the indicated maps on all
+based homotopy groups. These mapping spaces are computed inside the
+complete Segal localizations of the relative categories.
+
 ### Complete Θₙ-spaces as Mathlib simplicial presheaves
 
 [SmallInternalHom](Geometry/Geometry/SmallInternalHom.lean) identifies
