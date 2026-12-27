@@ -35,6 +35,7 @@ jobs:
           - comparator/strict.json
           - comparator/selector.json
           - comparator/transport.json
+          - comparator/classifying.json
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:

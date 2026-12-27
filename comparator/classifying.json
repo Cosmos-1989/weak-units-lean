@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ClassifyingChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Rezk.Kan.local_square",
+    "WeakUnits.Rezk.Kan.local_mapping",
+    "WeakUnits.Rezk.Kan.local_reflection"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

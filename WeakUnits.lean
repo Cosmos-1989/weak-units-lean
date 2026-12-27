@@ -2351,3 +2351,16 @@ public import WeakUnits.SmallToLargeSections
 public import WeakUnits.SmallWeakEquivalence
 public import WeakUnits.SphericalComparison
 public import WeakUnits.VerticalResolution
+public import WeakUnits.CompletedComparisons
+public import WeakUnits.CompletedNerves
+public import WeakUnits.LargeFibrantPowers
+public import WeakUnits.LargeFunctorial
+public import WeakUnits.LargeLocalization
+public import WeakUnits.LocalEquivalences
+public import WeakUnits.LocalMappingTest
+public import WeakUnits.MappingDetection
+public import WeakUnits.PowerTransposition
+public import WeakUnits.SegalPresentation
+public import WeakUnits.VerticalInverses
+public import WeakUnits.VerticalMapping
+public import WeakUnits.VerticalParameters
