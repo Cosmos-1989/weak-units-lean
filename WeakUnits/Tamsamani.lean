@@ -55,7 +55,7 @@ def edge (i j : Fin (k+1)) (h : i ≤ j) : Delta 1 k where
     split <;> split
     · exact Fin.le_refl _
     · exact h
-    · omega
+    · rename_i ha hb; exact False.elim (ha (Nat.eq_zero_of_le_zero (Nat.le_trans e (Nat.le_of_eq hb))))
     · exact Fin.le_refl _
 
 end Delta

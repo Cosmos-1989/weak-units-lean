@@ -37,6 +37,8 @@ jobs:
           - comparator/transport.json
           - comparator/classifying.json
           - comparator/universal.json
+          - comparator/corollary.json
+          - comparator/folded.json
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:

@@ -14,14 +14,6 @@ variable {B : Type} {d : Nat} {S : Signature B d} {A : Layer S}
     {h : d < 4} {j : d+1 < 4}
 noncomputable section
 
-structure Choice2 (h : d < 4) (j : d+1 < 4) (x : A.X a) (K : Layer L.next) where
-  arrows : Step (selectObj x).next (Words d) L
-  cells : Step arrows.next (indiscrete (Words d).next) K
-  units : ∀ b (t : (Words d).X b), Acts L ⟨d,h⟩ rfl
-    (Adjacent K ⟨d+1,j⟩ rfl (fun _ => Eq)) (a := a) (x := x) (arrows.val b t)
-  loops : ∀ b (t : (Words d).X b), Acts K ⟨d+1,j⟩ rfl (fun _ => Eq)
-    (a := bd x x) (x := arrows.val b t) (cells.val (bd t t) ())
-
 variable {F : FamilyOf (n := 2) (extend h (extend j (Native.constant K (site 0))))}
   {k : ProductCompatible (down (down F))}
   (u : LayerTest (n := 0) (down F) k) (v : LayerTest (n := 1) F u.products)

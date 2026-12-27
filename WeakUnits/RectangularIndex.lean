@@ -31,9 +31,9 @@ def inj (W : Wide C) : Wide (delta C) where
   unit _ := ⟨Increasing.ident _,W.unit _⟩
   comp u v := ⟨u.1.comp v.1,W.comp u.2 v.2⟩
 
-def product : Nat → Cat
-  | 0 => base
-  | n+1 => delta (product n)
+/-- The product of n copies of the simplex category, outer coordinate first. -/
+def product : Nat → Cat :=
+  Nat.rec base (fun _ C => delta C)
 
 def axes : (n : Nat) → Wide (product n)
   | 0 => Wide.all _

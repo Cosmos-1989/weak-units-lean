@@ -34,8 +34,11 @@ theorem fillers (h : Lifts (pre f Z) u)
 
 end Functions
 
-theorem HEquiv.vertical {a : Map X Y} (e : HEquiv a)
-    (i : ∀ n, Function.Injective (@a.app n)) : Theta.VerticalTest a := by
+/-- Lifts of the maps of function complexes give extensions over the
+pushout products defining the vertical test. -/
+theorem vertical_of_pre {a : Map X Y}
+    (h : ∀ {T}, KanObject T → TrivialFibration (Functions.pre a T)) :
+    Theta.VerticalTest a := by
   intro T D W k p
   let V := full D.asSimp
   let U : Sub D.asSimp := ⟨W.holds,fun u x => W.stable (Theta.Descent.ordinalOp u) x⟩
@@ -54,12 +57,16 @@ theorem HEquiv.vertical {a : Map X Y} (e : HEquiv a)
   let w : Map (times Y U.toSimp) T.asSimp :=
     ⟨fun x => p.val (x.1,x.2.val) (.inr x.2.property),
       fun f x => (p.nat (Theta.Descent.ordinalOp f) (x.1,x.2.val) (.inr x.2.property)).symm⟩
-  obtain ⟨q,l,r⟩ := Functions.fillers (Functions.weak_inclusion t i e u) v w (fun _ _ => rfl)
+  obtain ⟨q,l,r⟩ := Functions.fillers (h t u) v w (fun _ _ => rfl)
   refine ⟨fun x => q.app (x.1,⟨x.2,trivial⟩),fun f x => (q.natural (Arrow.fromOp f) (x.1,⟨x.2,trivial⟩)).symm,?_⟩
   rintro n ⟨y,z⟩ (⟨x,h⟩|h)
   · change a.app x = y at h
     subst y
     exact l x ⟨z,trivial⟩
   exact r y ⟨z,h⟩
+
+theorem HEquiv.vertical {a : Map X Y} (e : HEquiv a)
+    (i : ∀ n, Function.Injective (@a.app n)) : Theta.VerticalTest a :=
+  vertical_of_pre (fun {_} t => Functions.weak_inclusion t i e)
 
 end WeakUnits.Pasting

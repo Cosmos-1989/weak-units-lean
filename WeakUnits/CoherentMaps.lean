@@ -102,7 +102,7 @@ end OnFibre
 
 /-- The object relation is isomorphism in the outer truncation when the
 truncations exist. -/
-def rel0 (A : Four) : A.O → A.O → Prop := Adjacent A.one 0 rfl A.rel1 PUnit.unit
+def rel0 (A : Four) : A.O → A.O → Prop := Adjacent A.one ⟨0,Nat.zero_lt_succ 3⟩ rfl A.rel1 PUnit.unit
 
 /-- Comparison at every prescribed boundary, including the empty boundary
 of objects. At the top, comparison modulo equality is literal bijectivity. -/

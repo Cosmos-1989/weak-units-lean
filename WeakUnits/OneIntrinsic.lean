@@ -45,12 +45,6 @@ variable {L : Layer A.next} {K : Layer L.next} {j : d+1 < 4}
   (u : LayerTest (n := 0) (down F) k) (w : Closed h (down F) a)
   (p : Cells.Hom L x x)
 
-
-def Algebraic (h : d < 4) (j : d+1 < 4) (p : Cells.Hom L x x) (e : Cells.Hom K p p) : Prop :=
-  Adjacent K ⟨d+1,j⟩ rfl (fun _ => Eq) (bd x x) (Cells.times L ⟨d,h⟩ rfl p p) p ∧
-  (∀ y : A.X a, DK (L := K) (K := K) j (leftObj (h := h) (y := y) p) (leftArr (h := h) e)) ∧
-  ∀ y : A.X a, DK (L := K) (K := K) j (rightObj (h := h) (y := y) p) (rightArr (h := h) e)
-
 include u in
 theorem idem :
     ClassOf (down F) (bd x x)

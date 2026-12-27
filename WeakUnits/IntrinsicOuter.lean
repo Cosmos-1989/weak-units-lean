@@ -20,9 +20,6 @@ variable {L : Layer A.next} {K : Layer L.next} {Y : Layer K.next} {j : d+1 < 4} 
   (u : LayerTest (n := 0) (down (down F)) k)
   (v : LayerTest (n := 1) (down F) u.products)
 
-def Test (h : d < 4) (j : d+1 < 4) (l : d+2 < 4) (Y : Layer K.next) : Prop :=
-  ∀ a (x : A.X a), ∃ p : Cells.Hom L x x, ∃ t : Choice2 j l p Y, Algebraic h j l p t
-
 include u v in
 theorem cellwise (w : ∀ a, Closed h (down F) a) : Admits F ↔ Test h j l Y := by
   constructor
@@ -46,9 +43,6 @@ variable {L : Layer A.next} {K : Layer L.next} {Y : Layer K.next} {Z : Layer Y.n
     (u : LayerTest (n := 0) (down (down (down F))) k)
     (v : LayerTest (n := 1) (down (down F)) u.products)
     (c : LayerTest (n := 2) (down F) v.products)
-
-def Test (h : d < 4) (j : d+1 < 4) (l : d+2 < 4) (o : d+3 < 4) (Z : Layer Y.next) : Prop :=
-  ∀ a (x : A.X a), ∃ p : Cells.Hom L x x, ∃ t : Choice3 j l o p Z, Algebraic h j l o p t
 
 include u v c in
 theorem cellwise (w : ∀ a, Closed h (down F) a) : Admits F ↔ Test h j l o Z := by

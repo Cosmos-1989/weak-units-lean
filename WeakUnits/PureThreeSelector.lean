@@ -17,19 +17,6 @@ noncomputable section
 
 variable {Y : Layer K.next} {l : d+2 < 4}
 
-abbrev Faces (d : Nat) := level (Words d)
-
-structure Choice3 (h : d < 4) (j : d+1 < 4) (l : d+2 < 4) (x : A.X a) (Y : Layer K.next) where
-  arrows : Step (selectObj x).next (Words d) L
-  faces : Step arrows.next (Faces d) K
-  cells : Step faces.next (indiscrete (Faces d).next) Y
-  units : ∀ b (t : (Words d).X b), Acts L ⟨d,h⟩ rfl (Binary.adjacent2 K Y j l)
-    (a := a) (x := x) (arrows.val b t)
-  loops : ∀ b (t : (Words d).X b) (q : Cells.Hom (Faces d) t t), Acts K ⟨d+1,j⟩ rfl
-    (Adjacent Y ⟨d+2,l⟩ rfl (fun _ => Eq)) (a := bd x x) (x := arrows.val b t) (faces.val (bd t t) q)
-  top : ∀ b (q : (Faces d).X b), Acts Y ⟨d+2,l⟩ rfl (fun _ => Eq)
-    (a := arrows.next.map b) (x := faces.val b q) (cells.val (bd q q) ())
-
 variable {F : FamilyOf (n := 3) (extend h (extend j (extend l (Native.constant Y (site 0)))))}
   {k : ProductCompatible (down (down (down F)))}
   (u : LayerTest (n := 0) (down (down F)) k)

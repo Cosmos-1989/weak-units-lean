@@ -1,4 +1,5 @@
 module
+public import WeakUnits.CellTests
 public import WeakUnits.LocalDK
 public import WeakUnits.NativeOneSelection
 
@@ -50,11 +51,6 @@ def localMap (w : Marking.Hom (D a) (E b)) (u : A.X a → A'.X b)
   hom x y := homMap D E (v x y)
   onObj := p
   onHom := by rintro x y ⟨⟩ f; exact q x y f
-
-def DK (h : d < 4) (u : A.X a → A'.X b)
-    (v : ∀ x y, Cells.Hom L x y → Cells.Hom K (u x) (u y)) : Prop :=
-  (∀ y, ∃ x, Adjacent K ⟨d,h⟩ rfl (fun _ => Eq) b (u x) y) ∧
-  ∀ x y, Function.Injective (v x y) ∧ Function.Surjective (v x y)
 
 theorem criterion (w : LocalMap D a E b) (c : Correct D) (e : Correct E) :
     Pointwise (send w.map) ↔

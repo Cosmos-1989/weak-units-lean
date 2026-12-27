@@ -40,8 +40,6 @@ namespace PointModel
 open Pasting (HEquiv)
 open Pasting.Translation (IsPoint)
 
-abbrev level (A : Layer S) := free A.next (fun _ => Unit)
-
 def gen (A : Layer S) (b : A.Ends) : (level A).X b :=
   includeGen (G := fun _ => Unit) A.next ()
 
@@ -71,10 +69,6 @@ theorem three_resolved (g : ∀ b, Nonempty (A.X b)) : Resolved (three A h k l) 
 theorem point₁ : Resolved (J₁ h) := one_resolved h (fun _ => ⟨()⟩)
 theorem point₂ : Resolved (J₂ h k) := two_resolved h k (fun _ => ⟨()⟩)
 theorem point₃ : Resolved (J₃ h k l) := three_resolved h k l (fun _ => ⟨()⟩)
-
-def selectObj (x : A.X a) : Step (Slice.atWall S a) (vertex d) A where
-  val _ _ := x
-  mult p := False.elim p
 
 def selectGen {C : Type} {T : Signature C d} {A' : Layer T}
     {f : FaceMap S T} (p : Step f A A') {L : Layer A'.next}

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "FoldedChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Tamsamani.proposition_diagrams"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

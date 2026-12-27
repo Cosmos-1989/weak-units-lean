@@ -37,7 +37,6 @@ open Assembly (stable)
 
 open Theta.Positive.Selector
 
-
 namespace AtThree
 open PointModel
 variable {L : Layer A.next} {K : Layer L.next} {Y : Layer K.next} {Z : Layer Y.next}
@@ -49,12 +48,6 @@ variable {L : Layer A.next} {K : Layer L.next} {Y : Layer K.next} {Z : Layer Y.n
     (c : LayerTest (n := 2) (down F) v.products)
     (w : Closed h (down F) a) (p : Cells.Hom L x x)
     (r : Choice3 j l o p Z)
-
-def Algebraic (h : d < 4) (j : d+1 < 4) (l : d+2 < 4) (o : d+3 < 4) (p : Cells.Hom L x x)
-    (r : Choice3 j l o p Z) : Prop :=
-  Binary.adjacent3 K Y Z j l o (bd x x) (L.op (high h x x x) p p) p ∧
-    (∀ y : A.X a, Binary.left3 j l o (b := ()) (high h x x y) r.cells) ∧
-    ∀ y : A.X a, Binary.right3 j l o (b := ()) (high h y x x) r.cells
 
 include u v c in
 theorem algebraic :

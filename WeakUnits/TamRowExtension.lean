@@ -85,7 +85,7 @@ def levels (A : Space.{0} (n+1)) : Pre (grid (n+1)) where
     change (D.act f).app ((p.val y).app (((R.obj (layer A m)).act g).app
       ((q.val z).app a))) = (D.act ((grid n).mul f g)).app
         (((R.map (operator A (u.comp v))).val z).app a)
-    rw [p.natural,D.comp,← operator_mul,R.mul]
+    erw [p.natural g ((q.val z).app a),D.comp,← operator_mul,R.mul]
     rfl
 
 def levelMap (f : Hom A B) : Transform (R.levels A) (R.levels B) where

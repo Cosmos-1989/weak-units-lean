@@ -1,4 +1,5 @@
 module
+public import WeakUnits.CellTests
 public import WeakUnits.NativePointCriterion
 
 @[expose] public section
@@ -45,13 +46,6 @@ structure Resolved {K : System S (site n)} (V : FamilyOf K) : Prop where
   point : ∀ b, Point (V b)
   products : ProductCompatible V
   marked : ProductMarks V
-
-def indiscrete (S : Signature B d) : Layer S where
-  X _ := Unit
-  op _ _ _ := ()
-  laws := ⟨fun _ _ _ _ _ _ _ => rfl,fun _ _ _ _ _ _ _ _ _ _ _ => rfl⟩
-
-abbrev vertex (d : Nat) := indiscrete (Slice.signature d)
 
 def top (S : Signature B d) : FamilyOf (n := 0) (Native.constant (indiscrete S) (site 0)) :=
   fun _ => ⟨fun j => Fin.elim0 j⟩
@@ -109,7 +103,6 @@ theorem step (g : ∀ b, Nonempty (A.X b)) : Resolved (lift h D) := by
     exact point_resolution x k.correct (fun y z => c.point (bd y z))
   intro i a b e p x y v w _ _
   exact all_acts c h _
-
 
 end PointModel
 

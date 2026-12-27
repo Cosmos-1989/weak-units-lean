@@ -1,4 +1,5 @@
 module
+public import WeakUnits.CellCoordinates
 public import WeakUnits.NativeLayers
 public import WeakUnits.Detection
 
@@ -17,16 +18,6 @@ variable {J : Cat} {W : Wide J} {X Y Z : Shape J} {x y z : J.Obj}
     {A : Layer S} {A' : Layer T}
 
 namespace Slice
-
-def signature (d : Nat) : Signature Unit d directions where
-  P _ _ _ _ := False
-  below h := False.elim h
-  unique h := False.elim h
-  triple h := False.elim h
-  rect _ h := False.elim h
-
-def atWall (S : Signature B d directions) (a : B) : FaceMap (signature (directions := directions) d) S :=
-  ⟨fun _ => a,fun h => False.elim h⟩
 
 abbrev nodes (A : Layer S) (a : B) := (atWall S a).pull A
 

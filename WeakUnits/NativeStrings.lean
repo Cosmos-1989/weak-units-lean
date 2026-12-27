@@ -1,4 +1,5 @@
 module
+public import WeakUnits.CellCoordinates
 public import WeakUnits.NativeLayers
 
 @[expose] public section
@@ -16,15 +17,6 @@ variable {J : Cat} {W : Wide J} {X Y Z : Shape J} {x y z : J.Obj}
     {A : Layer S} {A' : Layer T}
 
 variable {N : System A.next W} {M : System A'.next W} {h : d < directions}
-abbrev bd (u v : A.X a) : A.Ends := ⟨a,u,v⟩
-
-abbrev low (p : S.P i a b c) (r s : A.X a) (t u : A.X b) :
-    A.next.P i (bd r s) (bd t u) (bd (A.op p r t) (A.op p s u)) :=
-  Layer.Join.low p r s t u
-
-abbrev high (h : d < directions) (p q r : A.X a) :
-    A.next.P ⟨d,h⟩ (bd p q) (bd q r) (bd p r) :=
-  Layer.Join.top (A := A) (i := ⟨d,h⟩) rfl p q r
 
 /-- Point labels and one diagram in the prescribed hom for each column.
 No empty composite is specified. -/

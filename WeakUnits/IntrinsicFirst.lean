@@ -31,10 +31,6 @@ namespace AtOne
 variable {F : FamilyOf (n := 2) (extend h (extend j (Native.constant K (site 0))))}
     {k : ProductCompatible (down (down F))} (u : LayerTest (n := 0) (down F) k)
 
-def Test (h : d < 4) (j : d+1 < 4) (K : Layer L.next) : Prop :=
-  ∀ a (x : A.X a), ∃ p : Cells.Hom L x x, ∃ e : Cells.Hom K p p,
-    Acts K ⟨d+1,j⟩ rfl (fun _ => Eq) e ∧ Algebraic h j p e
-
 include u in
 theorem intrinsic_cells (w : Closed h (down F) a) (p : Cells.Hom L x x) :
     WeakAt (U := F) w (OneMap.node K p) ↔ ∃ e : Cells.Hom K p p,

@@ -36,21 +36,6 @@ variable {f : FaceMap T S} {i : Fin 4} {z : B} {p : Step f A' A}
     {k : ProductCompatible (down (down V))}
 open Arrays.PointModel (level two layer gen one_ready one_resolved)
 
-def adjacent2 (K : Layer A.next) (Y : Layer K.next) (h : d < 4) (l : d+1 < 4) :=
-  Adjacent K ⟨d,h⟩ rfl (Adjacent Y ⟨d+1,l⟩ rfl (fun _ => Eq))
-
-def right2 (h : d < 4) (l : d+1 < 4) (j : S.P i a (f.map b) z)
-    (m : Step q.next (indiscrete (level A').next) Y) : Prop :=
-  (∀ t, ∃ x y, adjacent2 K Y h l z (A.op j x (p.val b y)) t) ∧
-  ∀ (x x' : A.X a) (y y' : A'.X b),
-    right1 l (b := bd y y') (low j x x' (p.val b y) (p.val b y')) m
-
-def left2 (h : d < 4) (l : d+1 < 4) (j : S.P i (f.map b) a z)
-    (m : Step q.next (indiscrete (level A').next) Y) : Prop :=
-  (∀ t, ∃ y x, adjacent2 K Y h l z (A.op j (p.val b y) x) t) ∧
-  ∀ (y y' : A'.X b) (x x' : A.X a),
-    left1 l (b := bd y y') (low j (p.val b y) (p.val b y') x x') m
-
 variable (u : LayerTest (n := 0) (down V) k) (v : LayerTest (n := 1) V u.products)
 
 include u v in

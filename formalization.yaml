@@ -231,9 +231,9 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Twenty-four separate Comparator configurations select 76 statements. The root
+    Twenty-six separate Comparator configurations select 78 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
-    four-cell components and units. The other twenty-three files in comparator/
+    four-cell components and units. The other twenty-five files in comparator/
     select four results on drawings and regions (wires.json), four on
     cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), three on ordinary
     localization and one on word selectors (ordinary.json), one on strict selectors in
@@ -248,9 +248,11 @@ status:
     reflections (classifying.json), two on the universal mapping property
     of the relative nerve (universal.json), one on free strict structures over words (strict.json),
     three on Θ categories, boundaries and repetitions (theta.json), one on descent to
-    components (component.json), four on positive extension and markings (positive.json), and four on globular
-    restriction and lifting (tamsamani.json). Each configuration checks only
-    its own selection against Solution. The deliberate holes in the twenty-four
+    components (component.json), four on positive extension and markings (positive.json), four on globular
+    restriction and lifting (tamsamani.json), the two global comparisons in every finite
+    dimension (folded.json), and the diagram comparison of
+    the strict and Tamsamani models in dimension four (corollary.json). Each configuration checks only
+    its own selection against Solution. The deliberate holes in the twenty-six
     independent challenge modules are excluded from the proof counts.
     Library results outside these selections include refinement of history
     factorizations, contractions on flags, ordinary truncations, horizontal
@@ -587,6 +589,18 @@ fidelity:
     lifting, bypassing the input on free representatives in the group and
     transport argument. We use fixed-boundary homotopy sets of simplices
     in Kan replacements and do not construct the group operations.
+    For Corollary 15.2 the comparison statement gives relative functors
+    and natural zigzags. The source is defined by the intrinsic
+    selector tests of Proposition 14.2. The equivalence of the source
+    and target definitions with the original recursive ones is proved
+    separately. The deduction of both localization results from this
+    statement is proved in CellwiseLocalization. For Proposition 15.1
+    the independent statement includes the explicit shapes of both
+    natural zigzags and the two tests for reflection of weak equivalences.
+    DirectLocalization and PairedRealizations prove the two-sided
+    localization conclusions. Both statements include all definitions
+    of the relative categories and exceed 300 lines. Corollary 15.2
+    also exceeds the preferred 32 KiB.
     No resolution of Simpson's conjecture is claimed.
 review:
   status: "agent-reviewed"
@@ -602,6 +616,18 @@ review:
 alignment:
   namespace: "WeakUnits"
   statements:
+    - source: "Proposition 15.1, Tamsamani objects and complete n-fold Segal spaces"
+      lean: "WeakUnits.Tamsamani.proposition_diagrams"
+      module: "WeakUnits.DirectComparison"
+      comparator_config: "comparator/folded.json"
+      status: "adapted"
+      note: "In every finite dimension both relative functors reflect weak equivalences. The two composites admit comparisons of shapes id → GF and id → L ← H → FG by natural transformations that are objectwise weak equivalences. The target uses injective fibrancy, successive Segal and completeness conditions and homotopically discrete top hom spaces. The localization conclusions are derived in DirectLocalization."
+    - source: "Corollary 15.2, comparison of the strict and Tamsamani models"
+      lean: "WeakUnits.Cells.Algebraic.corollary_diagrams"
+      module: "WeakUnits.AlgebraicComparison"
+      comparator_config: "comparator/corollary.json"
+      status: "adapted"
+      note: "There are relative functors in both directions between strict four-categories satisfying the cellwise unit tests and Tamsamani four-categories. The composite on strict objects is connected to the identity on every small relative diagram by objectwise weak equivalences through relative diagrams. In the other direction the zigzag is global. DiagramLocalization and OrdinaryDiagramInverses turn these data into the infinity-categorical and ordinary localization equivalences."
     - source: "Section 14, Lemma 14.1, the algebraic construction for dimension three"
       lean: "WeakUnits.Tiles.power_selector"
       module: "WeakUnits.TileSelector"

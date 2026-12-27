@@ -45,7 +45,6 @@ variable {L : Layer A.next} {K : Layer L.next} {j : d+1 < 4}
   (u : LayerTest (n := 0) (down F) k) (w : Closed h (down F) a)
   (p : Cells.Hom L x x)
 
-
 abbrev atUnit := u.unit (a := bd x x) p
 
 def name : Marking.Hom (J₁ j ()) (down F (bd x x)) :=
@@ -63,17 +62,6 @@ theorem on_edge (r : (((extend j (Native.constant (indiscrete (PointModel.vertex
   exact (congrArg _ g).trans (String.bead_map (x := (theta 0).pt)
     (b := bd (A := PointModel.vertex (d+1)) (a := ()) () ())
     (topMap (oneArrow (atUnit u p) (idempotent (u.unit_acts p)))) ())
-
-def leftObj {h : d < 4} (p : Cells.Hom L x x) (q : Cells.Hom L x y) := Cells.times L ⟨d,h⟩ rfl p q
-def rightObj {h : d < 4} (p : Cells.Hom L x x) (q : Cells.Hom L y x) := Cells.times L ⟨d,h⟩ rfl q p
-
-def leftArr {p : Cells.Hom L x x} (r : Cells.Hom K p p) (q t : Cells.Hom L x y)
-    (v : Cells.Hom K q t) : Cells.Hom K (leftObj (h := h) p q) (leftObj (h := h) p t) :=
-  K.op (low (high h x x y) p p q t) r v
-
-def rightArr {p : Cells.Hom L x x} (r : Cells.Hom K p p) (q t : Cells.Hom L y x)
-    (v : Cells.Hom K q t) : Cells.Hom K (rightObj (h := h) p q) (rightObj (h := h) p t) :=
-  K.op (low (high h y x x) q t p p) v r
 
 end AtOne
 

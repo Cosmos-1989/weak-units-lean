@@ -9,6 +9,23 @@ The library develops the combinatorics of pasting, strict globular
 resolutions, path extension, ordinary localization, relative nerves and
 the multisimplicial construction in the final section. Numbering follows v1.
 
+**A comparison of both models.** [CorollaryChallenge](CorollaryChallenge.lean)
+states the two diagram comparisons of Corollary 15.2 in one file using
+only Std. It defines the strict source by the cellwise criterion of §14
+and the Tamsamani target by its recursive Segal maps at every tuple of
+vertices. [AlgebraicComparison](WeakUnits/AlgebraicComparison.lean)
+constructs both relative functors. [CellwiseLocalization](WeakUnits/CellwiseLocalization.lean)
+derives the two localization conclusions for a single forward functor.
+The corresponding configuration is [comparator/corollary.json](comparator/corollary.json).
+
+**The comparison in every finite dimension.** [FoldedChallenge](FoldedChallenge.lean)
+states the four natural transformations of Proposition 15.1. Its target
+is defined directly on the product of simplex categories.
+[DirectLocalization](WeakUnits/DirectLocalization.lean) deduces equivalences
+of both localizations, with the prescribed inverse, and equivalences on
+the relative nerves before completion. The configuration is
+[comparator/folded.json](comparator/folded.json).
+
 **Scope.** [Pasting in dimensions 1–3](WeakUnits/PastingTheorem.lean)
 is proved in the mapping-space formulation on Θ₄ described below.
 The [fixed-boundary construction](WeakUnits/AssignedTheorem.lean) produces
@@ -149,15 +166,17 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `WeakUnits` namespace, including private auxiliaries. It permits only
 `propext`, `Classical.choice` and `Quot.sound`.
 
-There are twenty-four independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 76 deliberate `sorry` markers are confined to
+There are twenty-six independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
+Each imports only Std. The 78 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all twenty-four statement files and prints the 76
+A default `lake build` includes all twenty-six statement files and prints the 78
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
 | --- | --- | --- | ---: |
+| Tamsamani and complete n-fold models | [FoldedChallenge](FoldedChallenge.lean) | [comparator/folded.json](comparator/folded.json) | 1 |
+| Strict and Tamsamani models in dimension four | [CorollaryChallenge](CorollaryChallenge.lean) | [comparator/corollary.json](comparator/corollary.json) | 1 |
 | Orders, padding, components and units | [Challenge](Challenge.lean) | [comparator.json](comparator.json) | 10 |
 | Globular resolutions | [CellsChallenge](CellsChallenge.lean) | [comparator/cells.json](comparator/cells.json) | 2 |
 | Collapses | [CollapseChallenge](CollapseChallenge.lean) | [comparator/collapse.json](comparator/collapse.json) | 3 |
@@ -186,7 +205,11 @@ expected warnings.
 Each configuration selects its own declarations. A Palomar submission
 would select **one** configuration, the repository root and the shared
 [metadata](formalization.yaml) at a fixed public commit. The default
-configuration selects the first row only.
+configuration selects the ten results in [Challenge](Challenge.lean).
+The two statements for §15 include their relative categories in full.
+Both exceed the preferred line count. Corollary 15.2 also exceeds the
+preferred size of 32 KiB. Both fit the hard limits of 1,000 lines and
+100 KiB. The other statement files fit the preferred limits.
 
 On Linux with bubblewrap, Python 3 and user namespaces, run each comparison
 in a fresh checkout without a .lake directory. This loop uses clean archives
@@ -2470,12 +2493,79 @@ criterion. These are the inputs to the following construction.
 
 [ThreeIntrinsic](WeakUnits/ThreeIntrinsic.lean) proves Proposition 14.2
 for three-dimensional homs with both quantifiers, on cells and on marked
-maps. [IntrinsicFour](WeakUnits/IntrinsicFour.lean) defines a predicate
-on four layers of cells. [IntrinsicRecovery](WeakUnits/IntrinsicRecovery.lean)
+maps. [CellCoordinates](WeakUnits/CellCoordinates.lean) and
+[CellTests](WeakUnits/CellTests.lean) define the predicate on four layers
+of cells using only the strict maps library.
+[IntrinsicFour](WeakUnits/IntrinsicFour.lean) derives it from recursive
+weak units. [IntrinsicRecovery](WeakUnits/IntrinsicRecovery.lean)
 proves `intrinsic_iff` and `intrinsic_comparisons`.
 [IntrinsicSection](WeakUnits/IntrinsicSection.lean) applies the tests
 to the relative section, strict maps and their equivalences. No selector
 is added to the data of a morphism.
+
+### The two inverse functors after localization
+
+[ReverseResolution](WeakUnits/ReverseResolution.lean) uses the global
+homotopy on the target to reverse the small-diagram comparison on the
+source. [PairedLocalization](WeakUnits/PairedLocalization.lean) proves
+that pullback along the specified functors gives inverse maps, up to
+homotopy, on the spaces of inverting functors into every complete Segal
+space. [PairedPresentations](WeakUnits/PairedPresentations.lean) carries
+the comparison over to arbitrary presentations of the localizations.
+For ordinary categories [AdjointPair](WeakUnits/AdjointPair.lean)
+supplies both triangle identities. [ReverseLocalization](WeakUnits/ReverseLocalization.lean)
+and [LocalizedInverses](WeakUnits/LocalizedInverses.lean) combine the
+conclusions. [PairedRealizations](WeakUnits/PairedRealizations.lean)
+applies them to Θ₄, complete four-fold and Tamsamani models.
+
+### The complete n-fold model (Proposition 15.1)
+
+[CylinderTest](WeakUnits/CylinderTest.lean) and [KanMonos](WeakUnits/KanMonos.lean)
+relate the mapping-space test to injective fibrancy.
+[UnitComponents](WeakUnits/UnitComponents.lean) describes completeness
+by families in the components of identities. [DirectRows](WeakUnits/DirectRows.lean)
+uses the actual consecutive edges for the Segal map.
+[DirectFold](WeakUnits/DirectFold.lean) imposes these conditions successively,
+and [DirectHoms](WeakUnits/DirectHoms.lean) tests discreteness after
+successive hom fibres. [DirectModels](WeakUnits/DirectModels.lean)
+identifies this relative category with the one used in the construction.
+[DirectComparison](WeakUnits/DirectComparison.lean) supplies both functors,
+reflection of weak equivalences and the global natural comparisons.
+[DirectRepresentative](WeakUnits/DirectRepresentative.lean) replaces a
+zigzag at a fixed target by a single objectwise weak equivalence.
+
+### The strict and Tamsamani models (Corollary 15.2)
+
+[AlgebraicSource](WeakUnits/AlgebraicSource.lean) defines the relative
+category of four-dimensional cell structures satisfying `Intrinsic`.
+On each side the object comparison forgets only proofs. It leaves
+every cell, strict map and weak equivalence unchanged.
+[TupleModel](WeakUnits/TupleModel.lean) proves that the Tamsamani
+definition by restriction to each tuple of objects gives precisely
+the relative category defined by the full Segal maps.
+
+[DiagramInverses](WeakUnits/DiagramInverses.lean) specifies two
+relative functors with comparisons in opposite directions. For any
+small relative category and any relative diagram of strict sources,
+the diagram and its image under the composite are joined by a zigzag
+of natural transformations through relative diagrams. Each component
+is a Dwyer–Kan equivalence. On the Tamsamani side there is one zigzag
+on the entire category. [DiagramRealization](WeakUnits/DiagramRealization.lean)
+obtains both comparisons from the strict spans and the natural section.
+
+The selected statement is
+`Cells.Algebraic.corollary_diagrams` in
+[AlgebraicComparison](WeakUnits/AlgebraicComparison.lean).
+[DiagramLocalization](WeakUnits/DiagramLocalization.lean) uses the
+two comparisons to obtain trivial fibrations after replacement of the
+relative nerves and the universal test against all complete Segal
+spaces. [DiagramIsomorphisms](WeakUnits/DiagramIsomorphisms.lean) and
+[OrdinaryDiagramInverses](WeakUnits/OrdinaryDiagramInverses.lean)
+deduce the equivalence on ordinary categories of fractions. The proof
+places both finite words in a single small full subcategory, so their
+arrows are compared using the same natural isomorphisms.
+[CellwiseLocalization](WeakUnits/CellwiseLocalization.lean) applies
+both deductions to the selected theorem.
 
 ### The Tamsamani comparison (Proposition 15.1)
 
@@ -2644,7 +2734,7 @@ categorical localization is assumed in the proofs.
 ## Other checked results and limits
 
 The following results belong to the solution library. The full library
-audit covers them. They supplement the twenty-four Comparator selections.
+audit covers them. They supplement the twenty-six Comparator selections.
 
 * [Factorizations](WeakUnits/Factorizations.lean) completes the cut
   classification in the decorated history model of Theorem 3.2. Fix a

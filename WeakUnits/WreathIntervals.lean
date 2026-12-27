@@ -19,8 +19,14 @@ def test (a : Arrow n X.len) (p : Pick x X) : Hom (rep x n) X :=
 
 def endpoints (i j : Nat) (h : i ≤ j) (k : j ≤ n) : Arrow 1 n where
   atV a _ := if a = 0 then i else j
-  bound _ _ := by split <;> omega
-  mono _ _ _ _ _ := by split <;> split <;> omega
+  bound _ _ := by split; exact Nat.le_trans h k; exact k
+  mono a b _ _ e := by
+    split <;> split
+    · exact Nat.le_refl _
+    · exact h
+    · rename_i ha hb
+      exact False.elim (ha (Nat.eq_zero_of_le_zero (Nat.le_trans e (Nat.le_of_eq hb))))
+    · exact Nat.le_refl _
 
 def triangle (i j k : Nat) (a : i ≤ j) (b : j ≤ k) (h : k ≤ n) : Arrow 2 n where
   atV l _ := if l = 0 then i else if l = 1 then j else k

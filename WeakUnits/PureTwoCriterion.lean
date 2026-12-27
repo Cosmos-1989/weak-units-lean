@@ -37,7 +37,6 @@ open Assembly (stable)
 
 open Theta.Positive.Selector
 
-
 namespace AtTwo
 open PointModel
 variable {L : Layer A.next} {K : Layer L.next} {Y : Layer K.next} {j : d+1 < 4} {l : d+2 < 4}
@@ -47,12 +46,6 @@ variable {L : Layer A.next} {K : Layer L.next} {Y : Layer K.next} {j : d+1 < 4} 
   (v : LayerTest (n := 1) (down F) u.products)
   (w : Closed h (down F) a) (p : Cells.Hom L x x)
   (r : Choice2 j l p Y)
-
-def Algebraic (h : d < 4) (j : d+1 < 4) (l : d+2 < 4) (p : Cells.Hom L x x)
-    (r : Choice2 j l p Y) : Prop :=
-  Binary.adjacent2 K Y j l (bd x x) (L.op (high h x x x) p p) p ∧
-    (∀ y : A.X a, Binary.left2 j l (b := ()) (high h x x y) r.cells) ∧
-    ∀ y : A.X a, Binary.right2 j l (b := ()) (high h y x x) r.cells
 
 include u v in
 theorem algebraic :

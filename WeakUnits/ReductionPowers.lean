@@ -15,8 +15,6 @@ variable {B : Type} {d : Nat} {S : Signature B d} {A : Layer S}
     {h : d < 4} {j : d+1 < 4}
 noncomputable section
 
-abbrev Words (d : Nat) := level (vertex d)
-
 theorem direction {i : Fin 4} {r s t : (vertex d).Ends}
     (p : (vertex d).next.P i r s t) : i.val = d := by
   cases p with

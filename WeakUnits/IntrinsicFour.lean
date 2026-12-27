@@ -11,18 +11,6 @@ open Labels Labels.Arrays
 variable {U : Four.{0}}
 noncomputable section
 
-/-- All four predicates involve only compositions, relations on parallel
-cells and the free resolutions of a point. The selectors occur under
-existential quantifiers and are never extra structure on an object. -/
-structure Intrinsic (U : Four.{0}) : Prop where
-  inFour : CompatibleUnits U.four 3 rfl U.equal4
-  inThree : CompatibleUnits U.three 2 rfl U.rel3
-  inTwo : CompatibleUnits U.two 1 rfl U.rel2
-  top : HasUnits U.four 3 rfl U.equal4
-  thirdTest : AtOne.Test (by decide) (by decide) U.four
-  secondTest : AtTwo.Test (by decide) (by decide) (by decide) U.four
-  firstTest : AtThree.Test (by decide) (by decide) (by decide) (by decide) U.four
-
 theorem Recursive.intrinsic (r : Recursive U) : Intrinsic U := by
   have q := r.quasi
   exact ⟨r.coherent.inFour,r.coherent.inThree,r.coherent.inTwo,r.coherent.has.2.2.2,
