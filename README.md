@@ -92,10 +92,11 @@ comparison in degrees one and three, including factor-closed families.
 proves the relative lifting step for all words admitting a horizontal product.
 [BranchComparison](WeakUnits/BranchComparison.lean) proves the same
 comparison in degree two on the subpresheaf of words with at most one branch.
-[ComparisonFromCoverage](WeakUnits/ComparisonFromCoverage.lean) carries
-out the simultaneous induction given the labelled contraction, coverage
-of loop boundaries and a comparison homotopy on changes of generators.
-The unit paths and both actions of weak units are proved below.
+[ComparisonByCells](WeakUnits/ComparisonByCells.lean) carries out the
+simultaneous induction given the labelled contraction, coverage of
+loop boundaries and three-cell labels on a diagram of changes with
+an objectwise equivalence from a common identity diagram. We derive
+the relative homotopy and its coverage of path classes.
 The general degree-two case of Theorem 11.2 and the strict-side comparison in
 Theorem 1.2 and Corollary 15.2 remain open. The [statement map](formalization.yaml)
 records which hypotheses and conclusions have been adapted. No missing
@@ -1565,8 +1566,38 @@ unit letters. [ComparisonFromCoverage](WeakUnits/ComparisonFromCoverage.lean)
 eliminates that choice. For the application to the paper we still need
 the nullhomotopy on **labelled** presentations and the construction
 from the strict comparisons of the evaluations, loop coverage and
-change homotopies covering the relative globe classes. Projection to
-the poset of flags alone does not give the labelled nullhomotopy.
+change labels described below. Projection to the poset of flags alone
+does not give the labelled nullhomotopy.
+
+### From three-cells to relative paths (Lemma 11.1)
+
+[PathClassesByCells](WeakUnits/PathClassesByCells.lean) and
+[ParallelFibre](WeakUnits/ParallelFibre.lean) compare a space of cells
+with the relative path space. Suppose the pair of faces is a Kan
+fibration over parallel pairs and the final face is an equivalence.
+After fixing that face, both the cell space and the space of paths
+ending there are acyclic. The starting face on each is a fibration.
+Any homotopy of the faces over the base therefore induces a homotopy
+equivalence on the strict fibres with both endpoints fixed.
+
+[EquivalentGlobeCells](WeakUnits/EquivalentGlobeCells.lean) transfers
+completeness to the union of components meeting degeneracies in the
+replacement. [ThirdGlobePaths](WeakUnits/ThirdGlobePaths.lean) applies
+the fibre theorem to these components. [CutCompleteness](WeakUnits/CutCompleteness.lean)
+derives the required three-globe test from the given four-dimensional
+target. [SieveHomotopy](WeakUnits/SieveHomotopy.lean) constructs the
+relative homotopy when two maps agree in lower degrees and agree
+after precomposition by an objectwise equivalence. This follows by
+reflection of components of the strict fibres of restriction to the
+lower sieve and also works for a nonmonic comparison.
+
+[ChangeDiagram](WeakUnits/ChangeDiagram.lean) reads the homotopy on
+a single three-globe. [TracksFromCells](WeakUnits/TracksFromCells.lean)
+derives simultaneous paths and their coverage from natural labels
+with the correct faces and coverage by three-cells over fixed pairs.
+[ComparisonByCells](WeakUnits/ComparisonByCells.lean) uses a single
+homotopy for both evaluations. Constructing this diagram, its identity
+equivalence and the labels from the strict comparisons remains open.
 
 ### A measure for the simultaneous induction (§§10–11)
 

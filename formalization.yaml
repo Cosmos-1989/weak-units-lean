@@ -119,9 +119,12 @@ project:
     prove compatibility over arbitrary paths on the wires. We
     verify the horizontal closure and both vertical actions of
     these letters on binary diagrams, then iterate the laws on
-    the padding sheets. A homotopy on one alphabet of changes
-    with a class test on individual globes supplies simultaneous
-    representatives. We carry out the well-founded
+    the padding sheets. We identify the fibre of equivalence
+    three-cells over a parallel pair with the space of relative
+    paths via any homotopy of the two faces over the base. We
+    derive the homotopy on all words from agreement after an
+    objectwise equivalence and natural three-cell labels on a
+    diagram of changes. We carry out the well-founded
     induction over all alphabets, closed families and assignments
     over fixed graph paths under the remaining hypotheses.
     For injectively fibrant diagrams we derive strict natural path
@@ -442,9 +445,11 @@ fidelity:
     with at least two branches and pairwise distinct occurrences.
     The simultaneous comparison in degree two assumes nullhomotopy
     on the labelled presentation nerves after padding, coverage
-    on components of the two-cell fibres over loop boundaries and
-    homotopies on the alphabets of changes covering relative path
-    classes on globes. The construction from the strict cells is open.
+    on components of the two-cell fibres over loop boundaries
+    and natural change labels covering equivalence three-cells
+    over parallel pairs. The diagram of changes requires an
+    objectwise equivalence equalizing its two face maps. The
+    construction of this diagram and the strict labels is open.
     For Section 12 we assume the lower comparison
     path, a Segal fibrant target, strict nerves on the pure site and
     fibre labels classifying components in the highest dimension.
