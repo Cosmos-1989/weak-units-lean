@@ -11,6 +11,8 @@ open scoped Simplicial
 
 noncomputable section
 
+universe u
+
 open SSet Convexity
 open scoped BigOperators
 
@@ -20,7 +22,7 @@ variable {l m n k : ℕ}
 open MonoidalCategory
 open scoped unitInterval
 
-variable {X : SSet.{0}} {B : TopCat.{0}} (H : X ⊗ Δ[1] ⟶ TopCat.toSSet.obj B)
+variable {X : SSet.{u}} {B : TopCat.{u}} (H : X ⊗ Δ[1] ⟶ TopCat.toSSet.obj B)
 
 /-- The comparison on cylinders, with endpoints given by the adjunction. -/
 def realizeCylinder :
@@ -36,7 +38,7 @@ def realizeCylinder :
   · exact fun x => ConcreteCategory.congr_hom s x
   exact fun x => ConcreteCategory.congr_hom t x
 
-def realizeHomotopy {Y : SSet.{0}} {f g : X ⟶ Y} (h : SSet.Homotopy f g) :
+def realizeHomotopy {Y : SSet.{u}} {f g : X ⟶ Y} (h : SSet.Homotopy f g) :
     TopCat.Homotopy (SSet.toTop.map f) (SSet.toTop.map g) := by
   let b := (sSetTopAdj.homEquiv _ _) (𝟙 (SSet.toTop.obj Y))
   have d := realizeCylinder (h.h ≫ b)

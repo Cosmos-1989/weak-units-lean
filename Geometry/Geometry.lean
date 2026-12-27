@@ -1,2 +1,3 @@
 module
 public import Geometry.Subdivisions
+public import Geometry.ClassifyingComparisons

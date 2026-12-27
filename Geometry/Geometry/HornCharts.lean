@@ -12,6 +12,8 @@ open scoped Simplicial
 
 noncomputable section
 
+universe u
+
 open SSet Convexity
 open scoped BigOperators
 
@@ -47,10 +49,10 @@ variable {m l : ℕ}
 def member (i : Fin (n+2)) (a : ⦋m⦌ ⟶ ⦋n+1⦌) := ∃ j, ∃ _ : j ≠ i, j ∉ Set.range a
 
 def facePoint {a : ⦋m⦌ ⟶ ⦋n+1⦌} (ha : member i a) :
-    (Λ[n+1, i] : SSet.{0}) _⦋m⦌ :=
+    (Λ[n+1, i] : SSet.{u}) _⦋m⦌ :=
   ⟨stdSimplex.objEquiv.symm a,(mem_horn_iff_notMem_range _ i).mpr ha⟩
 
-variable {B : TopCat.{0}} (h : (Λ[n+1, i] : SSet) ⟶ TopCat.toSSet.obj B)
+variable {B : TopCat.{u}} (h : (Λ[n+1, i] : SSet) ⟶ TopCat.toSSet.obj B)
 
 def value {a : ⦋m⦌ ⟶ ⦋n+1⦌} (ha : member i a) : C(Point m,B) :=
   B.toSSetObjEquiv _ (h.app (op ⦋m⦌) (facePoint ha))

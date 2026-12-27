@@ -14,16 +14,18 @@ open scoped Simplicial
 
 noncomputable section
 
+universe u
+
 open MonoidalCategory SSet Limits HomotopicalAlgebra SSet.modelCategoryQuillen
 open Pasting PathObject Track
 
-variable {X : Pasting.Simp} {K L : SSet.{0}} {n : ℕ}
+variable {X : Pasting.Simp} {K L : SSet.{u}} {n : ℕ}
 
 def subcomplex (U : Pasting.Sub X) : (diagram X).Subcomplex where
   obj _ := {x | U.has x}
   map a _ h := U.stable (operator a.unop) h
 
-theorem end_iff (t : Δ[1] _⦋n⦌) (i : Fin 2) :
+theorem end_iff (t : (Δ[1] : SSet.{u}) _⦋n⦌) (i : Fin 2) :
     t ∈ Λ[1, i].obj (op ⦋n⦌) ↔
       operator (stdSimplex.objEquiv t) = Cylinder.const i n := by
   rw [mem_horn_iff_notMem_range]

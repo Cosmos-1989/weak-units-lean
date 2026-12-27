@@ -12,6 +12,8 @@ open scoped Simplicial
 
 noncomputable section
 
+universe u
+
 open SSet Convexity
 open scoped BigOperators
 
@@ -21,7 +23,7 @@ variable {l m n k : ℕ}
 open MonoidalCategory
 open scoped unitInterval
 
-variable {X : SSet.{0}} {B : TopCat.{0}} (H : X ⊗ Δ[1] ⟶ TopCat.toSSet.obj B)
+variable {X : SSet.{u}} {B : TopCat.{u}} (H : X ⊗ Δ[1] ⟶ TopCat.toSSet.obj B)
 
 def evaluate (x : X _⦋n⦌) : Family n B where
   val {m} a t := B.toSSetObjEquiv (op ⦋m⦌)
@@ -49,7 +51,7 @@ def paths (x : X _⦋n⦌) : C(Point n,C(I,B)) :=
   ContinuousMap.curry ⟨fun p =>
     assemble (evaluate H x) (p.1,StdSimplex.homeomorphI.symm p.2),by fun_prop⟩
 
-abbrev pathsIn (B : TopCat.{0}) := TopCat.of C(I,B)
+abbrev pathsIn (B : TopCat.{u}) := TopCat.of C(I,B)
 
 def intoPaths : X ⟶ TopCat.toSSet.obj (pathsIn B) where
   app n := ↾fun x => ((pathsIn B).toSSetObjEquiv n).symm (paths H x)

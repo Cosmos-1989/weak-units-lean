@@ -617,9 +617,14 @@ fidelity:
     The full-subcategory nerve criterion uses a global natural comparison,
     stronger than separate comparisons for individual diagrams in Section 13.
     The direct proof for positive degrees uses small supports and relative
-    lifting, bypassing the input on free representatives in the group and
-    transport argument. We use fixed-boundary homotopy sets of simplices
-    in Kan replacements and do not construct the group operations.
+    lifting. The core uses fixed-boundary homotopy sets of simplices
+    in Kan replacements. In Geometry we use the ordinary realizations
+    of the original large diagrams. For each string degree we obtain
+    homotopy equivalences, homeomorphisms on the path component spaces
+    and isomorphisms of the Mathlib cubical homotopy groups induced by
+    the specified maps at all basepoints. This gives independent tests
+    on simplicial classes and topological groups without identifying
+    their two models of spheres.
     For Corollary 15.2 the comparison statement gives relative functors
     and natural zigzags. The source is defined by the intrinsic
     selector tests of Proposition 14.2. The equivalence of the source

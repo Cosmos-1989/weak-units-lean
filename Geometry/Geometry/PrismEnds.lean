@@ -11,6 +11,8 @@ open scoped Simplicial
 
 noncomputable section
 
+universe u
+
 open SSet Convexity
 open scoped BigOperators
 
@@ -20,9 +22,9 @@ variable {l m n k : ℕ}
 open MonoidalCategory
 open scoped unitInterval
 
-variable {X : SSet.{0}} {B : TopCat.{0}} (H : X ⊗ Δ[1] ⟶ TopCat.toSSet.obj B)
+variable {X : SSet.{u}} {B : TopCat.{u}} (H : X ⊗ Δ[1] ⟶ TopCat.toSSet.obj B)
 
-def atTime (B : TopCat.{0}) (t : I) : pathsIn B ⟶ B :=
+def atTime (B : TopCat.{u}) (t : I) : pathsIn B ⟶ B :=
   TopCat.ofHom ⟨fun f : C(I,B) => f t, by fun_prop⟩
 
 def fixedTime (n : ℕ) (i : Fin 2) : ⦋n⦌ ⟶ ⦋1⦌ :=

@@ -3,7 +3,7 @@ public import Geometry.HornCharts
 
 @[expose] public section
 
-/-! # The singular simplicial set of every small space is a Kan complex -/
+/-! # The singular simplicial set of every space is a Kan complex -/
 
 namespace WeakUnits.Geometry
 open CategoryTheory Opposite
@@ -11,13 +11,15 @@ open scoped Simplicial
 
 noncomputable section
 
+universe u
+
 open SSet Convexity
 open scoped BigOperators
 
 namespace HornGeometry
 variable {n : ℕ} {i j : Fin (n+2)}
 
-variable {B : TopCat.{0}} (h : (Λ[n+1, i] : SSet) ⟶ TopCat.toSSet.obj B)
+variable {B : TopCat.{u}} (h : (Λ[n+1, i] : SSet) ⟶ TopCat.toSSet.obj B)
 
 theorem overlap {k : Fin (n+2)} (hj : j ≠ i) (hk : k ≠ i) (w : Point (n+1))
     (ej : w.weights j = 0) (ek : w.weights k = 0) :
@@ -67,8 +69,8 @@ theorem fill :
   exact e _ (stdSimplex.objEquiv z.val) ((mem_horn_iff_notMem_range z.val i).mp z.property) x
 
 open HomotopicalAlgebra Limits SSet.modelCategoryQuillen in
-/-- Singular simplicial sets are Kan, for arbitrary small topological spaces. -/
-theorem singularKan (B : TopCat.{0}) : KanComplex (TopCat.toSSet.obj B) := by
+/-- Singular simplicial sets are Kan, for topological spaces in any universe. -/
+theorem singularKan (B : TopCat.{u}) : KanComplex (TopCat.toSSet.obj B) := by
   apply (isFibrant_iff _).mpr
   constructor
   rw [fibrations_eq]
