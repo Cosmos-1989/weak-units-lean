@@ -758,6 +758,12 @@ fidelity:
     componentwise criterion in arbitrary functor quasicategories.
     CoherentRestriction gives relative extension of coherent inverses.
     RestrictionIsofibration lifts equivalences with either endpoint fixed.
+    DiagonalAdjunction identifies maps to the rectangular nerve with
+    maps taking the vertical edges of the diagonal to isomorphisms.
+    SpineFromHorns and SpineAnodyne establish relative spine lifting.
+    RectangularCompletion proves that every quasicategory gives a
+    complete Segal space and recovers the original quasicategory on
+    its horizontal row, including the marking.
     PresheafResults uses full subcategories of Mathlib simplicial
     presheaves for the complete targets. Weak equivalences are tested
     objectwise by internal homs into all Mathlib Kan complexes. The

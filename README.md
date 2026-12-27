@@ -713,6 +713,26 @@ simplicial subset when the underlying invertible edges are specified.
 proves that restriction of diagrams along a monomorphism is an inner
 fibration and lifts isomorphisms at either endpoint.
 
+### From a quasicategory to a complete Segal space
+
+[RectangularNerve](Geometry/Geometry/RectangularNerve.lean) takes a
+quasicategory `T` to the bisimplicial set of grids in `T` whose vertical
+edges are isomorphisms in the homotopy category.
+[DiagonalAdjunction](Geometry/Geometry/DiagonalAdjunction.lean)
+identifies maps into this nerve with maps from the diagonal carrying
+vertical edges to isomorphisms. The correspondence is natural on both
+sides. [RectangularFibrancy](Geometry/Geometry/RectangularFibrancy.lean)
+proves the cylinder extension property with a prescribed side and end.
+
+[SpineFromHorns](WeakUnits/SpineFromHorns.lean) recovers relative spine
+lifting from relative inner horn lifting.
+[SpineAnodyne](Geometry/Geometry/SpineAnodyne.lean) packages the
+inclusion of consecutive edges as a Mathlib inner anodyne extension.
+[RectangularCompletion](Geometry/Geometry/RectangularCompletion.lean)
+proves the Segal and completeness tests for arbitrary small parameter
+inclusions. The horizontal zero row is naturally isomorphic to `T`,
+and the weak arrows on that row correspond to isomorphisms.
+
 ### Complete Θₙ-spaces as Mathlib simplicial presheaves
 
 [SmallInternalHom](Geometry/Geometry/SmallInternalHom.lean) identifies

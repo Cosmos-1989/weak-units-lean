@@ -2885,3 +2885,5 @@ public import WeakUnits.SpineAttachment
 public import WeakUnits.ThickFaces
 public import WeakUnits.FixedPathFaces
 public import WeakUnits.FixedPathTriangle
+public import WeakUnits.RelativeSpineLift
+public import WeakUnits.SpineFromHorns
