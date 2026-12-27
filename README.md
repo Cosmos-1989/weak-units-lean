@@ -111,7 +111,12 @@ the natural span on every small diagram in the proof of Theorem 1.2.
 [SmallDiagramTests](WeakUnits/SmallDiagramTests.lean) and
 [OrdinaryFourComparison](WeakUnits/OrdinaryFourComparison.lean) give
 equivalences of ordinary localizations, including Corollary 15.2 at
-this level. The passage to higher localization remains open. The [statement map](formalization.yaml)
+this level. [NerveVerticalEquivalence](WeakUnits/NerveVerticalEquivalence.lean)
+gives trivial fibrations after Kan replacement, jointly and in every
+horizontal degree. [SphericalComparison](WeakUnits/SphericalComparison.lean)
+gives the induced bijections on all based homotopy sets. The remaining
+identification with higher localization is discussed below.
+The [statement map](formalization.yaml)
 records which hypotheses and conclusions have been adapted. No missing
 theorem of the paper is declared as an axiom.
 
@@ -1971,11 +1976,39 @@ applies the strict span to the product of two small preorders.
 along the additional natural comparisons. [OrdinaryFourComparison](WeakUnits/OrdinaryFourComparison.lean)
 therefore gives equivalences of ordinary localizations, bijections on
 all simplicial preorder test classes and bijections on vertical components
-also for the four-fold and Tamsamani functors. The positive-degree
-argument of NerveComparison takes groups with transport and sufficient
-free representatives as inputs. The step to all positive degrees and
-the identification with infinity-categorical localization require
-additional arguments.
+also for the four-fold and Tamsamani functors.
+
+The following argument covers every sphere degree directly.
+
+* [SelectedNerve](WeakUnits/SelectedNerve.lean) puts any small family
+  of bisimplices in a diagram on a small full subcategory.
+  [NerveLocalPaths](WeakUnits/NerveLocalPaths.lean) applies the strict
+  comparison there. The homotopy on the target is global.
+* [LargeCellTrees](WeakUnits/LargeCellTrees.lean) builds a free
+  factorization using small tests. Every small family in the middle
+  object has a small family of supporting simplices in the source.
+  [SmallToLargeSections](WeakUnits/SmallToLargeSections.lean) extends
+  the right lifting properties to arbitrary parameters by maximality.
+* [VerticalResolution](WeakUnits/VerticalResolution.lean) factors the
+  comparison followed by the unit of Kan replacement. The projection
+  has a section. [FibreContraction](WeakUnits/FibreContraction.lean)
+  straightens the homotopy to the section over the base and
+  [SmallWeakEquivalence](WeakUnits/SmallWeakEquivalence.lean) gives
+  lifting against every small monomorphism. This works with both
+  variables present and after fixing any string degree.
+* [PositiveClasses](WeakUnits/PositiveClasses.lean) proves bijectivity
+  on relative simplicial homotopy classes for arbitrary prescribed
+  boundary values from the original object. [BasedSpheres](WeakUnits/BasedSpheres.lean)
+  specializes to a simplex and its whole boundary at a fixed basepoint.
+  The resulting maps are independent of the chosen extension and
+  preserve identities and composition. The theorems
+  `realization_spheres`, `four_spheres` and `tam_spheres` in
+  [SphericalComparison](WeakUnits/SphericalComparison.lean) concern
+  the underlying sets. No group law or finite-poset approximation is
+  needed for this proof.
+
+The passage from the relative nerves to the universal property of
+infinity-categorical localization requires a further argument.
 
 ### Complete Θ spaces and complete n-fold Segal spaces
 
@@ -2312,9 +2345,8 @@ audit covers them. They supplement the twenty-two Comparator selections.
 * [Localization](WeakUnits/Localization.lean) proves the group and transport
   argument of §13, including the loop correction in positive degrees. It
   takes free representatives, spans and a right comparison as inputs.
-  The diagrams and the right comparison are constructed above. Presenting
-  spheres by finite posets and passing from Rezk nerves to localization
-  require further work.
+  The diagrams and the right comparison are constructed above. The
+  direct lifting proof gives the sphere comparison independently.
 
 ## Sources and production
 

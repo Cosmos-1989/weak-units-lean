@@ -178,7 +178,8 @@ project:
     category. Realization induces an equivalence of ordinary localizations
     and bijections on simplicial preorder test classes in every horizontal
     degree of the Rezk nerve. This also holds for the functor into the
-    Tamsamani model. The higher localization comparison remains open.
+    Tamsamani model. In every horizontal degree we prove bijectivity
+    on based homotopy sets in all dimensions via Kan replacement.
   authors: ["Zhenyu Sun"]
   responsible_maintainers: ["Zhenyu Sun"]
   license: "MIT"
@@ -340,7 +341,10 @@ status:
     Tamsamani category with a relative section up to a natural zigzag.
     We prove the ordinary localization comparisons of Theorem 1.2
     and Corollary 15.2 as well as the comparison on components of all
-    levels of the relative nerves.
+    levels of the relative nerves. We construct a fibrant replacement
+    square whose right comparison is a trivial fibration both jointly
+    and in each horizontal degree, and prove functorial bijections on
+    based homotopy sets in each such degree.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -524,10 +528,11 @@ fidelity:
     the tests on products of small preorders.
     The full-subcategory nerve criterion uses a global natural comparison,
     stronger than separate comparisons for individual diagrams in Section 13.
-    The positive-degree Rezk nerve argument takes groups with transport
-    and sufficient diagram representatives as inputs. It does not derive
-    these from homotopy groups or prove the infinity-categorical localization
-    comparison. No resolution of Simpson's conjecture is claimed.
+    The direct proof for positive degrees uses small supports and relative
+    lifting, bypassing the input on free representatives in the group and
+    transport argument. We use fixed-boundary homotopy sets of simplices
+    in Kan replacements and do not construct the group operations.
+    No resolution of Simpson's conjecture is claimed.
 review:
   status: "agent-reviewed"
   reviewers: ["OpenAI Codex agents (GPT-6)"]
