@@ -36,3 +36,5 @@ public import Geometry.WordComponents
 public import Geometry.LocalizationCriteria
 public import Geometry.FullTargetComparison
 public import Geometry.RealizedMorphisms
+public import Geometry.DirectThetaPresentation
+public import Geometry.EnrichedLocalization

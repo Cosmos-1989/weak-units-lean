@@ -101,6 +101,6 @@ jobs:
           work=$(mktemp -d)
           git archive HEAD | tar -x -C "$work"
           "$work/scripts/compare.sh" "$CONFIG"
-      - name: Build the library and audit all theorem dependencies
+      - name: Build the library and audit theorem and definition dependencies
         if: matrix.config == 'comparator.json'
         run: ./scripts/audit.sh

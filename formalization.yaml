@@ -810,6 +810,17 @@ fidelity:
     and RealizedMorphisms compute the morphisms of the homotopy
     categories directly as components of the original enriched
     mapping spaces, with compatibility under composition.
+    ModelCotensors proves closure of each theory under cotensors by
+    simplicial sets. ParameterCoextension compares the relative categories
+    of simplex families to the original one. EnrichedFixedArrows identifies
+    the strict arrow fibres of the simplicial nerve with all simplices
+    of the enriched mapping spaces. EnrichedGridComparison realizes
+    the extra parameter, and EnrichedInversion detects the weak edges
+    in a complete target by isomorphisms of its horizontal homotopy
+    category. EnrichedPresentation proves the localization property for
+    the complete reflection of the simplicial nerve. Its comparison with
+    the complete reflection of the relative nerve is strict on ordinary
+    arrows and a homotopy equivalence on each completed mapping complex.
     PresheafResults uses full subcategories of Mathlib simplicial
     presheaves for the complete targets. Weak equivalences are tested
     objectwise by internal homs into all Mathlib Kan complexes. The
@@ -856,7 +867,11 @@ fidelity:
     localization conclusions. Independent statements of Theorems 1.1 and
     1.2 for Θ₄ and for the complete four-fold model include pointwise
     homotopies. The library proves homotopies in presheaf mapping spaces
-    for the Θ₄ representatives. The comparison for Θₙ in arbitrary
+    for the Θ₄ representatives. WreathRealization and WreathRepresentatives
+    exhibit these functors directly in the new coordinates, with explicit
+    identities on the realized objects and arrows. DirectThetaPresentation
+    combines this with the universal functor quasicategory comparisons.
+    The comparison for Θₙ in arbitrary
     dimension uses three changes of diagrams. These three statement files
     and both §15 files exceed 300 lines. The two joint statements, the Θₙ
     comparison and Corollary 15.2 also exceed the preferred 32 KiB. The statement of Theorem 1.3

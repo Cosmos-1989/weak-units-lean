@@ -32,7 +32,15 @@ comparisons on every small source diagram and inverse maps on the target
 natural up to homotopy. In every finite dimension,
 [ThetaGridChallenge](ThetaGridChallenge.lean) gives the two relative
 functors and the three natural weak equivalences comparing this target
-with the complete n-fold model. See [ThetaToGrid](WeakUnits/ThetaToGrid.lean).
+with the complete n-fold model. See [ThetaToGrid](WeakUnits/ThetaToGrid.lean)
+and [DirectThetaLocalization](WeakUnits/DirectThetaLocalization.lean).
+[WreathRealization](WeakUnits/WreathRealization.lean) gives the concrete
+functors, preserving the realization on objects and maps.
+[WreathRepresentatives](WeakUnits/WreathRepresentatives.lean) compares
+the strict inverse with the input through presheaf homotopies.
+[DirectThetaPresentation](Geometry/Geometry/DirectThetaPresentation.lean)
+includes these families and the universal properties for the same pair
+in a single theorem, `Localization.Wreath.joint`.
 
 [PresentationChallenge](PresentationChallenge.lean) states a joint version
 of Theorems 1.1 and 1.2 for complete four-fold spaces. It specifies the
@@ -213,8 +221,10 @@ lake build Solution
 ./scripts/audit.sh
 ```
 
-The audit runs leanchecker and inspects theorem dependencies in the
-`WeakUnits` namespace, including private auxiliaries. It permits only
+The audit runs leanchecker and inspects the dependencies of theorems
+and definitions in the `WeakUnits` namespace, including private auxiliaries.
+It counts the compiler-generated unsafe `ctorIdx._impl` tag readers separately
+and checks their associated safe definitions. The permitted axioms are
 `propext`, `Classical.choice` and `Quot.sound`.
 
 The separate [Geometry](Geometry/lakefile.toml) package depends on the core
@@ -919,6 +929,36 @@ it to both strict sources in dimension four and the Tamsamani source
 in every dimension. It also proves Corollary 15.2 through the full
 image inside all multisimplicial spaces. The comparison with the original
 enriched mapping spaces here is on π₀.
+
+### Localization of the simplicial category of presheaf models
+
+Let M be any [theory](WeakUnits/InjectiveTheory.lean) of injectively
+fibrant presheaves. Form the simplicial nerve with a discrete space of
+objects and the full mapping complexes as homs. In each parameter
+degree the arrows are maps X × Δ[k] → Y, composed at the same point of
+Δ[k]. [EnrichedFixedArrows](WeakUnits/EnrichedFixedArrows.lean) gives
+an isomorphism from each mapping complex to the corresponding arrow fibre.
+
+1. [ModelCotensors](WeakUnits/ModelCotensors.lean) proves closure under
+   cotensors by arbitrary simplicial sets. [ParameterCoextension](WeakUnits/ParameterCoextension.lean)
+   uses evaluation and constant families to give relative inverse functors
+   between the ordinary model category and each parameter category.
+2. [VerticalFamilyDiagonal](WeakUnits/VerticalFamilyDiagonal.lean) and
+   [EnrichedGridComparison](WeakUnits/EnrichedGridComparison.lean) compare
+   the Rezk nerve to the diagonal of the parameterized classifying diagrams.
+   The comparison acts on maps into any injectively fibrant test space.
+3. [EnrichedMarkedExtension](WeakUnits/EnrichedMarkedExtension.lean)
+   extends maps across the weak arrows. [EnrichedInversion](Geometry/Geometry/EnrichedInversion.lean)
+   proves that maps from the simplicial nerve to a complete Segal space
+   already invert all these arrows, using the horizontal homotopy category.
+4. [EnrichedPresentation](Geometry/Geometry/EnrichedPresentation.lean)
+   proves the localization universal property for the complete Segal
+   reflection of the simplicial nerve. [EnrichedLocalization](Geometry/Geometry/EnrichedLocalization.lean)
+   constructs an equivalence with the complete reflection of the Rezk
+   nerve that agrees strictly on ordinary arrows. All fixed arrow fibres
+   of the two completions are homotopy equivalent. This last statement
+   compares the completed models. The identification in the preceding
+   paragraph uses the original mapping complexes.
 
 ### Complete Θₙ-spaces as Mathlib simplicial presheaves
 
