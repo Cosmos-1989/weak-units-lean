@@ -663,6 +663,32 @@ values in `Type` and `SSet` respectively.
   Corollary 15.2 uses their composites with the comparison from globular
   objects in dimension four.
 
+### The enriched universal property of recursive completion
+
+For every multisimplicial diagram `F` and every injectively fibrant
+complete n-fold Segal space `H`, restriction along the unit induces a
+trivial fibration from `Map(completion F, H)` to `Map(F, H)`.
+There is no truncation hypothesis on `H`.
+[GridMapping](Geometry/Geometry/GridMapping.lean) represents both mapping
+objects by pointwise tensors on the ordinary product of simplex categories.
+[GridUniversal](Geometry/Geometry/GridUniversal.lean) proves the lifting
+property, monicity of the unit and the mapping-space criterion for a
+Dwyer–Kan equivalence between set-valued Tamsamani objects.
+
+* [RightMapping](WeakUnits/RightMapping.lean) transports parameterized
+  families across right extension. [OuterUniversal](WeakUnits/OuterUniversal.lean)
+  applies this to the pushout used to complete the outer direction.
+* [EnrichedExtensions](WeakUnits/EnrichedExtensions.lean) and
+  [RowExtension](WeakUnits/RowExtension.lean) assemble compatible row
+  extensions with prescribed simplicial boundary. The hypothesis tests the
+  inclusion at every source row against every target row.
+* [TamUniversal](WeakUnits/TamUniversal.lean) proves the restriction theorem
+  by induction. [TamMappingTests](WeakUnits/TamMappingTests.lean) and
+  [GridDetection](Geometry/Geometry/GridDetection.lean) identify the maps
+  detected by all such targets with objectwise weak equivalences after
+  completion whenever both completed objects are complete. The latter
+  condition is proved for the discrete inclusions of Tamsamani objects.
+
 ### Recognition from a coherent rectangular labelling (Lemma 8.1)
 
 The single-category statement is

@@ -2785,3 +2785,14 @@ public import WeakUnits.TopGenerators
 public import WeakUnits.TopReflector
 public import WeakUnits.TopRestriction
 public import WeakUnits.ZeroBoundary
+public import WeakUnits.DeltaRows
+public import WeakUnits.EnrichedCoefficients
+public import WeakUnits.EnrichedExtensions
+public import WeakUnits.EnrichedRectification
+public import WeakUnits.FoldedExtensions
+public import WeakUnits.OuterUniversal
+public import WeakUnits.RightMapping
+public import WeakUnits.RowExtension
+public import WeakUnits.TamMappingTests
+public import WeakUnits.TamUniversal
+public import WeakUnits.UniversalCoordinates
