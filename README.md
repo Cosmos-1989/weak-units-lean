@@ -694,6 +694,25 @@ structure on the internal homs.
 gives the two-sided comparisons on functor quasicategories in both
 variables for Theorem 1.2, Proposition 15.1 and Corollary 15.2.
 
+### Pointwise equivalences and relative extension
+
+[PointwiseIsomorphisms](Geometry/Geometry/PointwiseIsomorphisms.lean)
+proves `Joyal.componentwise` for every simplicial set `Y` and every
+quasicategory `X`. An edge of `X^Y` represents an isomorphism precisely
+when its evaluation at each vertex of `Y` does. The proof filters
+the prism over a simplex by its top-dimensional simplices, identifies
+the last attaching horn and applies the special outer horn theorem.
+It then contracts the family of invertible edges over its source.
+Transposing this contraction gives a natural isomorphism on homotopy
+categories that detects invertibility of the given edge.
+
+[CoherentRestriction](Geometry/Geometry/CoherentRestriction.lean)
+proves that families of coherent inverses extend relative to every
+simplicial subset when the underlying invertible edges are specified.
+[RestrictionIsofibration](Geometry/Geometry/RestrictionIsofibration.lean)
+proves that restriction of diagrams along a monomorphism is an inner
+fibration and lifts isomorphisms at either endpoint.
+
 ### Complete Θₙ-spaces as Mathlib simplicial presheaves
 
 [SmallInternalHom](Geometry/Geometry/SmallInternalHom.lean) identifies

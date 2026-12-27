@@ -27,3 +27,4 @@ public import Geometry.HomotopyComparison
 public import Geometry.QuasiUnit
 public import Geometry.QuasiWordSquare
 public import Geometry.QuasiFunctorResults
+public import Geometry.RestrictionIsofibration

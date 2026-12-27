@@ -753,6 +753,11 @@ fidelity:
     CategoricalCriterion recovers simplicial inverses from the internal
     hom test. QuasiFunctorResults gives the two pairs on the functor
     quasicategories of the localizations.
+    PrismAssembly and InvertibleSource lift families of invertible
+    edges against all monomorphisms. PointwiseIsomorphisms proves the
+    componentwise criterion in arbitrary functor quasicategories.
+    CoherentRestriction gives relative extension of coherent inverses.
+    RestrictionIsofibration lifts equivalences with either endpoint fixed.
     PresheafResults uses full subcategories of Mathlib simplicial
     presheaves for the complete targets. Weak equivalences are tested
     objectwise by internal homs into all Mathlib Kan complexes. The
