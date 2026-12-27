@@ -8,6 +8,8 @@ units in dimension four*, v1](https://hexagonmath.org/2612.01452v1)
 The library develops the combinatorics of pasting, strict globular
 resolutions, path extension, ordinary localization, relative nerves and
 the multisimplicial construction in the final section. Numbering follows v1.
+The [geometry package](Geometry/Geometry.lean) proves the join and
+contractibility results of §4 on ordinary geometric realizations.
 
 **Representation and localization.** [CellwiseSection](WeakUnits/CellwiseSection.lean)
 uses a single pair of relative functors between the intrinsic strict
@@ -179,7 +181,7 @@ theorem of the paper is declared as an axiom.
 
 ## Reproduce the checks
 
-The project uses Lean 4.37.0 and its bundled standard library. It has no
+The core library uses Lean 4.37.0 and its bundled standard library. It has no
 external Lake packages. Use [elan](https://github.com/leanprover/elan) and
 run these commands from the project root.
 
@@ -191,6 +193,20 @@ lake build Solution
 The audit runs leanchecker and inspects theorem dependencies in the
 `WeakUnits` namespace, including private auxiliaries. It permits only
 `propext`, `Classical.choice` and `Quot.sound`.
+
+The separate [Geometry](Geometry/lakefile.toml) package depends on the core
+by relative path and on Mathlib v4.37.0, pinned in its own Lake manifest.
+Run its checks from the repository root with
+
+```sh
+./Geometry/audit.sh --cache
+```
+
+This command downloads the Mathlib cache for the imports in use, builds
+the package, runs leanchecker and audits both definitions and theorems
+in `WeakUnits.Geometry`. Omit `--cache` with an existing build. The
+geometry statements are checked in their own CI job and lie outside the
+Comparator selections.
 
 There are twenty-nine independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
 Each imports only Std. The 83 deliberate `sorry` markers are confined to
@@ -1470,8 +1486,25 @@ fibration of mapping spaces into every Kan target. The comparison in
 Lemma 4.2 induces a simplicial homotopy equivalence of these models.
 For Proposition 4.3 the [three contractibility theorems](WeakUnits/SubdivisionTypes.lean)
 give fillers against every monomorphism in the Kan model of the proper
-nerve of a nongenerating arrow. These statements work in simplicial
-sets throughout.
+nerve of a nongenerating arrow.
+
+[Subdivisions](Geometry/Geometry/Subdivisions.lean) proves Lemma 4.2 and
+Proposition 4.3 for the geometric realization of the original nerves.
+It constructs continuous homotopy equivalences with the realization of
+the simplicial join in dimensions two and three, homeomorphisms for
+empty factors and instances of `ContractibleSpace` in all three dimensions.
+The forward map is induced by the specified comparison.
+
+[Transfer](Geometry/Geometry/Transfer.lean) gives the general implication
+from the mapping-space test to an actual homotopy equivalence of
+realizations. [Kan](Geometry/Geometry/Kan.lean) uses Mathlib's pushout
+product theorem. [SingularKan](Geometry/Geometry/SingularKan.lean)
+extends singular horns by a continuous retraction, gluing on their
+common faces. [RealizeCylinder](Geometry/Geometry/RealizeCylinder.lean)
+turns simplicial homotopies into topological ones. The proof uses
+the ordered triangulation of a simplex times an interval, including
+degenerate simplices and both endpoints. [PrismTopology](Geometry/Geometry/PrismTopology.lean)
+descends the resulting continuous maps using a compact quotient.
 
 ### Pasting (Theorem 1.3 and §5)
 

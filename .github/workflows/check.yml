@@ -6,6 +6,21 @@ on:
 permissions:
   contents: read
 jobs:
+  geometry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
+        with:
+          auto-config: false
+          build: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Check the geometric realization and the subdivision spaces
+        run: ./Geometry/audit.sh --cache
   verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 100

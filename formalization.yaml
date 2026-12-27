@@ -422,7 +422,8 @@ automation:
       tool_setup: >-
         Parallel Lean proof development, review of hypotheses, Lean 4.37.0,
         Std, leanchecker, axiom inspection and lake comparator with the
-        default Lean kernel, NanoDa and con-ron.
+        default Lean kernel, NanoDa and con-ron. Geometry also uses
+        Mathlib v4.37.0 in a separate Lake package.
       prompting_notes: >-
         The author requested Lean verification of the latest paper with a
         Palomar-compatible public repository. Agents worked from its versioned
@@ -441,12 +442,15 @@ fidelity:
     The event bijections for both lower products are independent of the
     derivation through iterated substitutions, including interchange and
     units. We prove the active subdivision classification for both
-    concrete nerves. For
-    Lemma 4.2 we prove a simplicial homotopy equivalence after functorial
-    Kan replacement and identify the categorical and simplicial joins
-    before replacement. The Kan model of the proper nerve in Proposition
-    4.3 admits extension against every monomorphism. No separate
-    point-set topological realization is used.
+    concrete nerves. The core proves the join comparison after functorial
+    Kan replacement and extension against every monomorphism for the
+    Kan model in Proposition 4.3. The separate Mathlib package Geometry
+    proves Lemma 4.2 as a homotopy equivalence on geometric realizations
+    before replacement, with the realization of the simplicial join
+    as target. Empty factors give homeomorphisms. Proposition 4.3 gives
+    contractibility of the realized ordinary nerves in dimensions one
+    through three. These results have separate kernel and dependency
+    checks outside the Comparator configurations.
     The grading argument uses a maximum-depth path instead of summing
     over all arms of a pair of branches. The substitution keeps all
     protected stacks. The labelled nullhomotopy uses displacements
