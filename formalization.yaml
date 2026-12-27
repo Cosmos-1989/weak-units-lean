@@ -473,6 +473,11 @@ fidelity:
     the equivalence of nondegeneracy with preserving the dimensions of
     inert globes for those models. UniversalSubdivisions transports the
     category comparisons to their restrictions along Θⱼ → Θ₄.
+    IntrinsicBases uses the full subcategory of presentations with
+    every top string of length at most one. The Grothendieck projection
+    composes these strings slot by slot. This functor is right adjoint
+    to inclusion. After deleting the initial globe the corresponding
+    full subcategory appears in the categorical join.
     The event bijections for both lower products are independent of the
     derivation through iterated substitutions, including interchange and
     units. We prove the active subdivision classification for both

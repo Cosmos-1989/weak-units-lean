@@ -1923,6 +1923,32 @@ gives the Grothendieck construction and the map to the categorical join
 for these arbitrary free models. The isomorphism to the concrete nerve
 acts identically on shapes and shape maps.
 
+#### The base category and its projection (Lemmas 4.1–4.2)
+
+[ComputadBases](WeakUnits/ComputadBases.lean) recognizes a base
+presentation from its shape. Each top string has length zero or one.
+[FreeBases](WeakUnits/FreeBases.lean) identifies the full subcategory
+of these objects with the base of the slot diagram, and does the same
+after deleting the initial globe. [FreeFolds](WeakUnits/FreeFolds.lean)
+shows that each slot of length n contracts to length min(n, 1).
+A surviving factor is labelled by the total composite of the string.
+This characterizes the new presentation uniquely.
+[FreeBlockMaps](WeakUnits/FreeBlockMaps.lean) gives the formula for a
+specified Θ map in arbitrary free models.
+
+[BaseAdjunction](Geometry/Geometry/BaseAdjunction.lean) makes this
+contraction right adjoint to inclusion. It restricts to the identity
+on the full subcategory. [FlagDiagrams](Geometry/Geometry/FlagDiagrams.lean)
+gives a natural isomorphism between the diagram of ordered partitions
+and the products of flags of proper nonempty slot ideals.
+[IntrinsicBases](Geometry/Geometry/IntrinsicBases.lean) gives the
+isomorphism of Lemma 4.1 over this full subcategory. Its
+[projection](Geometry/Geometry/SlotwiseProjection.lean) agrees with
+composition slot by slot. For Lemma 4.2 the target is the Mathlib
+categorical join with the punctured full subcategory on the right.
+The specific collapse functor induces a homotopy equivalence on
+classifying spaces.
+
 ### Pasting (Theorem 1.3 and §5)
 
 [Geometry.theorem_1_3](Geometry/Geometry/GeometricPasting.lean)

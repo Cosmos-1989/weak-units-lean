@@ -2832,3 +2832,12 @@ public import WeakUnits.PrincipalReduction
 public import WeakUnits.ReducedRestriction
 public import WeakUnits.RestrictedPresentation
 public import WeakUnits.StepComparison
+public import WeakUnits.BaseSection
+public import WeakUnits.CoarsestPartitions
+public import WeakUnits.ColumnCollapse
+public import WeakUnits.ComputadBases
+public import WeakUnits.FoldTop
+public import WeakUnits.FreeBases
+public import WeakUnits.FreeBlockMaps
+public import WeakUnits.FreeFolds
+public import WeakUnits.PartitionSection
