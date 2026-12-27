@@ -698,6 +698,13 @@ fidelity:
     detected by mapping into all complete targets. LocalizationResults
     proves both inverse identities there and supplies the corresponding
     homotopies of the three simplicial mapping spaces.
+    PresheafResults uses full subcategories of Mathlib simplicial
+    presheaves for the complete targets. Weak equivalences are tested
+    objectwise by internal homs into all Mathlib Kan complexes. The
+    tests for Θₙ use the core, saturation and inverse generators of
+    CompletionGenerators. The top fibre is a simplicial subcomplex,
+    tested by its projection to the discrete set of π₀ classes.
+    The product site uses the recursive product of simplex categories.
     For Corollary 15.2 the comparison statement gives relative functors
     and natural zigzags. The source is defined by the intrinsic
     selector tests of Proposition 14.2. The equivalence of the source

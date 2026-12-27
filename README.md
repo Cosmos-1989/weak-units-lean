@@ -572,6 +572,39 @@ diagrams into complete targets, and on maps from their completions
 into arbitrary targets. The higher universal property is the one in
 [MarkedUniversalProperty](Geometry/Geometry/MarkedUniversalProperty.lean).
 
+### Complete Θₙ-spaces as Mathlib simplicial presheaves
+
+[SmallInternalHom](Geometry/Geometry/SmallInternalHom.lean) identifies
+the function complex with Mathlib’s internal hom, naturally in both
+arguments. [SmallWeakMaps](Geometry/Geometry/SmallWeakMaps.lean) tests
+weak equivalences by precomposition on these internal homs for every Kan
+complex. This is equivalent to homotopy equivalence after functorial Kan
+replacement. [InjectiveDiagrams](Geometry/Geometry/InjectiveDiagrams.lean)
+uses this test to characterize injective fibrancy by extension along
+monomorphisms that are weak equivalences at each object.
+
+For a shape category C, [PresheafFamilies](Geometry/Geometry/PresheafFamilies.lean)
+represents maps out of F × K by a simplicial mapping space, Kan when
+the target is injectively fibrant. [ThetaDiagrams](Geometry/Geometry/ThetaDiagrams.lean)
+expresses completeness and the Segal condition by lifting on these
+mapping spaces. [TopFibres](Geometry/Geometry/TopFibres.lean) cuts out
+the top fibre as the simplicial subcomplex on which both face maps
+are prescribed constants. Its map to the discrete simplicial set of
+Mathlib `π₀` classes must lift against all boundary inclusions.
+[DiagramsOfModels](Geometry/Geometry/DiagramsOfModels.lean) proves
+that the full relative subcategories of Θₙ and iterated diagrams are
+isomorphic to the corresponding models in the core library.
+
+* [PresheafRepresentation](Geometry/Geometry/PresheafRepresentation.lean)
+  gives the two natural transformations of Theorem 1.1 and proves the
+  inverse identities in `π₀` of the presheaf mapping spaces. In every
+  dimension it detects the Dwyer–Kan equivalences of the recursive source.
+* [PresheafResults](Geometry/Geometry/PresheafResults.lean) compares
+  the localizations using these full subcategories and all natural
+  transformations. The comparison of Corollary 15.2 factors through
+  Θ₄ and the four-fold diagrams. The iterated diagram condition uses
+  the recursive row, spine and top hom tests on the product site.
+
 ### Recognition from a coherent rectangular labelling (Lemma 8.1)
 
 The single-category statement is
