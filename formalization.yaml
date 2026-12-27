@@ -113,10 +113,13 @@ project:
     the branch codes and a minimizing route's exterior cost. We
     construct the labelled unary padding on the pure nerve and
     prove descent for all factors of this specific substitution.
-    We prove the change of generators under
-    hypotheses on representatives of relative path classes. The
-    simultaneous induction uses a bijection on nontrivial presentations
-    for naming and a null map of presentation nerves for padding.
+    We identify the old generating globes by multiplicity and
+    extend their paths to the enlarged alphabet given a unit path
+    test on each generating wire. A homotopy on one alphabet of
+    changes with a class test on individual globes supplies
+    simultaneous representatives. We carry out the well-founded
+    induction over all alphabets, closed families and assignments
+    over fixed graph paths under the remaining hypotheses.
     For injectively fibrant diagrams we derive strict natural path
     extensions from acyclic extension spaces for each indexing arrow.
     On the pure positive site we prove the Segal equivalence for the
@@ -433,9 +436,12 @@ fidelity:
     for connectedness in higher dimensions. We reduce the remaining
     degree-two extension tests to horizontally indecomposable words
     with at least two branches and pairwise distinct occurrences.
-    It remains to compare the cut models with labelled vertical
-    strings, extend the generator paths to the additional weak units
-    and realize the representatives of path classes by strict cells. For Section 12 we assume the lower comparison
+    The simultaneous comparison in degree two assumes nullhomotopy
+    on the labelled presentation nerves after padding, paths for
+    the units on generating wires and homotopies on the alphabets of
+    changes with the globe coverage and unit action properties. The
+    construction from the strict cells is open.
+    For Section 12 we assume the lower comparison
     path, a Segal fibrant target, strict nerves on the pure site and
     fibre labels classifying components in the highest dimension.
     We have not constructed the marked comparison span from the data

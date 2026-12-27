@@ -92,6 +92,9 @@ comparison in degrees one and three, including factor-closed families.
 proves the relative lifting step for all words admitting a horizontal product.
 [BranchComparison](WeakUnits/BranchComparison.lean) proves the same
 comparison in degree two on the subpresheaf of words with at most one branch.
+[FreeTwoInduction](WeakUnits/FreeTwoInduction.lean) carries out the
+simultaneous induction under the labelled contraction, unit and
+change-of-generators tests specified below.
 The general degree-two case of Theorem 11.2 and the strict-side comparison in
 Theorem 1.2 and Corollary 15.2 remain open. The [statement map](formalization.yaml)
 records which hypotheses and conclusions have been adapted. No missing
@@ -1499,10 +1502,41 @@ as for pasting. [RelativeTerminal](WeakUnits/RelativeTerminal.lean) treats
 mapping spaces on subdivisions with a terminal object.
 [RelativeCones](WeakUnits/RelativeCones.lean) proves a tower comparison
 for varying groupoid diagrams with compatible assignments and reductions
-of their obstructions. The degree-two case on the pure Θ-site still
-requires a nullhomotopy on the labelled vertical strings of the padded
-word, comparison paths for the weak units and simultaneous representatives
-from the strict cells.
+of their obstructions. The following induction specializes
+the substitution argument to the free planar source.
+
+### Comparing the two evaluations of a padded word
+
+[EvaluatedFamilies](WeakUnits/EvaluatedFamilies.lean) evaluates a pair of
+assignments in possibly different alphabets over the same graph paths.
+[LetterFactors](WeakUnits/LetterFactors.lean) identifies the generating
+globes of a composite with the letters occurring in it.
+[SurvivingLetters](WeakUnits/SurvivingLetters.lean) proves that the
+multiplicity of each old letter survives the substitution.
+[PaddedInputs](WeakUnits/PaddedInputs.lean) extends the prescribed paths
+to the enlarged source using one test per generating wire. Restriction
+recovers the original lower path exactly.
+
+[ChangeAlphabet](WeakUnits/ChangeAlphabet.lean) uses one free alphabet
+whose letters record a value, a replacement term and a choice of
+representative. [TrackRepresentatives](WeakUnits/TrackRepresentatives.lean)
+restricts a relative homotopy on this alphabet to any family of
+generators. Its coverage test is on the components of individual
+globe fibres. [InterpretedPadding](WeakUnits/InterpretedPadding.lean)
+computes both added sheets using the chosen unit on each wire.
+[PaddedChanges](WeakUnits/PaddedChanges.lean) applies the homotopy to
+these particular replacements.
+
+[PaddedInduction](WeakUnits/PaddedInduction.lean) simultaneously handles
+all alphabets, factor-closed families and assignments over fixed graph
+paths. It recurses on proper factors of both the named and the padded
+word. [FreeTwoInduction](WeakUnits/FreeTwoInduction.lean) gives the
+conditional result for a common replacement, including the full pure
+nerve. The remaining tests are the nullhomotopy on **labelled**
+presentations, the unit paths on generating wires, and the construction
+from strict cells of the homotopies with the globe coverage and unit
+action properties. The projected flag homotopy alone does not discharge
+the first test.
 
 ### A measure for the simultaneous induction (§§10–11)
 
