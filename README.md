@@ -83,6 +83,9 @@ the strict middle presheaf and proves the fixed-boundary projection
 test in the last degree. [PairedTowerCoverage](WeakUnits/PairedTowerCoverage.lean)
 constructs the lower comparison itself on arbitrary small diagrams and
 proves surjectivity over every prescribed lower boundary.
+[DiagramStrictSpan](WeakUnits/DiagramStrictSpan.lean) proves the span
+of Proposition 12.3 in the recursive relative category, given the common
+diagram and the component tests on its two natural labellings.
 [LoopObstruction](WeakUnits/LoopObstruction.lean) proves the loop
 criterion for a coherent limit over a 1-type. [NaturalPaths](WeakUnits/NaturalPaths.lean)
 derives strict natural extensions from the extension property for each
@@ -1867,9 +1870,35 @@ formal disk for every parallel boundary, even one without a filler.
 [MiddleCoverage](WeakUnits/MiddleCoverage.lean) transfer coverage of
 components to surjectivity for both projections. Thus
 `PairedTower.through_three` needs the common target, object and arrow
-coverage, and the two middle rectangular tests. The remaining steps
-include assembling the strict fourth layer, deriving the tests for the
-concrete comparisons, and passing to the marked source category.
+coverage, and the two middle rectangular tests.
+
+[NativeBinaryDisks](WeakUnits/NativeBinaryDisks.lean) represents each
+of the four products by a section on its binary shape, with both
+inputs and the composite specified. [TopPairPath](WeakUnits/TopPairPath.lean)
+identifies the two face equations for the graph of top cells with
+matching on the entire prescribed lower boundary. Applying Lemma 12.2
+gives [TopPairProducts](WeakUnits/TopPairProducts.lean). A cell retains
+the projected pair and its boundary, with existence of a path as a
+property. [PairedStrictSpan](WeakUnits/PairedStrictSpan.lean) then adds
+the top layer naturally and proves that the projections are bijective
+on every top fibre when both top labellings classify components.
+
+[CoverIdentityActions](WeakUnits/CoverIdentityActions.lean) shows that
+any such strict comparison preserves and reflects identity actions.
+[MarkedTriangleMap](WeakUnits/MarkedTriangleMap.lean) compares both
+inputs and the output of the realized binary span. Using
+[TranslationReflection](WeakUnits/TranslationReflection.lean), one
+can reflect weak translations from the target as soon as the map on
+realized homs is an equivalence. [CoverRecursive](WeakUnits/CoverRecursive.lean)
+starts with the bijection on top cells and proves the successive
+hom equivalences and weak unit tests. This gives the recursive source
+condition on the middle object, unit preservation by the transition
+maps, and the Dwyer–Kan condition on each projection.
+[RecursiveStrictSpan](WeakUnits/RecursiveStrictSpan.lean) and
+[DiagramStrictSpan](WeakUnits/DiagramStrictSpan.lean) assemble the
+span in the relative category `withHoms` for any small indexing
+category. Constructing the common target and verifying the component
+tests for the two particular functors of §13 is a separate step.
 
 ### Localization (Theorem 1.2, §13 and Corollary 15.2)
 
