@@ -349,6 +349,35 @@ In dimension four its restriction includes the eight actual
   coverage required for recognition. It uses the strict laws and
   the chosen grids above.
 
+### Main theorems on the same recursive source
+
+The following statements all use `Cells.Native.Globular.source 4`.
+Its objects have four strict layers meeting the recursive weak-unit
+test. Its arrows are strict maps preserving these units.
+
+* [GlobularRepresentation](WeakUnits/GlobularRepresentation.lean),
+  `theorem_1_1`, gives a representative, a comparison and an inverse
+  up to homotopy. [SelectedTowerCoverage](WeakUnits/SelectedTowerCoverage.lean)
+  uses the actual generator labels in the lower layers and the
+  equivalence on each last fibre. [SelectedRectangularSpan](WeakUnits/SelectedRectangularSpan.lean)
+  identifies the resulting label with the backwards-equivalence span.
+  [SelectedRecognition](WeakUnits/SelectedRecognition.lean) applies
+  Lemma 8.1 and also gives a comparison recovering the strict label.
+* [FourTowerObjects](WeakUnits/FourTowerObjects.lean) and
+  [FourTowerArrows](WeakUnits/FourTowerArrows.lean) prove uniqueness and
+  existence of the four-layer presentations of objects and maps.
+  [FourTowerCategory](WeakUnits/FourTowerCategory.lean) constructs the
+  relative isomorphism. [FourTowerRealization](WeakUnits/FourTowerRealization.lean)
+  proves equality of the realization functors under that identification.
+* [GlobularLocalization](WeakUnits/GlobularLocalization.lean),
+  `theorem_1_2`, tests the equivalence on spaces of inverting functors
+  into arbitrary complete Segal spaces. It uses the complete Θ₄ target.
+  The file also gives the folded comparison and `corollary_15_2` for
+  Tamsamani objects. [GlobularPresentations](WeakUnits/GlobularPresentations.lean)
+  derives the equivalences on completed relative nerves and on arbitrary
+  presentations. [GlobularSections](WeakUnits/GlobularSections.lean)
+  supplies relative sections up to natural weak equivalence.
+
 ### Recognition from a coherent rectangular labelling (Lemma 8.1)
 
 The single-category statement is

@@ -318,6 +318,13 @@ status:
     simultaneous induction on products of hom presentations. Theorem 1.1
     is proved in this model by Representative.representation, including
     a homotopy inverse and transport of the top truncation condition.
+    Globular.theorem_1_1 also derives it directly from the selected
+    generators and fixed-boundary comparison on the last cells, by
+    applying the recognition criterion to the resulting rectangular
+    span. Every four-stage tower and every strict map has a unique
+    four-layer presentation. This relative isomorphism commutes with
+    realization. Globular.theorem_1_2 and Globular.corollary_15_2
+    therefore use the very same source as Globular.theorem_1_1.
     For maps between complete Segal diagrams we prove the Dwyer-Kan
     criterion using strict hom fibres. On selected representatives a
     strict map compatible with all globe labels preserves weak units
