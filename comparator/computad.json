@@ -3,7 +3,8 @@
   "solution_module": "Solution",
   "theorem_names": [
     "WeakUnits.Theta.GlobularTest.theorem_1_3",
-    "WeakUnits.Theta.GlobularTest.lemma_5_2"
+    "WeakUnits.Theta.GlobularTest.lemma_5_2",
+    "WeakUnits.Theta.GlobularTest.proposition_4_3"
   ],
   "permitted_axioms": [
     "propext",

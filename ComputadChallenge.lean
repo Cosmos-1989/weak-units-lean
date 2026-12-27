@@ -552,3 +552,144 @@ theorem lemma_5_2 :
         (r : ThreeColumns (w 3) x), Tower r d f g ∧ FreeReductions r d f g := by sorry
 
 end WeakUnits.Theta.GlobularTest
+
+namespace WeakUnits.CutMaps
+structure Thin where
+  Obj : Type
+  le : Obj → Obj → Prop
+  refl : ∀ x, le x x
+  trans : ∀ {x y z}, le x y → le y z → le x z
+
+/-- A functor between thin categories. -/
+structure Map (X Y : Thin) where
+  app : X.Obj → Y.Obj
+  mono : ∀ {x y}, X.le x y → Y.le (app x) (app y)
+
+variable {X Y Z : Thin}
+def thenMap (f : Map X Y) (g : Map Y Z) : Map X Z :=
+  ⟨fun x => g.app (f.app x), fun a => g.mono (f.mono a)⟩
+namespace Nerve
+def ordinal (n : Nat) : Thin where
+  Obj := Fin (n+1)
+  le i j := i ≤ j
+  refl i := Fin.le_refl i
+  trans := Fin.le_trans
+abbrev Simplex (X : Thin) (n : Nat) := Map (ordinal n) X
+end Nerve
+end WeakUnits.CutMaps
+
+namespace WeakUnits.Relative
+open CutMaps CutMaps.Nerve
+abbrev Op (m n : Nat) := Map (ordinal m) (ordinal n)
+end WeakUnits.Relative
+
+namespace WeakUnits.Theta.Descent
+open CutMaps CutMaps.Nerve Pasting
+variable {m n : Nat}
+def ordinalOp (a : Arrow m n) : Relative.Op m n where
+  app i := ⟨a.atV i.val (Nat.le_of_lt_succ i.isLt),Nat.lt_succ_of_le (a.bound _ _)⟩
+  mono h := a.mono _ _ _ _ h
+end WeakUnits.Theta.Descent
+
+namespace WeakUnits.Join
+open CutMaps
+structure FiniteOrder (B : Thin) : Prop where
+  antisymm : ∀ x y, B.le x y → B.le y x → x = y
+  finite : ∃ l : List B.Obj, ∀ x, x ∈ l
+
+def sub (C : Thin) (P : C.Obj → Prop) : Thin where
+  Obj := {x : C.Obj // P x}
+  le x y := C.le x.val y.val
+  refl _ := C.refl _
+  trans a b := C.trans a b
+
+namespace Nerves
+open CutMaps.Nerve Theta.Descent Pasting
+def simp (I : Thin) : Simp where
+  obj := Simplex I
+  act u s := thenMap (ordinalOp u) s
+  ident _ := rfl
+  comp _ _ _ := rfl
+end Nerves
+end WeakUnits.Join
+
+namespace WeakUnits.Pasting
+def discrete (D : Type) : Simp where
+  obj _ := D
+  act _ := id
+  ident _ := rfl
+  comp _ _ _ := rfl
+namespace Fillers
+def terminate (X : Simp) : Map X (discrete Unit) := ⟨fun _ => (),fun _ _ => rfl⟩
+end Fillers
+end WeakUnits.Pasting
+
+namespace WeakUnits.Theta.Collapse
+variable {C : Cat}
+structure TopGlobe (S : Support C) where
+  obj : C.Obj
+  globe : S.globe obj
+  arrow : ∀ y, C.hom obj y
+  active : ∀ y, S.active (arrow y)
+end WeakUnits.Theta.Collapse
+
+namespace WeakUnits.Theta.GlobularTest
+open Site
+variable {C D : Cat} {S : Support C} {R : Support D}
+    {w : Coordinates S R} {x : C.Obj} {v y u : D.Obj}
+
+/-- All presentations over one principal arrow, with refinement by actual
+active maps. Removing the sole globe gives the proper subdivisions. -/
+def SubdivisionsAt (G : Collapse.TopGlobe S) (N : SetPre C)
+    (z : N.obj G.obj) (basic : Prop) : Prop :=
+  ∃ (B : CutMaps.Thin) (Y : B.Obj → C.Obj) (a : ∀ i, N.obj (Y i)),
+    Join.FiniteOrder B ∧
+    (∀ i, KeepsGenerators S N (a i) ∧ N.res (G.arrow _) (a i) = z) ∧
+    (∀ {q} (b : N.obj q), KeepsGenerators S N b → N.res (G.arrow _) b = z →
+      ∃ i, Y i = q ∧ HEq (a i) b) ∧
+    (∀ i j, Y i = Y j → HEq (a i) (a j) → i = j) ∧
+    (∀ i j, B.le i j ↔ ∃ f : C.hom (Y i) (Y j), S.active f ∧ N.res f (a j) = a i) ∧
+    (∀ i j (f g : C.hom (Y i) (Y j)), S.active f → S.active g →
+      N.res f (a j) = a i → N.res g (a j) = a i → f = g) ∧
+    (∃ i, (∀ j, S.globe (Y j) ↔ j = i) ∧ ∀ j, B.le i j) ∧
+    let P := Join.sub B (fun i => ¬ S.globe (Y i))
+    (Nonempty P.Obj ↔ ¬ basic) ∧
+    (¬ basic → Pasting.WeakMap (Pasting.Fillers.terminate (Join.Nerves.simp P)))
+
+def FreeSubdivisions (G : Collapse.TopGlobe R) (r : ThreeColumns w x)
+    (d : GlobeFaces R v y) (f : GlobeFaces R y (w.form (columnRow x 1)))
+    (g : GlobeFaces R (w.form (columnRow x 1)) u) :=
+  ∀ {O E I J : Type} {a : E → Bool → O}
+    {L : SetPre D} {l : NatMap (discrete D O) L} {t : E → L.obj y}, Free d l t a →
+    ∀ {b : I → Bool → L.obj y}, Positive d l b →
+    ∀ {H : SetPre D} {m : NatMap L H} {s : I → H.obj (w.form (columnRow x 1))},
+    Free f m s b → ∀ {c : J → Bool → H.obj (w.form (columnRow x 1))},
+    Admissible r f l m c → ∀ {T : SetPre D} {k : NatMap H T} {p : J → T.obj u},
+    Free g k p c → ∀ z : T.obj G.obj, SubdivisionsAt G T z
+      ((∃ o, k.app (m.app (l.app o)) = z) ∨
+       (∃ i, T.res (G.arrow _) (k.app (m.app (t i))) = z) ∨
+       (∃ i, T.res (G.arrow _) (k.app (s i)) = z) ∨
+       (∃ i, T.res (G.arrow _) (p i) = z))
+
+/-- Proposition 4.3 for all free models on the same site as Theorem 1.3.
+The proper nerve of every composite is weakly contractible. -/
+theorem proposition_4_3 :
+    ∃ (C : Nat → Cat) (S : ∀ n, Support (C n))
+      (w : ∀ n, Coordinates (S n) (S (n+1))),
+      (∀ x : (C 0).Obj, x = (C 0).pt) ∧ (S 0).globe (C 0).pt ∧
+      (∀ {x y} (f : (C 0).hom x y), (S 0).active f ∧ (S 0).inert f) ∧
+      (∀ n, (C (n+1)).pt = (w n).form (columnRow (C n).pt 0)) ∧
+      let susp := fun (n : Nat) (x : (C n).Obj) => (w n).form (columnRow x 1)
+      (∀ n, (S n).size (C n).pt = 0) ∧
+      (∀ n x, (S (n+1)).size (susp n x) = (S n).size x + 1) ∧
+      let y := susp 3 (C 3).pt
+      let x := susp 2 (C 2).pt
+      let u := susp 3 (susp 2 (susp 1 (C 1).pt))
+      ∃ (d : GlobeFaces (S 4) (C 4).pt y)
+        (f : GlobeFaces (S 4) y (susp 3 x)) (g : GlobeFaces (S 4) (susp 3 x) u)
+        (r : ThreeColumns (w 3) x), Tower r d f g ∧
+        ∃ G : Collapse.TopGlobe (S 4), G.obj = susp 3 (susp 2 (susp 1 (susp 0 (C 0).pt))) ∧
+          (∀ y (p : (C 4).hom G.obj y), (S 4).active p → p = G.arrow y) ∧
+          FreeSubdivisions G r d f g := by sorry
+
+end WeakUnits.Theta.GlobularTest

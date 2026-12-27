@@ -243,7 +243,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Thirty separate Comparator configurations select 86 statements. The root
+    Thirty separate Comparator configurations select 87 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
     four-cell components and units. The remaining files in comparator/
     select five results on port histories, drawings and regions (wires.json), one
@@ -257,8 +257,8 @@ status:
     on Kan fibrations (kan.json), three on attachment and diagonal lifting (filling.json), three
     on localization and translations (localization.json), one
     on proper subpastings (support.json), one on paths (pasting.json),
-    two covering the three free attachments and dimension-preserving
-    reductions on Θ₄ (computad.json),
+    three covering the free attachments, the subdivision theorem and
+    dimension-preserving reductions on Θ₄ (computad.json),
     three on towers of simplicial sets (relative.json), three on relative
     nerves (rezk.json), three on large classifying diagrams and their
     reflections (classifying.json), two on the universal mapping property
@@ -478,6 +478,11 @@ fidelity:
     composes these strings slot by slot. This functor is right adjoint
     to inclusion. After deleting the initial globe the corresponding
     full subcategory appears in the categorical join.
+    AmbientCoverage and FreeDegrees treat every top section of the final
+    nerve on Θ₄. The reduced presentations have the dimension of their
+    arrow. Raising and inclusion preserve and reflect the entire active
+    category and its proper part. AmbientPartitions proves the two
+    comparisons there, with their actions on the underlying operators.
     The event bijections for both lower products are independent of the
     derivation through iterated substitutions, including interchange and
     units. We prove the active subdivision classification for both
@@ -1188,6 +1193,19 @@ alignment:
         into injectively fibrant Segal objects. NerveFullness identifies
         the three-column test on both sides of each three-generator with
         absence of an untouched input wire and presence of a box.
+    - source: "Proposition 4.3, proper subdivisions of any free arrow on Θ₄"
+      lean: "WeakUnits.Theta.GlobularTest.proposition_4_3"
+      module: "WeakUnits.FreeSubdivisionTest"
+      comparator_config: "comparator/computad.json"
+      status: "adapted"
+      note: >-
+        The statement quantifies over arbitrary successive free extensions.
+        Dimension preservation is tested on inert globes. The finite order
+        accounts for all presentations and all active maps. Removing the
+        unique globular object leaves an empty category for objects and
+        generators. Otherwise the map of its nerve to the point is a weak
+        equivalence tested against Kan complexes. Geometry.AmbientCategories
+        proves contractibility of the corresponding Mathlib classifying space.
     - source: "Lemma 5.2, dimension-preserving reduction on every free skeleton"
       lean: "WeakUnits.Theta.GlobularTest.lemma_5_2"
       module: "WeakUnits.FreeCollapseTest"

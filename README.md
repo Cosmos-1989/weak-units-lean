@@ -34,7 +34,8 @@ the two localization results from them. The configuration is
 in dimensions one through three, allowing any choice of the previous
 free strict skeleton. [ComputadSpecification](WeakUnits/ComputadSpecification.lean)
 constructs the sites, globes and extensions. The same statement file
-includes the dimension and unique collapse tests of Lemma 5.2. See
+includes Proposition 4.3 on all subdivisions of a fixed principal arrow
+and the dimension and unique collapse tests of Lemma 5.2. See
 [comparator/computad.json](comparator/computad.json) for the selection.
 
 **A comparison of both models.** [CorollaryChallenge](CorollaryChallenge.lean)
@@ -218,10 +219,10 @@ geometry statements are checked in their own CI job and lie outside the
 Comparator selections.
 
 There are thirty independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 86 deliberate `sorry` markers are confined to
+Each imports only Std. The 87 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all thirty statement files and prints the 86
+A default `lake build` includes all thirty statement files and prints the 87
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -242,7 +243,7 @@ expected warnings.
 | Ordinary localization and the two-dimensional selector | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 4 |
 | Transport of cell labels over a boundary path | [TransportChallenge](TransportChallenge.lean) | [comparator/transport.json](comparator/transport.json) | 4 |
 | Three-dimensional selector on positive powers | [SelectorChallenge](SelectorChallenge.lean) | [comparator/selector.json](comparator/selector.json) | 1 |
-| Computad pasting on Θ₄ | [ComputadChallenge](ComputadChallenge.lean) | [comparator/computad.json](comparator/computad.json) | 2 |
+| Computad pasting on Θ₄ | [ComputadChallenge](ComputadChallenge.lean) | [comparator/computad.json](comparator/computad.json) | 3 |
 | One-dimensional pasting | [PastingChallenge](PastingChallenge.lean) | [comparator/pasting.json](comparator/pasting.json) | 1 |
 | Positive restriction, left Kan extension and markings | [PositiveChallenge](PositiveChallenge.lean) | [comparator/positive.json](comparator/positive.json) | 4 |
 | Planar histories and contraction | [WiresChallenge](WiresChallenge.lean) | [comparator/wires.json](comparator/wires.json) | 5 |
@@ -1948,6 +1949,37 @@ composition slot by slot. For Lemma 4.2 the target is the Mathlib
 categorical join with the punctured full subcategory on the right.
 The specific collapse functor induces a homotopy equivalence on
 classifying spaces.
+
+#### All arrows in the ambient category (Proposition 4.3)
+
+Fix the final strict Θ₄ nerve T of a [free tower](WeakUnits/FreeTower.lean).
+[AmbientCoverage](WeakUnits/AmbientCoverage.lean) covers its top sections
+by objects and genuine arrows of dimensions one, two and three.
+[FreeDegrees](WeakUnits/FreeDegrees.lean) distinguishes the four cases by
+least dimension and identifies this dimension with the height of every
+presentation of the given section. The arrows at each level embed
+injectively. [FreeAmbient](WeakUnits/FreeAmbient.lean) gives isomorphisms
+on the entire categories and on their proper parts. Two facts enter the
+proof. A reduced presentation of a raised section has a
+[lower shape](WeakUnits/RaisedFibres.lean). Every skeleton inclusion
+[uniquely lifts active extensions](WeakUnits/FreeEmbeddings.lean).
+
+[AmbientCategories](Geometry/Geometry/AmbientCategories.lean)
+works directly with maps into T. The unique globular presentation is
+initial even when the top section is degenerate. The proper category
+is empty precisely for vertices and the specified generators. In all
+other cases its classifying space is contractible.
+[OperatorsInFour](Geometry/Geometry/OperatorsInFour.lean) computes
+the Θ maps of the comparison functors. [AmbientPartitions](Geometry/Geometry/AmbientPartitions.lean)
+identifies the two Grothendieck projections and the corresponding
+functors from the proper categories to the joins for genuine plane
+and volume arrows.
+
+[FreeSubdivisionTest](WeakUnits/FreeSubdivisionTest.lean) proves the
+independent statement for every choice of the free extensions. It
+specifies the presentations by preservation of generator dimensions,
+the morphisms by active operators and the weak equivalence by testing
+the nerve against all Kan complexes.
 
 ### Pasting (Theorem 1.3 and §5)
 
