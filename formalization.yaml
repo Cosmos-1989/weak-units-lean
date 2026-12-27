@@ -705,6 +705,11 @@ fidelity:
     CompletionGenerators. The top fibre is a simplicial subcomplex,
     tested by its projection to the discrete set of π₀ classes.
     The product site uses the recursive product of simplex categories.
+    GridResults transports both relative categories to the common
+    product Fin n → SimplexCategory. CompletionFactorization identifies
+    R with discrete inclusion followed by completion, and D in recursive
+    coordinates with evaluation at zero after taking components of the
+    tuple construction. The comparison uses these functors explicitly.
     For Corollary 15.2 the comparison statement gives relative functors
     and natural zigzags. The source is defined by the intrinsic
     selector tests of Proposition 14.2. The equivalence of the source

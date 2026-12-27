@@ -605,6 +605,31 @@ isomorphic to the corresponding models in the core library.
   Θ₄ and the four-fold diagrams. The iterated diagram condition uses
   the recursive row, spine and top hom tests on the product site.
 
+### Standard multisimplicial diagrams (Proposition 15.1 and Corollary 15.2)
+
+[ProductSimplex](Geometry/Geometry/ProductSimplex.lean) and
+[ProductCoordinates](Geometry/Geometry/ProductCoordinates.lean) identify
+both recursive indexing categories with the product `Fin n → SimplexCategory`
+by isomorphisms of categories, including the empty product.
+[GridModels](Geometry/Geometry/GridModels.lean) puts the two full
+subcategories inside the functor categories on this common index, with
+values in `Type` and `SSet` respectively.
+
+* [GridCompletion](Geometry/Geometry/GridCompletion.lean) constructs the
+  discrete inclusion `j`, the recursive completion functor and its unit.
+  On complete diagrams the unit is an objectwise weak equivalence.
+* [CompletionFactorization](Geometry/Geometry/CompletionFactorization.lean)
+  identifies the forward functor `R` after forgetting the model conditions
+  with `j` followed by completion. It identifies the reverse functor `D`
+  in recursive coordinates with the components of the tuple construction
+  evaluated in simplicial degree zero. Both are equalities of functors.
+  A map between Tamsamani objects is a Dwyer–Kan equivalence exactly when
+  its completed discrete diagram is an objectwise weak equivalence.
+* [GridResults](Geometry/Geometry/GridResults.lean) proves the localization
+  comparison for these specific functors in every finite dimension.
+  Corollary 15.2 uses their composites with the comparison from globular
+  objects in dimension four.
+
 ### Recognition from a coherent rectangular labelling (Lemma 8.1)
 
 The single-category statement is
