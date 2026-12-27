@@ -1,0 +1,13 @@
+{
+  "challenge_module": "UniversalChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Rezk.Kan.MG.Universal.grid_lifting",
+    "WeakUnits.Rezk.Kan.MG.Universal.reflected_lifting"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

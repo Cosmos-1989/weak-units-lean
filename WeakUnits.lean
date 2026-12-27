@@ -2431,3 +2431,11 @@ public import WeakUnits.VerticalCellTests
 public import WeakUnits.WalkingCompleteness
 public import WeakUnits.WalkingComponents
 public import WeakUnits.WalkingExtension
+public import WeakUnits.CoherentInversion
+public import WeakUnits.LocalizationComparisons
+public import WeakUnits.LocalizationFactorization
+public import WeakUnits.LocalizationIdentities
+public import WeakUnits.LocalizationInvariance
+public import WeakUnits.LocalizationObjects
+public import WeakUnits.ParametricExtension
+public import WeakUnits.UniversalLifting

@@ -224,9 +224,9 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Twenty-three separate Comparator configurations select 74 statements. The root
+    Twenty-four separate Comparator configurations select 76 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
-    four-cell components and units. The other twenty-two files in comparator/
+    four-cell components and units. The other twenty-three files in comparator/
     select four results on drawings and regions (wires.json), four on
     cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), three on ordinary
     localization and one on word selectors (ordinary.json), one on strict selectors in
@@ -238,11 +238,12 @@ status:
     on proper subpastings (support.json), one on paths (pasting.json),
     three on towers of simplicial sets (relative.json), three on relative
     nerves (rezk.json), three on large classifying diagrams and their
-    reflections (classifying.json), one on free strict structures over words (strict.json),
+    reflections (classifying.json), two on the universal mapping property
+    of the relative nerve (universal.json), one on free strict structures over words (strict.json),
     three on Θ categories, boundaries and repetitions (theta.json), one on descent to
     components (component.json), four on positive extension and markings (positive.json), and four on globular
     restriction and lifting (tamsamani.json). Each configuration checks only
-    its own selection against Solution. The deliberate holes in the twenty-three
+    its own selection against Solution. The deliberate holes in the twenty-four
     independent challenge modules are excluded from the proof counts.
     Library results outside these selections include refinement of history
     factorizations, contractions on flags, ordinary truncations, horizontal
@@ -527,6 +528,10 @@ fidelity:
     We derive the interval condition with all horizontal parameters by
     attaching simplices in a prism. Restriction to functors inverting
     the marked arrows is a trivial fibration on mapping spaces.
+    We prove the equivalences for any two complete
+    Segal presentations of the localizations in Theorem 1.2, Proposition
+    15.1 and Corollary 15.2, including independence of the induced map
+    up to homotopy.
     The ordinary localization criteria assume
     relative functors and comparison zigzags.
     These inputs are constructed for coherent strict structures and their
@@ -854,6 +859,18 @@ alignment:
       comparator_config: "comparator/classifying.json"
       status: "adapted"
       note: "The four mapping tests for the units into the two fibrant targets imply that the map between the reflections has a vertical homotopy inverse. CompletedComparisons realizes the comparison for the relative nerves."
+    - source: "Theorem 1.2 and Section 13, mapping property of the relative nerve"
+      lean: "WeakUnits.Rezk.Kan.MG.Universal.grid_lifting"
+      module: "WeakUnits.UniversalLifting"
+      comparator_config: "comparator/universal.json"
+      status: "adapted"
+      note: "For every complete Segal target a compatible ordinary-nerve family extends along the relative nerve, relative to every parameter subcomplex, exactly when its marked arrows extend to the walking isomorphism at every parameter vertex."
+    - source: "Theorem 1.2 and Corollary 15.2, mapping property after reflection"
+      lean: "WeakUnits.Rezk.Kan.MG.Universal.reflected_lifting"
+      module: "WeakUnits.UniversalLifting"
+      comparator_config: "comparator/universal.json"
+      status: "adapted"
+      note: "The same lifting criterion holds after a map out of the relative nerve with the full relative extension property into the given target. The library constructs the complete reflection and verifies that property."
     - source: "Section 13, the target comparison on ordinary localizations"
       lean: "WeakUnits.Ordinary.ordinary_section"
       module: "WeakUnits.OrdinarySection"
