@@ -1,6 +1,6 @@
 module
 public import WeakUnits.StrictInput
-public import WeakUnits.LabelledPadding
+public import WeakUnits.ArmsGrading
 
 @[expose] public section
 
@@ -53,7 +53,7 @@ theorem relative (a : Domain G) : a.terms.Relative (onDomain F a) := by
   rw [evaluated]
   exact by_replacements u k z (interpretations F) (Q := fun j => (sides F j).types)
     (fun j => (sides F j).replacements) (fun j => (sides F j).covers (h j))
-    (StrictSide.loops (sides F) h) (contracts_padding E) a (assignments F)
+    (StrictSide.loops (sides F) h) (Grading.arms E) a (assignments F)
 
 theorem on_all :
     PathRestriction.All (select (Presents.lower₂ R) (top (letters₂ G).core))

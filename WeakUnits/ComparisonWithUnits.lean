@@ -26,7 +26,7 @@ variable (v : Values (paths E) Y)
 
 variable {X : Pre (theta 2)} (q : Presents X Y) (η : v.Units)
 
-theorem relative_with_units (k : InjectiveFibrant X) (h : Target 2 Y) (c : ContractsPadding E)
+theorem relative_with_units (k : InjectiveFibrant X) (h : Target 2 Y) (c : Grading E)
     (p : v.Identities q η) {Q : ∀ j, Choices (v.letters j)}
     (T : ∀ j, Tracks (Q j) (v.images j)) (a : Domain G) (f : v.Assignment G) :
     (v.problem a f).Relative :=
@@ -41,7 +41,7 @@ variable {T : Pre (theta 4)} {R : Pre (siteCat 4)}
     (u : Presents T R) (k : Outer.CompleteSegal T) (z : Multi.Top T)
     (v : Values (paths E) (Presents.lower₂ R)) (η : v.Units)
     {Q : ∀ j, Choices (v.letters j)} (H : ∀ j, Tracks (Q j) (v.images j))
-    (p : v.Identities u.lower.lower η) (c : ContractsPadding E)
+    (p : v.Identities u.lower.lower η) (c : Grading E)
 include u k z H p c
 
 theorem relative_on_factors (a : Domain G) (f : v.Assignment G) :

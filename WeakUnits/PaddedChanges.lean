@@ -42,9 +42,9 @@ theorem changes : v.Changes η := by
   let t := v.at_side η H l a f w R h
   exact ⟨⟨fun j => (t j).choose,(t 0).choose_spec⟩⟩
 
-theorem relative_of_tracks (k : Target 2 Y) (c : ContractsPadding E) (p : v.UnitTest η)
+theorem relative_of_tracks (k : Target 2 Y) (c : Grading E) (p : v.UnitTest η)
     (a : Domain G) (f : v.Assignment G) : (v.problem a f).Relative :=
-  v.relative η k c p (v.changes η H l) a f
+  v.relative_by η k c p (v.changes η H l) a f
 
 end Values
 

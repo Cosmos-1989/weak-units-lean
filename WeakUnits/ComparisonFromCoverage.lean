@@ -26,7 +26,7 @@ variable {T : Pre (theta 4)} {R : Pre (siteCat 4)}
     (u : Presents T R) (k : Outer.CompleteSegal T) (z : Multi.Top T)
     (v : Values (paths E) (Presents.lower₂ R))
     {Q : ∀ j, Choices (v.letters j)} (H : ∀ j, Tracks (Q j) (v.images j))
-    (p : v.CoversLoops) (c : ContractsPadding E)
+    (p : v.CoversLoops) (c : Grading E)
 include u k z H p c
 
 theorem covered_on_factors (a : Domain G) (f : v.Assignment G) :

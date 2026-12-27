@@ -29,7 +29,7 @@ variable {T : Pre (theta 4)} {R : Pre (siteCat 4)}
     {Q : ∀ j, Choices (v.letters j)}
     (F : ∀ j, Replacements (Q j) (v.images j))
     (r : ∀ j, (F j).Covers)
-    (p : v.CoversLoops) (c : ContractsPadding E)
+    (p : v.CoversLoops) (c : Grading E)
 include u k z F r p c
 
 

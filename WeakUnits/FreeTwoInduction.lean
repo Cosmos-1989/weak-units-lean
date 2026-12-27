@@ -45,7 +45,7 @@ variable {T : Pre (theta 4)} {R : Pre (siteCat 4)}
     (u : Presents T R) (k : Outer.CompleteSegal T) (z : Multi.Top T)
     (v : Values (paths E) (Presents.lower₂ R)) (η : v.Units)
     {Q : ∀ j, Choices (v.letters j)} (H : ∀ j, Tracks (Q j) (v.images j))
-    (l : ∀ j, v.Acts η j (Q j)) (p : v.UnitTest η) (c : ContractsPadding E)
+    (l : ∀ j, v.Acts η j (Q j)) (p : v.UnitTest η) (c : Grading E)
 include u k z H l p c
 
 theorem factor_closed (a : Domain G) (f : v.Assignment G) :

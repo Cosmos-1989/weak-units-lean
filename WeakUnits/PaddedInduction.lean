@@ -1,5 +1,5 @@
 module
-public import WeakUnits.PaddedComparisonData
+public import WeakUnits.PaddingGrade
 
 @[expose] public section
 
@@ -24,30 +24,32 @@ variable {E : (objects O).Ends → Type} {G K : (paths E).Ends → Type}
 namespace Values
 variable (v : Values (paths E) Y)
 
-variable (η : v.Units) (k : Target 2 Y) (c : ContractsPadding E)
+def BelowGrade (c : Grading E) (r : Paths.Rank) : Prop :=
+  ∀ {G : (paths E).Ends → Type} (a : Domain G) (f : v.Assignment G)
+    (w : a.terms.New), Paths.order (c.measure w.val) r → (v.problem a f).Ready w
+
+variable (η : v.Units) (k : Target 2 Y) (c : Grading E)
     (p : v.UnitTest η) (cls : v.Changes η)
 include k c p cls
 
 /-- Only the *proper factors* of the enlarged word enter the recursion.
     The chosen substitution need not decrease the rank on the word itself. -/
 theorem step (a : Domain G) (f : v.Assignment G) (w : a.terms.New)
-    (old : v.Previous (Paths.rank (widths E) (readDisk w.val))) :
+    (old : v.BelowGrade c (c.measure w.val)) :
     (v.problem a f).Ready w := by
   by_cases h : Seamless (readDisk w.val)
   · rcases Nat.lt_or_ge (number (widths E) (readDisk w.val)) 2 with t|t
     · intro g m L W
       exact (a.terms.stage w).path_contraction _ _ m k.fibrant
         (Classical.choice (Panel.small (widths E) w.property.2 (Nat.le_of_lt_succ t))) W
-    obtain ⟨M,s,null⟩ := c w.val h t
+    obtain ⟨R,null,g,smaller⟩ := c.padded w.val h t
     let u := a.lift (widths E) w
     let S := v.problem a.marked (v.mark f)
-    let R := Construction.amounts w.val M s
-    have g := Construction.genuine w.val M s t
     let F := v.insert η (v.mark f) a.marked u R g
     have before : S.Prior u := fun z e =>
-      old a.marked (v.mark f) z (Construction.original w.val e)
+      old a.marked (v.mark f) z (c.original w.val e)
     have after : F.target.Prior F.word := fun z e =>
-      old (Domain.all _) (v.extend η (v.mark f)) z (Construction.smaller w.val M s h t e)
+      old (Domain.all _) (v.extend η (v.mark f)) z (smaller e)
     have conn : S.Connected u :=
       (letters₂ (Tagged G)).connected a.marked.closed a.marked.generators u
     obtain ⟨b⟩ := cls a.marked (v.mark f) u R g
@@ -59,7 +61,7 @@ theorem step (a : Domain G) (f : v.Assignment G) (w : a.terms.New)
 
 theorem all_rank (r : Paths.Rank) :
     ∀ {G : (paths E).Ends → Type} (a : Domain G) (f : v.Assignment G) (w : a.terms.New),
-      Paths.rank (widths E) (readDisk w.val) = r → (v.problem a f).Ready w := by
+      c.measure w.val = r → (v.problem a f).Ready w := by
   induction r using Paths.founded.induction with
   | h r ih =>
     intro G a f w eq
@@ -68,8 +70,14 @@ theorem all_rank (r : Paths.Rank) :
     intro H b t z e
     exact ih _ e b t z rfl
 
-theorem relative (a : Domain G) (f : v.Assignment G) : (v.problem a f).Relative :=
+theorem relative_by (a : Domain G) (f : v.Assignment G) : (v.problem a f).Relative :=
   a.terms.induction (v.maps a f) k.fibrant.injective (fun w => v.all_rank η k c p cls _ a f w rfl)
+
+omit c p cls in
+theorem relative (d : ContractsPadding E) (p : v.UnitTest η) (cls : v.Changes η)
+    (a : Domain G) (f : v.Assignment G) :
+    (v.problem a f).Relative :=
+  v.relative_by η k (.routes d) p cls a f
 
 end Values
 

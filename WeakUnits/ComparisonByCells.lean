@@ -30,7 +30,7 @@ variable {T : Pre (theta 4)} {R : Pre (siteCat 4)}
     {D : Fold.Top.Diagram u.lower} {A : Pre (siteCat 2)} (i : Transform A D.space)
     (e : ∀ w, Pasting.HEquiv (i.val w)) (w : i.thenMap D.start = i.thenMap D.finish)
     (F : ∀ j, Labels D (Q j) (v.images j)) (r : ∀ j, (F j).Covers)
-    (p : v.CoversLoops) (c : ContractsPadding E)
+    (p : v.CoversLoops) (c : Grading E)
 include u k z i e w F r p c
 
 theorem by_cells (a : Domain G) (f : v.Assignment G) :

@@ -106,9 +106,10 @@ comparison in degree two on the subpresheaf of words with at most one branch.
 [SquareNerve](WeakUnits/SquareNerve.lean) computes a nonzero integral
 first homology class of the actual presentation nerve in Example 10.2.
 [SquarePadding](WeakUnits/SquarePadding.lean) proves its image vanishes.
-[LabelledPadding](WeakUnits/LabelledPadding.lean) proves the labelled
-nullhomotopy of Lemma 10.3 with a linear padding bound and a modified
-well-founded measure. [ComparisonForStrictMaps](WeakUnits/ComparisonForStrictMaps.lean)
+[AllArmsPadding](WeakUnits/AllArmsPadding.lean) proves Lemma 10.3
+with the paper's minimum over all exterior arms and a linear height bound.
+[SquareOptimal](WeakUnits/SquareOptimal.lean) applies the same construction
+to the integral obstruction. [ComparisonForStrictMaps](WeakUnits/ComparisonForStrictMaps.lean)
 uses that theorem to settle the general case in degree two. Its inputs
 are the two strict maps, the common complete target with its replacement,
 and the degree-two and degree-three rectangular fibre conditions from
@@ -1880,10 +1881,10 @@ by a strict map on the free source with evaluation by its generator values.
 [ComparisonForStrictMaps](WeakUnits/ComparisonForStrictMaps.lean) proves
 `StrictInput.relative` for every factor-closed domain and
 `StrictInput.comparison₂` for the full nerve. The proof uses
-`Comparison.contracts_padding` and gives all simplicial boundary
+`Comparison.Grading.arms` and gives all simplicial boundary
 fillers in the fibre at each prescribed path.
 
-### A measure for the simultaneous induction (§§10–11)
+### The simultaneous induction (§§10–11)
 
 [PureSubwords](WeakUnits/PureSubwords.lean) treats arbitrary iterated
 proper factors of a free two-dimensional word, allowing independent
@@ -1893,11 +1894,34 @@ box labels are invariant under associativity and interchange.
 [BranchBridge](WeakUnits/BranchBridge.lean) proves that a connected word
 with at least two branches has a route through two branches.
 
-We use an alternative second coordinate in the lexicographic measure.
-For positive branch count we minimize the **sum of the two exterior unary
-runs on a single route** among the routes of maximum branch depth.
-The paper minimizes a sum over all exterior arms of a pair of branches.
-The other coordinates are the branch count and the total number of boxes.
+[ExteriorArms](WeakUnits/ExteriorArms.lean) minimizes the number of
+boxes on **all input and output arms** over comparable pairs of minimal
+and maximal branches. [NaturalNames](WeakUnits/NaturalNames.lean)
+defines this count for repeated letters by naming occurrences and proves
+that changing the labels preserves it. [ExteriorRank](WeakUnits/ExteriorRank.lean)
+proves strict descent on every iterated proper factor for the triple
+of branch count, minimum exterior count and area. The middle coordinate
+is zero for words with no branches.
+
+[MinimizingBranches](WeakUnits/MinimizingBranches.lean) rules out equality
+of the two selected branches in a connected diagram with at least two
+branches. [OptimalPivot](WeakUnits/OptimalPivot.lean) constructs a
+substitution from a minimizing pair. [SimplePadding](WeakUnits/SimplePadding.lean)
+checks that the inserted occurrences are fresh. [PaddedRoutes](WeakUnits/PaddedRoutes.lean)
+transports paths through both ends of a padded occurrence.
+[PreservedArms](WeakUnits/PreservedArms.lean) shows that the protected
+arms keep their counts and that the other pairs cannot lower the minimum.
+[AllArmsPadding](WeakUnits/AllArmsPadding.lean) combines this equality
+with the labelled nullhomotopy and strict descent for the same substitution.
+[ArmsGrading](WeakUnits/ArmsGrading.lean) supplies this measure to
+the relative comparison. [SquareOptimal](WeakUnits/SquareOptimal.lean)
+proves that its height-11 substitution for Example 10.2 kills the full
+first homology and has the required descent.
+
+[PaddingGrade](WeakUnits/PaddingGrade.lean) also accepts an independent
+measure, `Grading.routes`. For positive branch count its second
+coordinate minimizes the sum of the two exterior unary runs on a
+single route among the routes of maximum branch depth.
 [RouteTrimming](WeakUnits/RouteTrimming.lean) shortens optimal routes
 when all branches survive a restriction. For a proper factor of a
 seamless word of positive branch count at least one step is lost.
@@ -2587,8 +2611,9 @@ categorical localization is assumed in the proofs.
    of the reserve and the protected stacks are projected away. The statement
    presupposes a frame with the displayed incidence constraints. The version
    on flags is proved below. The separate proof in
-   [LabelledPadding](WeakUnits/LabelledPadding.lean) works directly with
-   pure terms and the full labelled subdivision nerves.
+   [AllArmsPadding](WeakUnits/AllArmsPadding.lean) works directly with
+   pure terms and the full labelled subdivision nerves, using the
+   all-arms minimum of Lemma 10.3.
 
 8. [Fibres.descent](WeakUnits/Fibres.lean), Lemma 6.1.
    Fix a boundary relation for the four directions. Suppose fillers exist
