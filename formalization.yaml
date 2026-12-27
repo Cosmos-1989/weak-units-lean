@@ -790,6 +790,13 @@ fidelity:
     is equivalent to the full functor quasicategory test on the
     horizontal row. It also tests general relative functors by
     precomposition on the full subquasicategories.
+    FullThetaTarget and FullGridTarget identify the localized
+    top-truncated models with full subquasicategories of the
+    corresponding unrestricted complete models. Membership on an
+    original object is equivalent to its top truncation condition.
+    FullTargetComparison proves the comparison of Corollary 15.2
+    through this full subquasicategory and identifies its two
+    directions with the original induced maps up to isomorphism.
     PresheafResults uses full subcategories of Mathlib simplicial
     presheaves for the complete targets. Weak equivalences are tested
     objectwise by internal homs into all Mathlib Kan complexes. The

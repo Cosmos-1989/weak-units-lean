@@ -825,6 +825,34 @@ the comparison is an equivalence exactly when precomposition induces
 categorical equivalences on the full inverting functor quasicategories
 for every target.
 
+### Truncation as a full subquasicategory
+
+[EssentialImage](Geometry/Geometry/EssentialImage.lean) proves that the
+localization map is essentially surjective. [FullRelativeImage](Geometry/Geometry/FullRelativeImage.lean)
+descends a natural transformation from the identity to a relative
+retraction. When the unit is weak on the image and the comparison on
+the smaller category is weak, the induced map is an equivalence onto
+the full subquasicategory on its essential image. For saturated source
+markings the unit detects this image on the original objects.
+
+[PresentedRetracts](WeakUnits/PresentedRetracts.lean) proves that an
+injectively fibrant diagram satisfies a presented condition precisely
+when its reflection unit is a pointwise homotopy equivalence.
+[PresentedFullImage](Geometry/Geometry/PresentedFullImage.lean) and
+[FullGridImage](Geometry/Geometry/FullGridImage.lean) prove the
+full-subcategory statement for nested classes of local objects.
+
+[FullThetaTarget](Geometry/Geometry/FullThetaTarget.lean) realizes
+Theorem 1.2 inside the localization of all complete Θ₄-spaces.
+[FullGridTarget](Geometry/Geometry/FullGridTarget.lean) proves Proposition
+15.1 inside the localization of all complete n-fold Segal spaces on
+the product of simplex categories. In both constructions the full
+subquasicategory is detected exactly by top truncation.
+[FullTargetComparison](Geometry/Geometry/FullTargetComparison.lean)
+proves Corollary 15.2 through the common full subquasicategory in
+dimension four and compares both directions with the original functors
+by explicit walking isomorphisms.
+
 ### Complete Θₙ-spaces as Mathlib simplicial presheaves
 
 [SmallInternalHom](Geometry/Geometry/SmallInternalHom.lean) identifies

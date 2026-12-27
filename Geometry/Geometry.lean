@@ -34,3 +34,4 @@ public import Geometry.HorizontalTesting
 public import Geometry.UniversalComparison
 public import Geometry.WordComponents
 public import Geometry.LocalizationCriteria
+public import Geometry.FullTargetComparison
