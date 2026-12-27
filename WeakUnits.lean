@@ -2676,3 +2676,17 @@ public import WeakUnits.RecoverComparisonDiagram
 public import WeakUnits.SectionNine
 public import WeakUnits.SpanOfPureLabels
 public import WeakUnits.TowerFromPure
+public import WeakUnits.ComparePushouts
+public import WeakUnits.FreeObstruction
+public import WeakUnits.FreePresentations
+public import WeakUnits.GlobeCoproduct
+public import WeakUnits.IdentifyObstruction
+public import WeakUnits.LocalizedDetection
+public import WeakUnits.ObstructionChoices
+public import WeakUnits.ObstructionCriterion
+public import WeakUnits.PastingAfterReflection
+public import WeakUnits.PresheafPushout
+public import WeakUnits.RelabelPresentations
+public import WeakUnits.ResolutionPaths
+public import WeakUnits.SegalPasting
+public import WeakUnits.TransportedLoops

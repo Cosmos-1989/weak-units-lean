@@ -259,7 +259,8 @@ status:
     Library results outside these selections include refinement of history
     factorizations, contractions on flags, ordinary truncations, horizontal
     pasting on wreath shapes, active subdivision isomorphisms, the
-    three pasting comparisons with their fibrewise contractions on mapping spaces,
+    three pasting comparisons on arbitrary pushouts with fibrewise contractions
+    on mapping spaces and pointwise equivalences after both replacements,
     lifting for obstruction towers and calculations on relative nerves.
     For Theorem 11.2 and Lemma 12.1 we also prove extension from
     any smaller closed family, retaining the prescribed path on the
@@ -541,9 +542,12 @@ fidelity:
     diagram over the punctured index must have acyclic entries and
     Kan projections to the common base. We prove both properties for
     pure presheaf attachments over a family closed under proper factors.
-    Lemma 9.1 uses the positive graph nerve for the one-dimensional
-    contraction and the iterated nerve of the actual free top layer
-    for connectedness in higher dimensions. We reduce the remaining
+    Lemma 9.1 transports the contraction of the positive graph nerve to
+    term presentations and proves connectedness for the two higher
+    free layers. Lemma 9.2 uses an explicit map into paths in the
+    starting fibre, compares transport choices and proves the
+    extension and contraction tests for a single complete target
+    with its pure presentation. We reduce the remaining
     degree-two extension tests to horizontally indecomposable words
     with at least two branches and pairwise distinct occurrences.
     The simultaneous comparison in degree two uses the nullhomotopy

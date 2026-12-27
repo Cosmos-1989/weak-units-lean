@@ -43,8 +43,9 @@ of both localizations, with the prescribed inverse, and equivalences on
 the relative nerves before completion. The configuration is
 [comparator/folded.json](comparator/folded.json).
 
-**Scope.** [Pasting in dimensions 1–3](WeakUnits/PastingTheorem.lean)
-is proved in the mapping-space formulation on Θ₄ described below.
+**Scope.** [Pasting in dimensions 1–3](WeakUnits/PastingAfterReflection.lean)
+holds for every choice of the three pushouts on Θ₄, both on mapping
+spaces and after Segal or complete Segal replacement.
 The [fixed-boundary construction](WeakUnits/AssignedTheorem.lean) produces
 a strict Segal set presheaf with the required top-cell sets.
 [Strict nerve recognition](WeakUnits/StrictNerve.lean) gives the ambient
@@ -1551,9 +1552,16 @@ objectwise monomorphisms passing this test.
 auxiliary lifting conditions from it.
 [MappingSpace](WeakUnits/MappingSpace.lean) proves the parameter
 adjunction. Core restriction is required to be a trivial fibration of
-mapping spaces, as in the local lifting presentation. This proof
-works directly with the lifting presentation and does not construct
-a model structure or the full infinity category of its localization.
+mapping spaces, as in the local lifting presentation. [GlobeCoproduct](WeakUnits/GlobeCoproduct.lean)
+and [PresheafPushout](WeakUnits/PresheafPushout.lean) prove the coproduct
+and pushout properties in simplicial presheaves. In
+[PastingAfterReflection](WeakUnits/PastingAfterReflection.lean),
+`Computad.theorem_1_3` constructs the unique comparison for **any**
+such pushout. It is a monomorphism. Mapping into any injectively fibrant
+Segal object gives a trivial fibration with a fibrewise contraction.
+[LocalizedDetection](WeakUnits/LocalizedDetection.lean) turns this
+test into an objectwise homotopy equivalence after each replacement
+using its mapping property.
 
 ### The obstruction on a punctured diagram (§9)
 
@@ -1639,7 +1647,19 @@ bounds from a single replacement of the four-dimensional target.
 
 [PathDegrees](WeakUnits/PathDegrees.lean) proves automatic extension in
 degree three and the loop criterion in degree two on a connected
-presentation category.
+presentation category. [FreePresentations](WeakUnits/FreePresentations.lean)
+proves `FreeSource.lemma_9_1` for the actual term presentations in all
+three degrees. In degree one the walk isomorphism transports the
+contraction to these presentations.
+[FreeObstruction](WeakUnits/FreeObstruction.lean) proves
+`FreeSource.lemma_9_2` for a single presented complete target.
+For each nongenerator and any prescribed path on the proper part,
+[IdentifyObstruction](WeakUnits/IdentifyObstruction.lean) constructs
+the map from the presentation nerve to the path space in the starting
+fibre. [ObstructionChoices](WeakUnits/ObstructionChoices.lean) compares
+transport choices. [ObstructionCriterion](WeakUnits/ObstructionCriterion.lean)
+gives the vanishing test, the based loop test in degree two, automatic
+extension in degree three and a contraction whenever an extension exists.
 
 ### Pure presentations of a free extension (Lemma 9.1)
 
@@ -2915,7 +2935,7 @@ audit covers them. They supplement the twenty-seven Comparator selections.
   unique. The proof of `factorization` uses the padded transport theorem,
   assuming a flat padded diagram and a comparison with its restriction.
   The square example has an integer obstruction of period one. The simplicial
-  criterion and the remaining geometric input are described under §9 above.
+  criterion and its application to free layers are described under §9 above.
 * [Translation](WeakUnits/Translation.lean) proves the selector-independence
   calculation of §14 in a category of maps, given a selector, invertible
   projections, idempotent translations and the realization triangles.
