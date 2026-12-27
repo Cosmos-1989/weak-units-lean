@@ -685,6 +685,15 @@ fidelity:
     diagram of Mathlib nerves of strings and objectwise weak natural
     transformations. StandardComparisons gives the topological tests
     above for the actual maps on these nerves in both directions.
+    DiagramEquivalence and DiagramMapping transfer the full enrichment
+    to Mathlib simplicial spaces. We identify the vertical fibration
+    and trivial fibration tests with lifting against horns and against
+    all monomorphisms respectively. MarkedUniversalProperty proves
+    the localization criterion for arbitrary simplicial families on
+    the ordinary Mathlib nerve, relative to any parameter monomorphism.
+    The weak-arrow condition is expressed with Mathlib π₀ in degree one.
+    Completeness uses the injective fibrancy, spine and walking
+    isomorphism tests in the complete Segal model of this project.
     For Corollary 15.2 the comparison statement gives relative functors
     and natural zigzags. The source is defined by the intrinsic
     selector tests of Proposition 14.2. The equivalence of the source

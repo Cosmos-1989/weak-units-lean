@@ -2771,3 +2771,5 @@ public import WeakUnits.SubsiteDerived
 public import WeakUnits.SubsiteExtensionFibrant
 public import WeakUnits.GlobularInverses
 public import WeakUnits.TransportDiagramInverses
+public import WeakUnits.LiftAlongPair
+public import WeakUnits.VerticalHornLift

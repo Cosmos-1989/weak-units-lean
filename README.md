@@ -510,6 +510,42 @@ test. Its arrows are strict maps preserving these units.
   equivalence in every string degree, a homeomorphism on component
   spaces and isomorphisms on all positive homotopy groups.
 
+### Complete Segal localization for Mathlib simplicial spaces
+
+[DiagramEquivalence](Geometry/Geometry/DiagramEquivalence.lean) gives
+an equivalence between the joint-operator model and
+`SimplexCategoryᵒᵖ ⥤ SSet`. For arbitrary diagrams A, B and a parameter
+simplicial set K, [DiagramMapping](Geometry/Geometry/DiagramMapping.lean)
+identifies maps K → Map(A,B) with natural transformations A × K → B.
+The product is pointwise and the bijection is natural in all three
+variables.
+
+* [VerticalHornLift](WeakUnits/VerticalHornLift.lean) fills each horn
+  by moving the simplex and its horn through the pointwise minimum
+  with the distinguished vertex. [FibrationComparison](Geometry/Geometry/FibrationComparison.lean)
+  identifies the resulting cylinder tests with Mathlib fibrations in
+  the space direction. [LiftComparison](Geometry/Geometry/LiftComparison.lean)
+  identifies the small trivial fibration tests with lifting against
+  every Mathlib monomorphism, equivalently against simplex boundaries.
+* [DiagramKan](Geometry/Geometry/DiagramKan.lean) gives Kan complexes
+  in every degree and on all mapping spaces into a complete target.
+  [RelativeFamilies](Geometry/Geometry/RelativeFamilies.lean) constructs
+  the functorial complete Segal reflection and extends arbitrary
+  parameterized maps relative to a subobject.
+* [ClassifyingPresentation](Geometry/Geometry/ClassifyingPresentation.lean)
+  factors the localization of the ordinary Mathlib nerve through the
+  classifying diagram of weak strings. Both squares commute with the
+  induced maps. [InvertingFamilies](Geometry/Geometry/InvertingFamilies.lean)
+  represents families that invert all weak arrows by a Kan subcomplex
+  for a complete target. [LocalizationTests](Geometry/Geometry/LocalizationTests.lean)
+  proves that restriction to this subcomplex lifts against all monos.
+* [MarkedUniversalProperty](Geometry/Geometry/MarkedUniversalProperty.lean)
+  gives an exact extension criterion. For any parameter inclusion
+  K → L and a prescribed extension over K, an L-family extends to the
+  localization precisely if at every parameter vertex it takes each
+  weak arrow to the same Mathlib `π₀` class as an identity in degree one.
+  The equalities on the original family and on K are strict.
+
 ### Recognition from a coherent rectangular labelling (Lemma 8.1)
 
 The single-category statement is
