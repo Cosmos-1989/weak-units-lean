@@ -1,9 +1,10 @@
 module
 public import WeakUnits.StrictInput
+public import WeakUnits.LabelledPadding
 
 @[expose] public section
 
-/-! # Relative comparison for strict inputs assuming the labelled padding contraction -/
+/-! # Relative comparison in degree two for strict maps to two presentations of a complete target -/
 namespace WeakUnits.Cells.Plane
 open Native
 variable {B O : Type} {d : Nat} {S : Signature B d} {A : Layer S}
@@ -46,21 +47,20 @@ theorem all_evaluated :
   funext j
   exact Site.Label.ext fun t _ => (F j).agrees t
 
-variable (c : ContractsPadding E)
-include u k z h c
+include u k z h
 
 theorem relative (a : Domain G) : a.terms.Relative (onDomain F a) := by
   rw [evaluated]
   exact by_replacements u k z (interpretations F) (Q := fun j => (sides F j).types)
     (fun j => (sides F j).replacements) (fun j => (sides F j).covers (h j))
-    (StrictSide.loops (sides F) h) c a (assignments F)
+    (StrictSide.loops (sides F) h) (contracts_padding E) a (assignments F)
 
 theorem on_all :
     PathRestriction.All (select (Presents.lower₂ R) (top (letters₂ G).core))
       (fun j => (F j).scene) := by
   rw [all_evaluated]
   apply (interpretations F).whole
-  have d := relative u k z F h c (Domain.all G)
+  have d := relative u k z F h (Domain.all G)
   rw [evaluated] at d
   exact d
 
@@ -70,7 +70,7 @@ theorem comparison₂ (g : (space (letters₂ G).core (Presents.lower₂ R)).obj
     Pasting.Fillers.Acyclic (Indexed.Extensions
       (select (Presents.lower₂ R) (top (letters₂ G).core)) (fun j => (F j).scene) g) := by
   intro L W
-  exact on_all u k z F h c g e W
+  exact on_all u k z F h g e W
 
 end StrictInput
 

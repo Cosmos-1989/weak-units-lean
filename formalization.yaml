@@ -131,11 +131,14 @@ project:
     coverage tests using the degree-two and degree-three
     rectangular fibre conditions of recognition. We identify the
     maps on all words with the directly induced strict maps.
-    We carry out the well-founded induction for arbitrary
-    factor-closed families assuming the labelled contraction.
     We realize flags with labelled intervals as actual divisions.
-    A compatible displacement on subwords induces a zigzag of natural
-    transformations and a nullhomotopy on the labelled nerve.
+    The number of remaining predecessors of a distinguished branch
+    determines a displacement of cuts. We verify the product laws
+    for the actual labelled substitution and obtain a nullhomotopy
+    by a zigzag of natural transformations. Well-founded induction
+    then proves relative comparison in degree two. We construct
+    contractions in degrees one through three, including arbitrary
+    factor-closed families containing the generators.
     For injectively fibrant diagrams we derive strict natural path
     extensions from acyclic extension spaces for each indexing arrow.
     On the pure positive site we prove the Segal equivalence for the
@@ -317,7 +320,7 @@ status:
     relative Rezk nerves, also on the bisimplicial mapping objects into
     arbitrary targets. The strict four-dimensional source maps to the
     Tamsamani category with a relative section up to a natural zigzag.
-    Theorem 1.2, degree two of Theorem 11.2 and Corollary 15.2 remain open.
+    The strict comparison in Theorem 1.2 and Corollary 15.2 remains open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -452,11 +455,13 @@ fidelity:
     for connectedness in higher dimensions. We reduce the remaining
     degree-two extension tests to horizontally indecomposable words
     with at least two branches and pairwise distinct occurrences.
-    The simultaneous comparison in degree two uses nullhomotopy
-    on the labelled presentation nerves after padding. We derive it
-    from the local equations in TileSlide. Verifying these equations
-    for the specific padding substitution remains open. For the
-    strict inputs we use only the two middle surjectivity
+    The simultaneous comparison in degree two uses the nullhomotopy
+    proved in LabelledPadding. We use the modified measure described
+    above and displace the cuts before the first chosen branch.
+    The padding bound is the number of boxes plus two. In
+    RelativeComparison we contract the fibres over prescribed paths
+    for the full nerve and for closed families. For the strict planar
+    inputs we use only the two middle surjectivity
     hypotheses of recognition, stated over the specified parallel
     pairs in the four-fold rectangular restriction.
     For Section 12 we assume the lower comparison
@@ -746,7 +751,7 @@ alignment:
       module: "WeakUnits.Padding"
       comparator_config: "comparator.json"
       status: "adapted"
-      note: "Monodromy after padding in the projected cut model."
+      note: "Monodromy in the projected model. The library theorem Cells.Plane.Ribbon.Construction.padding_lemma in LabelledPadding proves the nullhomotopy on actual labelled subdivision nerves and descent for the same substitution, with a modified rank."
     - source: "Lemma 6.1"
       lean: "WeakUnits.Fibres.descent"
       module: "WeakUnits.Fibres"
@@ -872,7 +877,7 @@ alignment:
       module: "WeakUnits.Relative"
       comparator_config: "comparator/relative.json"
       status: "adapted"
-      note: "If restriction lifts all boundaries, its strict fibre over any prescribed section vertex lifts every boundary, including the empty boundary."
+      note: "If restriction lifts all boundaries, its strict fibre over any prescribed section vertex lifts every boundary, including the empty boundary. RelativeComparison proves the pure-nerve contractions in all three degrees, also for factor-closed families."
     - source: "Proposition 12.3, adjustment of path endpoints"
       lean: "WeakUnits.Pasting.Arc.adjust"
       module: "WeakUnits.AdjustEdge"

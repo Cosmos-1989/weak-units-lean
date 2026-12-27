@@ -92,17 +92,16 @@ comparison in degrees one and three, including factor-closed families.
 proves the relative lifting step for all words admitting a horizontal product.
 [BranchComparison](WeakUnits/BranchComparison.lean) proves the same
 comparison in degree two on the subpresheaf of words with at most one branch.
-[ComparisonForStrictMaps](WeakUnits/ComparisonForStrictMaps.lean)
-reduces the general case in degree two to the labelled padding
-contraction. Its inputs are the two strict maps, the common complete
-target with its replacement, and the degree-two and degree-three
-rectangular fibre conditions from recognition. The labels on changes
-and the deformation are constructed in Lean.
-[SlidingHomotopy](WeakUnits/SlidingHomotopy.lean) constructs the
-required homotopy on the labelled nerve from a compatible displacement
-of cuts. Verifying this displacement for the padding substitution is open.
-The general degree-two case of Theorem 11.2 and the strict-side comparison in
-Theorem 1.2 and Corollary 15.2 remain open. The [statement map](formalization.yaml)
+[LabelledPadding](WeakUnits/LabelledPadding.lean) proves the labelled
+nullhomotopy of Lemma 10.3 with a linear padding bound and a modified
+well-founded measure. [ComparisonForStrictMaps](WeakUnits/ComparisonForStrictMaps.lean)
+uses that theorem to settle the general case in degree two. Its inputs
+are the two strict maps, the common complete target with its replacement,
+and the degree-two and degree-three rectangular fibre conditions from
+recognition. [RelativeComparison](WeakUnits/RelativeComparison.lean)
+gives contractions for all three degrees of Theorem 11.2 in the pure
+nerve model. The strict-side comparison in Theorem 1.2 and
+Corollary 15.2 remains open. The [statement map](formalization.yaml)
 records which hypotheses and conclusions have been adapted. No missing
 theorem of the paper is declared as an axiom.
 
@@ -1440,8 +1439,19 @@ connectedness theorem in degree three. For a single replacement of a
 complete four-dimensional target with truncated top homs, the path
 space over a prescribed generator path admits all simplicial boundary
 fillers. The same proof works for every family closed under taking
-proper factors and containing the generators. In degree two this yields
-contractibility once existence for each word has been proved.
+proper factors and containing the generators. In degree two the proof
+below supplies existence for each word.
+
+The six theorems in [RelativeComparison](WeakUnits/RelativeComparison.lean)
+give the full-nerve and closed-family conclusions in each degree.
+They use one injectively fibrant replacement of the pure restriction of
+a complete Segal Θ₄-space with 0-truncated top homs. For graph paths
+and three-dimensional words the endpoints can be arbitrary labellings.
+For two-dimensional words we take strict maps to the two labelled
+four-categories with the coverage conditions below. For each prescribed
+path on the lower skeleton and the generating globes the fibre of
+restriction with fixed endpoints has a section over a point and a
+contraction to it.
 
 [PureFiltration](WeakUnits/PureFiltration.lean) uses the total term of
 each section to identify its first stage between two downward closed
@@ -1536,9 +1546,9 @@ these particular replacements.
 [PaddedInduction](WeakUnits/PaddedInduction.lean) simultaneously handles
 all alphabets, factor-closed families and assignments over fixed graph
 paths. It recurses on proper factors of both the named and the padded
-word. [FreeTwoInduction](WeakUnits/FreeTwoInduction.lean) gives the
-conditional result for a common replacement, including the full pure
-nerve.
+word. [FreeTwoInduction](WeakUnits/FreeTwoInduction.lean) formulates the
+induction in terms of the changes and the labelled contraction.
+The proofs below supply both inputs.
 
 ### Weak units in the comparison (§11)
 
@@ -1567,10 +1577,9 @@ this action from the globe coverage of the homotopy.
 
 [ComparisonWithUnits](WeakUnits/ComparisonWithUnits.lean) can use chosen
 unit letters. [ComparisonFromCoverage](WeakUnits/ComparisonFromCoverage.lean)
-eliminates that choice. The remaining step is to construct compatible
-displacements for padded words with at least two branches. The next
-sections describe the equations and the passage to a nullhomotopy on
-**labelled** presentations.
+eliminates that choice. The construction of compatible displacements
+below gives the nullhomotopy on **labelled** presentations for all the
+remaining words.
 
 ### From three-cells to relative paths (Lemma 11.1)
 
@@ -1639,8 +1648,8 @@ deduces coverage of the required loops and changes at the whole fixed boundary.
 by a strict map on the free source with evaluation by its generator values.
 [ComparisonForStrictMaps](WeakUnits/ComparisonForStrictMaps.lean) proves
 `StrictInput.relative` for every factor-closed domain and
-`StrictInput.comparison₂` for the full nerve, conditional on
-`ContractsPadding`. The latter conclusion gives all simplicial boundary
+`StrictInput.comparison₂` for the full nerve. The proof uses
+`Comparison.contracts_padding` and gives all simplicial boundary
 fillers in the fibre at each prescribed path.
 
 ### A measure for the simultaneous induction (§§10–11)
@@ -1725,8 +1734,49 @@ initial functor on objects and arrows of the actual presentation category.
 [SlidingHomotopy](WeakUnits/SlidingHomotopy.lean) obtains the homotopy
 as a finite zigzag of natural transformations on nerves.
 [SlidingPadding](WeakUnits/SlidingPadding.lean) applies this criterion
-to the substitution of Lemma 10.3. Construction of its local products
-with the required equations remains open.
+to the substitution of Lemma 10.3.
+
+### Moving cuts past the first branch (§10)
+
+We use a different proof of the labelled homotopy. Only cuts whose
+suffix contains the first distinguished branch α move. The second
+branch still determines which output arms are protected. Write N for
+the number of boxes in the original word and take M = N + 2.
+For a subword y containing α, let r(y) be the number of strict
+predecessors of α present in y. Use the first N + 1 − r(y) layers of
+the output sheet of α in the extracted row. This leaves at least one
+layer. [PrecedenceSubwords](WeakUnits/PrecedenceSubwords.lean) proves
+that precedence restricts to the induced order on subwords with unique
+names. [PredecessorHeight](WeakUnits/PredecessorHeight.lean) and
+[FeedingPaths](WeakUnits/FeedingPaths.lean) prove that the height
+increases strictly when a nonempty prefix is removed and α is still
+present. It is unchanged by adjoining a horizontal neighbour or a
+vertical factor after α.
+
+[BranchWindow](WeakUnits/BranchWindow.lean) tracks the interval of
+inputs feeding α. In the factor immediately above it, every path to
+these inputs consists of unary operations. [CutOutside](WeakUnits/CutOutside.lean)
+cuts out the middle band at those positions and
+[TripleAlignment](WeakUnits/TripleAlignment.lean) proves uniqueness.
+[PlainFlanks](WeakUnits/PlainFlanks.lean) and
+[StripInlets](WeakUnits/StripInlets.lean) allow the entire initial
+inlet sheet to be removed from each leading operation in the flanks.
+
+[DisplacementBridge](WeakUnits/DisplacementBridge.lean) places the
+remaining flanking factors after the advanced cut. The positive sheet
+between the two heights supplies its middle band. The two ways around
+the resulting square have the same labelled product. Consecutive
+squares compose. [DisplacementInterchange](WeakUnits/DisplacementInterchange.lean)
+treats the two lower positions of α in a rectangle. The other positions
+use [DisplayEquations](WeakUnits/DisplayEquations.lean).
+[FoldDescent](WeakUnits/FoldDescent.lean) and
+[ExtractedFrame](WeakUnits/ExtractedFrame.lean) prove that the whole
+construction descends through associativity and rectangular interchange.
+[DisplacementLaws](WeakUnits/DisplacementLaws.lean) supplies all the
+equations of `TileSlide`, including intervals crossing from a moving cut
+to a stationary one. [LabelledPadding](WeakUnits/LabelledPadding.lean)
+proves `Construction.padding_lemma` using this homotopy and the descent
+inequality for the very same labelled substitution.
 
 ### The pure site and diagram comparisons (§12)
 
@@ -1739,7 +1789,8 @@ uses only these particular lifting problems. [IncomingResolution](WeakUnits/Inco
 and [IndexedRectification](WeakUnits/IndexedRectification.lean) give a
 strict natural solution. [NaturalFillers](WeakUnits/NaturalFillers.lean)
 extends the argument to arbitrary simplicial parameters. The hypotheses
-on individual arrows still require Theorem 11.2 in the paper's application.
+on individual arrows are supplied by Theorem 11.2 once they are
+identified with the indicated free sources and labelled endpoints.
 
 [PureSupportSystem](WeakUnits/PureSupportSystem.lean) constructs the
 category of pure shapes with positive maps, with a formal terminal
@@ -2076,8 +2127,9 @@ categorical localization is assumed in the proofs.
    slices. The proof includes reverse traversals. Heights count multiples
    of the reserve and the protected stacks are projected away. The statement
    presupposes a frame with the displayed incidence constraints. The version
-   on flags is proved below. Realizing each schedule by a pure term and
-   comparing the full subdivision nerves remain open here.
+   on flags is proved below. The separate proof in
+   [LabelledPadding](WeakUnits/LabelledPadding.lean) works directly with
+   pure terms and the full labelled subdivision nerves.
 
 8. [Fibres.descent](WeakUnits/Fibres.lean), Lemma 6.1.
    Fix a boundary relation for the four directions. Suppose fillers exist
