@@ -231,9 +231,9 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Twenty-six separate Comparator configurations select 78 statements. The root
+    Twenty-seven separate Comparator configurations select 79 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
-    four-cell components and units. The other twenty-five files in comparator/
+    four-cell components and units. The other twenty-six files in comparator/
     select four results on drawings and regions (wires.json), four on
     cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), three on ordinary
     localization and one on word selectors (ordinary.json), one on strict selectors in
@@ -250,15 +250,20 @@ status:
     three on Θ categories, boundaries and repetitions (theta.json), one on descent to
     components (component.json), four on positive extension and markings (positive.json), four on globular
     restriction and lifting (tamsamani.json), the two global comparisons in every finite
-    dimension (folded.json), and the diagram comparison of
+    dimension (folded.json), the joint representation and localization
+    statement in the four-fold model (presentation.json), and the comparison of
     the strict and Tamsamani models in dimension four (corollary.json). Each configuration checks only
-    its own selection against Solution. The deliberate holes in the twenty-six
+    its own selection against Solution. The deliberate holes in the twenty-seven
     independent challenge modules are excluded from the proof counts.
     Library results outside these selections include refinement of history
     factorizations, contractions on flags, ordinary truncations, horizontal
     pasting on wreath shapes, active subdivision isomorphisms, the
     three pasting comparisons with their fibrewise contractions on mapping spaces,
     lifting for obstruction towers and calculations on relative nerves.
+    For Theorem 11.2 and Lemma 12.1 we also prove extension from
+    any smaller closed family, retaining the prescribed path on the
+    generators and on that entire family. This holds for all three
+    dimensions and all stable families of terms in small diagrams.
     We compute the homotopy fibre of the constant inclusion into a
     function complex on a connected nerve at a nullhomotopic map to a
     1-type by evaluating the diagram of path spaces. We prove the loop
@@ -598,9 +603,13 @@ fidelity:
     the independent statement includes the explicit shapes of both
     natural zigzags and the two tests for reflection of weak equivalences.
     DirectLocalization and PairedRealizations prove the two-sided
-    localization conclusions. Both statements include all definitions
-    of the relative categories and exceed 300 lines. Corollary 15.2
-    also exceeds the preferred 32 KiB.
+    localization conclusions. The joint statement for Theorems 1.1 and
+    1.2 uses the complete four-fold model and includes pointwise
+    homotopies. For the original Θ₄ target the library obtains homotopies
+    in presheaf mapping spaces and proves the localization results for
+    those same functors. All three statements include the full relative
+    categories and exceed 300 lines. The joint statement and Corollary 15.2
+    also exceed the preferred 32 KiB.
     No resolution of Simpson's conjecture is claimed.
 review:
   status: "agent-reviewed"
@@ -616,6 +625,12 @@ review:
 alignment:
   namespace: "WeakUnits"
   statements:
+    - source: "Theorems 1.1 and 1.2, representation and localization in the complete four-fold model"
+      lean: "WeakUnits.Cells.Algebraic.presentation_diagrams"
+      module: "WeakUnits.FourPresentation"
+      comparator_config: "comparator/presentation.json"
+      status: "adapted"
+      note: "Both relative functors reflect weak equivalences. The two composites admit diagram comparisons, with a global zigzag on the complete four-fold side. A representative and its realization come with inverse maps up to homotopy at every shape. The comparison to the given space commutes with each morphism up to such homotopy. PresentationLocalization deduces both localization equivalences. The proof library treats the original complete Θ₄ target in CellwiseRepresentation and CellwiseSection, with homotopies in presheaf mapping spaces."
     - source: "Proposition 15.1, Tamsamani objects and complete n-fold Segal spaces"
       lean: "WeakUnits.Tamsamani.proposition_diagrams"
       module: "WeakUnits.DirectComparison"

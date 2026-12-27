@@ -1,11 +1,11 @@
 name = "weak-units"
-version = "1.77.0"
+version = "1.78.0"
 defaultTargets = ["WeakUnits", "Solution", "Challenge", "CellsChallenge", "OrdinaryChallenge",
   "PastingChallenge", "RelativeChallenge", "RezkChallenge", "TamsamaniChallenge", "SupportChallenge", "CollapseChallenge",
   "WiresChallenge", "ReplacementsChallenge", "StrictChallenge", "CutsChallenge", "ThetaChallenge",
   "ComponentChallenge", "PositiveChallenge", "EndsChallenge", "KanChallenge", "FillingChallenge",
   "LocalizationChallenge", "SelectorChallenge", "TransportChallenge", "ClassifyingChallenge",
-  "UniversalChallenge", "CorollaryChallenge", "FoldedChallenge"]
+  "UniversalChallenge", "CorollaryChallenge", "FoldedChallenge", "PresentationChallenge"]
 
 [[lean_lib]]
 name = "WeakUnits"
@@ -90,3 +90,6 @@ name = "CorollaryChallenge"
 
 [[lean_lib]]
 name = "FoldedChallenge"
+
+[[lean_lib]]
+name = "PresentationChallenge"

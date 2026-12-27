@@ -1,0 +1,12 @@
+{
+  "challenge_module": "PresentationChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Cells.Algebraic.presentation_diagrams"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

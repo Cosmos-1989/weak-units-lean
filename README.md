@@ -9,6 +9,23 @@ The library develops the combinatorics of pasting, strict globular
 resolutions, path extension, ordinary localization, relative nerves and
 the multisimplicial construction in the final section. Numbering follows v1.
 
+**Representation and localization.** [CellwiseSection](WeakUnits/CellwiseSection.lean)
+uses a single pair of relative functors between the intrinsic strict
+source and complete Θ₄-spaces. [CellwiseRepresentation](WeakUnits/CellwiseRepresentation.lean)
+evaluates the inverse functor to obtain the representative in Theorem 1.1.
+Both comparisons are homotopy natural and their composites are homotopic
+to the identities in the presheaf mapping spaces. Theorem 1.2 gives the
+two-sided equivalence of localizations for this same pair.
+
+[PresentationChallenge](PresentationChallenge.lean) states a joint version
+of Theorems 1.1 and 1.2 for complete four-fold spaces. It specifies the
+categories, both relative functors up to existence, reflection of weak
+equivalences, diagram comparisons and pointwise homotopies.
+[FourPresentation](WeakUnits/FourPresentation.lean) constructs the data.
+[PresentationLocalization](WeakUnits/PresentationLocalization.lean) proves
+the two localization results from them. The configuration is
+[comparator/presentation.json](comparator/presentation.json).
+
 **A comparison of both models.** [CorollaryChallenge](CorollaryChallenge.lean)
 states the two diagram comparisons of Corollary 15.2 in one file using
 only Std. It defines the strict source by the cellwise criterion of §14
@@ -166,15 +183,16 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `WeakUnits` namespace, including private auxiliaries. It permits only
 `propext`, `Classical.choice` and `Quot.sound`.
 
-There are twenty-six independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 78 deliberate `sorry` markers are confined to
+There are twenty-seven independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
+Each imports only Std. The 79 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all twenty-six statement files and prints the 78
+A default `lake build` includes all twenty-seven statement files and prints the 79
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
 | --- | --- | --- | ---: |
+| Strict and complete four-fold models | [PresentationChallenge](PresentationChallenge.lean) | [comparator/presentation.json](comparator/presentation.json) | 1 |
 | Tamsamani and complete n-fold models | [FoldedChallenge](FoldedChallenge.lean) | [comparator/folded.json](comparator/folded.json) | 1 |
 | Strict and Tamsamani models in dimension four | [CorollaryChallenge](CorollaryChallenge.lean) | [comparator/corollary.json](comparator/corollary.json) | 1 |
 | Orders, padding, components and units | [Challenge](Challenge.lean) | [comparator.json](comparator.json) | 10 |
@@ -206,10 +224,11 @@ Each configuration selects its own declarations. A Palomar submission
 would select **one** configuration, the repository root and the shared
 [metadata](formalization.yaml) at a fixed public commit. The default
 configuration selects the ten results in [Challenge](Challenge.lean).
-The two statements for §15 include their relative categories in full.
-Both exceed the preferred line count. Corollary 15.2 also exceeds the
-preferred size of 32 KiB. Both fit the hard limits of 1,000 lines and
-100 KiB. The other statement files fit the preferred limits.
+The two statements for §15 and the joint statement for Theorems 1.1 and
+1.2 include their relative categories in full. All three exceed the
+preferred line count. The Corollary and Presentation files also exceed
+32 KiB. All files fit the hard limits of 1,000 lines and 100 KiB.
+The other statement files fit the preferred limits.
 
 On Linux with bubblewrap, Python 3 and user namespaces, run each comparison
 in a fresh checkout without a .lake directory. This loop uses clean archives
@@ -1684,6 +1703,26 @@ without a seam and with at least two branches.
 
 ### Relative comparison (Theorem 11.2)
 
+[TheoremEleven](WeakUnits/TheoremEleven.lean) gives a simultaneous
+statement for two pure labellings and every pair of strict maps from a
+free source in dimensions one through three.
+[PureFibreTests](WeakUnits/PureFibreTests.lean) states the hypotheses as
+surjectivity on components of objects and of the first three cell spaces
+at each parallel boundary, with bijectivity at dimension four.
+[StrictPathFamilies](WeakUnits/StrictPathFamilies.lean) needs just two
+of these hypotheses in degree two and no coverage in degrees one and
+three. [NativeWalkFamilies](WeakUnits/NativeWalkFamilies.lean)
+transports a closed family across the actual isomorphism of path nerves.
+
+The chosen family may omit generators. [NestedFamilies](WeakUnits/NestedFamilies.lean)
+takes the union with the generator subpresheaf and proves the following
+stronger statement. A path fixed on the union for a smaller family extends
+over the union for any larger one and over the whole source. Its extension
+space admits a contraction. Restriction of path spaces with fixed endpoints
+is a trivial fibration, so this also works with parameters relative to
+a subobject. [CancelPathRestriction](WeakUnits/CancelPathRestriction.lean)
+deduces the intermediate restriction by cancellation over the generators.
+
 [PureWordComparison](WeakUnits/PureWordComparison.lean) and
 [WordPathTheorem](WeakUnits/WordPathTheorem.lean) treat arbitrary
 nonempty paths in a directed graph. [AlphabetFiltration](WeakUnits/AlphabetFiltration.lean)
@@ -1837,6 +1876,14 @@ below gives the nullhomotopy on **labelled** presentations for all the
 remaining words.
 
 ### From three-cells to relative paths (Lemma 11.1)
+
+[ChangeOnSubpresheaves](WeakUnits/ChangeOnSubpresheaves.lean)
+proves the change of generators on every subpresheaf containing the
+generator data. [AlphabetGlobes](WeakUnits/AlphabetGlobes.lean) identifies
+the individual generator slots. [StrictGeneratorChanges](WeakUnits/StrictGeneratorChanges.lean)
+allows the replacement of each letter by a whole word. It suffices to
+supply a relative path on one side. The common path on the lower skeleton
+and the path between the replacements determine the other side.
 
 [PathClassesByCells](WeakUnits/PathClassesByCells.lean) and
 [ParallelFibre](WeakUnits/ParallelFibre.lean) compare a space of cells
@@ -2057,6 +2104,20 @@ proves `Construction.padding_lemma` using this homotopy and the descent
 inequality for the very same labelled substitution.
 
 ### The pure site and diagram comparisons (§12)
+
+[NaturalPathTheorem](WeakUnits/NaturalPathTheorem.lean) gives Lemma 12.1
+and its extension to any two nested families stable under the diagram maps.
+[FactorsDiagram](WeakUnits/FactorsDiagram.lean) derives stability of all
+presentations from stability of the total terms.
+[ProjectPaths](WeakUnits/ProjectPaths.lean) proves that the restrictions
+on strict natural mapping spaces are Kan fibrations by solving local
+lifting problems at the arrows. [NaturalFactors](WeakUnits/NaturalFactors.lean)
+then proves the fixed-endpoint trivial fibration and contracts the fibres
+over the given natural paths. [CellwiseSpan](WeakUnits/CellwiseSpan.lean)
+uses the same component tests for Proposition 12.3. Each target may be
+presented separately, with no choice of compatible presentations at the
+arrows. [RelativeCellSpan](WeakUnits/RelativeCellSpan.lean) also allows
+marked arrows in the indexing category.
 
 [NaturalPaths](WeakUnits/NaturalPaths.lean) proves the naturality step
 in Lemma 12.1 for any small indexing category. Given an injectively
@@ -2734,7 +2795,7 @@ categorical localization is assumed in the proofs.
 ## Other checked results and limits
 
 The following results belong to the solution library. The full library
-audit covers them. They supplement the twenty-six Comparator selections.
+audit covers them. They supplement the twenty-seven Comparator selections.
 
 * [Factorizations](WeakUnits/Factorizations.lean) completes the cut
   classification in the decorated history model of Theorem 3.2. Fix a
