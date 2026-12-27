@@ -2393,3 +2393,17 @@ public import WeakUnits.RelativeNerveFamilies
 public import WeakUnits.TwoDiagonals
 public import WeakUnits.UnionComponents
 public import WeakUnits.WeakArrows
+public import WeakUnits.DoubledSpine
+public import WeakUnits.DoubledVertex
+public import WeakUnits.EdgeRetraction
+public import WeakUnits.HorizontalYoneda
+public import WeakUnits.IdentityComponents
+public import WeakUnits.IntervalCellGlue
+public import WeakUnits.IntervalCellLift
+public import WeakUnits.IntervalPrismLift
+public import WeakUnits.IntervalTheorem
+public import WeakUnits.IntervalTiles
+public import WeakUnits.IntervalTranspose
+public import WeakUnits.PartialPrisms
+public import WeakUnits.RowFamilies
+public import WeakUnits.ShortSpineDescent

@@ -2064,8 +2064,20 @@ in the horizontal parameter.
   parameters. [MarkedRestriction](WeakUnits/MarkedRestriction.lean)
   upgrades them to a trivial fibration of mapping spaces.
 
-Deriving the interval hypothesis solely from the complete Segal tests
-would discharge the remaining input in this mapping theorem.
+[IntervalTheorem](WeakUnits/IntervalTheorem.lean) derives `Intervals Z`
+from the complete Segal tests and a condition involving just horizontal
+degrees zero and one. The latter condition, `Saturated Z`, asks that
+source evaluation on the components of degenerate arrows be a trivial
+fibration. [EdgeRetraction](WeakUnits/EdgeRetraction.lean) shows that
+deleting the second vertex of any such edge is then a trivial fibration
+on the corresponding subspace of strings. The proof uses the Segal
+test to descend the spine once the edge is strictly degenerate.
+[IntervalCellGlue](WeakUnits/IntervalCellGlue.lean) proves agreement on
+overlaps, and [IntervalPrismLift](WeakUnits/IntervalPrismLift.lean)
+attaches the prism simplices in decreasing order of their switching
+vertices. This gives extension relative to a prescribed side and initial
+face for every vertical parameter. The remaining input is to derive
+`Saturated Z` from the walking-isomorphism and Segal tests.
 
 ### Complete Θ spaces and complete n-fold Segal spaces
 

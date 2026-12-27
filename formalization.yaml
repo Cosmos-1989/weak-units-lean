@@ -351,7 +351,8 @@ status:
     complete Segal reflections of these nerves with the enriched mapping
     property and prove that each induced comparison has a vertical
     simplicial homotopy inverse. We establish the universal property with
-    respect to targets satisfying the additional interval condition.
+    respect to complete targets satisfying a condition on the source map
+    on components containing degenerate arrows.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -520,11 +521,12 @@ fidelity:
     equivalence criterion and both comparisons of Proposition 15.1 at
     the level of relative categories and classifying diagrams. For the
     mapping property of the completed relative nerve, we assume the
-    interval condition in addition to the complete Segal tests. Constant
-    strings must give a vertical homotopy equivalence onto the subspace
-    of arrows lying in identity components, with every horizontal parameter
-    retained. Under this hypothesis we prove that restriction to functors
-    inverting the marked arrows is a trivial fibration on mapping spaces.
+    source map on the components of degenerate edges to be a trivial
+    fibration in addition to the complete Segal tests. We derive the
+    interval condition with all horizontal parameters by attaching
+    simplices in a prism. Under these hypotheses we prove that restriction
+    to functors inverting the marked arrows is a trivial fibration on
+    mapping spaces.
     The ordinary localization criteria assume
     relative functors and comparison zigzags.
     These inputs are constructed for coherent strict structures and their
