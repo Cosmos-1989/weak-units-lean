@@ -2030,10 +2030,42 @@ applies this construction to the large relative nerves.
 vertical homotopy equivalences between the resulting complete Segal
 spaces for Theorem 1.2, the two directions of Proposition 15.1 in every
 dimension, and Corollary 15.2. In particular the maps commute with both
-degeneracies and faces. An identification of maps out of a completed
-relative nerve with functors inverting the weak arrows of the original
-category would additionally establish the universal property of
-localization used in the last paragraph of §13.
+degeneracies and faces.
+
+#### Restriction to functors inverting the weak arrows
+
+The input for [LocalizationMapping](WeakUnits/LocalizationMapping.lean)
+is a large locally small category with a marking containing the
+identities. [HorizontalNerve](WeakUnits/HorizontalNerve.lean) includes
+its ordinary nerve as the vertically constant strings. For a target
+`Z`, the subspace of [inverting functors](WeakUnits/InvertingFunctors.lean)
+consists of all components sending each marked edge to the component
+of a degenerate edge. Restriction to the ordinary nerve is a trivial
+fibration onto this subspace when `Z` is vertically fibrant and
+`Intervals Z` holds. The same result for the **completed** relative
+nerve also assumes the complete Segal tests. The interval hypothesis
+says that insertion of constant strings into the space of arrows in
+the equivalence components has a vertical homotopy inverse, naturally
+in the horizontal parameter.
+
+* [HorizontalLifts](WeakUnits/HorizontalLifts.lean) and
+  [LayerwiseBridge](WeakUnits/LayerwiseBridge.lean) assemble levelwise
+  equivalences, keeping the common input fixed. The proof attaches
+  horizontal simplices together with every inner parameter.
+* [TwoDiagonals](WeakUnits/TwoDiagonals.lean) compares a third variable
+  with either original variable. [ContractibleStrings](WeakUnits/ContractibleStrings.lean)
+  reduces the comparison to an interval. [DiagonalBase](WeakUnits/DiagonalBase.lean)
+  proves strict agreement on strings of length zero.
+* [DiagonalContraction](WeakUnits/DiagonalContraction.lean) compares the
+  two reindexings of a square grid via the minimum of its coordinates.
+  [WeakArrows](WeakUnits/WeakArrows.lean) shows that the weak arrows
+  are inverted. [RelativeNerveFamilies](WeakUnits/RelativeNerveFamilies.lean)
+  proves extension and detection on families with arbitrary simplicial
+  parameters. [MarkedRestriction](WeakUnits/MarkedRestriction.lean)
+  upgrades them to a trivial fibration of mapping spaces.
+
+Deriving the interval hypothesis solely from the complete Segal tests
+would discharge the remaining input in this mapping theorem.
 
 ### Complete Θ spaces and complete n-fold Segal spaces
 

@@ -350,7 +350,8 @@ status:
     based homotopy sets in each such degree. We also construct the
     complete Segal reflections of these nerves with the enriched mapping
     property and prove that each induced comparison has a vertical
-    simplicial homotopy inverse.
+    simplicial homotopy inverse. We establish the universal property with
+    respect to targets satisfying the additional interval condition.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -517,10 +518,14 @@ fidelity:
     in each outer degree, then comparing the outer Segal object to its
     theta completion via pushout and injective replacement. We prove its
     equivalence criterion and both comparisons of Proposition 15.1 at
-    the level of relative categories and classifying diagrams. We do not
-    independently formalize the general theorem identifying the complete
-    Segal space presented by a relative Rezk nerve with its infinity
-    categorical localization. The ordinary localization criteria assume
+    the level of relative categories and classifying diagrams. For the
+    mapping property of the completed relative nerve, we assume the
+    interval condition in addition to the complete Segal tests. Constant
+    strings must give a vertical homotopy equivalence onto the subspace
+    of arrows lying in identity components, with every horizontal parameter
+    retained. Under this hypothesis we prove that restriction to functors
+    inverting the marked arrows is a trivial fibration on mapping spaces.
+    The ordinary localization criteria assume
     relative functors and comparison zigzags.
     These inputs are constructed for coherent strict structures and their
     resolutions and for the intermediate multisimplicial model in all
