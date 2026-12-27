@@ -173,9 +173,12 @@ project:
     equivalence after completion. In each finite dimension we construct
     a comparison of complete theta spaces with complete n-fold Segal
     spaces by rectangular restriction and right Kan extension. The
-    comparison preserves and reflects top hom truncation. The higher
-    localization comparison of Section 13
-    remains open in this development.
+    comparison preserves and reflects top hom truncation. We construct
+    the diagram comparison of Section 13 for every small indexing
+    category. Realization induces an equivalence of ordinary localizations
+    and bijections on simplicial preorder test classes in every horizontal
+    degree of the Rezk nerve. This also holds for the functor into the
+    Tamsamani model. The higher localization comparison remains open.
   authors: ["Zhenyu Sun"]
   responsible_maintainers: ["Zhenyu Sun"]
   license: "MIT"
@@ -316,8 +319,9 @@ status:
     0-truncation of the top fibres and the Dwyer-Kan criterion, and
     identify the unit-preserving strict maps. Coherence together with
     these comparisons implies the recursive tests. In particular these
-    hold for the selected representatives. The ordinary localization and the
-    simplicial preorder tests admit a right inverse on this model.
+    hold for the selected representatives. The natural weak span for each
+    small diagram and the global comparison on complete targets give
+    the ordinary equivalence and both inverses on preorder test classes.
     The strict resolutions are functorial. Their
     source subcategory and the ambient algebraic category also have
     equivalent ordinary localizations. For complete theta spaces and
@@ -334,7 +338,9 @@ status:
     relative Rezk nerves, also on the bisimplicial mapping objects into
     arbitrary targets. The strict four-dimensional source maps to the
     Tamsamani category with a relative section up to a natural zigzag.
-    The strict comparison in Theorem 1.2 and Corollary 15.2 remains open.
+    We prove the ordinary localization comparisons of Theorem 1.2
+    and Corollary 15.2 as well as the comparison on components of all
+    levels of the relative nerves.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -367,8 +373,9 @@ fidelity:
     It does not state a homotopy equivalence of geometric realizations.
     The grading argument uses a maximum-depth path instead of summing
     over all arms of a pair of branches. The substitution keeps all
-    protected stacks. The proof of nullhomotopy on the projected
-    flags still needs a lift to labelled pure terms. Theorem 1.3 is implemented with
+    protected stacks. The labelled nullhomotopy uses displacements
+    determined by strict predecessors of the first branch.
+    Theorem 1.3 is implemented with
     the explicit free word and history model. Injective fibrancy uses
     objectwise monomorphisms with the parametric Kan test on their images.
     Segal locality uses trivial fibrations on core restriction. The proof
@@ -484,9 +491,12 @@ fidelity:
     uses two labelled strict diagrams, coverage for objects and arrows,
     the two middle rectangular tests and top fibre labels classifying
     components. We derive the lower path and the marked comparison
-    span from these data for recursive inputs. Constructing the common
-    diagram and proving the tests in the application to Section 13
-    remain separate.
+    span from these data for recursive inputs. For Section 13 the
+    common diagram is formed by joint injective replacement on the
+    pure site. We transport the section comparison into that diagram
+    and prove all the tests by iterating the hom comparisons on
+    strict globular fibres. The construction is natural within each
+    specified diagram.
     The multisimplicial construction assumes boundary
     filling in each component of every iterated strict tuple fibre at
     dimension zero. Its intermediate relative category uses the discrete
@@ -510,7 +520,8 @@ fidelity:
     identifies the source of this relative section in the marked model.
     We do not compare it to a separate implementation of categorical
     algebras or to the published comparison functors for iterated Segal
-    spaces. The spans on the strict side are still missing.
+    spaces. The spans on the strict side give the finite word tests and
+    the tests on products of small preorders.
     The full-subcategory nerve criterion uses a global natural comparison,
     stronger than separate comparisons for individual diagrams in Section 13.
     The positive-degree Rezk nerve argument takes groups with transport

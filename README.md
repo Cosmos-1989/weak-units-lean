@@ -106,8 +106,12 @@ are the two strict maps, the common complete target with its replacement,
 and the degree-two and degree-three rectangular fibre conditions from
 recognition. [RelativeComparison](WeakUnits/RelativeComparison.lean)
 gives contractions for all three degrees of Theorem 11.2 in the pure
-nerve model. The strict-side comparison in Theorem 1.2 and
-Corollary 15.2 remains open. The [statement map](formalization.yaml)
+nerve model. [RealizedCoverage](WeakUnits/RealizedCoverage.lean) gives
+the natural span on every small diagram in the proof of Theorem 1.2.
+[SmallDiagramTests](WeakUnits/SmallDiagramTests.lean) and
+[OrdinaryFourComparison](WeakUnits/OrdinaryFourComparison.lean) give
+equivalences of ordinary localizations, including Corollary 15.2 at
+this level. The passage to higher localization remains open. The [statement map](formalization.yaml)
 records which hypotheses and conclusions have been adapted. No missing
 theorem of the paper is declared as an axiom.
 
@@ -1897,8 +1901,8 @@ maps, and the Dwyer–Kan condition on each projection.
 [RecursiveStrictSpan](WeakUnits/RecursiveStrictSpan.lean) and
 [DiagramStrictSpan](WeakUnits/DiagramStrictSpan.lean) assemble the
 span in the relative category `withHoms` for any small indexing
-category. Constructing the common target and verifying the component
-tests for the two particular functors of §13 is a separate step.
+category. In §13 the following constructions supply the common target
+and all the component tests.
 
 ### Localization (Theorem 1.2, §13 and Corollary 15.2)
 
@@ -1916,11 +1920,28 @@ adds a fifth leg identifying this construction with the general nerve.
 global comparison to the full subcategory defined by `HomComparison`.
 [RecursiveSection](WeakUnits/RecursiveSection.lean) identifies that
 subcategory of coherent objects with the recursive source category.
-On ordinary localizations Q is faithful, and realization is essentially
-surjective and full between objects in the image of Q. On each horizontal
-degree and for every small preorder, Q gives a right inverse on
-simplicial test classes. The opposite composite still requires the
-diagram comparisons on the strict side.
+For the other composite, fix a small diagram A. [JointIndexSite](WeakUnits/JointIndexSite.lean)
+puts the diagram and shape variables in a single site with a terminal
+object. [JointIndexFree](WeakUnits/JointIndexFree.lean) tests injectivity
+at each index using free diagrams. [JointPureModel](WeakUnits/JointPureModel.lean)
+then constructs a common replacement on the pure site.
+[JointComparison](WeakUnits/JointComparison.lean) transports the
+realization–section chain through maps into the fibrant replacement.
+[RealizationLabels](WeakUnits/RealizationLabels.lean) reads off strict
+natural labels for both diagrams.
+
+[ClassifiedGlobes](WeakUnits/ClassifiedGlobes.lean) identifies the
+fibre at any parallel pair with the fibre over its complete boundary,
+including pairs with no filler. [ClassifiedTransfer](WeakUnits/ClassifiedTransfer.lean)
+and [ClassifiedPure](WeakUnits/ClassifiedPure.lean) preserve the labels
+of components through comparisons of fibrant diagrams and restriction
+to the pure site. [ClassifiedSuspension](WeakUnits/ClassifiedSuspension.lean)
+computes the same strict fibre in a hom object. Iterating this argument
+with the four hom comparisons in [FourClassifications](WeakUnits/FourClassifications.lean)
+proves coverage over prescribed boundaries and uniqueness in dimension
+four. Thus [ModelDiagram.realized_span](WeakUnits/RealizedCoverage.lean)
+gives a natural weak span from a third diagram to A and Q Real A without
+any additional comparison hypotheses. Its choices are local to A.
 
 [Ordinary](WeakUnits/Ordinary.lean) constructs the category of words
 modulo the localization relations, with its universal property.
@@ -1933,6 +1954,10 @@ On the target a single zigzag for FQ must commute on all arrows.
 These hypotheses give full faithfulness and essential surjectivity of
 the induced functor. `Ordinary.ordinary_cospan` compares two ordinary
 localizations via a common target.
+[SmallDiagramTests](WeakUnits/SmallDiagramTests.lean) takes the full
+subcategory indexed by the endpoints in the list, chooses one occurrence
+per object, and uses singletons off that list. This proves
+`SmallTests.ordinary` for the realization functor.
 
 [Rezk](WeakUnits/Rezk.lean) constructs the relative bisimplicial nerve.
 [NerveTests](WeakUnits/NerveTests.lean) identifies maps from a preorder
@@ -1940,16 +1965,17 @@ nerve to level k with diagrams on its product with [k]. Zigzags of
 simplicial homotopies correspond to zigzags of weak transformations.
 Diagram spans and a natural comparison then give bijections on test
 classes. [NerveComparison](WeakUnits/NerveComparison.lean) proves
-bijectivity on vertical components. Its positive-degree result requires
-groups with transport and sufficient free representatives. Realizing
-these as actual homotopy groups, proving the approximation and completion
-steps and constructing the strict-side comparisons for the paper's
-category U₄ remain open. For T₄ the comparison is global, so there is a
-direct proof using homotopy inverse maps of bisimplicial sets. The induced
-functor from U₄ to T₄ detects DK equivalences and is essentially surjective
-on ordinary localizations. Its section is faithful on ordinary localizations.
-The comparison of the other composite with the identity on U₄ is still
-required for the corollary.
+bijectivity on vertical components. [DiagramGridSpan](WeakUnits/DiagramGridSpan.lean)
+applies the strict span to the product of two small preorders.
+[CompositeTests](WeakUnits/CompositeTests.lean) transfers the result
+along the additional natural comparisons. [OrdinaryFourComparison](WeakUnits/OrdinaryFourComparison.lean)
+therefore gives equivalences of ordinary localizations, bijections on
+all simplicial preorder test classes and bijections on vertical components
+also for the four-fold and Tamsamani functors. The positive-degree
+argument of NerveComparison takes groups with transport and sufficient
+free representatives as inputs. The step to all positive degrees and
+the identification with infinity-categorical localization require
+additional arguments.
 
 ### Complete Θ spaces and complete n-fold Segal spaces
 
@@ -1997,7 +2023,7 @@ strict model for a complete four-fold target with 0-truncated top homs.
 It gives a direct pointwise equivalence from the rectangular model of
 its realization to the target. The relative section and Dwyer–Kan
 criterion also transfer. The opposite composite on strict sources
-requires the separate comparison of §13.
+is compared on every small diagram as in §13.
 
 ### Testing units by strict translations (§14)
 
@@ -2286,8 +2312,9 @@ audit covers them. They supplement the twenty-two Comparator selections.
 * [Localization](WeakUnits/Localization.lean) proves the group and transport
   argument of §13, including the loop correction in positive degrees. It
   takes free representatives, spans and a right comparison as inputs.
-  Constructing those data, presenting spheres by finite posets and passing
-  from Rezk nerves to localization all require further work.
+  The diagrams and the right comparison are constructed above. Presenting
+  spheres by finite posets and passing from Rezk nerves to localization
+  require further work.
 
 ## Sources and production
 
