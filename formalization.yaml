@@ -471,7 +471,9 @@ fidelity:
     the explicit free word and history model. Injective fibrancy uses
     objectwise monomorphisms with the parametric Kan test on their images.
     Segal locality uses trivial fibrations on core restriction. The proof
-    constructs contractions on the mapping simplicial sets. A model category
+    constructs contractions on the mapping simplicial sets. Geometry
+    realizes the deformation over the base, stationary on the section,
+    and preserves it under arbitrary topological base change. A model category
     and its general existence theorem are outside this formulation.
     The fixed-boundary construction takes a strict Segal set presheaf
     as the lower nerve. We prove the Segal property directly and use
@@ -580,7 +582,12 @@ fidelity:
     paper and displace the cuts before the first chosen branch.
     The padding bound is the number of boxes plus two. In
     RelativeComparison we contract the fibres over prescribed paths
-    for the full nerve and for closed families. For the strict planar
+    for the full nerve and for closed families. Geometry realizes
+    the fixed-endpoint path complexes and proves contractibility
+    for every continuous family of lifts of the resulting restriction
+    map, with the compact-open topology. This also applies to natural
+    paths in Lemma 12.1 and to binary restriction in Lemma 12.2.
+    For the strict planar
     inputs we use only the two middle surjectivity
     hypotheses of recognition, stated over the specified parallel
     pairs in the four-fold rectangular restriction.

@@ -1513,6 +1513,15 @@ descends the resulting continuous maps using a compact quotient.
 
 ### Pasting (Theorem 1.3 and §5)
 
+[Geometry.theorem_1_3](Geometry/Geometry/GeometricPasting.lean)
+applies to every choice of the three pushouts on Θ₄. Realizing
+restriction between mapping simplicial sets into any Segal fibrant
+target gives a strong deformation onto a section over the base.
+[UniversalDeformation](Geometry/Geometry/UniversalDeformation.lean)
+pulls this deformation back along any continuous map. The same
+attaching morphism induces homotopy equivalences of the realized
+values at all shapes after Segal and complete Segal replacement.
+
 The library result [Computad.pasting](WeakUnits/PastingTheorem.lean)
 applies to a graph of objects and edges, positive planar generators and
 three-generators with full parallel sides. All three
@@ -1963,6 +1972,18 @@ without a seam and with at least two branches.
 
 ### Relative comparison (Theorem 11.2)
 
+[Geometry.theorem_11_2](Geometry/Geometry/TheoremEleven.lean)
+gives continuous lifts with the parametrization of the prescribed
+edge unchanged. It also contracts the realization of the space of
+extensions. For families the underlying map is restriction between
+realizations of the two fixed-endpoint path complexes.
+[RelativeTracks](Geometry/Geometry/RelativeTracks.lean) verifies
+the projection and stationarity equations at every time in each
+simplex. [SpacesOfLifts](Geometry/Geometry/SpacesOfLifts.lean)
+contracts the compact-open space of lifts of any continuous family
+into the base of that map. The parameter may be any topological
+space, including the empty space.
+
 [TheoremEleven](WeakUnits/TheoremEleven.lean) gives a simultaneous
 statement for two pure labellings and every pair of strict maps from a
 free source in dimensions one through three.
@@ -2378,6 +2399,13 @@ proves `Construction.padding_lemma` using this homotopy and the descent
 inequality for the very same labelled substitution.
 
 ### The pure site and diagram comparisons (§12)
+
+[Geometry.lemma_12_1](Geometry/Geometry/NaturalExtensions.lean)
+proves the same continuous lifting result for whole diagrams of
+natural paths and for nested stable families.
+[Geometry.lemma_12_2](Geometry/Geometry/BinaryFamilies.lean)
+proves the deformation over the union of the core and the lower
+skeleton for binary products in arbitrary positive dimension.
 
 [NaturalPathTheorem](WeakUnits/NaturalPathTheorem.lean) gives Lemma 12.1
 and its extension to any two nested families stable under the diagram maps.
