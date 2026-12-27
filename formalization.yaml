@@ -764,6 +764,11 @@ fidelity:
     RectangularCompletion proves that every quasicategory gives a
     complete Segal space and recovers the original quasicategory on
     its horizontal row, including the marking.
+    DiagonalCoend builds the left adjoint of the diagonal.
+    LayerwiseResolution and DiagonalRetraction compare the horizontal
+    inclusion with the identity by two homotopies. DiagonalFilling
+    proves inner horn extension. DiagonalEquivalence identifies the
+    two quasicategories, with strict extension in HorizontalTesting.
     PresheafResults uses full subcategories of Mathlib simplicial
     presheaves for the complete targets. Weak equivalences are tested
     objectwise by internal homs into all Mathlib Kan complexes. The

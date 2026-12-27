@@ -733,6 +733,29 @@ proves the Segal and completeness tests for arbitrary small parameter
 inclusions. The horizontal zero row is naturally isomorphic to `T`,
 and the weak arrows on that row correspond to isomorphisms.
 
+### The diagonal and the horizontal row
+
+[DiagonalCoend](WeakUnits/DiagonalCoend.lean) constructs the left Kan
+extension along the diagonal by a quotient. Its projection to the
+vertically constant diagram admits a contraction in each horizontal
+degree. [LayerwiseResolution](WeakUnits/LayerwiseResolution.lean)
+allows different inverses in different degrees.
+[DiagonalRetraction](WeakUnits/DiagonalRetraction.lean) uses this to
+produce the two homotopies needed to compare the rows.
+
+[DiagonalFilling](WeakUnits/DiagonalFilling.lean) extends a diagonal
+inner horn in two steps. It first replaces pairs missing a common
+face by the whole strip over the horizontal horn. The horizontal
+inner horn theorem with parameters finishes the construction.
+[DiagonalQuasicategory](Geometry/Geometry/DiagonalQuasicategory.lean)
+proves that the diagonal is a quasicategory. It uses Mathlib's Kan
+inverse edges to invert the vertical arrows.
+[DiagonalEquivalence](Geometry/Geometry/DiagonalEquivalence.lean)
+proves that the horizontal inclusion is a categorical equivalence.
+[HorizontalTesting](Geometry/Geometry/HorizontalTesting.lean)
+extends maps on the horizontal row to the diagonal with exact
+agreement on that row.
+
 ### Complete Θₙ-spaces as Mathlib simplicial presheaves
 
 [SmallInternalHom](Geometry/Geometry/SmallInternalHom.lean) identifies

@@ -2887,3 +2887,12 @@ public import WeakUnits.FixedPathFaces
 public import WeakUnits.FixedPathTriangle
 public import WeakUnits.RelativeSpineLift
 public import WeakUnits.SpineFromHorns
+public import WeakUnits.CommonFaceValue
+public import WeakUnits.DiagonalCoend
+public import WeakUnits.DiagonalFilling
+public import WeakUnits.DiagonalProjection
+public import WeakUnits.DiagonalRetraction
+public import WeakUnits.DiagonalSlide
+public import WeakUnits.FaceRetractions
+public import WeakUnits.LayerwiseResolution
+public import WeakUnits.SharedFace

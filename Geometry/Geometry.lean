@@ -30,3 +30,4 @@ public import Geometry.QuasiFunctorResults
 public import Geometry.RestrictionIsofibration
 public import Geometry.SpineAnodyne
 public import Geometry.RectangularCompletion
+public import Geometry.HorizontalTesting
