@@ -1,0 +1,489 @@
+module
+public import Std
+
+@[expose] public section
+
+/-!
+# Free computads and Segal pasting on Θ₄
+
+Theorem 1.3 from the paper. A strict nerve is specified by unique
+extension from the union of inert globes. Its free extensions are
+tested against every such nerve. Local simplicial targets satisfy
+injective lifting and the parametrized Segal condition. At each
+stage the comparison identifies the pushout with a subpresheaf and
+satisfies the same parametrized extension test against local targets.
+
+The three-column shape detects an identity wire in the middle of
+a horizontal product, including products with an empty outer factor.
+The statement permits repeated generators and equal source and
+target cells. No generators, boundaries or pushouts are fixed in advance.
+-/
+
+namespace WeakUnits.Pasting
+/-- A map [m] → [n]. Repetition, skipped vertices and constant maps are allowed. -/
+structure Arrow (m n : Nat) where
+  atV : ∀ i : Nat, i ≤ m → Nat
+  bound : ∀ i h, atV i h ≤ n
+  mono : ∀ i j hi hj, i ≤ j → atV i hi ≤ atV j hj
+
+namespace Arrow
+
+variable {m n k l : Nat}
+
+def ident (m : Nat) : Arrow m m where
+  atV i _ := i
+  bound _ hi := hi
+  mono _ _ _ _ h := h
+
+def comp (f : Arrow m n) (g : Arrow n k) : Arrow m k where
+  atV i h := g.atV _ (f.bound i h)
+  bound i h := g.bound _ (f.bound i h)
+  mono i j hi hj h := g.mono _ _ _ _ (f.mono i j hi hj h)
+
+def first (f : Arrow m n) := f.atV 0 (Nat.zero_le _)
+def last (f : Arrow m n) := f.atV m (Nat.le_refl _)
+
+end Arrow
+end WeakUnits.Pasting
+
+namespace WeakUnits.Pasting
+
+structure Simp where
+  obj : Nat → Type
+  act : ∀ {k m}, Arrow k m → obj m → obj k
+  ident : ∀ {m} (x : obj m), act (Arrow.ident m) x = x
+  comp : ∀ {k m n} (f : Arrow k m) (g : Arrow m n) (x : obj n),
+    act f (act g x) = act (f.comp g) x
+structure Map (X Y : Simp) where
+  app : ∀ {m}, X.obj m → Y.obj m
+  natural : ∀ {k m} (f : Arrow k m) (x : X.obj m), app (X.act f x) = Y.act f (app x)
+structure Sub (X : Simp) where
+  has : ∀ {m}, X.obj m → Prop
+  stable : ∀ {k m} (f : Arrow k m) {x : X.obj m}, has x → has (X.act f x)
+variable {X Y : Simp} {A B C : Sub X}
+def Below (A B : Sub X) : Prop := ∀ {m} (x : X.obj m), A.has x → B.has x
+structure PartialMap (A : Sub X) (Z : Simp) where
+  val : ∀ {m} (x : X.obj m), A.has x → Z.obj m
+  natural : ∀ {k m} (f : Arrow k m) (x : X.obj m) (h : A.has x),
+    val (X.act f x) (A.stable f h) = Z.act f (val x h)
+
+theorem PartialMap.ext {f g : PartialMap A Z}
+    (e : ∀ {m} (x : X.obj m) (h : A.has x), f.val x h = g.val x h) : f = g := by
+  cases f; cases g; dsimp at e
+  cases funext fun m => funext fun x => funext (@e m x)
+  rfl
+variable {X Y K L P D : Simp} {A B C : Sub X} {U V : Sub Y}
+/-- Postcomposition with a simplicial map. -/
+def PartialMap.post (f : PartialMap A K) (p : Map K L) : PartialMap A L where
+  val x h := p.app (f.val x h)
+  natural b x h := by rw [f.natural, p.natural]
+
+def PartialMap.restr (f : PartialMap B K) (h : Below A B) : PartialMap A K where
+  val x a := f.val x (h x a)
+  natural b x hx := f.natural b x (h x hx)
+def Map.thenMap (f : Map X Y) (g : Map Y K) : Map X K where
+  app x := g.app (f.app x)
+  natural b x := by rw [f.natural, g.natural]
+def identity (X : Simp) : Map X X := ⟨id,fun _ _ => rfl⟩
+def Cylinder.const (i : Fin 2) (n : Nat) : Arrow n 1 where
+  atV _ _ := i
+  bound _ _ := Nat.le_of_lt_succ i.isLt
+  mono _ _ _ _ _ := Nat.le_refl _
+open Cylinder (const)
+structure Homotopy (a b : Map X Y) where
+  run : ∀ {n}, X.obj n → Arrow n 1 → Y.obj n
+  natural : ∀ {m n} (u : Arrow m n) (x : X.obj n) t,
+    run (X.act u x) (u.comp t) = Y.act u (run x t)
+  start : ∀ {n} (x : X.obj n), run x (const 0 n) = a.app x
+  finish : ∀ {n} (x : X.obj n), run x (const 1 n) = b.app x
+inductive Homotopic : Map X Y → Map X Y → Prop where
+  | step {a b : Map X Y} : Homotopy a b → Homotopic a b
+  | symm {a b : Map X Y} : Homotopic a b → Homotopic b a
+  | trans {a b c : Map X Y} : Homotopic a b → Homotopic b c → Homotopic a c
+def HEquiv (a : Map X Y) := ∃ g : Map Y X,
+  Homotopic (a.thenMap g) (identity X) ∧ Homotopic (g.thenMap a) (identity Y)
+def simplex (n : Nat) : Simp where
+  obj m := Arrow m n
+  act f g := f.comp g
+  ident _ := rfl
+  comp _ _ _ := rfl
+end WeakUnits.Pasting
+
+namespace WeakUnits.Theta
+open WeakUnits.Pasting
+
+structure Cat where
+  Obj : Type
+  hom : Obj → Obj → Type
+  unit : ∀ x, hom x x
+  mul : ∀ {x y z}, hom x y → hom y z → hom x z
+  left : ∀ {x y} (f : hom x y), mul (unit x) f = f
+  right : ∀ {x y} (f : hom x y), mul f (unit y) = f
+  assoc : ∀ {x y z t} (f : hom x y) (g : hom y z) (h : hom z t),
+    mul (mul f g) h = mul f (mul g h)
+  pt : Obj
+  last : ∀ x, hom x pt
+  unique : ∀ {x} (f : hom x pt), f = last x
+
+structure Shape (C : Cat) where
+  len : Nat
+  slot : Fin len → C.Obj
+
+variable {C : Cat} {m n k : Nat}
+
+def Cross (f : Arrow m n) (i : Fin m) (j : Fin n) : Prop :=
+  f.atV i.val (Nat.le_of_lt i.isLt) ≤ j.val ∧ j.val < f.atV (i.val + 1) i.isLt
+
+structure Hom (X Y : Shape C) where
+  outer : Arrow X.len Y.len
+  inner : ∀ i j, Cross outer i j → C.hom (X.slot i) (Y.slot j)
+
+/-- The properties of active and inert maps used to attach proper parts.
+The size counts the slots at all levels. Globes include the point. -/
+structure Support (C : Cat) where
+  active : ∀ {x y}, C.hom x y → Prop
+  inert : ∀ {x y}, C.hom x y → Prop
+  globe : C.Obj → Prop
+  size : C.Obj → Nat
+  active_id : ∀ x, active (C.unit x)
+  inert_id : ∀ x, inert (C.unit x)
+  active_mul : ∀ {x y z} {a : C.hom x y} {b : C.hom y z},
+    active a → active b → active (C.mul a b)
+  inert_mul : ∀ {x y z} {a : C.hom x y} {b : C.hom y z},
+    inert a → inert b → inert (C.mul a b)
+  inert_cancel : ∀ {x y z} {a : C.hom x y} {b : C.hom y z},
+    inert b → inert (C.mul a b) → inert a
+  mono : ∀ {x y z} {b : C.hom y z}, inert b → ∀ {a a' : C.hom x y},
+    C.mul a b = C.mul a' b → a = a'
+  factor : ∀ {x z} (f : C.hom x z), ∃ (y : C.Obj) (a : C.hom x y) (b : C.hom y z),
+    active a ∧ inert b ∧ C.mul a b = f
+  lift : ∀ {x y z t} {a : C.hom x y} {b : C.hom z t}, active a → inert b →
+    ∀ {f : C.hom x z} {g : C.hom y t}, C.mul f b = C.mul a g →
+      ∃ d, C.mul a d = f ∧ C.mul d b = g
+  subglobe : ∀ {x y} {b : C.hom x y}, inert b → globe y → globe x
+  le : ∀ {x y} {b : C.hom x y}, inert b → size x ≤ size y
+  rigid : ∀ {x y} {b : C.hom x y}, inert b → size x = size y → x = y ∧ HEq b (C.unit x)
+
+namespace Support.Ordinal
+variable {m n : Nat}
+
+def Active (f : Arrow m n) : Prop := f.first = 0 ∧ f.last = n
+
+def Inert (f : Arrow m n) : Prop := ∀ i h, f.atV i h = f.first + i
+
+end Support.Ordinal
+
+namespace Support.Wreath
+variable {C : Cat} (S : Support C) {X Y Z T : Shape C}
+
+def Active (f : Hom X Y) : Prop :=
+  Ordinal.Active f.outer ∧ ∀ i j h, S.active (f.inner i j h)
+
+def Inert (f : Hom X Y) : Prop :=
+  Ordinal.Inert f.outer ∧ ∀ i j h, S.inert (f.inner i j h)
+
+def Globe (X : Shape C) : Prop :=
+  X.len ≤ 1 ∧ ∀ i, S.globe (X.slot i)
+
+end Support.Wreath
+
+structure GlobeFaces {C : Cat} (S : Support C) (z w : C.Obj) where
+  face : Bool → C.hom z w
+  embedded : ∀ e, S.inert (face e)
+  misses : ∀ e, ¬ S.active (face e)
+  cover : ∀ {x} (f : C.hom x w), ¬ S.active f → ∃ e, ∃ g, C.mul g (face e) = f
+  meet : ∀ {x} (f g : C.hom x z),
+    C.mul f (face false) = C.mul g (face true) ↔ f = g ∧ ¬ S.active f
+
+/-- Coordinates on the wreath product of the simplex category with C. -/
+structure Coordinates {C D : Cat} (S : Support C) (R : Support D) where
+  form : Shape C → D.Obj
+  bij : Function.Injective form
+  all : ∀ d, ∃ x, form x = d
+  read : ∀ {x y}, D.hom (form x) (form y) → Hom x y
+  one : ∀ x y, Function.Injective (@read x y)
+  onto : ∀ {x y} (f : Hom x y), ∃ a, read a = f
+  id₁ : ∀ x, (read (D.unit (form x))).outer = Arrow.ident x.len
+  id₂ : ∀ x i h, (read (D.unit (form x))).inner i i h = C.unit _
+  mul₁ : ∀ {x y z} (a : D.hom (form x) (form y)) (b : D.hom (form y) (form z)),
+    (read (D.mul a b)).outer = (read a).outer.comp (read b).outer
+  mul₂ : ∀ {x y z} (a : D.hom (form x) (form y)) (b : D.hom (form y) (form z))
+    i j k h t u, (read (D.mul a b)).inner i k u = C.mul ((read a).inner i j h) ((read b).inner j k t)
+  active : ∀ {x y} (f : D.hom (form x) (form y)), R.active f ↔ Support.Wreath.Active S (read f)
+  inert : ∀ {x y} (f : D.hom (form x) (form y)), R.inert f ↔ Support.Wreath.Inert S (read f)
+  globe : ∀ x, R.globe (form x) ↔ Support.Wreath.Globe S x
+
+structure Pre (C : Cat) where
+  obj : C.Obj → Simp
+  act : ∀ {x y}, C.hom x y → Map (obj y) (obj x)
+  ident : ∀ {x n} (t : (obj x).obj n), (act (C.unit x)).app t = t
+  comp : ∀ {x y z n} (f : C.hom x y) (g : C.hom y z) (t : (obj z).obj n),
+    (act f).app ((act g).app t) = (act (C.mul f g)).app t
+variable {C : Cat}
+structure Transform (F G : Pre C) where
+  val : ∀ x, Map (F.obj x) (G.obj x)
+  natural : ∀ {x y n} (f : C.hom x y) (t : (F.obj y).obj n),
+    (val x).app ((F.act f).app t) = (G.act f).app ((val y).app t)
+def times (K L : Simp) : Simp where
+  obj n := K.obj n × L.obj n
+  act u t := (K.act u t.1,L.act u t.2)
+  ident t := Prod.ext (K.ident t.1) (L.ident t.2)
+  comp u v t := Prod.ext (K.comp u v t.1) (L.comp u v t.2)
+def Transform.id (X : Pre C) : Transform X X := ⟨fun x => Pasting.identity (X.obj x),fun _ _ => rfl⟩
+def Transform.thenMap {F G K : Pre C} (a : Transform F G) (b : Transform G K) :
+    Transform F K where
+  val x := (a.val x).thenMap (b.val x)
+  natural := by
+    intro x y n f t
+    exact (congrArg (fun z => (b.val x).app z) (a.natural f t)).trans (b.natural f _)
+/-- Extension against all objectwise monomorphisms satisfying an
+additional test P, such as objectwise weak equivalence. -/
+def InjectiveFor (P : ∀ {K L : Simp}, Map K L → Prop) (X : Pre C) : Prop :=
+  ∀ {F G : Pre C} (a : Transform F G),
+    (∀ y n, Function.Injective (@Map.app _ _ (a.val y) n)) →
+    (∀ y, P (a.val y)) → ∀ b : Transform F X, ∃ c : Transform G X, a.thenMap c = b
+end WeakUnits.Theta
+namespace WeakUnits.Pasting
+open Theta (times)
+open Cylinder (const)
+variable {K L X Y Z A B : Simp} {U V : Sub K} {n : Nat}
+namespace Track
+abbrev slab (K : Simp) := times K (simplex 1)
+def line (U : Sub K) : Sub (slab K) where
+  has t := U.has t.1
+  stable u _ h := U.stable u h
+def along (p : PartialMap (line U) X) (i : Fin 2) : PartialMap U X :=
+  ⟨fun x h => p.val (x,const i _) h,fun u x h => p.natural u (x,const i _) h⟩
+theorem mono (u : Below U V) : Below (line U) (line V) := fun t h => u t.1 h
+end Track
+open Track
+namespace PathObject
+def ExtendAt (X : Simp) (i : Fin 2) (u : Below U V) :=
+  ∀ (a : PartialMap (line U) X) (b : PartialMap V X), along a i = b.restr u →
+    ∃ d : PartialMap (line V) X, d.restr (mono u) = a ∧ along d i = b
+end PathObject
+open PathObject
+def functions (X Y : Simp) : Simp where
+  obj n := Map (times X (simplex n)) Y
+  act u p :=
+    { app := fun t => p.app (t.1,t.2.comp u)
+      natural := fun v t => p.natural v (t.1,t.2.comp u) }
+  ident _ := rfl
+  comp _ _ _ := rfl
+namespace Functions
+def change (a : Map X Y) (b : Map A B) : Map (functions Y A) (functions X B) where
+  app t :=
+    { app := fun x => b.app (t.app (a.app x.1,x.2))
+      natural := fun u x =>
+        (congrArg (fun y => b.app (t.app (y,u.comp x.2))) (a.natural u x.1)).trans
+          ((congrArg b.app (t.natural u (a.app x.1,x.2))).trans (b.natural u _)) }
+  natural _ _ := rfl
+def pre (a : Map X Y) (A) := change a (identity A)
+end Functions
+/-- Homotopy extension from either end of a cylinder, for all inclusions. -/
+def CylinderKan (X : Simp) : Prop :=
+  ∀ {K : Simp} {U V : Sub K} (i : Fin 2) (u : Below U V), ExtendAt X i u
+/-- Weak equivalences are detected by mapping into Kan complexes. -/
+def WeakMap (f : Map X Y) : Prop :=
+  ∀ {K}, CylinderKan K → HEquiv (Functions.pre f K)
+
+end WeakUnits.Pasting
+
+namespace WeakUnits.Theta.Site
+structure SetPre (C : Cat) where
+  obj : C.Obj → Type
+  res : ∀ {x y}, C.hom x y → obj y → obj x
+  ident : ∀ {x} (t : obj x), res (C.unit x) t = t
+  comp : ∀ {x y z} (f : C.hom x y) (g : C.hom y z) (t : obj z),
+    res f (res g t) = res (C.mul f g) t
+variable {C : Cat} {X Y K L : SetPre C}
+/-- Yoneda presheaf at a shape. -/
+def yo {C : Cat} (x : C.Obj) : SetPre C where
+  obj y := C.hom y x
+  res := C.mul
+  ident := C.left
+  comp f g t := (C.assoc f g t).symm
+structure NatMap (X Y : SetPre C) where
+  app : ∀ {x}, X.obj x → Y.obj x
+  natural : ∀ {x y} (f : C.hom x y) (s : X.obj y), app (X.res f s) = Y.res f (app s)
+structure Part (X : SetPre C) where
+  has : ∀ {x}, X.obj x → Prop
+  stable : ∀ {x y} (f : C.hom x y) {s : X.obj y}, has s → has (X.res f s)
+def full (X : SetPre C) : Part X := ⟨fun _ => True, fun _ _ _ => trivial⟩
+def Below (A B : Part X) : Prop := ∀ {x} (s : X.obj x), A.has s → B.has s
+variable {A B D : Part X}
+structure Label (A : Part X) (K : SetPre C) where
+  val : ∀ {x} (s : X.obj x), A.has s → K.obj x
+  natural : ∀ {x y} (f : C.hom x y) (s : X.obj y) (h : A.has s),
+    val (X.res f s) (A.stable f h) = K.res f (val s h)
+namespace Label
+def post (a : Label A K) (p : NatMap K L) : Label A L where
+  val x h := p.app (a.val x h)
+  natural f x h := by rw [a.natural,p.natural]
+def restr (b : Label B K) (h : Below A B) : Label A K where
+  val x e := b.val x (h x e)
+  natural f x e := b.natural f _ (h x e)
+end Label
+/-- Restricting on the horizontal side gives the diagonal filler condition. -/
+def Lifts (p : NatMap K L) (h : Below A B) : Prop :=
+  ∀ (a : Label A K) (b : Label B L), a.post p = b.restr h →
+    ∃ s : Label B K, s.restr h = a ∧ s.post p = b
+variable {Y₀ : Pasting.Simp} {U V : Pasting.Sub Y₀}
+def power (T : Pre C) (V : Pasting.Sub Y₀) : SetPre C where
+  obj x := Pasting.PartialMap V (T.obj x)
+  res f s := s.post (T.act f)
+  ident _ := Pasting.PartialMap.ext fun _ _ => T.ident _
+  comp f g _ := Pasting.PartialMap.ext fun _ _ => T.comp f g _
+def test (T : Pre C) (u : Pasting.Below U V) : NatMap (power T V) (power T U) where
+  app s := Pasting.PartialMap.restr s u
+  natural _ _ := rfl
+def Exact (T : Pre C) (A B : Part X) : Prop :=
+  ∃ h : Below A B, ∀ {Y : Pasting.Simp} {U V : Pasting.Sub Y} (u : Pasting.Below U V),
+    Lifts (test T u) h
+structure UniqueOn (K : SetPre C) (A B : Part X) : Prop where
+  inc : Below A B
+  onto : ∀ p : Label A K, ∃ q : Label B K, q.restr inc = p
+  one : ∀ p q : Label B K, p.restr inc = q.restr inc → p = q
+end WeakUnits.Theta.Site
+
+namespace WeakUnits.Theta.Site
+def discrete (C : Cat) (E : Type) : SetPre C :=
+  ⟨fun _ => E,fun _ => id,fun _ => rfl,fun _ _ _ => rfl⟩
+end WeakUnits.Theta.Site
+
+namespace WeakUnits.Theta.GlobularTest
+open Site
+variable {C : Cat} {S : Support C} {L H K : SetPre C}
+    {I : Type} {w z : C.Obj}
+
+/-- Membership in the union of all inert globes. -/
+def Core (S : Support C) (z : C.Obj) (A : Part (yo z)) : Prop :=
+  ∀ {x} (f : C.hom x z), A.has f ↔
+    ∃ y, ∃ a : C.hom x y, ∃ b : C.hom y z, S.globe y ∧ S.inert b ∧ C.mul a b = f
+
+def Strict (S : Support C) (K : SetPre C) : Prop :=
+  ∀ z A, Core S z A → UniqueOn K A (full _)
+
+def Local (S : Support C) (T : Pre C) : Prop :=
+  InjectiveFor Pasting.WeakMap T ∧ ∀ z A, Core S z A → Exact T A (full _)
+
+/-- The comparison source is identified pointwise. On each shape it
+consists of the old sections and one new section for each generator
+and active map into the generating globe. -/
+structure Pastes (S : Support C) (w : C.Obj) (l : NatMap L H) (t : I → H.obj w) : Prop where
+  lower : ∀ x, Function.Injective (@l.app x)
+  boundary : ∀ {x} i (f : C.hom x w),
+    (∃ a, l.app a = H.res f (t i)) ↔ ¬ S.active f
+  separate : ∀ {x} i j (f g : C.hom x w), S.active f → S.active g →
+    H.res f (t i) = H.res g (t j) → i = j ∧ f = g
+  segal : ∃ A : Part H,
+    (∀ {x} (s : H.obj x), A.has s ↔
+      (∃ a, l.app a = s) ∨ (∃ i, ∃ f : C.hom x w, H.res f (t i) = s)) ∧
+    ∀ T, Local S T → Exact T A (full _)
+
+/-- A universal extension among all strict Segal presheaves on the site. -/
+structure Free (d : GlobeFaces S z w) (l : NatMap L H) (t : I → H.obj w)
+    (a : I → Bool → L.obj z) : Prop where
+  strict : Strict S H
+  sides : ∀ i e, H.res (d.face e) (t i) = l.app (a i e)
+  universal : ∀ {M}, Strict S M →
+    ∀ (p : NatMap L M) (b : I → M.obj w), (∀ i e, M.res (d.face e) (b i) = p.app (a i e)) →
+    ∃ q : NatMap H M, (∀ {x} (v : L.obj x), q.app (l.app v) = p.app v) ∧
+      (∀ i, q.app (t i) = b i) ∧ ∀ r : NatMap H M,
+      (∀ {x} (v : L.obj x), r.app (l.app v) = p.app v) → (∀ i, r.app (t i) = b i) → r = q
+
+end WeakUnits.Theta.GlobularTest
+
+namespace WeakUnits.Theta.GlobularTest
+open Site
+variable {C : Cat} {S : Support C} {w z : C.Obj} {L : SetPre C} {I : Type}
+
+/-- The free extension exists and every solution of the universal
+property satisfies the conclusion of the pasting theorem. -/
+def Attaches (d : GlobeFaces S z w) (a : I → Bool → L.obj z) :=
+  (∃ (H : SetPre C) (l : NatMap L H) (t : I → H.obj w), Free d l t a) ∧
+    ∀ {H : SetPre C} (l : NatMap L H) (t : I → H.obj w), Free d l t a → Pastes S w l t
+
+end WeakUnits.Theta.GlobularTest
+
+namespace WeakUnits.Theta.GlobularTest
+open Pasting Site
+variable {C D : Cat} {S : Support C} {R : Support D}
+
+def columnRow (x : C.Obj) (m : Nat) : Shape C := ⟨m,fun _ => x⟩
+
+/-- The total and middle restrictions of a row of three identical
+columns. Both use identity maps inside each crossed column. -/
+structure ThreeColumns (w : Coordinates S R) (x : C.Obj) where
+  total : D.hom (w.form (columnRow x 1)) (w.form (columnRow x 3))
+  middle : D.hom (w.form (columnRow x 1)) (w.form (columnRow x 3))
+  first : (w.read total).outer.first = 0
+  last : (w.read total).outer.last = 3
+  position : ∀ i h, (w.read middle).outer.atV i h = i+1
+  same : ∀ i j h, (w.read total).inner i j h = C.unit x
+  sameMid : ∀ i j h, (w.read middle).inner i j h = C.unit x
+
+/-- No boxes are missing altogether, and a middle column that lies
+in the one-skeleton already lies in the zero-skeleton. -/
+def ThreeColumns.Full {w : Coordinates S R} {x : C.Obj} (d : ThreeColumns w x)
+    {O L H : SetPre D} (l : NatMap O L) (m : NatMap L H)
+    (p : H.obj (w.form (columnRow x 1))) : Prop :=
+  (¬ ∃ t, m.app t = p) ∧
+    ∀ u, H.res d.total u = p → ∀ t, m.app t = H.res d.middle u → ∃ b, l.app b = t
+
+end WeakUnits.Theta.GlobularTest
+
+namespace WeakUnits.Theta.GlobularTest
+open Site
+variable {C D : Cat} {S : Support C} {R : Support D}
+    {w : Coordinates S R} {x : C.Obj}
+    {v y u : D.Obj} {L H : SetPre D} {I : Type}
+
+/-- The two cells agree on both codimension-one faces. -/
+def Parallel (d : GlobeFaces R y u) (p : I → Bool → H.obj u) :=
+  ∀ i e, H.res (d.face e) (p i false) = H.res (d.face e) (p i true)
+
+/-- A two-generator has two nonidentity parallel one-cells as sides. -/
+def Positive (d : GlobeFaces R y u) (l : NatMap L H) (p : I → Bool → H.obj u) :=
+  Parallel d p ∧ ∀ i e, ¬ ∃ a, l.app a = p i e
+
+/-- A three-generator has two parallel, full two-cells as sides. -/
+def Admissible (r : ThreeColumns w x)
+    (d : GlobeFaces R y (w.form (columnRow x 1))) {O : SetPre D}
+    (l : NatMap O L) (m : NatMap L H) (p : I → Bool → H.obj (w.form (columnRow x 1))) :=
+  Parallel d p ∧ ∀ i e, r.Full l m (p i e)
+
+/-- Perform the three free attachments. At each step the lower
+skeleton can be *any* model of the preceding universal properties. -/
+structure Tower (r : ThreeColumns w x)
+    (d : GlobeFaces R v y) (f : GlobeFaces R y (w.form (columnRow x 1)))
+    (g : GlobeFaces R (w.form (columnRow x 1)) u) : Prop where
+  first : ∀ (O E : Type) (a : E → Bool → O), Attaches (L := discrete D O) d a
+  second : ∀ {O E : Type} {a : E → Bool → O}
+    {L : SetPre D} {l : NatMap (discrete D O) L} {t : E → L.obj y}, Free d l t a →
+    ∀ (B : Type) (b : B → Bool → L.obj y), Positive d l b → Attaches f b
+  third : ∀ {O E : Type} {a : E → Bool → O}
+    {L : SetPre D} {l : NatMap (discrete D O) L} {t : E → L.obj y}, Free d l t a →
+    ∀ {B : Type} {b : B → Bool → L.obj y}, Positive d l b →
+    ∀ {H : SetPre D} {m : NatMap L H} {s : B → H.obj (w.form (columnRow x 1))},
+    Free f m s b → ∀ (J : Type) (c : J → Bool → H.obj (w.form (columnRow x 1))),
+      Admissible r f l m c → Attaches g c
+
+/-- Theorem 1.3. Starting at a point, take the iterated wreath
+categories with their active and inert maps. In dimension four
+use the ordinary globes and the three-column test for fullness. -/
+theorem theorem_1_3 :
+    ∃ (C : Nat → Cat) (S : ∀ n, Support (C n))
+      (w : ∀ n, Coordinates (S n) (S (n+1))),
+      (∀ x : (C 0).Obj, x = (C 0).pt) ∧ (S 0).globe (C 0).pt ∧
+      (∀ {x y} (f : (C 0).hom x y), (S 0).active f ∧ (S 0).inert f) ∧
+      (∀ n, (C (n+1)).pt = (w n).form (columnRow (C n).pt 0)) ∧
+      let susp := fun (n : Nat) (x : (C n).Obj) => (w n).form (columnRow x 1)
+      let y := susp 3 (C 3).pt
+      let x := susp 2 (C 2).pt
+      let u := susp 3 (susp 2 (susp 1 (C 1).pt))
+      ∃ (d : GlobeFaces (S 4) (C 4).pt y)
+        (f : GlobeFaces (S 4) y (susp 3 x)) (g : GlobeFaces (S 4) (susp 3 x) u)
+        (r : ThreeColumns (w 3) x), Tower r d f g := by sorry
+
+end WeakUnits.Theta.GlobularTest

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "ComputadChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Theta.GlobularTest.theorem_1_3"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

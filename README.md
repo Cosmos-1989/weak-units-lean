@@ -26,6 +26,12 @@ equivalences, diagram comparisons and pointwise homotopies.
 the two localization results from them. The configuration is
 [comparator/presentation.json](comparator/presentation.json).
 
+**Pasting.** [ComputadChallenge](ComputadChallenge.lean) states Theorem 1.3
+in dimensions one through three, allowing any choice of the previous
+free strict skeleton. [ComputadSpecification](WeakUnits/ComputadSpecification.lean)
+constructs the sites, globes and extensions. See
+[comparator/computad.json](comparator/computad.json) for the selection.
+
 **A comparison of both models.** [CorollaryChallenge](CorollaryChallenge.lean)
 states the two diagram comparisons of Corollary 15.2 in one file using
 only Std. It defines the strict source by the cellwise criterion of §14
@@ -186,11 +192,11 @@ The audit runs leanchecker and inspects theorem dependencies in the
 `WeakUnits` namespace, including private auxiliaries. It permits only
 `propext`, `Classical.choice` and `Quot.sound`.
 
-There are twenty-seven independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 80 deliberate `sorry` markers are confined to
+There are twenty-eight independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
+Each imports only Std. The 81 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all twenty-seven statement files and prints the 80
+A default `lake build` includes all twenty-eight statement files and prints the 81
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -210,6 +216,7 @@ expected warnings.
 | Ordinary localization and the two-dimensional selector | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 4 |
 | Transport of cell labels over a boundary path | [TransportChallenge](TransportChallenge.lean) | [comparator/transport.json](comparator/transport.json) | 4 |
 | Three-dimensional selector on positive powers | [SelectorChallenge](SelectorChallenge.lean) | [comparator/selector.json](comparator/selector.json) | 1 |
+| Computad pasting on Θ₄ | [ComputadChallenge](ComputadChallenge.lean) | [comparator/computad.json](comparator/computad.json) | 1 |
 | One-dimensional pasting | [PastingChallenge](PastingChallenge.lean) | [comparator/pasting.json](comparator/pasting.json) | 1 |
 | Positive restriction, left Kan extension and markings | [PositiveChallenge](PositiveChallenge.lean) | [comparator/positive.json](comparator/positive.json) | 4 |
 | Planar histories and contraction | [WiresChallenge](WiresChallenge.lean) | [comparator/wires.json](comparator/wires.json) | 4 |
@@ -228,8 +235,9 @@ would select **one** configuration, the repository root and the shared
 [metadata](formalization.yaml) at a fixed public commit. The default
 configuration selects the ten results in [Challenge](Challenge.lean).
 The two statements for §15 and the joint statement for Theorems 1.1 and
-1.2 include their relative categories in full. All three exceed the
-preferred line count. The Corollary and Presentation files also exceed
+1.2 include their relative categories in full. Those three and the
+computad statement exceed the preferred count of 300 lines.
+The Corollary and Presentation files also exceed
 32 KiB. All files fit the hard limits of 1,000 lines and 100 KiB.
 The other statement files fit the preferred limits.
 
@@ -1439,9 +1447,40 @@ are monic. On mapping simplicial sets into an injectively fibrant Segal
 target each restriction is a trivial fibration. It has a section and a
 [contraction](WeakUnits/TrivialFibrations.lean) over its codomain fixing
 the image of the section. This theorem is checked in the library audit.
-The independent Comparator selections for this part check the
-one-dimensional pasting test, the Θ sites and boundaries, the collapse
-laws and the proper-part test.
+The independent statement [ComputadChallenge](ComputadChallenge.lean)
+specifies each new strict nerve by its universal property against
+every strict Segal presheaf. The source of the monomorphism consists,
+at each shape, of the old sections and the restrictions of the generators.
+A restriction belongs to the old part exactly for a nonactive arrow.
+A new section determines both the generator and the active arrow.
+These are precisely the identifications in the pushout. The lifting
+test uses arbitrary simplicial parameter inclusions and local targets.
+The other selections in this part test the path case, the Θ sites
+and boundaries, the collapse laws and proper parts separately.
+
+[StrictSegalRaise](WeakUnits/StrictSegalRaise.lean) proves the full
+strict Segal condition after insertion of a new identity dimension.
+[FreeStrictExtension](WeakUnits/FreeStrictExtension.lean) proves
+existence and uniqueness of maps from the extensions. The comparison
+between any two models of the universal property is an isomorphism.
+[RebaseNerveStep](WeakUnits/RebaseNerveStep.lean) and
+[TransportPastingData](WeakUnits/TransportPastingData.lean) allow
+each extension to start at any previous model.
+
+The condition on a three-generator is internal to the lower nerve.
+A side must contain a box. In every horizontal three-column
+decomposition, if the middle column lies in the one-skeleton, it
+must already lie in the zero-skeleton. In
+[BypassHistory](WeakUnits/BypassHistory.lean), the position of an
+untouched input wire determines compatible left and right histories.
+[FullBypass](WeakUnits/FullBypass.lean) proves the converse by
+following an identity factor through a tensor product.
+[NerveFullness](WeakUnits/NerveFullness.lean) proves equivalence
+with the internal test for **every** representative history.
+[IntrinsicPaths](WeakUnits/IntrinsicPaths.lean) and
+[IntrinsicVolumes](WeakUnits/IntrinsicVolumes.lean) realize arbitrary
+admissible sides. [IntrinsicPasting](WeakUnits/IntrinsicPasting.lean)
+combines the three steps.
 
 The site theorem [theta_coordinates](WeakUnits/ThetaSpecification.lean)
 specifies every finite Θ category by the coordinates for the wreath
@@ -2886,7 +2925,7 @@ categorical localization is assumed in the proofs.
 ## Other checked results and limits
 
 The following results belong to the solution library. The full library
-audit covers them. They supplement the twenty-seven Comparator selections.
+audit covers them. They supplement the twenty-eight Comparator selections.
 
 * [Factorizations](WeakUnits/Factorizations.lean) completes the cut
   classification in the decorated history model of Theorem 3.2. Fix a

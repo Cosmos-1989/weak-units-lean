@@ -231,9 +231,9 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Twenty-seven separate Comparator configurations select 80 statements. The root
+    Twenty-eight separate Comparator configurations select 81 statements. The root
     comparator.json selects ten results on supports, histories, cuts, padding,
-    four-cell components and units. The other twenty-six files in comparator/
+    four-cell components and units. The remaining files in comparator/
     select four results on drawings and regions (wires.json), four on
     cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), three on ordinary
     localization and one on word selectors (ordinary.json), one on strict selectors in
@@ -243,6 +243,7 @@ status:
     on Kan fibrations (kan.json), three on attachment and diagonal lifting (filling.json), three
     on localization and translations (localization.json), one
     on proper subpastings (support.json), one on paths (pasting.json),
+    one covering all three free attachments on Θ₄ (computad.json),
     three on towers of simplicial sets (relative.json), three on relative
     nerves (rezk.json), three on large classifying diagrams and their
     reflections (classifying.json), two on the universal mapping property
@@ -254,7 +255,7 @@ status:
     statement in the four-fold model and descent along strict covers
     (presentation.json), and the comparison of
     the strict and Tamsamani models in dimension four (corollary.json). Each configuration checks only
-    its own selection against Solution. The deliberate holes in the twenty-seven
+    its own selection against Solution. The deliberate holes in the twenty-eight
     independent challenge modules are excluded from the proof counts.
     Library results outside these selections include refinement of history
     factorizations, contractions on flags, ordinary truncations, horizontal
@@ -626,7 +627,9 @@ fidelity:
     in presheaf mapping spaces and proves the localization results for
     those same functors. All three statements include the full relative
     categories and exceed 300 lines. The joint statement and Corollary 15.2
-    also exceed the preferred 32 KiB.
+    also exceed the preferred 32 KiB. The statement of Theorem 1.3
+    includes all the site, presheaf, lifting and universal property
+    definitions and exceeds 300 lines.
     No resolution of Simpson's conjecture is claimed.
 review:
   status: "agent-reviewed"
@@ -1008,6 +1011,21 @@ alignment:
       comparator_config: "comparator/theta.json"
       status: "adapted"
       note: "Every edge after repetitions is either internal to exactly one block or the unique joining edge at an original slot. ExpandedSplitting uses this indexing in the Segal decomposition."
+    - source: "Theorem 1.3, pasting for all three skeletons on Θ₄"
+      lean: "WeakUnits.Theta.GlobularTest.theorem_1_3"
+      module: "WeakUnits.ComputadSpecification"
+      comparator_config: "comparator/computad.json"
+      status: "adapted"
+      note: >-
+        The iterated wreath coordinates specify the site. Every
+        positive family of parallel boundaries gives a free extension,
+        and every model of its strict universal property satisfies the
+        comparison. The monomorphism is specified by the pointwise
+        decomposition of the pushout into the old part and disjoint
+        interiors. Segal equivalence is tested by relative extension
+        into injectively fibrant Segal objects. NerveFullness identifies
+        the three-column test on both sides of each three-generator with
+        absence of an untouched input wire and presence of a box.
     - source: "Theorem 1.3, dimension one"
       lean: "WeakUnits.Pasting.Graph.pasting_mapping"
       module: "WeakUnits.PastingDiagram"
