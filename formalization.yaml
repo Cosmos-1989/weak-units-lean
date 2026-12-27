@@ -723,6 +723,15 @@ fidelity:
     targets. Restriction across the recursive unit is a trivial fibration
     for every input, including non-Segal inputs. The discrete Tamsamani
     inputs have complete outputs with truncated top hom spaces.
+    GridGenerators proves the generating tests for arbitrary
+    multisimplicial inputs. It handles both all complete targets and
+    the subclass with 0-truncated top hom spaces. GlobalComparison
+    identifies the forward functor after forgetting the model conditions
+    with j followed by unrestricted global completion. The unrestricted
+    output has the required truncation on every Tamsamani input.
+    This gives Proposition 15.1 and Corollary 15.2 with that specific
+    functor and the tuple inverse, including the ordinary localization
+    and the two-sided comparison on the localized mapping spaces.
     For Corollary 15.2 the comparison statement gives relative functors
     and natural zigzags. The source is defined by the intrinsic
     selector tests of Proposition 14.2. The equivalence of the source

@@ -2796,3 +2796,15 @@ public import WeakUnits.RowExtension
 public import WeakUnits.TamMappingTests
 public import WeakUnits.TamUniversal
 public import WeakUnits.UniversalCoordinates
+public import WeakUnits.AdjacentFaces
+public import WeakUnits.AdjacentLabels
+public import WeakUnits.AdjacentOverlap
+public import WeakUnits.FreeRowMapping
+public import WeakUnits.GlobalCompletion
+public import WeakUnits.GlobularGenerators
+public import WeakUnits.GridGenerators
+public import WeakUnits.InjectiveTheory
+public import WeakUnits.PresentedLocalization
+public import WeakUnits.PresentedReflection
+public import WeakUnits.PulledGenerators
+public import WeakUnits.SpineGenerators

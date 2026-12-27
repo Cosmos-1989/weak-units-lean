@@ -19,3 +19,4 @@ public import Geometry.PresheafResults
 public import Geometry.GridResults
 public import Geometry.AmbientComparison
 public import Geometry.GridDetection
+public import Geometry.GlobalComparison

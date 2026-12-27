@@ -689,6 +689,45 @@ Dwyer–Kan equivalence between set-valued Tamsamani objects.
   completion whenever both completed objects are complete. The latter
   condition is proved for the discrete inclusions of Tamsamani objects.
 
+### Completing arbitrary multisimplicial diagrams (§15)
+
+[GridGenerators](WeakUnits/GridGenerators.lean) constructs small families
+of monomorphisms in all dimensions. They present both the complete n-fold
+Segal spaces and their full subcategory with 0-truncated top hom spaces.
+The induction uses the following tests.
+
+* [FreeRowMapping](WeakUnits/FreeRowMapping.lean) identifies maps from
+  a freely generated row with maps into that row. [GlobularGenerators](WeakUnits/GlobularGenerators.lean)
+  detects constancy of the zero row by split inclusions.
+* [AdjacentOverlap](WeakUnits/AdjacentOverlap.lean) and
+  [AdjacentLabels](WeakUnits/AdjacentLabels.lean) glue the consecutive
+  edges along their common vertices. [SpineGenerators](WeakUnits/SpineGenerators.lean)
+  identifies the resulting restriction with the Segal map, including
+  its simplicial parameters.
+* [PulledGenerators](WeakUnits/PulledGenerators.lean) transports the
+  tests on Θ along the rectangular index. Once the rows are complete
+  and satisfy the outer Segal and zero-row tests, the evaluation
+  counit is an objectwise equivalence. This detects outer completeness.
+
+[PresentedReflection](WeakUnits/PresentedReflection.lean) applies the
+small object construction to any such family.
+[GridPresentations](Geometry/Geometry/GridPresentations.lean) transports
+both reflections and their monic units to the Mathlib functor category
+on the product of simplex categories. [GridLocalizations](Geometry/Geometry/GridLocalizations.lean)
+proves `Functor.IsLocalization` there. The comparison functor takes
+values in a full subcategory with morphisms given by components of
+simplicial mapping spaces.
+[PresentedComparison](Geometry/Geometry/PresentedComparison.lean) also
+gives the two-sided comparison on the relative categories.
+
+[GlobalTamsamani](Geometry/Geometry/GlobalTamsamani.lean) proves that
+the unrestricted completion of a discrete Tamsamani object already
+has 0-truncated top hom spaces. It constructs a natural zigzag of
+objectwise weak equivalences to the recursive output.
+[GlobalComparison](Geometry/Geometry/GlobalComparison.lean) proves
+Proposition 15.1 and Corollary 15.2 for this unrestricted functor
+composed with `j`. The inverse is the same tuple construction `D`.
+
 ### Recognition from a coherent rectangular labelling (Lemma 8.1)
 
 The single-category statement is
