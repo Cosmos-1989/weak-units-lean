@@ -381,9 +381,12 @@ fidelity:
     identifies discrete three-arrows with planar cells over the enlarged
     alphabet. The many-object version uses legal walks and proves a relative
     extension property for values indexed by their endpoints. We prove the
-    active subdivision classification for both concrete nerves. The join
-    comparison uses relative Kan extensions over a cylinder of nerves.
-    It does not state a homotopy equivalence of geometric realizations.
+    active subdivision classification for both concrete nerves. For
+    Lemma 4.2 we prove a simplicial homotopy equivalence after functorial
+    Kan replacement and identify the categorical and simplicial joins
+    before replacement. The Kan model of the proper nerve in Proposition
+    4.3 admits extension against every monomorphism. No separate
+    point-set topological realization is used.
     The grading argument uses a maximum-depth path instead of summing
     over all arms of a pair of branches. The substitution keeps all
     protected stacks. The labelled nullhomotopy uses displacements

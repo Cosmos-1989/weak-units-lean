@@ -2439,3 +2439,13 @@ public import WeakUnits.LocalizationInvariance
 public import WeakUnits.LocalizationObjects
 public import WeakUnits.ParametricExtension
 public import WeakUnits.UniversalLifting
+public import WeakUnits.JoinAssembly
+public import WeakUnits.JoinHomotopyType
+public import WeakUnits.JoinSegments
+public import WeakUnits.NerveShape
+public import WeakUnits.SimplicialJoin
+public import WeakUnits.SmallKanDetection
+public import WeakUnits.SmallKanReplacement
+public import WeakUnits.SubdivisionJoin
+public import WeakUnits.SubdivisionTypes
+public import WeakUnits.ThinKanNerves

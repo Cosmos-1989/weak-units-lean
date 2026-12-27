@@ -1144,9 +1144,31 @@ nonstationary antichains. [FlatBases](WeakUnits/FlatBases.lean) raises and
 flattens actual bases, including their active maps. These proofs yield
 [plane_cones](WeakUnits/PlaneCones.lean) and
 [spatial_cones](WeakUnits/SpatialCones.lean) without hypotheses on the
-subdivisions. The conclusion is the parametrized Kan test used in §5.
-A geometric homotopy equivalence of realizations in Lemma 4.2 is outside
-this statement.
+subdivisions. They give the parametrized Kan test used in §5.
+
+[JoinHomotopyType](WeakUnits/JoinHomotopyType.lean) proves the weak
+equivalence of nerves **without** a contraction hypothesis on either
+factor. On the exceptional fibre the comparison is the left inclusion.
+It sends each ordinary fibre to its base vertex. The comparison cylinder
+retracts by a simplicial homotopy onto the categorical join. The other
+leg induces an equivalence on spaces of maps into every Kan complex.
+
+[SimplicialJoin](WeakUnits/SimplicialJoin.lean) defines the join using
+the initial and final segments of each finite ordinal. Either segment
+can be empty. [JoinAssembly](WeakUnits/JoinAssembly.lean) identifies
+this simplicial set with the nerve of the categorical join by an
+isomorphism. For Lemma 4.2, [planar_join and spatial_join](WeakUnits/SubdivisionJoin.lean)
+apply the comparison to the actual proper fibres of the two nerves.
+The empty-factor formulas are simplicial isomorphisms.
+
+[SmallKanReplacement](WeakUnits/SmallKanReplacement.lean) models a
+homotopy type by functorial Kan replacement. Its unit induces a trivial
+fibration of mapping spaces into every Kan target. The comparison in
+Lemma 4.2 induces a simplicial homotopy equivalence of these models.
+For Proposition 4.3 the [three contractibility theorems](WeakUnits/SubdivisionTypes.lean)
+give fillers against every monomorphism in the Kan model of the proper
+nerve of a nongenerating arrow. These statements work in simplicial
+sets throughout.
 
 ### Pasting (Theorem 1.3 and §5)
 
