@@ -620,6 +620,30 @@ constructs the equivalences on homotopy categories in Theorem 1.2,
 Proposition 15.1 and Corollary 15.2. The theorem `map_hom` includes
 the endpoint identifications for the original objects.
 
+### Horizontal quasicategories before taking components
+
+[SegalInnerHorns](WeakUnits/SegalInnerHorns.lean) obtains trivial
+restriction along each inner horn from Segal restriction by induction
+on the dimension and on the set of attached faces. The lifting result
+allows an arbitrary simplicial parameter. In Mathlib,
+[UnderlyingQuasicategory](Geometry/Geometry/UnderlyingQuasicategory.lean)
+proves that every row and every horizontal simplicial set of maps from
+a fixed parameter is a quasicategory.
+
+[QuasicategoryComparisons](Geometry/Geometry/QuasicategoryComparisons.lean)
+uses the two functors of Theorem 1.2, Proposition 15.1 and Corollary 15.2
+on the actual zero rows of the completed classifying diagrams.
+Their composites are related to the identities by maps with parameter
+the nerve of the walking isomorphism. Precomposition therefore induces
+an equivalence on the homotopy categories of the internal homs into
+every quasicategory. The proof also works with other complete Segal
+presentations and compatible choices of extensions.
+[QuasiUnit](Geometry/Geometry/QuasiUnit.lean) constructs the natural map
+from the ordinary nerve to the zero row. It proves inversion of the
+marked edges and factors the resulting functor through the ordinary
+localization by words. The mapping universal property used here is
+formulated for complete Segal targets.
+
 ### Complete Θₙ-spaces as Mathlib simplicial presheaves
 
 [SmallInternalHom](Geometry/Geometry/SmallInternalHom.lean) identifies

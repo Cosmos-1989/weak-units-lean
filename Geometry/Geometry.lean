@@ -24,3 +24,4 @@ public import Geometry.SlotwiseProjection
 public import Geometry.AmbientPartitions
 public import Geometry.MappingResults
 public import Geometry.HomotopyComparison
+public import Geometry.QuasiUnit

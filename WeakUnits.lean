@@ -2876,3 +2876,10 @@ public import WeakUnits.SpineDecomposition
 public import WeakUnits.SpineValues
 public import WeakUnits.WalkingClasses
 public import WeakUnits.WalkingPath
+public import WeakUnits.OmittedVertex
+public import WeakUnits.PastingMonos
+public import WeakUnits.SegalCut
+public import WeakUnits.SegalInnerHorns
+public import WeakUnits.SingleHomotopy
+public import WeakUnits.SpineAttachment
+public import WeakUnits.ThickFaces

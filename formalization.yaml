@@ -735,6 +735,12 @@ fidelity:
     the hom sets of its homotopy category as the components of the
     mapping spaces and proves equivalences for the two indicated
     functors, with natural isomorphisms from the vertical homotopies.
+    SegalInnerHorns derives the parametric inner horn lift.
+    UnderlyingQuasicategory applies it to all horizontal rows.
+    QuasicategoryComparisons gives categorical equivalences on the
+    untruncated zero rows by testing internal homs into arbitrary
+    quasicategories. QuasiUnit inverts the original weak arrows
+    in the homotopy category and gives a functor from words.
     PresheafResults uses full subcategories of Mathlib simplicial
     presheaves for the complete targets. Weak equivalences are tested
     objectwise by internal homs into all Mathlib Kan complexes. The
