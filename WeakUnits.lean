@@ -3220,3 +3220,17 @@ public import WeakUnits.RealizationCorollary
 public import WeakUnits.RectangleHomSquare
 public import WeakUnits.RectangleRestriction
 public import WeakUnits.RectangleSquares
+public import WeakUnits.BoundaryBijection
+public import WeakUnits.DiscreteGlobeLabels
+public import WeakUnits.DiscreteNaturality
+public import WeakUnits.DiscreteTopClasses
+public import WeakUnits.DiscretizedArrows
+public import WeakUnits.DiscretizedFibre
+public import WeakUnits.HomInclusions
+public import WeakUnits.JointRestriction
+public import WeakUnits.MatchedDetection
+public import WeakUnits.MatchedGlobeMaps
+public import WeakUnits.MatchedHoms
+public import WeakUnits.MatchedSquares
+public import WeakUnits.MatchingUnique
+public import WeakUnits.SentBoundaries

@@ -123,6 +123,22 @@ prove closedness of the realized inclusions and commutativity on
 path components and on all positive homotopy groups, with the
 basepoint identifications induced by the square.
 
+The [boundary bijection](WeakUnits/BoundaryBijection.lean) matches
+the entire chain of chosen pairs in a grid with the corresponding
+chain in its Tamsamani discretization. It is
+[natural in grid maps](WeakUnits/DiscreteNaturality.lean).
+[HomInclusions](WeakUnits/HomInclusions.lean) tracks individual
+representatives into the ambient diagram. At the last stage,
+[DiscreteBoundaryTheorem](Geometry/Geometry/DiscreteBoundaryTheorem.lean)
+identifies the actual set of top cells, with its discrete topology,
+with the path components of either realized hom. Both projections
+admit deformations fixing any prescribed family of vertex
+representatives. They have contractible spaces of lifts over arbitrary
+parameter spaces. [DiscreteCylinderTheorem](Geometry/Geometry/DiscreteCylinderTheorem.lean)
+applies the comparison to the original arrows of the strict source.
+For each boundary the induced map of top cells is bijective exactly
+when the corresponding realized map is a weak homotopy equivalence.
+
 [PresentationChallenge](PresentationChallenge.lean) states a joint version
 of Theorems 1.1 and 1.2 for complete four-fold spaces. It specifies the
 categories, both relative functors up to existence, reflection of weak

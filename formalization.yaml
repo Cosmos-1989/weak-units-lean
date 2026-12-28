@@ -377,6 +377,12 @@ status:
     The grid comparison induces homotopy equivalences between the
     realized iterated hom fibres in every finite dimension. We identify
     the closed subspaces and prove naturality on all homotopy groups.
+    The sequences of actual boundary pairs on the grid and in its
+    Tamsamani discretization are naturally bijective. Each top cell
+    set classifies the path components of the two realized homs.
+    The projections admit deformations fixing arbitrary choices of
+    vertex representatives. We identify the actual top cell map in
+    Corollary 15.2 and test its bijectivity on the realized fibres.
     For Theorems 1.1 and 1.2 the library also fixes the two witnesses
     of the default statement to the completed cylinder and the original
     strict section. UniversalRealization assumes a functor to complete
