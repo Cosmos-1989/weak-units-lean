@@ -28,6 +28,11 @@ project:
     eight-edge cycle. PaddingHomology proves vanishing of the induced
     maps on all positive simplicial and singular homology groups
     with the same substitution as the factor estimate in Lemma 10.3.
+    CirclePullback extends any integral simplicial one-cocycle to
+    a singular cocycle on the realization with exact recovery on
+    edges. RealizedSquareClass uses the unit of the realization
+    adjunction to exhibit a split copy of the integers in the first
+    singular homology of the example.
     Geometry.SquareLoop.example_10_2 computes the winding number via
     the real covering of the circle. It proves that the loop has
     infinite order in the topological fundamental group before and

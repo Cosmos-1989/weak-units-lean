@@ -78,3 +78,4 @@ public import Geometry.GeometricPairTest
 public import Geometry.UnitPresentation
 public import Geometry.CylinderRowsTheorem
 public import Geometry.IntegralSquareTheorem
+public import Geometry.RealizedSquareClass

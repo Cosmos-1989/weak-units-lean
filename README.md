@@ -3459,6 +3459,19 @@ simplicial homology in all positive degrees. Its realization kills
 positive singular homology, including the version on vertical strings.
 These vanishing statements use homotopy invariance on each side.
 
+The [comparison with singular homology](Geometry/Geometry/SingularClass.lean)
+is induced by the unit of the realization and singular complex adjunction.
+For any integral simplicial 1-cocycle,
+[CirclePullback](Geometry/Geometry/CirclePullback.lean) constructs a
+singular cocycle on the realization restricting to the given cocycle on
+every edge. It integrates vertex heights over simplices and uses the
+real covering of the circle. The construction is natural in the
+simplicial set. A cycle of period one thus still has period one after
+realization. [RealizedSquareClass](Geometry/Geometry/RealizedSquareClass.lean)
+gives a retraction from ordinary singular first homology to ℤ for the
+example and identifies the inclusion with the image of the original
+simplicial cycle.
+
 The [circle map](Geometry/Geometry/CircleCocycle.lean) sends a simplex
 to the weighted average of the heights of its vertices modulo one.
 Restriction changes the origin of the heights by an integer, so this
