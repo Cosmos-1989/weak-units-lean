@@ -502,6 +502,29 @@ even before imposing the Segal conditions. On complete Θ₄-spaces
 it [characterizes](Geometry/Geometry/GeometricPairTest.lean) both
 strict realizations and their full localized images.
 
+For the [restricted core](WeakUnits/FreeRestrictedCore.lean), a strict
+lower nerve admits a unique extension of compatible generator labels.
+For any lower Segal fibrant object the restriction on mapping complexes
+is a trivial fibration. The proof [transfers proper-part tests](WeakUnits/LowerProperParts.lean)
+from the lower site to the filtration and [descends the labels](WeakUnits/RestrictedCoreLabels.lean)
+using the split projections. [Right extension](Geometry/Geometry/LowerKanSegal.lean)
+therefore preserves Segal fibrant objects. Its [mapping complexes](Geometry/Geometry/EnrichedRestriction.lean)
+are unchanged. Both restriction and the [left extension by collapse](Geometry/Geometry/EnrichedCollapse.lean)
+preserve Segal equivalences.
+
+The restricted top globe is a [pushout of its two faces](Geometry/Geometry/ParallelFacePushout.lean),
+including after geometric realization at each shape. The corresponding
+[Kan pullback](Geometry/Geometry/CompatibleGlobeFaces.lean) computes
+compatible pairs by the actual face maps. The two-face subcomplex is
+[the inverse image of the associated vertex](Geometry/Geometry/GlobeUnitFibre.lean)
+under the unit of restriction and right extension. At any shape, a
+vertex of the matching space is induced by the [identity labelling](Geometry/Geometry/UniversalSkeletonPoint.lean)
+of its strict skeleton. Pulling back along this labelling proves that
+[all unit fibres are 0-types](Geometry/Geometry/UnitFibreDetection.lean)
+if and only if the top-globe fibres are. This gives an alternative
+[image criterion](Geometry/Geometry/UnitPresentation.lean) for the
+two full presentations.
+
 [Geometry.lemma_6_1](Geometry/Geometry/FixedBoundary.lean) realizes the
 two legs as natural transformations of Mathlib topological presheaves.
 The identification of the discrete target commutes with every operator

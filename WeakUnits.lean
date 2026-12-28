@@ -3166,3 +3166,8 @@ public import WeakUnits.StrictRepresentable
 public import WeakUnits.UniversalPair
 public import WeakUnits.UniversalPairLabelling
 public import WeakUnits.UniversalPairTest
+public import WeakUnits.FreeRestrictedCore
+public import WeakUnits.GlobeBoundaryAttachment
+public import WeakUnits.LowerProperParts
+public import WeakUnits.RestrictedCoreLabels
+public import WeakUnits.RestrictedCoreTests

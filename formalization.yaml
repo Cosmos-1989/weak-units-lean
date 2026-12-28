@@ -540,6 +540,15 @@ fidelity:
     all labellings of its free lower boundary detects top truncation.
     Localization.free_presentations identifies the same full image for
     both the intrinsic functor and the mapping-cylinder realization.
+    Strings.Representable.freely proves uniqueness and existence of
+    extension from the restricted core for strict lower nerves. For
+    arbitrary Segal fibrant lower targets this restriction on mapping
+    spaces is a trivial fibration. The restricted top globe is the
+    pushout of two lower globes along their common boundary. The
+    two-face fibre equals the preimage of a vertex under the unit
+    of restriction and right Kan extension. For a Segal fibrant target
+    AtShape.criterion detects zero truncation of every unit fibre at
+    every shape by testing just the top globe.
     For Lemma 6.1 we identify the realized fixed-boundary fibre with
     the closed subspace defined by the two realized face maps. This uses
     preservation of arbitrary intersections and pullback along simplicial
