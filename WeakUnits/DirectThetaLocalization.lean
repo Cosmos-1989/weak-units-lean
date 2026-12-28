@@ -1,7 +1,5 @@
 module
 public import WeakUnits.ThetaPresentation
-public import WeakUnits.PresentedLocalization
-public import WeakUnits.DirectLocalization
 
 @[expose] public section
 
@@ -17,14 +15,6 @@ noncomputable section
 variable {n : Nat}
 open Rezk Rezk.Kan
 open Ordinary (LocalizedInverses)
-
-theorem space_laws (n : Nat) : WeakLaws (spaces n) := by
-  rw [spaces_eq]
-  exact Theory.model_laws _
-
-theorem space_ids (n : Nat) : MG.Ids (spaces n) := by
-  rw [spaces_eq]
-  exact MG.globular_ids n
 
 theorem theta_grid_localizations (n : Nat) :
     ∃ (F : RelFun (spaces n) (Rect.Direct.models n))
@@ -46,20 +36,21 @@ give adjoint equivalences on words and the two inverse maps on the
 spaces of inverting functors. -/
 theorem strict_theta_localizations :
     ∃ (F : RelFun source (spaces 4)) (G : RelFun (spaces 4) source),
-      DetectsWeak F ∧ DetectsWeak G ∧ DiagramInverses F G ∧ LocalizedInverses F G ∧
+      Labelled F ∧ DetectsWeak F ∧ DetectsWeak G ∧ DiagramInverses F G ∧
+      LocalizedInverses F G ∧
       (∀ (I : Ordinary.Relative.{0,0}) (A B : RelFun I source),
         Ordinary.Zigzag (A.follow F) (B.follow F) ↔ ∃ M : RelFun I source,
           Nonempty (Ordinary.Change M A) ∧ Nonempty (Ordinary.Change M B)) ∧
       ∃ (p : ∀ X, (spaces 4).Hom (F.obj (G.obj X)) X)
         (q : ∀ X, (spaces 4).Hom X (F.obj (G.obj X))),
         (∀ X, (spaces 4).weak (p X) ∧ (spaces 4).weak (q X)) ∧
-        (∀ X t, Pasting.Homotopic (((p X).thenMap (q X)).val t) (Pasting.identity _) ∧
-          Pasting.Homotopic (((q X).thenMap (p X)).val t) (Pasting.identity _)) ∧
-        ∀ {X Y} (f : (spaces 4).Hom X Y) t,
-          Pasting.Homotopic (((F.map (G.map f)).thenMap (p Y)).val t)
-            (((p X).thenMap f).val t) := by
-  obtain ⟨F,G,a,b,d,r,pq⟩ := strict_theta
-  exact ⟨F,G,a,b,d,d.localize_both laws (space_laws 4) ids (space_ids 4),r,pq⟩
+        (∀ X, Interval ((p X).thenMap (q X)) (Transform.id _) ∧
+          Interval ((q X).thenMap (p X)) (Transform.id _)) ∧
+        ∀ {X Y} (f : (spaces 4).Hom X Y),
+          Interval ((F.map (G.map f)).thenMap (p Y)) ((p X).thenMap f) ∧
+          Interval (f.thenMap (q Y)) ((q X).thenMap (F.map (G.map f))) := by
+  obtain ⟨F,G,l,a,b,d,r,pq⟩ := strict_theta
+  exact ⟨F,G,l,a,b,d,d.localize_both laws (space_laws 4) ids (space_ids 4),r,pq⟩
 
 end
 end WeakUnits.Theta.Direct

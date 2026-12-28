@@ -1026,9 +1026,13 @@ fidelity:
     natural zigzags and the two tests for reflection of weak equivalences.
     DirectLocalization and PairedRealizations prove the two-sided
     localization conclusions. Independent statements of Theorems 1.1 and
-    1.2 for Θ₄ and for the complete four-fold model include pointwise
-    homotopies. The library proves homotopies in presheaf mapping spaces
-    for the Θ₄ representatives. WreathRealization and WreathRepresentatives
+    1.2 use simultaneous homotopies on Θ₄ and pointwise homotopies
+    for the complete four-fold model. The Θ₄ statement requires
+    strictly natural labels over each pair of endpoints in all five
+    dimensions. It specifies both component coverage and the precise
+    relation detected on cells. PresheafIntervals proves the equivalence
+    of its cylinder condition with connectedness in the presheaf mapping
+    space for injectively fibrant targets. WreathRealization and WreathRepresentatives
     exhibit these functors directly in the new coordinates, with explicit
     identities on the realized objects and arrows. DirectThetaPresentation
     combines this with the universal functor quasicategory comparisons.
@@ -1093,7 +1097,7 @@ alignment:
       module: "WeakUnits.ThetaPresentation"
       comparator_config: "comparator.json"
       status: "adapted"
-      note: "The source uses the intrinsic tests of §14. The target is defined by inert globes, completeness along the axes and iterated fibres. The functors detect weak equivalences and admit a global target zigzag. A zigzag between the realized diagrams is equivalent to the existence of one natural DK span over the same marked index. The representative maps are pointwise homotopy inverses and natural up to homotopy. The localization consequences and the identification with the specific realization functor are proved separately."
+      note: "The source uses the intrinsic tests of §14. The target is defined by inert globes, completeness along the axes and iterated fibres. The functors detect weak equivalences and admit a global target zigzag. A zigzag between the realized diagrams is equivalent to the existence of one natural DK span over the same marked index. The same forward functor carries strictly natural labels inducing the intrinsic relations on all parallel cells and hitting all components of the corresponding iterated hom fibres. The representative maps are homotopy inverses via simultaneous cylinder homotopies and both are natural up to such homotopies. The proof uses the concrete realization functor. DirectThetaLocalization supplies the localization consequences."
     - source: "Sections 7, 13 and 15, comparison of the complete Θₙ and n-fold models"
       lean: "WeakUnits.Theta.Direct.theta_grid"
       module: "WeakUnits.ThetaToGrid"

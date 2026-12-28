@@ -31,7 +31,19 @@ intrinsic tests of §14. Its target uses [inert globe inclusions](WeakUnits/Thet
 [strict_theta](WeakUnits/ThetaPresentation.lean) identifies this definition
 with the recursive model. It supplies functors detecting weak equivalences,
 comparisons on every small source diagram and inverse maps on the target
-natural up to homotopy. In every finite dimension,
+natural up to homotopy. The [labels](WeakUnits/DirectGlobeLabels.lean)
+land in the iterated hom fibres over the specified endpoints. In
+dimensions zero through three their components are exactly the
+intrinsic equivalence classes. In dimension four the labels give a
+bijection from the original set of cells to the components. The
+[construction](WeakUnits/CanonicalGlobeLabels.lean) uses a pointwise
+equivalence at each stage. All five labellings are
+[strictly natural](WeakUnits/GlobeLabelNaturality.lean) for the
+same forward functor. The inverse and naturality homotopies each
+use [one cylinder](WeakUnits/PresheafIntervals.lean) simultaneous
+over all Θ₄-shapes.
+
+In every finite dimension,
 [ThetaGridChallenge](ThetaGridChallenge.lean) gives the two relative
 functors and the three natural weak equivalences comparing this target
 with the complete n-fold model. See [ThetaToGrid](WeakUnits/ThetaToGrid.lean)

@@ -1,5 +1,5 @@
 module
-public import WeakUnits.WreathRealization
+public import WeakUnits.DirectThetaLocalization
 
 @[expose] public section
 

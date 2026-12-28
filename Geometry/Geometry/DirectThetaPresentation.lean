@@ -38,9 +38,10 @@ open Theta.Positive (Related)
 open Theta (Transform)
 open Cells.Native.FourNerve (real Recursive action)
 
-/-- Both universal properties and the representatives of the same
-quasi-inverse, using the original strict action on every morphism. -/
+/-- The globular labels, the two universal properties and the representatives
+of the same quasi-inverse, with the original action on every strict map. -/
 theorem joint :
+    Theta.Direct.Labelled Theta.Direct.forward ∧
     Tamsamani.DetectsWeak Theta.Direct.forward ∧ Tamsamani.DetectsWeak backward ∧
     DiagramInverses Theta.Direct.forward backward ∧ Comparison Theta.Direct.forward backward ∧
     LocalizedComparison Theta.Direct.forward backward ∧
@@ -54,7 +55,7 @@ theorem joint :
       ∀ {X Y} (f : (spaces 4).Hom X Y),
         Related ((action (backward.map f).property).thenMap (p Y)) ((p X).thenMap f) ∧
         Related (f.thenMap (q Y)) ((q X).thenMap (action (backward.map f).property)) :=
-  ⟨Theta.Direct.detects.1,Theta.Direct.detects.2,Theta.Direct.diagrams,
+  ⟨Theta.Direct.labelled_forward,Theta.Direct.detects.1,Theta.Direct.detects.2,Theta.Direct.diagrams,
     comparison,theorem_1_2,Theta.Direct.representatives⟩
 
 end

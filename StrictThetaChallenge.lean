@@ -32,7 +32,8 @@ structure Signature (B : Type u) (d : Nat) (directions : Nat := 4) where
     ∃ g, P i e c g ∧ P i a f g
   rect : ∀ {i j a b c d e f g h}, i < j → P j a b e → P j c d f →
     P i a c g → P i b d h → ∃ k, P i e f k ∧ P j g h k
-variable {B : Type u} {d directions : Nat} {S : Signature B d directions}
+variable {B C E : Type u} {d directions : Nat} {S : Signature B d directions}
+    {T : Signature C d directions} {U : Signature E d directions}
 structure Layer (S : Signature B d directions) where
   X : B → Type u
   op : Ops X S.P
@@ -53,27 +54,23 @@ structure Ends where
 inductive Join : Fin directions → A.Ends → A.Ends → A.Ends → Prop
   | low {i a b c} (p : S.P i a b c) (x x' : A.X a) (y y' : A.X b) :
     Join i ⟨a,x,x'⟩ ⟨b,y,y'⟩ ⟨c,A.op p x y,A.op p x' y'⟩
-  | top {i : Fin directions} (hi : i.val = d) {a} (x y z : A.X a) :
-    Join i ⟨a,x,y⟩ ⟨a,y,z⟩ ⟨a,x,z⟩
+  | top {i : Fin directions} (hi : i.val = d) {a} (x y z : A.X a) : Join i ⟨a,x,y⟩ ⟨a,y,z⟩ ⟨a,x,z⟩
 theorem bound {i a b c} (p : A.Join i a b c) : i.val < d+1 := by
   cases p with
   | low p => exact Nat.lt_succ_of_lt (S.below p)
   | top h => exact Nat.lt_succ_of_le (Nat.le_of_eq h)
 theorem unique {i a b c f} (p : A.Join i a b c) (q : A.Join i a b f) : c = f := by
   cases p with
-  | low p =>
-    cases q with
+  | low p => cases q with
     | low q => cases S.unique p q; rfl
     | top h => exact (Nat.ne_of_lt (S.below p) h).elim
-  | top h =>
-    cases q with
+  | top h => cases q with
     | low q => exact (Nat.ne_of_lt (S.below q) h).elim
     | top => rfl
 theorem triple {i a b c e f} (ab : A.Join i a b e) (bc : A.Join i b c f) :
     ∃ g, A.Join i e c g ∧ A.Join i a f g := by
   cases ab with
-  | low p x x' y y' =>
-    cases bc with
+  | low p x x' y y' => cases bc with
     | top h => exact (Nat.ne_of_lt (S.below p) h).elim
     | low q _ _ z z' =>
       obtain ⟨_,r,s⟩ := S.triple p q
@@ -83,8 +80,7 @@ theorem triple {i a b c e f} (ab : A.Join i a b e) (bc : A.Join i b c f) :
       dsimp only at h h'
       rw [h,h']
       exact .low s _ _ _ _
-  | top h =>
-    cases bc with
+  | top h => cases bc with
     | low q => exact (Nat.ne_of_lt (S.below q) h).elim
     | top => exact ⟨_,.top h _ _ _,.top h _ _ _⟩
 theorem rect {i j a b c e f g h l} (ij : i < j) (ab : A.Join j a b f)
@@ -92,14 +88,11 @@ theorem rect {i j a b c e f g h l} (ij : i < j) (ab : A.Join j a b f)
     ∃ k, A.Join i f g k ∧ A.Join j h l k := by
   have lt : i.val < d := Nat.lt_of_lt_of_le ij (Nat.le_of_lt_succ (A.bound ab))
   cases ab with
-  | low p x x' y y' =>
-    cases ce with
+  | low p x x' y y' => cases ce with
     | top h => exact (Nat.ne_of_lt (S.below p) h).elim
-    | low q z z' w w' =>
-      cases ac with
+    | low q z z' w w' => cases ac with
       | top h => exact (Nat.ne_of_lt lt h).elim
-      | low r =>
-        cases be with
+      | low r => cases be with
         | top h => exact (Nat.ne_of_lt lt h).elim
         | low s =>
           obtain ⟨_,t,u⟩ := S.rect ij p q r s
@@ -109,14 +102,11 @@ theorem rect {i j a b c e f g h l} (ij : i < j) (ab : A.Join j a b f)
           dsimp only at l l'
           rw [l,l']
           exact .low u _ _ _ _
-  | top h =>
-    cases ce with
+  | top h => cases ce with
     | low q => exact (Nat.ne_of_lt (S.below q) h).elim
-    | top =>
-      cases ac with
+    | top => cases ac with
       | top s => exact (Nat.ne_of_lt lt s).elim
-      | low r =>
-        cases be with
+      | low r => cases be with
         | top s => exact (Nat.ne_of_lt lt s).elim
         | low s =>
           cases S.unique r s
@@ -144,8 +134,7 @@ inductive Eqn : ∀ {a}, Term S G a → Term S G a → Prop
     Eqn (.mul r (.mul p x y) (.mul q z w)) (.mul u (.mul s x z) (.mul t y w))
 def laws (S : Signature B d directions) (G : B → Type u) (a : B) : Setoid (Term S G a) :=
   ⟨Eqn,⟨.same,.sym,.seq⟩⟩
-def node {i a b c} (p : S.P i a b c) :
-    Quotient (laws S G a) → Quotient (laws S G b) → Quotient (laws S G c) :=
+def node {i a b c} (p : S.P i a b c) : Quotient (laws S G a) → Quotient (laws S G b) → Quotient (laws S G c) :=
   Quotient.lift₂ (fun x y => Quotient.mk _ (.mul p x y))
     (fun _ _ _ _ h k => Quotient.sound (Eqn.cong p h k))
 def free (S : Signature B d directions) (G : B → Type u) : Layer S where
@@ -157,16 +146,10 @@ def free (S : Signature B d directions) (G : B → Type u) : Layer S where
       exact Quotient.inductionOn₃ x y z fun _ _ _ => Quotient.sound (Eqn.assoc p q r s _ _ _)
     · intro i j a b c d e f g h k ij p q r s t u x y z w
       induction w using Quotient.inductionOn with | _ w =>
-      exact Quotient.inductionOn₃ x y z fun _ _ _ =>
-        Quotient.sound (Eqn.exchange ij p q r s t u _ _ _ w)
+      exact Quotient.inductionOn₃ x y z fun _ _ _ => Quotient.sound (Eqn.exchange ij p q r s t u _ _ _ w)
 def Preserves (Y Z : Layer S) (f : ∀ a, Y.X a → Z.X a) : Prop :=
   ∀ {i a b c} (p : S.P i a b c) (x : Y.X a) (y : Y.X b),
     f c (Y.op p x y) = Z.op p (f a x) (f b y)
-end WeakUnits.Cells
-namespace WeakUnits.Cells
-open WeakUnits.Fibres
-universe u
-variable {B C : Type u} {d directions : Nat} {S : Signature B d directions} {T : Signature C d directions}
 structure FaceMap (S : Signature B d directions) (T : Signature C d directions) where
   map : B → C
   joint : ∀ {i a b c}, S.P i a b c → T.P i (map a) (map b) (map c)
@@ -190,10 +173,6 @@ structure Four where
   two : Layer one.next
   three : Layer two.next
   four : Layer three.next
-end WeakUnits.Cells
-namespace WeakUnits.Cells
-universe u
-variable {B C : Type u} {d directions : Nat} {S : Signature B d directions} {T : Signature C d directions}
 /-! ## Identity actions and isomorphisms in successive ordinary truncations -/
 abbrev Parallel (A : Layer S) := ∀ b, A.X b → A.X b → Prop
 variable {X : Layer S} (Y : Layer X.next) (i : Fin directions) (h : i.val = d)
@@ -217,11 +196,6 @@ def CompatibleUnits (Y : Layer X.next) (i : Fin directions) (h : i.val = d) (R :
   ∀ {j a b c} (p : S.P j a b c) (x : X.X a) (y : X.X b)
     (e : Hom Y x x) (f : Hom Y y y), Acts Y i h R e → Acts Y i h R f →
       Acts Y i h R (x := X.op p x y) (Y.op (.low p x x y y) e f)
-end WeakUnits.Cells
-namespace WeakUnits.Cells
-universe u
-variable {B C E : Type u} {d directions : Nat} {S : Signature B d directions}
-    {T : Signature C d directions} {U : Signature E d directions}
 def FaceMap.seq (f : FaceMap S T) (g : FaceMap T U) : FaceMap S U :=
   ⟨fun x => g.map (f.map x),fun h => g.joint (f.joint h)⟩
 structure Step (f : FaceMap S T) (X : Layer S) (Y : Layer T) where
@@ -263,17 +237,13 @@ def ident (A : Four) : StrictMap A A := ⟨id,Step.ident _,Step.ident _,Step.ide
 def seq (p : StrictMap A B) (q : StrictMap B C) : StrictMap A C :=
   ⟨fun x => q.obj (p.obj x),p.one.seq q.one,p.two.seq q.two,
    p.three.seq q.three,p.four.seq q.four⟩
-end StrictMap
-end WeakUnits.Cells
-namespace WeakUnits.Cells.StrictMap
-universe u
 def Keeps {B C : Type u} {d directions : Nat} {S : Signature B d directions} {T : Signature C d directions}
     {b : FaceMap S T} {X : Layer S} {Y : Layer T}
     {U : Layer X.next} {V : Layer Y.next} (p : Step b X Y) (q : Step p.next U V)
     (i : Fin directions) (h : i.val = d) (R : Parallel U) (R' : Parallel V) : Prop :=
   ∀ a (x : X.X a) (e : Hom U x x), Acts U i h R e →
     Acts V i h R' (x := p.val a x) (q.val _ e)
-variable {A B C : Four.{u}} {f : StrictMap A B} {g : StrictMap B C}
+variable {f : StrictMap A B} {g : StrictMap B C}
 structure Unital (f : StrictMap A B) : Prop where
   one : Keeps (onObjects f.obj) f.one 0 rfl A.rel1 B.rel1
   two : Keeps f.one f.two 1 rfl A.rel2 B.rel2
@@ -296,18 +266,17 @@ structure Weak (f : StrictMap A B) : Prop where
   two : ∀ a, OnFibre (f.two.val a) (A.rel2 a) (B.rel2 _)
   three : ∀ a, OnFibre (f.three.val a) (A.rel3 a) (B.rel3 _)
   four : ∀ a, Function.Injective (f.four.val a) ∧ Function.Surjective (f.four.val a)
-end WeakUnits.Cells.StrictMap
+end StrictMap
+end WeakUnits.Cells
 /-! ## The lower-dimensional tests on free resolutions of a point -/
 namespace WeakUnits.Cells.Native
 variable {B C : Type} {d directions : Nat} {S : Signature B d directions}
     {i : Fin directions} {a b c : B} {A : Layer S}
 abbrev bd (u v : A.X a) : A.Ends := ⟨a,u,v⟩
 abbrev low (p : S.P i a b c) (r s : A.X a) (t u : A.X b) :
-    A.next.P i (bd r s) (bd t u) (bd (A.op p r t) (A.op p s u)) :=
-  Layer.Join.low p r s t u
+    A.next.P i (bd r s) (bd t u) (bd (A.op p r t) (A.op p s u)) := Layer.Join.low p r s t u
 abbrev high (h : d < directions) (p q r : A.X a) :
-    A.next.P ⟨d,h⟩ (bd p q) (bd q r) (bd p r) :=
-  Layer.Join.top (A := A) (i := ⟨d,h⟩) rfl p q r
+    A.next.P ⟨d,h⟩ (bd p q) (bd q r) (bd p r) := Layer.Join.top (A := A) (i := ⟨d,h⟩) rfl p q r
 namespace Slice
 def signature (d : Nat) : Signature Unit d directions :=
   ⟨fun _ _ _ _ => False, fun h => False.elim h, fun h => False.elim h, fun h => False.elim h,
@@ -318,6 +287,7 @@ end Slice
 end WeakUnits.Cells.Native
 variable {width : Nat}
 namespace WeakUnits.Cells.Native.Labels
+section
 variable {B C : Type} {d : Nat} {S : Signature B d width} {T : Signature C d width}
     {a : B} {b : C} {A : Layer S} {A' : Layer T}
 namespace OneMap
@@ -369,8 +339,7 @@ def left2 (h : d < width) (l : d+1 < width) (j : S.P i (f.map b) a z)
   ∀ (y y' : A'.X b) (x x' : A.X a),
     left1 l (b := bd y y') (low j (p.val b y) (p.val b y') x x') m
 def adjacent3 (K : Layer A.next) (Y : Layer K.next) (Z : Layer Y.next)
-    (h : d < width) (l : d+1 < width) (o : d+2 < width) :=
-  Adjacent K ⟨d,h⟩ rfl (adjacent2 Y Z l o)
+    (h : d < width) (l : d+1 < width) (o : d+2 < width) := Adjacent K ⟨d,h⟩ rfl (adjacent2 Y Z l o)
 def right3 (h : d < width) (l : d+1 < width) (o : d+2 < width) (j : S.P i a (f.map b) z)
     (m : Step s.next (indiscrete (level (level A')).next) Z) : Prop :=
   (∀ t, ∃ x y, adjacent3 K Y Z h l o z (A.op j x (p.val b y)) t) ∧
@@ -382,8 +351,8 @@ def left3 (h : d < width) (l : d+1 < width) (o : d+2 < width) (j : S.P i (f.map 
   ∀ (y y' : A'.X b) (x x' : A.X a),
     left2 l o (b := bd y y') (low j (p.val b y) (p.val b y') x x') m
 end Binary
-end WeakUnits.Cells.Native.Labels
-namespace WeakUnits.Cells.Native.Labels.Arrays.PointModel
+end
+namespace Arrays.PointModel
 variable {B : Type} {d : Nat} {S : Signature B d width} {A : Layer S} {a : B}
     {L : Layer A.next} {K : Layer L.next}
 structure Choice2 (h : d < width) (j : d+1 < width) (x : A.X a) (K : Layer L.next) where
@@ -403,10 +372,9 @@ structure Choice3 (h : d < width) (j : d+1 < width) (l : d+2 < width) (x : A.X a
     (Adjacent Y ⟨d+2,l⟩ rfl (fun _ => Eq)) (a := bd x x) (x := arrows.val b t) (faces.val (bd t t) q)
   top : ∀ b (q : (Faces d width).X b), Acts Y ⟨d+2,l⟩ rfl (fun _ => Eq)
     (a := arrows.next.map b) (x := faces.val b q) (cells.val (bd q q) ())
-end WeakUnits.Cells.Native.Labels.Arrays.PointModel
-namespace WeakUnits.Cells.Native.Labels
-variable {B : Type} {d : Nat} {S : Signature B d width} {a : B} {A : Layer S}
+end Arrays.PointModel
 namespace Arrays
+variable {B : Type} {d : Nat} {S : Signature B d width} {a : B} {A : Layer S}
 variable {h : d < width} {x y : A.X a} {L : Layer A.next} {K : Layer L.next}
     {Y : Layer K.next} {Z : Layer Y.next}
 open PointModel
@@ -430,8 +398,7 @@ def Test (h : d < width) (j : d+1 < width) (K : Layer L.next) : Prop :=
 end AtOne
 namespace AtTwo
 def Algebraic (h : d < width) (j : d+1 < width) (l : d+2 < width) (p : Cells.Hom L x x)
-    (r : Choice2 j l p Y) : Prop :=
-  Binary.adjacent2 K Y j l (bd x x) (L.op (high h x x x) p p) p ∧
+    (r : Choice2 j l p Y) : Prop := Binary.adjacent2 K Y j l (bd x x) (L.op (high h x x x) p p) p ∧
     (∀ y : A.X a, Binary.left2 j l (b := ()) (high h x x y) r.cells) ∧
     ∀ y : A.X a, Binary.right2 j l (b := ()) (high h y x x) r.cells
 def Test (h : d < width) (j : d+1 < width) (l : d+2 < width) (Y : Layer K.next) : Prop :=
@@ -439,8 +406,7 @@ def Test (h : d < width) (j : d+1 < width) (l : d+2 < width) (Y : Layer K.next) 
 end AtTwo
 namespace AtThree
 def Algebraic (h : d < width) (j : d+1 < width) (l : d+2 < width) (o : d+3 < width) (p : Cells.Hom L x x)
-    (r : Choice3 j l o p Z) : Prop :=
-  Binary.adjacent3 K Y Z j l o (bd x x) (L.op (high h x x x) p p) p ∧
+    (r : Choice3 j l o p Z) : Prop := Binary.adjacent3 K Y Z j l o (bd x x) (L.op (high h x x x) p p) p ∧
     (∀ y : A.X a, Binary.left3 j l o (b := ()) (high h x x y) r.cells) ∧
     ∀ y : A.X a, Binary.right3 j l o (b := ()) (high h y x x) r.cells
 def Test (h : d < width) (j : d+1 < width) (l : d+2 < width) (o : d+3 < width) (Z : Layer Y.next) : Prop :=
@@ -483,6 +449,7 @@ structure Relative extends Category.{u,v} where
 structure RelFun (C : Relative.{u,v}) (D : Relative.{w,z})
     extends Fun C.toCategory D.toCategory where
   weak : ∀ {a b} (f : C.Hom a b), C.weak f → D.weak (map f)
+section
 variable {C : Relative.{u,v}} {D : Relative.{w,z}}
 def RelFun.identity (C : Relative) : RelFun C C :=
   ⟨⟨id, fun f => f, fun _ => rfl, fun _ _ => rfl⟩, fun _ w => w⟩
@@ -490,9 +457,7 @@ def RelFun.follow {E : Relative} (F : RelFun C D) (G : RelFun D E) : RelFun C E 
   ⟨⟨fun x => G.obj (F.obj x), fun f => G.map (F.map f),
     fun x => by rw [F.one,G.one], fun f g => by rw [F.mul,G.mul]⟩,
     fun f h => G.weak _ (F.weak f h)⟩
-end WeakUnits.Ordinary
-namespace WeakUnits.Ordinary
-universe u v w z
+end
 variable {C D E : Relative.{1,0}} {I : Relative.{u,v}}
 noncomputable section
 structure Change (u v : RelFun I C) where
@@ -623,8 +588,7 @@ def times (K L : Simp) : Simp :=
    fun t => Prod.ext (K.ident t.1) (L.ident t.2),
    fun u v t => Prod.ext (K.comp u v t.1) (L.comp u v t.2)⟩
 def Transform.id (X : Pre C) : Transform X X := ⟨fun x => Pasting.identity (X.obj x),fun _ _ => rfl⟩
-def Transform.thenMap {F G K : Pre C} (a : Transform F G) (b : Transform G K) :
-    Transform F K where
+def Transform.thenMap {F G K : Pre C} (a : Transform F G) (b : Transform G K) : Transform F K where
   val x := (a.val x).thenMap (b.val x)
   natural := by
     intro x y n f t
@@ -679,11 +643,10 @@ def Meets (d : Map X Y) (y : Y.obj 0) : Prop := ∃ x, ConnectedBy Y (d.app x) y
 def IdentityFamilies (d : Map X Y) (r : Map Y X) : Prop :=
   ∀ {Z : Simp} (g : Map Z Y), (∀ z : Z.obj 0, Meets d (g.app z)) →
     Homotopic ((g.thenMap r).thenMap d) g
-end WeakUnits.Pasting
-namespace WeakUnits.Pasting.Graph
-variable {m : Nat}
+namespace Graph
 def collapse (m : Nat) : Arrow m 0 := ⟨fun _ _ => 0, fun _ _ => Nat.le_refl _, fun _ _ _ _ _ => Nat.le_refl _⟩
-end WeakUnits.Pasting.Graph
+end Graph
+end WeakUnits.Pasting
 namespace WeakUnits.Theta
 open Pasting
 /-! ## The iterated wreath category, with one inner arrow per crossed slot -/
@@ -763,8 +726,7 @@ theorem right (f : Hom X Y) : mul f (unit Y) = f := by
   refine Hom.ext rfl ?_
   intro i j a b
   exact (component _ _ i j j b (self j) a).trans (C.right _)
-theorem assoc (f : Hom X Y) (g : Hom Y Z) (h : Hom Z T) :
-    mul (mul f g) h = mul f (mul g h) := by
+theorem assoc (f : Hom X Y) (g : Hom Y Z) (h : Hom Z T) : mul (mul f g) h = mul f (mul g h) := by
   refine Hom.ext rfl ?_
   intro i l a b
   obtain ⟨k,fgi,hk⟩ := split_cross (f := f.outer.comp g.outer) (g := h.outer) a
@@ -810,8 +772,7 @@ theorem up_unit (x : C.Obj) : up (C.unit x) = unit (susp x) := by
   intro i j h _
   obtain rfl := cross_id h
   rfl
-theorem up_mul (f : C.hom x y) (g : C.hom y z) :
-    mul (up f) (up g) = up (C.mul f g) := by
+theorem up_mul (f : C.hom x y) (g : C.hom y z) : mul (up f) (up g) = up (C.mul f g) := by
   refine Hom.ext rfl ?_
   intro i j h k
   obtain rfl := cross_id k
@@ -903,8 +864,7 @@ variable {X : Pre (wreath C)} {m : Nat}
 def axisLast (i j : Nat) (h : i ≤ j) : Arrow 1 j := endpoints i j h (Nat.le_refl j)
 
 def face (X : Pre (wreath C)) (f : Arrow m n) :
-    Map (X.obj (horizontal C n)) (X.obj (horizontal C m)) :=
-  X.act (lift (horizontal C m) f)
+    Map (X.obj (horizontal C n)) (X.obj (horizontal C m)) := X.act (lift (horizontal C m) f)
 def Axis (X : Pre (wreath C)) : Prop :=
   let d := face X (Graph.collapse 1)
   IdentityFamilies d (face X (Arrow.pick (0 : Fin 2))) ∧
@@ -980,20 +940,57 @@ open Positive Cells.Algebraic
 open Ordinary (RelFun DiagramInverses)
 open Tamsamani (DetectsWeak)
 def spaces (n : Nat) := Rect.Direct.category (C := theta n) Models
+open Site
+/-! ## Globular labels in the actual iterated hom fibres -/
+open WeakUnits.Cells Collapse.Wreath
+variable {B : Type} {d n : Nat} {S : Signature B d} {A : Layer S}
+abbrev Names (A : Layer S) (Y : B → Pre (theta n)) :=
+  ∀ b, A.X b → ((Y b).obj (theta n).pt).obj 0
+def Reads {Y : B → Pre (theta n)} (R : Parallel A) (l : Names A Y) :=
+  ∀ b, StrictMap.OnFibre (l b) (R b) (Pasting.ConnectedBy _)
+def rooms {Y : B → Pre (theta (n+1))} (l : Names A Y) (b : A.Ends) : Pre (theta n) :=
+  hom (C := theta n) (Y b.wall) (l _ b.src) (l _ b.tgt)
+structure GlobeLabels (U : Four.{0}) (X : Pre (theta 4)) where
+  l₀ : Names (objects U.O) (fun _ => X)
+  l₁ : Names U.one (rooms (n := 3) l₀)
+  l₂ : Names U.two (rooms (n := 2) l₁)
+  l₃ : Names U.three (rooms (n := 1) l₂)
+  l₄ : Names U.four (rooms (n := 0) l₃)
+  r₀ : Reads (A := objects U.O) (n := 4) (Y := fun _ => X) (fun _ => StrictMap.rel0 U) l₀
+  r₁ : Reads U.rel1 l₁
+  r₂ : Reads U.rel2 l₂
+  r₃ : Reads U.rel3 l₃
+  r₄ : Reads U.equal4 l₄
+def Labelled (F : RelFun source (spaces 4)) :=
+  ∃ L : ∀ X : source.Obj, GlobeLabels X.val (F.obj X).val, ∀ {X Y : source.Obj} (f : source.Hom X Y),
+    let g := (F.map f).val
+    (∀ x : X.val.O, (g (theta 4).pt).app ((L X).l₀ .unit x) = (L Y).l₀ .unit (f.val.obj x)) ∧
+    (∀ b x, (g (susp (theta 3).pt)).app ((L X).l₁ b x).val = ((L Y).l₁ _ (f.val.one.val b x)).val) ∧
+    (∀ b x, (g (susp (susp (theta 2).pt))).app ((L X).l₂ b x).val.val =
+      ((L Y).l₂ _ (f.val.two.val b x)).val.val) ∧
+    (∀ b x, (g (susp (susp (susp (theta 1).pt)))).app ((L X).l₃ b x).val.val.val =
+      ((L Y).l₃ _ (f.val.three.val b x)).val.val.val) ∧
+    ∀ b x, (g (susp (susp (susp (susp (theta 0).pt))))).app ((L X).l₄ b x).val.val.val.val =
+      ((L Y).l₄ _ (f.val.four.val b x)).val.val.val.val
+/-- A single cylinder homotopy, natural in every shape. -/
+def Interval {C : Cat} {X Y : Pre C} (p q : Transform X Y) :=
+  ∃ H : ∀ x, Pasting.Homotopy (p.val x) (q.val x),
+    ∀ {x y m} (f : C.hom x y) (t : (X.obj y).obj m) (u : Pasting.Arrow m 1),
+      (H x).run ((X.act f).app t) u = (Y.act f).app ((H y).run t u)
 /-! ## A single pair of functors for the two main conclusions -/
 theorem strict_theta :
     ∃ (F : RelFun source (spaces 4)) (G : RelFun (spaces 4) source),
-      DetectsWeak F ∧ DetectsWeak G ∧ DiagramInverses F G ∧
+      Labelled F ∧ DetectsWeak F ∧ DetectsWeak G ∧ DiagramInverses F G ∧
       (∀ (I : Ordinary.Relative.{0,0}) (A B : RelFun I source),
         Ordinary.Zigzag (A.follow F) (B.follow F) ↔ ∃ M : RelFun I source,
           Nonempty (Ordinary.Change M A) ∧ Nonempty (Ordinary.Change M B)) ∧
       ∃ (p : ∀ X, (spaces 4).Hom (F.obj (G.obj X)) X)
         (q : ∀ X, (spaces 4).Hom X (F.obj (G.obj X))),
         (∀ X, (spaces 4).weak (p X) ∧ (spaces 4).weak (q X)) ∧
-        (∀ X t, Pasting.Homotopic (((p X).thenMap (q X)).val t) (Pasting.identity _) ∧
-          Pasting.Homotopic (((q X).thenMap (p X)).val t) (Pasting.identity _)) ∧
-        ∀ {X Y} (f : (spaces 4).Hom X Y) t,
-          Pasting.Homotopic (((F.map (G.map f)).thenMap (p Y)).val t)
-            (((p X).thenMap f).val t) := by sorry
+        (∀ X, Interval ((p X).thenMap (q X)) (Transform.id _) ∧
+          Interval ((q X).thenMap (p X)) (Transform.id _)) ∧
+        ∀ {X Y} (f : (spaces 4).Hom X Y),
+          Interval ((F.map (G.map f)).thenMap (p Y)) ((p X).thenMap f) ∧
+          Interval (f.thenMap (q Y)) ((q X).thenMap (F.map (G.map f))) := by sorry
 end
 end WeakUnits.Theta.Direct

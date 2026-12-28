@@ -3174,3 +3174,8 @@ public import WeakUnits.RestrictedCoreTests
 public import WeakUnits.MarkedFamilyLimits
 public import WeakUnits.RealizedCoproduct
 public import WeakUnits.RealizedProduct
+public import WeakUnits.CanonicalGlobeLabels
+public import WeakUnits.DirectGlobeLabels
+public import WeakUnits.GlobeLabelNaturality
+public import WeakUnits.GlobeLabelTransfer
+public import WeakUnits.PresheafIntervals
