@@ -371,6 +371,12 @@ status:
     detects all globe markings on the projections. We derive a
     sufficient condition for the universal comparison in terms of
     presentations of the source rows and coverage of outer units.
+    Corollary 15.2 uses this same pair together with explicit grid
+    restriction, extension, completion and discretization. We prove
+    commutativity for arbitrary lifts to both kinds of localization.
+    The grid comparison induces homotopy equivalences between the
+    realized iterated hom fibres in every finite dimension. We identify
+    the closed subspaces and prove naturality on all homotopy groups.
     For Theorems 1.1 and 1.2 the library also fixes the two witnesses
     of the default statement to the completed cylinder and the original
     strict section. UniversalRealization assumes a functor to complete

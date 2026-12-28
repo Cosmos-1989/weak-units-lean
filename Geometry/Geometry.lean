@@ -81,3 +81,4 @@ public import Geometry.IntegralSquareTheorem
 public import Geometry.RealizedSquareClass
 public import Geometry.LabelledCylinderPresentation
 public import Geometry.IndependentCylinderTheorem
+public import Geometry.UniformCorollary

@@ -105,6 +105,24 @@ is contractible. Every arrow evaluation and every restriction of the
 index is a homotopy equivalence. In the cylinder case, the contraction
 [fixes the strict comparison](Geometry/Geometry/CoherentCentres.lean).
 
+For [Corollary 15.2](Geometry/Geometry/UniformCorollary.lean), compose
+this same realization with the [explicit grid comparison](WeakUnits/GridBridge.lean)
+and Tamsamani discretization. [ComparisonOnTuples](WeakUnits/ComparisonOnTuples.lean)
+identifies both functors in the original presentation before localization.
+The [triangles](Geometry/Geometry/TwoLocalizationTriangles.lean)
+commute up to natural equivalence for any choices of the localization
+models and induced functors. In every finite dimension
+[RectangleRestriction](WeakUnits/RectangleRestriction.lean) follows
+successive homs over specified pairs in both directions. On the Θ
+side the comparison restricts the original map on the suspended
+rectangles. Starting on the grid, match the endpoint components and
+transport to the specified vertices at each step.
+[GridFibreEquivalence](Geometry/Geometry/GridFibreEquivalence.lean) and
+[GridFibreNaturality](Geometry/Geometry/GridFibreNaturality.lean)
+prove closedness of the realized inclusions and commutativity on
+path components and on all positive homotopy groups, with the
+basepoint identifications induced by the square.
+
 [PresentationChallenge](PresentationChallenge.lean) states a joint version
 of Theorems 1.1 and 1.2 for complete four-fold spaces. It specifies the
 categories, both relative functors up to existence, reflection of weak

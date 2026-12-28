@@ -3206,3 +3206,17 @@ public import WeakUnits.UniversalPresentation
 public import WeakUnits.UniversalRealization
 public import WeakUnits.UniversalRealizationDiagram
 public import WeakUnits.UniversalRealizationMaps
+public import WeakUnits.BoundaryComparison
+public import WeakUnits.BoundaryInclusions
+public import WeakUnits.BoundarySteps
+public import WeakUnits.ComparisonOnTuples
+public import WeakUnits.GlobalComparison
+public import WeakUnits.GridBridge
+public import WeakUnits.GridPresentationIdentity
+public import WeakUnits.InclusionImage
+public import WeakUnits.InheritedGridMaps
+public import WeakUnits.IteratedSquares
+public import WeakUnits.RealizationCorollary
+public import WeakUnits.RectangleHomSquare
+public import WeakUnits.RectangleRestriction
+public import WeakUnits.RectangleSquares
