@@ -1,12 +1,13 @@
 name = "weak-units"
-version = "1.125.0"
+version = "1.126.0"
 defaultTargets = ["WeakUnits", "Solution", "Challenge", "CellsChallenge", "OrdinaryChallenge",
   "PastingChallenge", "RelativeChallenge", "RezkChallenge", "TamsamaniChallenge", "SupportChallenge", "CollapseChallenge",
   "WiresChallenge", "ContextsChallenge", "ReplacementsChallenge", "StrictChallenge", "CutsChallenge", "ThetaChallenge",
   "ComponentChallenge", "PositiveChallenge", "EndsChallenge", "KanChallenge", "FillingChallenge",
   "LocalizationChallenge", "SelectorChallenge", "TransportChallenge", "ClassifyingChallenge",
   "UniversalChallenge", "CorollaryChallenge", "FoldedChallenge", "PresentationChallenge",
-  "ComputadChallenge", "PartitionChallenge", "ThetaGridChallenge", "StrictThetaChallenge"]
+  "ComputadChallenge", "PartitionChallenge", "ThetaGridChallenge", "StrictThetaChallenge",
+  "WalkingPointChallenge"]
 
 [[lean_lib]]
 name = "WeakUnits"
@@ -109,3 +110,6 @@ name = "ThetaGridChallenge"
 
 [[lean_lib]]
 name = "StrictThetaChallenge"
+
+[[lean_lib]]
+name = "WalkingPointChallenge"

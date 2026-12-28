@@ -151,6 +151,28 @@ to the Tamsamani model and a section up to natural weak equivalence.
 translation test in all four ambient dimensions, including existence of
 the three-dimensional selector. [IntrinsicRecovery](WeakUnits/IntrinsicRecovery.lean)
 proves that the four tests on cells characterize the recursive source.
+
+[WalkingPointChallenge](WalkingPointChallenge.lean) states four consequences
+of §14 entirely in cells. [PointTerminal](WeakUnits/PointTerminal.lean)
+gives the unique projection to the terminal tower.
+[StrictPointSelection](WeakUnits/StrictPointSelection.lean) builds an
+actual strict map from the walking point, with its proof of preservation
+of all weak units. [CellSelectors](WeakUnits/CellSelectors.lean)
+identifies the recursive realization test with idempotence up to
+equivalence and the two Dwyer–Kan tests. The quantifiers range over
+**all** strict unit-preserving selectors. Only the inner hypotheses
+enter this identification. If just one choice passes at an object,
+[IntrinsicChoice](WeakUnits/IntrinsicChoice.lean) determines every passing
+choice there by its class in the ordinary truncation.
+
+[CellularTower](WeakUnits/CellularTower.lean) iterates the test down to
+sets and bijections. It also tests preservation of lower units by every
+binary operation. [CellSourceIso](WeakUnits/CellSourceIso.lean) gives a
+strict isomorphism of relative categories in dimension four, preserving
+the underlying cells and maps. [IntrinsicLocalization](Geometry/Geometry/IntrinsicLocalization.lean)
+transfers the universal localization comparisons to this presentation
+for Θ₄, four-fold and Tamsamani targets.
+
 [PureReplacement](WeakUnits/PureReplacement.lean) establishes the
 binary Segal equivalence in Lemma 12.2. Given the comparison on the
 lower nerve, [MatchingLower](WeakUnits/MatchingLower.lean) constructs
@@ -241,11 +263,11 @@ in `WeakUnits.Geometry`. Omit `--cache` with an existing build. The
 geometry statements are checked in their own CI job and lie outside the
 Comparator selections.
 
-There are thirty-two independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 89 deliberate `sorry` markers are confined to
+There are thirty-three independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
+Each imports only Std. The 93 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all thirty-two statement files and prints the 89
+A default `lake build` includes all thirty-three statement files and prints the 93
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -267,6 +289,7 @@ expected warnings.
 | Localization and translations | [LocalizationChallenge](LocalizationChallenge.lean) | [comparator/localization.json](comparator/localization.json) | 3 |
 | Ordinary localization and the two-dimensional selector | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 4 |
 | Transport of cell labels over a boundary path | [TransportChallenge](TransportChallenge.lean) | [comparator/transport.json](comparator/transport.json) | 4 |
+| The walking point and the unit test | [WalkingPointChallenge](WalkingPointChallenge.lean) | [comparator/walking_point.json](comparator/walking_point.json) | 4 |
 | Three-dimensional selector on positive powers | [SelectorChallenge](SelectorChallenge.lean) | [comparator/selector.json](comparator/selector.json) | 1 |
 | Computad pasting on Θ₄ | [ComputadChallenge](ComputadChallenge.lean) | [comparator/computad.json](comparator/computad.json) | 3 |
 | One-dimensional pasting | [PastingChallenge](PastingChallenge.lean) | [comparator/pasting.json](comparator/pasting.json) | 1 |
@@ -287,8 +310,8 @@ Each configuration selects its own declarations. A Palomar submission
 would select **one** configuration, the repository root and the shared
 [metadata](formalization.yaml) at a fixed public commit. The default
 configuration selects the joint Θ₄ statement for Theorems 1.1 and 1.2.
-The two joint statements, the Θₙ comparison, both §15 comparisons and the
-computad statement include their definitions and exceed the preferred
+The two joint statements, the Θₙ comparison, both §15 comparisons,
+the walking point and the computad statement include their definitions and exceed the preferred
 300 lines. The two joint statements, the Θₙ comparison and Corollary 15.2
 also exceed 32 KiB. All files fit the hard limits of 1,000 lines and
 100 KiB. The other statement files fit the preferred limits.
@@ -4110,7 +4133,7 @@ categorical localization is assumed in the proofs.
 ## Other checked results and limits
 
 The following results belong to the solution library. The full library
-audit covers them. They supplement the thirty-two Comparator selections.
+audit covers them. They supplement the thirty-three Comparator selections.
 
 * [Factorizations](WeakUnits/Factorizations.lean) completes the cut
   classification in the decorated history model of Theorem 3.2. Fix a

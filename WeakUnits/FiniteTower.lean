@@ -34,10 +34,8 @@ def system : {B : Type} → {d n : Nat} → {S : Signature B d w} →
 
 def nerve (U : Tower w S n) (a : B) := U.system.space a
 
-def layer : {B : Type} → {d n : Nat} → {S : Signature B d w} →
-    Tower w S n → Layer S
-  | _,_,_,_,.last A => A
-  | _,_,_,_,.step _ A _ => A
+def layer {B : Type} {d n : Nat} {S : Signature B d w} (X : Tower w S n) : Layer S :=
+  Tower.casesOn (motive := fun {_ _} S _ _ => Layer S) X (fun A => A) (fun _ A _ => A)
 
 def tail (U : Tower w S (n+1)) : Tower w U.layer.next n :=
   match U with

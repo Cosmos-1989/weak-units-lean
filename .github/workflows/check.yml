@@ -59,6 +59,7 @@ jobs:
           - comparator/replacements.json
           - comparator/strict.json
           - comparator/selector.json
+          - comparator/walking_point.json
           - comparator/transport.json
           - comparator/classifying.json
           - comparator/universal.json

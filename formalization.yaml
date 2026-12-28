@@ -243,7 +243,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Thirty-two separate Comparator configurations select 89 statements. The root
+    Thirty-three separate Comparator configurations select 93 statements. The root
     comparator.json selects the joint result for Theorems 1.1 and 1.2
     with the original Θ₄ target. The comparison of complete Θₙ and
     n-fold models in all finite dimensions is in comparator/theta_grid.json.
@@ -253,7 +253,8 @@ status:
     on simultaneous contexts (contexts.json), four on
     cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), three on ordinary
     localization and one on word selectors (ordinary.json), one on strict selectors in
-    dimension three (selector.json), four on path transport (transport.json),
+    dimension three (selector.json), four on the walking point and the recursive unit
+    test (walking_point.json), four on path transport (transport.json),
     three on collapses (collapse.json), three on
     cuts and refinement orders (cuts.json), two on slot partitions
     and their active maps (partitions.json), four on homotopy ends and limits (ends.json), five
@@ -273,7 +274,7 @@ status:
     statement in the four-fold model and descent along strict covers
     (presentation.json), and the comparison of
     the strict and Tamsamani models in dimension four (corollary.json). Each configuration checks only
-    its own selection against Solution. The deliberate holes in the thirty-two
+    its own selection against Solution. The deliberate holes in the thirty-three
     independent challenge modules are excluded from the proof counts.
     Library results outside these selections include refinement of history
     factorizations, contractions on flags, ordinary truncations, horizontal
@@ -919,7 +920,13 @@ fidelity:
     and both §15 files exceed 300 lines. The two joint statements, the Θₙ
     comparison and Corollary 15.2 also exceed the preferred 32 KiB. The statement of Theorem 1.3
     includes all the site, presheaf, lifting and universal property
-    definitions and exceeds 300 lines.
+    definitions and exceeds 300 lines. WalkingPointChallenge also exceeds
+    300 lines. It includes all definitions of the recursive tests in
+    four directions. CellSelectors proves both quantifier versions
+    against the translation criterion before assuming existence of
+    outer units. CellSourceIso identifies the two relative categories
+    on the same strict data. IntrinsicLocalization applies this change
+    of source to all three universal comparisons in dimension four.
     No resolution of Simpson's conjecture is claimed.
 review:
   status: "agent-reviewed"
@@ -983,6 +990,30 @@ alignment:
       comparator_config: "comparator/corollary.json"
       status: "adapted"
       note: "There are relative functors in both directions between strict four-categories satisfying the cellwise unit tests and Tamsamani four-categories. The composite on strict objects is connected to the identity on every small relative diagram by objectwise weak equivalences through relative diagrams. In the other direction the zigzag is global. DiagramLocalization and OrdinaryDiagramInverses turn these data into the infinity-categorical and ordinary localization equivalences."
+    - source: "Section 14, the walking point"
+      lean: "WeakUnits.Cells.Native.J.walking_point"
+      module: "WeakUnits.IntrinsicChoice"
+      comparator_config: "comparator/walking_point.json"
+      status: "adapted"
+      note: "The free lower layers end in a singleton above each boundary. The walking point and terminal object satisfy the intrinsic tests. The unique strict projection preserves all units and is a DK equivalence. The construction uses four available directions with d+n at most four."
+    - source: "Lemma 14.1, selection over a prescribed boundary"
+      lean: "WeakUnits.Cells.Native.J.selector_exists"
+      module: "WeakUnits.CellularTower"
+      comparator_config: "comparator/walking_point.json"
+      status: "adapted"
+      note: "For every recursive tower in four directions of height at most three and an object in any prescribed fibre, there is a strict selector from the walking point. The condition on the map uses the identity classes in the ordinary truncations. CellularTower and CellMorphisms prove agreement with Definition 7.1."
+    - source: "Proposition 14.2, existential and universal tests"
+      lean: "WeakUnits.Cells.Native.J.strict_choices"
+      module: "WeakUnits.IntrinsicChoice"
+      comparator_config: "comparator/walking_point.json"
+      status: "adapted"
+      note: "Under the inner conditions alone the two quantifiers over all strict unit-preserving selectors agree. The test uses idempotence up to equivalence and recursive DK tests for both translations. The comparison to the semantic definition is proved in CellSelectors by proposition_14_2_cells in namespace Cells.Native.J."
+    - source: "Proposition 14.2, recognition of the unit class"
+      lean: "WeakUnits.Cells.Native.J.unit_class"
+      module: "WeakUnits.IntrinsicChoice"
+      comparator_config: "comparator/walking_point.json"
+      status: "adapted"
+      note: "Given one passing selector at x, a selector there passes exactly when the selected cell acts as both identities in the truncation, equivalently when it is equivalent to the first selected cell. This consequence of the intrinsic criterion assumes existence at that object only."
     - source: "Section 14, Lemma 14.1, the algebraic construction for dimension three"
       lean: "WeakUnits.Tiles.power_selector"
       module: "WeakUnits.TileSelector"

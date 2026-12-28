@@ -41,3 +41,4 @@ public import Geometry.EnrichedLocalization
 public import Geometry.RealizedMappingSpaces
 public import Geometry.RealizedProductComparison
 public import Geometry.BoundaryIsomorphisms
+public import Geometry.IntrinsicLocalization

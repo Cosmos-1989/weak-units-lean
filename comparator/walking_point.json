@@ -1,0 +1,15 @@
+{
+  "challenge_module": "WalkingPointChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Cells.Native.J.walking_point",
+    "WeakUnits.Cells.Native.J.selector_exists",
+    "WeakUnits.Cells.Native.J.strict_choices",
+    "WeakUnits.Cells.Native.J.unit_class"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
