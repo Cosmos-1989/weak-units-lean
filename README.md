@@ -80,6 +80,31 @@ induce isomorphisms of positive homotopy groups at every basepoint.
 [CylinderBoundaryMaps](Geometry/Geometry/CylinderBoundaryMaps.lean)
 applies these tests to the completed cylinder functor.
 
+[IndependentCylinderTheorem](Geometry/Geometry/IndependentCylinderTheorem.lean)
+fixes the two witnesses in the default statement. They are the completed
+mapping-cylinder functor on the marked positive nerve and the strict
+section of the original Θ₄ target. Each of the five label maps is the
+restriction of the same left Kan unit followed by the cylinder inclusion
+and completion.
+
+More generally, [UniversalRealization](WeakUnits/UniversalRealization.lean)
+starts with a functor to complete Segal spaces, a natural marked
+labelling and the mapping-space property of Proposition 7.4.
+[Truncation](WeakUnits/UniversalRealization.lean), [detection of weak
+equivalences](WeakUnits/UniversalRealizationMaps.lean) and
+[uniqueness of the induced labels](WeakUnits/UniversalLabels.lean)
+follow. [UniversalLocalizations](Geometry/Geometry/UniversalLocalizations.lean)
+uses the same strict inverse for every such functor.
+
+On any small diagram, take the homotopy end over its twisted arrow
+category of the spaces of comparisons with the specified positive
+restriction. [CoherentUniversalTheorem](WeakUnits/CoherentUniversalTheorem.lean)
+proves this end acyclic and gives homotopy-commutative squares fixed
+on the positive labels. Its [realization](Geometry/Geometry/UniversalEndRealization.lean)
+is contractible. Every arrow evaluation and every restriction of the
+index is a homotopy equivalence. In the cylinder case, the contraction
+[fixes the strict comparison](Geometry/Geometry/CoherentCentres.lean).
+
 [PresentationChallenge](PresentationChallenge.lean) states a joint version
 of Theorems 1.1 and 1.2 for complete four-fold spaces. It specifies the
 categories, both relative functors up to existence, reflection of weak

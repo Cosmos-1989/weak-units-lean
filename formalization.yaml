@@ -371,6 +371,16 @@ status:
     detects all globe markings on the projections. We derive a
     sufficient condition for the universal comparison in terms of
     presentations of the source rows and coverage of outer units.
+    For Theorems 1.1 and 1.2 the library also fixes the two witnesses
+    of the default statement to the completed cylinder and the original
+    strict section. UniversalRealization assumes a functor to complete
+    Segal spaces with a natural marked labelling satisfying the universal
+    mapping test. It derives truncation, detection of weak equivalences,
+    the unique induced globular labels and both localization comparisons.
+    On every small diagram we construct a homotopy end of the spaces of
+    lifts over the prescribed labels. It admits fillers for all simplicial
+    inclusions. Its geometric realization is contractible. The contraction
+    for the cylinder fixes the comparison given by the natural isomorphism.
     For strict labellings, AllCellComponents identifies every intrinsic
     cell quotient with the components of its prescribed topological
     fibre. The top reductions are stationary on all the named cells.
