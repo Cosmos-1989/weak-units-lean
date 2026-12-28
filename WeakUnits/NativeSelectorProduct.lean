@@ -6,7 +6,7 @@ public import WeakUnits.NativeSelector
 /-! # Strict translation computes multiplication in the given cell layers -/
 namespace WeakUnits.Cells
 open Theta Theta.Site Theta.Strings Theta.Collapse.Wreath Fibres
-variable {B C : Type} {n d : Nat} {S : Signature B d} {T : Signature C d}
+variable {B C : Type} {n d directions : Nat} {S : Signature B d directions} {T : Signature C d directions}
     {f : FaceMap S T} {a : B}
 noncomputable section
 
@@ -19,7 +19,7 @@ open Disks (globes)
 open Realization (insert realize send marked Pointwise)
 namespace Labels
 variable {A : Layer S} {N : System A.next (site n)}
-    {h : d < 4} {T : Pre (theta (n+1))} {e : A.Ends}
+    {h : d < directions} {T : Pre (theta (n+1))} {e : A.Ends}
     {R H : (theta n).Obj}
 
 namespace Arrays

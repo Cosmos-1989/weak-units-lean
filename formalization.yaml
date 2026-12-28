@@ -243,7 +243,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Thirty-three separate Comparator configurations select 93 statements. The root
+    Thirty-three separate Comparator configurations select 95 statements. The root
     comparator.json selects the joint result for Theorems 1.1 and 1.2
     with the original Θ₄ target. The comparison of complete Θₙ and
     n-fold models in all finite dimensions is in comparator/theta_grid.json.
@@ -253,7 +253,7 @@ status:
     on simultaneous contexts (contexts.json), four on
     cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), three on ordinary
     localization and one on word selectors (ordinary.json), one on strict selectors in
-    dimension three (selector.json), four on the walking point and the recursive unit
+    dimension three (selector.json), six on the walking point and the recursive unit
     test (walking_point.json), four on path transport (transport.json),
     three on collapses (collapse.json), three on
     cuts and refinement orders (cuts.json), two on slot partitions
@@ -927,6 +927,16 @@ fidelity:
     outer units. CellSourceIso identifies the two relative categories
     on the same strict data. IntrinsicLocalization applies this change
     of source to all three universal comparisons in dimension four.
+    DefinitionSeven characterizes admissibility using the maps of spaces
+    induced by the strict composition functors. ProductNerveIso and
+    CompositionTriangles prove the comparison on marked positive nerves
+    and the three edge equations after realization. FunctorialMaps
+    identifies the condition that units be preserved up to equivalence.
+    StrictSelectorCriterion treats the two strict composites in the
+    proposition. SingleTranslation compares each DK condition separately
+    and RealizedSelector constructs the topological homotopies.
+    The one-sided endomorphism tests are additional consequences under
+    the explicit hypothesis of a passing selector at the same object.
     No resolution of Simpson's conjecture is claimed.
 review:
   status: "agent-reviewed"
@@ -1014,6 +1024,18 @@ alignment:
       comparator_config: "comparator/walking_point.json"
       status: "adapted"
       note: "Given one passing selector at x, a selector there passes exactly when the selected cell acts as both identities in the truncation, equivalently when it is equivalent to the first selected cell. This consequence of the intrinsic criterion assumes existence at that object only."
+    - source: "Consequence of Proposition 14.2, one strict endomorphism test"
+      lean: "WeakUnits.Cells.Native.J.one_sided"
+      module: "WeakUnits.EndomorphismCriterion"
+      comparator_config: "comparator/walking_point.json"
+      status: "adapted"
+      note: "Assume a passing selector at the object. Another selector passes exactly when its selected cell is idempotent up to equivalence and its left strict translation on endomorphisms is a DK equivalence. The right test alone works as well. The proof identifies both individual DK tests with equivalences of translations after realization."
+    - source: "Consequence of Proposition 14.2, cancellation on endomorphism classes"
+      lean: "WeakUnits.Cells.Native.J.endomorphism_cancel"
+      module: "WeakUnits.CellCancellation"
+      comparator_config: "comparator/walking_point.json"
+      status: "adapted"
+      note: "Assume a passing selector at the object. For an idempotent modulo equivalence, left cancellation on the ordinary endomorphism classes, or right cancellation alone, characterizes the full test. This reduction depends on existence of a reference unit."
     - source: "Section 14, Lemma 14.1, the algebraic construction for dimension three"
       lean: "WeakUnits.Tiles.power_selector"
       module: "WeakUnits.TileSelector"

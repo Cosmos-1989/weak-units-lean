@@ -152,8 +152,8 @@ translation test in all four ambient dimensions, including existence of
 the three-dimensional selector. [IntrinsicRecovery](WeakUnits/IntrinsicRecovery.lean)
 proves that the four tests on cells characterize the recursive source.
 
-[WalkingPointChallenge](WalkingPointChallenge.lean) states four consequences
-of §14 entirely in cells. [PointTerminal](WeakUnits/PointTerminal.lean)
+[WalkingPointChallenge](WalkingPointChallenge.lean) states six results
+on §14 entirely in cells. [PointTerminal](WeakUnits/PointTerminal.lean)
 gives the unique projection to the terminal tower.
 [StrictPointSelection](WeakUnits/StrictPointSelection.lean) builds an
 actual strict map from the walking point, with its proof of preservation
@@ -172,6 +172,44 @@ strict isomorphism of relative categories in dimension four, preserving
 the underlying cells and maps. [IntrinsicLocalization](Geometry/Geometry/IntrinsicLocalization.lean)
 transfers the universal localization comparisons to this presentation
 for Θ₄, four-fold and Tamsamani targets.
+
+**Realized composition in Definition 7.1.** In every finite dimension,
+[TowerProduct](WeakUnits/TowerProduct.lean) constructs the strict product
+over specified boundaries. [UnitPairing](WeakUnits/UnitPairing.lean)
+proves its universal property for unit-preserving functors.
+[ProductNerveIso](WeakUnits/ProductNerveIso.lean) splits a labelling of
+any positive shape into two labellings, preserving and reflecting marks.
+[ProductRealization](WeakUnits/ProductRealization.lean) identifies the
+pair of realized projections as a pointwise homotopy equivalence.
+[CompositionTriangles](WeakUnits/CompositionTriangles.lean) compares
+the realization of that product to the triangle space. All three
+edges agree with the strict functors, including the composite edge.
+
+[DefinitionSeven](WeakUnits/DefinitionSeven.lean) gives the recursive
+object test, essential surjectivity and the realized hom tests.
+[FunctorialMaps](WeakUnits/FunctorialMaps.lean) tests preservation up to
+equivalence at every layer. [FunctorialSource](WeakUnits/FunctorialSource.lean)
+identifies these objects, arrows and weak equivalences in the source
+of Proposition 7.4. [StrictSelectorCriterion](WeakUnits/StrictSelectorCriterion.lean)
+proves Proposition 14.2 for the displayed composites of strict functors
+in four directions. [SingleTranslation](WeakUnits/SingleTranslation.lean)
+identifies the DK condition on each individual composite with the
+corresponding realized translation being an equivalence.
+[RealizedSelector](Geometry/Geometry/RealizedSelector.lean) gives the
+homotopies of continuous maps on geometric realizations.
+
+**Two consequences with an existence hypothesis.** Suppose one selector at
+`x` passes. For another candidate `q` at the same object, require
+`q · q ≃ q`. [EndomorphismCriterion](WeakUnits/EndomorphismCriterion.lean)
+shows that it suffices to test just the left strict composite at
+`y = x`, or just the right one. [CellCancellation](WeakUnits/CellCancellation.lean)
+reduces either test to injectivity of multiplication by `q` on the
+ordinary endomorphism classes. If `p` is the known unit, then
+`q · q ≃ q ≃ q · p`, so left cancellation gives `q ≃ p`.
+[GeometricTranslations](Geometry/Geometry/GeometricTranslations.lean)
+proves the corresponding result on path components of the realized
+endomorphism space. The test for **existence** in Proposition 14.2
+still uses both translations for every `y`.
 
 [PureReplacement](WeakUnits/PureReplacement.lean) establishes the
 binary Segal equivalence in Lemma 12.2. Given the comparison on the
@@ -264,10 +302,10 @@ geometry statements are checked in their own CI job and lie outside the
 Comparator selections.
 
 There are thirty-three independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 93 deliberate `sorry` markers are confined to
+Each imports only Std. The 95 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all thirty-three statement files and prints the 93
+A default `lake build` includes all thirty-three statement files and prints the 95
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -289,7 +327,7 @@ expected warnings.
 | Localization and translations | [LocalizationChallenge](LocalizationChallenge.lean) | [comparator/localization.json](comparator/localization.json) | 3 |
 | Ordinary localization and the two-dimensional selector | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 4 |
 | Transport of cell labels over a boundary path | [TransportChallenge](TransportChallenge.lean) | [comparator/transport.json](comparator/transport.json) | 4 |
-| The walking point and the unit test | [WalkingPointChallenge](WalkingPointChallenge.lean) | [comparator/walking_point.json](comparator/walking_point.json) | 4 |
+| The walking point and the unit test | [WalkingPointChallenge](WalkingPointChallenge.lean) | [comparator/walking_point.json](comparator/walking_point.json) | 6 |
 | Three-dimensional selector on positive powers | [SelectorChallenge](SelectorChallenge.lean) | [comparator/selector.json](comparator/selector.json) | 1 |
 | Computad pasting on Θ₄ | [ComputadChallenge](ComputadChallenge.lean) | [comparator/computad.json](comparator/computad.json) | 3 |
 | One-dimensional pasting | [PastingChallenge](PastingChallenge.lean) | [comparator/pasting.json](comparator/pasting.json) | 1 |

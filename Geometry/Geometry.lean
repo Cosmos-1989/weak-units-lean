@@ -42,3 +42,5 @@ public import Geometry.RealizedMappingSpaces
 public import Geometry.RealizedProductComparison
 public import Geometry.BoundaryIsomorphisms
 public import Geometry.IntrinsicLocalization
+public import Geometry.GeometricTranslations
+public import Geometry.RealizedSelector

@@ -409,7 +409,7 @@ def Cellular : {B : Type} → {d n : Nat} → {S : Signature B d} → Tower 4 S 
     Cellular U ∧ ∀ a, ClosedAt h U a ∧ UnitsAt h U a
 variable {R : Tower 4 S n}
 
-/-! ## The four assertions -/
+/-! ## The six assertions -/
 /-- The map to a point is an equivalence for the recursive cell test. -/
 theorem walking_point (d n : Nat) (e : d+n ≤ 4) :
     Cellular (point d n e) ∧ Cellular (terminal (Slice.signature d) n e) ∧
@@ -430,6 +430,24 @@ theorem unit_class (r : Cellular U) (g : ClosedAt h U a)
     {p : Cells.Hom U.layer x x} (s : Choice e U p) (v : passes h s)
     (q : Cells.Hom U.layer x x) (t : Choice e U q) :
     (passes h t ↔ UnitCell h U q) ∧ (passes h t ↔ equivalent U (bd x x) q p) := by sorry
+
+/-- Once a passing choice exists at x, only one endomorphism test is needed. -/
+theorem one_sided (r : Cellular U) (g : ClosedAt h U a)
+    {p : Cells.Hom U.layer x x} (s : Choice e U p) (v : passes h s)
+    (q : Cells.Hom U.layer x x) (t : Choice e U q) :
+    (passes h t ↔ equivalent U (bd x x) (U.layer.op (high h x x x) q q) q ∧
+      leftDK t.map (b := ()) (high h x x x)) ∧
+    (passes h t ↔ equivalent U (bd x x) (U.layer.op (high h x x x) q q) q ∧
+      rightDK t.map (b := ()) (high h x x x)) := by sorry
+
+/-- The same single test needs only cancellation modulo equivalence. -/
+theorem endomorphism_cancel (r : Cellular U) (g : ClosedAt h U a)
+    {p : Cells.Hom U.layer x x} (s : Choice e U p) (v : passes h s)
+    (q : Cells.Hom U.layer x x) (t : Choice e U q) :
+    let mul := U.layer.op (high h x x x)
+    let rel := equivalent U (bd x x)
+    (passes h t ↔ rel (mul q q) q ∧ ∀ i j, rel (mul q i) (mul q j) → rel i j) ∧
+    (passes h t ↔ rel (mul q q) q ∧ ∀ i j, rel (mul i q) (mul j q) → rel i j) := by sorry
 
 end
 end WeakUnits.Cells.Native.J
