@@ -823,6 +823,36 @@ model. [ChoiceNaturality](Geometry/Geometry/ChoiceNaturality.lean) proves
 naturality up to homotopy with both endpoints fixed when the square of
 localization units commutes strictly.
 
+### Attaching globes to an arbitrary free skeleton
+
+[FreeTowerPushouts](Geometry/Geometry/FreeTowerPushouts.lean) proves
+Theorem 1.3 for all three stages on the iterated wreath site. The data
+for a stage are the lower nerve and the two faces of each generator.
+[BoundaryFromFaces](Geometry/Geometry/BoundaryFromFaces.lean) shows
+that these data determine the entire attaching map. The same source
+works for every free solution with those faces.
+
+[GlobeAmalgamation](Geometry/Geometry/GlobeAmalgamation.lean) uses
+Mathlib's coproducts and pushout in precisely the order of the paper.
+[UniversalAmalgamation](Geometry/Geometry/UniversalAmalgamation.lean)
+identifies the comparison on the lower nerve and each generating globe.
+It is monic. Restriction into a fibrant Segal object is a trivial
+fibration, with a fibrewise deformation after geometric realization.
+The comparison becomes an objectwise weak equivalence both after
+Segalification and after completion.
+[SegalPresheaves](Geometry/Geometry/SegalPresheaves.lean) also gives
+the two successive localization properties on quasicategories.
+
+[InvariantPushouts](Geometry/Geometry/InvariantPushouts.lean) proves
+homotopy invariance for maps of spans with a monic leg on each side.
+Mapping into a fibrant target gives pullbacks of Kan complexes along
+fibrations. A comparison of the three inputs by weak equivalences
+induces a weak equivalence of the pushouts. This applies to objectwise
+weak equivalences and to equivalences tested against any of the
+presented classes of models.
+[HomotopyAmalgamation](Geometry/Geometry/HomotopyAmalgamation.lean)
+specializes the comparison to the attaching square.
+
 ### The full target defined by top fibres
 
 [FullPresentationTheorems](Geometry/Geometry/FullPresentationTheorems.lean)

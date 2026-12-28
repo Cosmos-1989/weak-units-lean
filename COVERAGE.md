@@ -29,7 +29,7 @@ notions in the paper also requires reading the definitions.
 | --- | --- | --- |
 | Theorem 1.1 | [represent](WeakUnits/CellwiseRepresentation.lean), [joint](Geometry/Geometry/DirectThetaPresentation.lean), [presheaves](Geometry/Geometry/IntrinsicTargets.lean) | The representative is the value of the inverse relative functor. Both comparison maps, their inverse homotopies and the action on morphisms use this same object. |
 | Theorem 1.2 | [strict_theta](WeakUnits/ThetaPresentation.lean), [theorem_1_2](Geometry/Geometry/IntrinsicLocalization.lean), [arbitrary models](Geometry/Geometry/IndependentTheorems.lean), [representation_and_localization](Geometry/Geometry/IntrinsicPresentation.lean) | The realization functor detects the recursive weak equivalences. Compare the two diagrams using the universal property of localization. See also §15. |
-| Theorem 1.3 | [theorem_1_3](WeakUnits/ComputadSpecification.lean), [attach](Geometry/Geometry/GeometricPasting.lean) | The successive free extensions, boundary pushouts, monomorphisms and restriction tests are for the same three maps. The second file gives the geometric conclusion for an arbitrary choice of each pushout. |
+| Theorem 1.3 | [theorem_1_3](WeakUnits/ComputadSpecification.lean), [free skeleta](Geometry/Geometry/FreeTowerPushouts.lean), [comparison](Geometry/Geometry/UniversalAmalgamation.lean), [invariance](Geometry/Geometry/HomotopyAmalgamation.lean), [realization](Geometry/Geometry/GeometricPasting.lean) | The two faces fix each attaching map. The Mathlib coproduct and pushout give the same comparison for every free solution. Check monicity, the mapping tests, homotopy invariance and the realized comparison. |
 
 ## Pasting and subdivision
 

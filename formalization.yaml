@@ -815,6 +815,11 @@ fidelity:
     fibres with these actual arrow complexes, preserving generators
     and evaluating all words in ordinary localization. When the units
     commute strictly, ChoiceNaturality keeps both endpoints fixed.
+    FreeTowerPushouts proves the pasting theorem for all choices of
+    the free skeleta. The two prescribed faces determine the whole
+    attaching map. The source uses Mathlib coproducts and pushouts.
+    InvariantPushouts proves homotopy invariance by comparing the
+    strict fibres of pullbacks of Kan complexes along fibrations.
     The full target in FullPresentationTheorems is specified by the
     top-fibre predicate on complete objects. For any localization of
     the unrestricted complete objects, the actual map of ordinary
