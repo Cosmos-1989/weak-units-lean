@@ -979,6 +979,44 @@ homotopy inverse. Its triangle with the relative functor commutes by a
 single simplicial homotopy. It recovers the formula for ordinary arrows
 on components.
 
+### Derived mapping complexes and composition
+
+For any two simplicial presheaves A and B and any of the theories above,
+let R be local replacement. [AmbientMappingSpaces](Geometry/Geometry/AmbientMappingSpaces.lean)
+gives a simplicial homotopy equivalence from Map(A, RB) to the
+mapping space in the localization of **all** presheaves at the maps
+tested by local objects. It sends an ordinary f followed by the unit
+of B to the specified vertex of the localization. When B is local,
+[LocalTargetMappingSpaces](Geometry/Geometry/LocalTargetMappingSpaces.lean)
+computes the same fibre by Map(A, B). Neither assertion requires a
+fibrancy hypothesis on A.
+
+* [EnrichedReflection](WeakUnits/EnrichedReflection.lean) extends
+  the replacement functor to each entire mapping complex, agreeing
+  with the functor on every ordinary arrow and commuting with the
+  unit. [DerivedExtension](WeakUnits/DerivedExtension.lean) extends
+  an arrow A → RB to RA → RB by a simplicial section. Different
+  extensions admit a homotopy over the base relative to the original
+  complex.
+* [DerivedComposition](WeakUnits/DerivedComposition.lean) defines
+  composition by extending the second arrow. Both unit laws hold
+  strictly. [DerivedAssociator](WeakUnits/DerivedAssociator.lean)
+  constructs a simplicial homotopy between the two triple products,
+  stationary when any input is a unit. [DerivedWordCalculus](Geometry/Geometry/DerivedWordCalculus.lean)
+  proves that the resulting composition on components is the one in
+  the ordinary localization. The class of A → RB is represented by
+  that arrow followed by the inverse unit of B.
+* [BinarySpineSection](WeakUnits/BinarySpineSection.lean) chooses
+  composition on the localization by a section of the binary Segal
+  map with fixed vertices. [EnrichedTriangles](WeakUnits/EnrichedTriangles.lean)
+  constructs triangles with prescribed composite before completion.
+  [CompareMappingProducts](Geometry/Geometry/CompareMappingProducts.lean)
+  compares both the original and derived products with the chosen
+  Segal product by simplicial homotopies on pairs of mapping spaces.
+  [RealizedProductComparison](Geometry/Geometry/RealizedProductComparison.lean)
+  proves this compatibility for the strict and Tamsamani sources,
+  including the comparisons between Θ and grid models.
+
 ### Fixed tuples and change of universe
 
 The discrete object space of the simplicial nerve can be large. For

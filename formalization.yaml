@@ -841,6 +841,16 @@ fidelity:
     of the strict and Tamsamani sources by the original presheaf mapping
     complexes of their images. The triangle commutes by one simplicial
     homotopy and its map on components agrees with the calculation by words.
+    For arbitrary presheaves A and B, AmbientMappingSpaces computes the
+    localized mapping space by maps from A to the local replacement of B.
+    For local B the original complex suffices. DerivedExtension constructs
+    simplicial extensions from A to its replacement. DerivedComposition
+    gives strict units, and DerivedAssociator gives an associating homotopy
+    fixed whenever any input is a unit. DerivedWordCalculus identifies
+    the induced operation on components with composition of localized
+    words. RealizedProductComparison proves compatibility with the binary
+    Segal product by a simplicial homotopy on the entire product of the
+    two mapping complexes.
     PresheafResults uses full subcategories of Mathlib simplicial
     presheaves for the complete targets. Weak equivalences are tested
     objectwise by internal homs into all Mathlib Kan complexes. The
