@@ -851,6 +851,19 @@ fidelity:
     words. RealizedProductComparison proves compatibility with the binary
     Segal product by a simplicial homotopy on the entire product of the
     two mapping complexes.
+    The comparison from the fixed-endpoint localization to the original
+    presheaf mapping space agrees with realization on every constant
+    family of strict arrows. LocalizedLabellings and LabelNaturality
+    compare the positive, pure and rectangular site descriptions with
+    that localization, naturally up to simplicial homotopy in each
+    argument. CoverageForcesMarking proves that all coherent labels
+    passing the globular boundary tests preserve markings in every
+    finite dimension. For the strict four-dimensional source,
+    UnmarkedBoundarySpaces identifies the entire space of equivalences
+    with the subcomplex of rectangular labels passing those tests by a
+    simplicial homotopy equivalence. BoundaryIsomorphisms identifies the
+    resulting isomorphisms on components and recovers each original
+    strict Dwyer–Kan equivalence.
     PresheafResults uses full subcategories of Mathlib simplicial
     presheaves for the complete targets. Weak equivalences are tested
     objectwise by internal homs into all Mathlib Kan complexes. The

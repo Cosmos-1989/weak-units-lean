@@ -37,7 +37,7 @@ theorem simplicial_homotopy {A B : Tamsamani.Space.{1} 0} {a b : Tamsamani.Hom A
 theorem mapping_triangle (F : RelFun C (Sites.models P.models)) (x y : C.Obj) :
     Nonempty (SSet.Homotopy (onHom F x y)
       (P.toMapping F x y ≫ P.mapToHomSpace (F.obj x) (F.obj y))) := by
-  have h := (P.originalEquivalence (F.obj x) (F.obj y)).choose_spec.2
+  have h := P.return_homotopy (F.obj x) (F.obj y)
   exact simplicial_homotopy (h.pre (MG.action F (WeakUnits.Geometry.Localization.identities C)
     (Sites.identities _) x y)) (MG.maps_kan (Sites.identities _) _ _)
 
@@ -53,6 +53,9 @@ structure Computes (F : RelFun C (Sites.models P.models)) : Prop where
   equivalence : ∀ x y, Detected (P.toMapping F x y)
   triangle : ∀ x y, Nonempty (SSet.Homotopy (onHom F x y)
     (P.toMapping F x y ≫ P.mapToHomSpace (F.obj x) (F.obj y)))
+  generators : ∀ {x y} (f : C.Hom x y),
+    (P.toMapping F x y).app (op ⦋0⦌) (originalVertex (C := C) f) =
+      ULift.up (Sites.vertices _ _ (F.map f).hom)
   ordinary : ∀ {x y} (f : C.Hom x y),
     π₀.mk ((P.toMapping F x y).app (op ⦋0⦌) (originalVertex (C := C) f)) =
       raiseComponents _ (component (F.map f).hom)
@@ -60,7 +63,7 @@ structure Computes (F : RelFun C (Sites.models P.models)) : Prop where
     mapπ₀ (P.toMapping F x y) c = raiseComponents _ (P.sourceComponents d x y c)
 
 theorem computes (e : MG.Equivalence F) (d : Ordinary.FullyFaithful F.induced) : P.Computes F :=
-  ⟨P.toMapping_equivalence e,P.mapping_triangle F,P.toMapping_generator d,P.toMapping_components⟩
+  ⟨P.toMapping_equivalence e,P.mapping_triangle F,P.vertex_exact F,P.toMapping_generator d,P.toMapping_components⟩
 
 end
 end WeakUnits.Geometry.Sites.Presented

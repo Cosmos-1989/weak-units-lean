@@ -3010,3 +3010,14 @@ public import WeakUnits.ReflectedMappingTests
 public import WeakUnits.RelativeLiftingFamilies
 public import WeakUnits.StationaryLiftingFamilies
 public import WeakUnits.TwoStepChain
+public import WeakUnits.BoundaryIsomorphism
+public import WeakUnits.CoherentLabelActions
+public import WeakUnits.CoverageForcesMarking
+public import WeakUnits.CoveredSubspaces
+public import WeakUnits.LabelKanSpaces
+public import WeakUnits.LabelSquares
+public import WeakUnits.LocalizationLabels
+public import WeakUnits.LocalizedInclusions
+public import WeakUnits.LocalizedWhiskering
+public import WeakUnits.RelativeInverse
+public import WeakUnits.VertexSubspaces

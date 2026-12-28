@@ -1017,6 +1017,43 @@ fibrancy hypothesis on A.
   proves this compatibility for the strict and Tamsamani sources,
   including the comparisons between Θ and grid models.
 
+### Localized morphisms and the boundary tests (§§7–8)
+
+For strict models A and B in dimension four, the comparison starts at
+the fixed-endpoint Kan complex of the localization. Each ordinary arrow
+is sent to the constant family of its realization, in every degree.
+[LocalizedInclusions](WeakUnits/LocalizedInclusions.lean) proves that the
+constant families embed. [RelativeInverse](WeakUnits/RelativeInverse.lean)
+and [SourceMappingSpaces](Geometry/Geometry/SourceMappingSpaces.lean)
+choose the inverse comparison with those exact values.
+
+* [LocalizedLabellings](Geometry/Geometry/LocalizedLabellings.lean)
+  compares this complex with the marked positive, pure and rectangular
+  complexes. The route through the pure site gives the same simplicial
+  map as the direct route. [LabelNaturality](Geometry/Geometry/LabelNaturality.lean)
+  proves naturality up to simplicial homotopy separately for precomposition
+  and postcomposition by strict arrows.
+* [LocalizedBoundaryTest](Geometry/Geometry/LocalizedBoundaryTest.lean)
+  detects invertible morphisms of the homotopy category by applying
+  Lemma 8.1 to their actual labels. [OriginalBoundaries](Geometry/Geometry/OriginalBoundaries.lean)
+  identifies this condition with the Dwyer–Kan test on strict arrows.
+  [CoverageForcesMarking](WeakUnits/CoverageForcesMarking.lean) proves
+  in any finite dimension that every simplex passing the boundary tests
+  preserves the markings, provided the target is complete Segal with
+  zero-truncated top fibres.
+* [UnmarkedBoundarySpaces](Geometry/Geometry/UnmarkedBoundarySpaces.lean)
+  exhibits a pullback of simplicial sets. The full subcomplex of
+  equivalences maps to the full subcomplex of all coherent rectangular
+  labels passing the tests. Both are Kan complexes. The map between
+  them is a simplicial homotopy equivalence and induces isomorphisms on
+  all homotopy groups after realization, with the indicated basepoints.
+* [ClassifyingBoundaryTests](Geometry/Geometry/ClassifyingBoundaryTests.lean)
+  identifies components of the latter complex with isomorphisms between
+  the localized objects. Two passing labels give the same isomorphism
+  exactly when they belong to the same component of the unrestricted
+  labelling complex. [BoundaryIsomorphisms](Geometry/Geometry/BoundaryIsomorphisms.lean)
+  also recovers the original localized arrow under this bijection.
+
 ### Fixed tuples and change of universe
 
 The discrete object space of the simplicial nerve can be large. For

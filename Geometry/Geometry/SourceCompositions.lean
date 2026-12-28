@@ -33,7 +33,7 @@ variable {C : Relative.{1,0}} [(Categories.weak C).IsMultiplicative]
 theorem return_triangle (F : RelFun C (Sites.models P.models)) (x y : C.Obj) :
     Homotopic (MG.action F (WeakUnits.Geometry.Localization.identities C) (Sites.identities _) x y)
       ((P.pullToModels F x y).comp (P.originalMap (F.obj x) (F.obj y))) :=
-  (P.originalEquivalence (F.obj x) (F.obj y)).choose_spec.2.pre
+  (P.return_homotopy (F.obj x) (F.obj y)).pre
     (MG.action F (WeakUnits.Geometry.Localization.identities C) (Sites.identities _) x y)
 
 theorem product_return (F : RelFun C (Sites.models P.models)) (x y z : C.Obj) :
