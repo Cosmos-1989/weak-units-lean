@@ -316,11 +316,11 @@ in `WeakUnits.Geometry`. Omit `--cache` with an existing build. The
 geometry statements are checked in their own CI job and lie outside the
 Comparator selections.
 
-There are thirty-three independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 95 deliberate `sorry` markers are confined to
+There are thirty-four independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
+Each imports only Std. The 97 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all thirty-three statement files and prints the 95
+A default `lake build` includes all thirty-four statement files and prints the 97
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -340,6 +340,7 @@ expected warnings.
 | Kan fibrations and simplicial homotopy | [KanChallenge](KanChallenge.lean) | [comparator/kan.json](comparator/kan.json) | 5 |
 | Homotopy ends and reflective restriction | [EndsChallenge](EndsChallenge.lean) | [comparator/ends.json](comparator/ends.json) | 4 |
 | Localization and translations | [LocalizationChallenge](LocalizationChallenge.lean) | [comparator/localization.json](comparator/localization.json) | 3 |
+| Inverses and strict refinements on relative diagrams | [DiagramChallenge](DiagramChallenge.lean) | [comparator/diagrams.json](comparator/diagrams.json) | 2 |
 | Ordinary localization and the two-dimensional selector | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 4 |
 | Transport of cell labels over a boundary path | [TransportChallenge](TransportChallenge.lean) | [comparator/transport.json](comparator/transport.json) | 4 |
 | The walking point and the unit test | [WalkingPointChallenge](WalkingPointChallenge.lean) | [comparator/walking_point.json](comparator/walking_point.json) | 6 |
@@ -866,6 +867,41 @@ gives a representative for each diagram in these models. Its uniqueness
 is up to a single strict span. In particular the span comparing a
 diagram to the section of its cylinder realization gives a homotopy
 after any quasicategorical localization of the source.
+
+### Localizing categories of diagrams
+
+Fix a small category and any collection of its arrows. Consider all
+functors taking those arrows to weak equivalences. Morphisms are all
+natural transformations, with the objectwise weak equivalences marked.
+The comparison functors in §§13 and 15 still give inverse equivalences
+after localizing these relative categories.
+
+* [RelativeDiagramProduct](WeakUnits/RelativeDiagramProduct.lean) marks
+  the two axes separately. [DiagramTransformations](WeakUnits/DiagramTransformations.lean)
+  proves that grouping a product diagram by rows is a strict isomorphism
+  of relative categories. This works even for an empty index or a marking
+  omitting identities.
+* [DiagramProductSpans](WeakUnits/DiagramProductSpans.lean) and
+  [RelativeDiagramInverses](WeakUnits/RelativeDiagramInverses.lean)
+  transport a common refinement and a diagram inverse pair, respectively.
+  In the source we use a single comparison on the product index.
+  In the target we postcompose by the global zigzag.
+* [RelativeFunctorCategory](Geometry/Geometry/RelativeFunctorCategory.lean)
+  identifies this category with a full subcategory of the mathlib functor
+  category. [FunctorCategoryAction](Geometry/Geometry/FunctorCategoryAction.lean)
+  checks postcomposition on objects and natural transformations, and
+  commutation with restriction along a change of index.
+* [LocalizedFunctorEquivalence](Geometry/Geometry/LocalizedFunctorEquivalence.lean)
+  gives paired comparisons for arbitrary ordinary localizations. In
+  [CylinderFunctorCategories](Geometry/Geometry/CylinderFunctorCategories.lean)
+  the three comparisons apply in every quasicategorical localization model.
+  [CylinderDiagramMapping](Geometry/Geometry/CylinderDiagramMapping.lean)
+  fixes both endpoint diagrams and proves equivalences of mapping spaces.
+  Two transformations have the same class exactly when their images do.
+
+This strengthens the small diagram argument in §13. The statement concerns
+the localization of strict diagrams. It makes no identification with
+a category of all homotopy coherent diagrams in the localized target.
 
 ### The same realization for representation, localization and the Tamsamani comparison
 
@@ -4456,7 +4492,7 @@ categorical localization is assumed in the proofs.
 ## Other checked results and limits
 
 The following results belong to the solution library. The full library
-audit covers them. They supplement the thirty-three Comparator selections.
+audit covers them. They supplement the thirty-four Comparator selections.
 
 * [Factorizations](WeakUnits/Factorizations.lean) completes the cut
   classification in the decorated history model of Theorem 3.2. Fix a

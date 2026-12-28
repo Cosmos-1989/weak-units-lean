@@ -252,10 +252,14 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Thirty-three separate Comparator configurations select 95 statements. The root
+    Thirty-four separate Comparator configurations select 97 statements. The root
     comparator.json selects the joint result for Theorems 1.1 and 1.2
     with the original Θ₄ target. The comparison of complete Θₙ and
     n-fold models in all finite dimensions is in comparator/theta_grid.json.
+    Two general results on the small diagram argument are checked in
+    comparator/diagrams.json. They extend common refinements and inverse
+    comparisons to relative functor categories, with the full collection
+    of strict natural transformations.
     The file comparator/core.json selects ten results on supports, histories, cuts, padding,
     four-cell components and units. The remaining files in comparator/
     select five results on port histories, drawings and regions (wires.json), one
@@ -283,7 +287,7 @@ status:
     statement in the four-fold model and descent along strict covers
     (presentation.json), and the comparison of
     the strict and Tamsamani models in dimension four (corollary.json). Each configuration checks only
-    its own selection against Solution. The deliberate holes in the thirty-three
+    its own selection against Solution. The deliberate holes in the thirty-four
     independent challenge modules are excluded from the proof counts.
     Library results outside these selections include refinement of history
     factorizations, contractions on flags, ordinary truncations, horizontal
@@ -1392,6 +1396,18 @@ alignment:
       comparator_config: "comparator/cells.json"
       status: "adapted"
       note: "Under the identity-class hypothesis on the strict target, the source has identity classes and the map detects all four recursive relations."
+    - source: "Proposition 12.3 and Section 13, single spans over product indices"
+      lean: "WeakUnits.Ordinary.Diagrams.refinement"
+      module: "WeakUnits.DiagramProductSpans"
+      comparator_config: "comparator/diagrams.json"
+      status: "adapted"
+      note: "A simultaneous refinement for small relative diagrams in the original source yields one in every relative functor category, natural in both indices. This abstracts the passage to a product index."
+    - source: "Theorem 1.2 and Section 13, diagram comparisons over product indices"
+      lean: "WeakUnits.Ordinary.Diagrams.inverses"
+      module: "WeakUnits.RelativeDiagramInverses"
+      comparator_config: "comparator/diagrams.json"
+      status: "adapted"
+      note: "Postcomposition preserves the small diagram condition on the source and the global comparison on the target. The two inverse functors on localized diagram categories are derived separately."
     - source: "Section 13, levelwise comparison after Kan replacement"
       lean: "WeakUnits.Rezk.Kan.local_square"
       module: "WeakUnits.LocalMappingTest"

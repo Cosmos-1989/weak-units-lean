@@ -47,6 +47,7 @@ jobs:
           - comparator/localization.json
           - comparator/kan.json
           - comparator/ordinary.json
+          - comparator/diagrams.json
           - comparator/pasting.json
           - comparator/positive.json
           - comparator/relative.json

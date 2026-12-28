@@ -71,3 +71,4 @@ public import Geometry.CylinderRealization
 public import Geometry.CylinderPresentationTheorems
 public import Geometry.JointPureTarget
 public import Geometry.CylinderDiagramSections
+public import Geometry.CylinderDiagramMapping

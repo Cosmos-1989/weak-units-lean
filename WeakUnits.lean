@@ -3132,3 +3132,13 @@ public import WeakUnits.DiagramSpan
 public import WeakUnits.RealizedDiagramSpans
 public import WeakUnits.SingleRefinement
 public import WeakUnits.StrictDiagramRefinement
+public import WeakUnits.DiagramCurrying
+public import WeakUnits.DiagramLocalizations
+public import WeakUnits.DiagramProductInverses
+public import WeakUnits.DiagramProductSpans
+public import WeakUnits.DiagramTransformations
+public import WeakUnits.DiagramUncurrying
+public import WeakUnits.RelativeDiagramInverses
+public import WeakUnits.RelativeDiagramProduct
+public import WeakUnits.RelativeDiagrams
+public import WeakUnits.StrictDiagramLocalizations
