@@ -482,6 +482,26 @@ positive dimension under the Segal and injective lifting assumptions.
   both the lower nerve and the target. If the top fibres are 0-types,
   the quotient is an objectwise trivial fibration onto a strict nerve.
 
+The [strictness proof for representables](WeakUnits/StrictRepresentable.lean)
+works in all dimensions. It reconstructs the outer string from the
+vertex and edge data and fills each crossed slot by induction. It
+also proves that the restriction of every representable is a strict
+lower nerve. [Skeleton.atShape](Geometry/Geometry/SkeletonMappingFormula.lean)
+computes any right extension by the simplicial complex of maps from
+that restriction. The formula respects changes of shape and target
+and identifies the unit with restriction of families. For a discrete
+strict lower input the [extension](Geometry/Geometry/StrictSkeletonFormula.lean)
+is strict with [one top cell per parallel pair](WeakUnits/CodiscreteNerve.lean).
+
+There is a converse to the truncation step. Use just the lower
+skeleton of the top globe. Its [labellings](Geometry/Geometry/FreeBoundaryLabels.lean)
+range bijectively over parallel pairs of vertices. If the value of
+every such pullback on the top globe is a 0-type, any prescribed
+fibre is a summand of one of those 0-types. This criterion works
+even before imposing the Segal conditions. On complete Θ₄-spaces
+it [characterizes](Geometry/Geometry/GeometricPairTest.lean) both
+strict realizations and their full localized images.
+
 [Geometry.lemma_6_1](Geometry/Geometry/FixedBoundary.lean) realizes the
 two legs as natural transformations of Mathlib topological presheaves.
 The identification of the discrete target commutes with every operator

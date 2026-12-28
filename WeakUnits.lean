@@ -3155,3 +3155,14 @@ public import WeakUnits.TopPairCoproduct
 public import WeakUnits.TopPairLabels
 public import WeakUnits.TopPairStrata
 public import WeakUnits.TopPairInclusion
+public import WeakUnits.CodiscreteNerve
+public import WeakUnits.CoskeletonSegal
+public import WeakUnits.DiscreteFibreTest
+public import WeakUnits.ParallelPairNerve
+public import WeakUnits.RepresentableAssembly
+public import WeakUnits.RepresentableAxis
+public import WeakUnits.RepresentableLabel
+public import WeakUnits.StrictRepresentable
+public import WeakUnits.UniversalPair
+public import WeakUnits.UniversalPairLabelling
+public import WeakUnits.UniversalPairTest

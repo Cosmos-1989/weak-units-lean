@@ -74,3 +74,4 @@ public import Geometry.CylinderDiagramSections
 public import Geometry.CylinderDiagramMapping
 public import Geometry.SphericalRepresentation
 public import Geometry.ChosenBoundary
+public import Geometry.GeometricPairTest

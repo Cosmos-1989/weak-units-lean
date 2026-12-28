@@ -534,6 +534,12 @@ fidelity:
     globe is a coproduct of the two-face subcomplexes over parallel pairs.
     Applying mapπ₀ to the inclusions gives the natural bijections with
     strict top cells. The Segal statement does not require truncation.
+    Skeleton.atShape computes the right extension as the simplicial
+    complex of maps from the restricted representable, a strict lower
+    nerve in every dimension. Testing the apex on the top globe for
+    all labellings of its free lower boundary detects top truncation.
+    Localization.free_presentations identifies the same full image for
+    both the intrinsic functor and the mapping-cylinder realization.
     For Lemma 6.1 we identify the realized fixed-boundary fibre with
     the closed subspace defined by the two realized face maps. This uses
     preservation of arbitrary intersections and pullback along simplicial
