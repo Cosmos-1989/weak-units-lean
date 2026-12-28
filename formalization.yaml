@@ -815,6 +815,11 @@ fidelity:
     fibres with these actual arrow complexes, preserving generators
     and evaluating all words in ordinary localization. When the units
     commute strictly, ChoiceNaturality keeps both endpoints fixed.
+    CylinderRealization attaches an individual cylinder for each
+    marked image and completes the resulting pushout. It gives a
+    strict functor and a natural comparison to the prescribed marked
+    realization. The comparison preserves the unit and the tests on
+    mapping spaces, top fibres and weak arrows.
     FreeTowerPushouts proves the pasting theorem for all choices of
     the free skeleta. The two prescribed faces determine the whole
     attaching map. The source uses Mathlib coproducts and pushouts.

@@ -823,6 +823,32 @@ model. [ChoiceNaturality](Geometry/Geometry/ChoiceNaturality.lean) proves
 naturality up to homotopy with both endpoints fixed when the square of
 localization units commutes strictly.
 
+### Mapping cylinders for the weak units
+
+[CylinderRealization](Geometry/Geometry/CylinderRealization.lean)
+gives Proposition 7.4 for all finite dimensions. The source of the
+construction is the ordinary left Kan extension of the positive nerve.
+[IndividualCylinders](Geometry/Geometry/IndividualCylinders.lean)
+attaches a separate mapping cylinder of the globe collapse to each
+marked image, using the coproduct over all dimensions and all marks.
+[MappingYoneda](Geometry/Geometry/MappingYoneda.lean) identifies
+restriction to its free end with the corresponding degeneracy after
+projection. The inclusions are monic, so the gluing theorem applies.
+[CylinderReindexing](Geometry/Geometry/CylinderReindexing.lean)
+allows several marks to map to the same marked vertex.
+
+[StrictCylinderFunctor](Geometry/Geometry/StrictCylinderFunctor.lean)
+exhibits the completed pushout as a functor on marked positive diagrams.
+A natural isomorphism compares this presentation with the realization
+used in the localization theorem. Its unit agrees with the prescribed
+labelling. [CylinderComparisons](Geometry/Geometry/CylinderComparisons.lean)
+proves the simplicial and topological mapping tests on the positive,
+pure and rectangular sites. The map to the marked subspace is a trivial
+fibration with a fibrewise deformation after realization.
+[CylinderDetection](Geometry/Geometry/CylinderDetection.lean)
+transports top truncation and the equivalence test through the same
+natural isomorphism.
+
 ### Attaching globes to an arbitrary free skeleton
 
 [FreeTowerPushouts](Geometry/Geometry/FreeTowerPushouts.lean) proves

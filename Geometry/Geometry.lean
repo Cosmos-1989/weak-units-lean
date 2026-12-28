@@ -67,3 +67,4 @@ public import Geometry.TerminalWalkingPoint
 public import Geometry.ChoiceNaturality
 public import Geometry.IntrinsicPresentation
 public import Geometry.FreeTowerPushouts
+public import Geometry.CylinderRealization
