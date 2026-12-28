@@ -64,3 +64,4 @@ public import Geometry.TerminalLocalization
 public import Geometry.LocalizedPoint
 public import Geometry.ArrowWords
 public import Geometry.TerminalWalkingPoint
+public import Geometry.ChoiceNaturality

@@ -805,6 +805,16 @@ fidelity:
     prism extending the transformation to the singleton contracts the
     incoming arrow complexes. TerminalInvariance transports this result
     along equivalences of vertices and categorical equivalences.
+    IndependentTheorems applies the comparison to arbitrary choices of
+    the two quasicategorical localizations in the universe of the nerves.
+    The extensions of the prescribed pair are inverse for every choice
+    of equivalences in the two squares. AllDiagramFibres includes the
+    induced maps of fixed-vertex spaces in functor quasicategories.
+    MappingSpaceClasses and MappingSpaceAction identify the components
+    with homotopy classes of edges. ChosenWords compares the Segal
+    fibres with these actual arrow complexes, preserving generators
+    and evaluating all words in ordinary localization. When the units
+    commute strictly, ChoiceNaturality keeps both endpoints fixed.
     HomotopyWords proves the canonical equivalence between words
     and the homotopy category of the localized quasicategory.
     WordComponents computes the components of every localized

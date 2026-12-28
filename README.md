@@ -792,6 +792,37 @@ on the simplicial interval to give two homotopies with endpoints fixed.
 [QuasiTerminalLocalization](Geometry/Geometry/QuasiTerminalLocalization.lean)
 transports the conclusion across a weak arrow and a change of localization.
 
+### Changing the localization models
+
+[IndependentTheorems](Geometry/Geometry/IndependentTheorems.lean)
+gives Theorem 1.2, Proposition 15.1 and Corollary 15.2 for all choices
+of quasicategorical localizations in the universe of the two nerves.
+The statement [Independent](Geometry/Geometry/IndependentComparison.lean)
+keeps the two relative functors fixed. Both have extensions and each
+extension is unique up to an invertible transformation. For any two
+choices whose squares commute up to such transformations, the extensions
+are inverse equivalences. [AllDiagramFibres](Geometry/Geometry/AllDiagramFibres.lean)
+also applies the induced maps to fixed-vertex spaces of diagrams of
+any shape and of functors into any quasicategory in that universe.
+
+[PairEdge](Geometry/Geometry/PairEdge.lean) reads the edge at a vertex
+of the mapping space. This gives [a bijection on vertices](Geometry/Geometry/MappingSpaceVertices.lean)
+before imposing fibrancy. In a quasicategory the connected components
+are [the morphisms of Mathlib's homotopy category](Geometry/Geometry/MappingSpaceClasses.lean).
+The formula [commutes with functors](Geometry/Geometry/MappingSpaceAction.lean).
+[ChosenHomotopyCategory](Geometry/Geometry/ChosenHomotopyCategory.lean)
+recovers ordinary localization for each choice of quasicategorical model.
+
+For all pairs of original objects, [ChosenWords](Geometry/Geometry/ChosenWords.lean)
+gives one family of homotopy equivalences from the Segal fibres to the
+new mapping spaces. Each generating arrow maps to its prescribed edge.
+On components this family acts by the ordinary localization functor on
+every word. [ChoiceHomotopy](Geometry/Geometry/ChoiceHomotopy.lean) proves
+independence up to homotopy of the strict extensions from the canonical
+model. [ChoiceNaturality](Geometry/Geometry/ChoiceNaturality.lean) proves
+naturality up to homotopy with both endpoints fixed when the square of
+localization units commutes strictly.
+
 ### Comparing the two homotopy categories
 
 The horizontal simplicial set maps naturally to the simplicial set of
