@@ -1005,6 +1005,31 @@ computes every word independently of the comparison choices. Two
 strict maps become equal in the ordinary localization exactly when
 their rectangular marked labellings lie in the same component.
 
+### Coproducts, products and recursive rows
+
+[CompleteSmallFamilies](Geometry/Geometry/CompleteSmallFamilies.lean)
+proves closure of complete Θₙ-spaces under arbitrary small coproducts
+and products. The canonical map from the coproduct of realizations
+to the realization of the marked coproduct is a pointwise weak
+equivalence. The [product criterion](Geometry/Geometry/CompleteFamilyComparison.lean)
+characterizes when the projection maps give a pointwise weak
+equivalence for every reindexing of a marked family. The recursive
+unit test implies this condition at each layer.
+
+For each string of objects, take the marked product of its successive
+hom diagrams. The [row presentation](Geometry/Geometry/RowPresentation.lean)
+compares realization of the marked coproduct over strings with the
+normalized Segal table. Its intermediate diagram is the coproduct of
+the realizations of the individual products. Both maps commute with
+all injective ordinal maps, including the maps to degree zero where
+normalization replaces the empty product by a point.
+[RealizedRows](Geometry/Geometry/RealizedRows.lean) also compares each
+degree with the coproduct of the products of the completed homs.
+[CylinderRowsTheorem](Geometry/Geometry/CylinderRowsTheorem.lean)
+specializes the natural span to every recursive tower, identifies each
+string label and gives a natural isomorphism after applying any functor
+inverting pointwise equivalences.
+
 ### Mapping cylinders for the weak units
 
 [CylinderRealization](Geometry/Geometry/CylinderRealization.lean)

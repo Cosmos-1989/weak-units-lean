@@ -76,3 +76,4 @@ public import Geometry.SphericalRepresentation
 public import Geometry.ChosenBoundary
 public import Geometry.GeometricPairTest
 public import Geometry.UnitPresentation
+public import Geometry.CylinderRowsTheorem

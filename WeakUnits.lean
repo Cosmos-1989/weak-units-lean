@@ -3171,3 +3171,6 @@ public import WeakUnits.GlobeBoundaryAttachment
 public import WeakUnits.LowerProperParts
 public import WeakUnits.RestrictedCoreLabels
 public import WeakUnits.RestrictedCoreTests
+public import WeakUnits.MarkedFamilyLimits
+public import WeakUnits.RealizedCoproduct
+public import WeakUnits.RealizedProduct

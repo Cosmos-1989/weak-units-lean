@@ -861,6 +861,14 @@ fidelity:
     the chosen inverse functor, the full target and the Tamsamani
     comparison. CylinderAtEndpoints computes the mapping spaces in
     any chosen localization of the source on the marked sites.
+    RealizedCoproduct and RealizedProduct compute the comparison maps
+    for marked families. The coproduct comparison is always a pointwise
+    equivalence. For reindexed products the exact condition is the
+    product test derived from recursive weak units. RowPresentation
+    compares the resulting outer diagram with the normalized Segal
+    table by two natural pointwise equivalences. CylinderRowsTheorem
+    recovers every original string label and the natural isomorphism
+    after inverting pointwise equivalences.
     CylinderRealization attaches an individual cylinder for each
     marked image and completes the resulting pushout. It gives a
     strict functor and a natural comparison to the prescribed marked
