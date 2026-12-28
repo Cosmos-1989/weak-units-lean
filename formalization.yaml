@@ -799,6 +799,12 @@ fidelity:
     applies the comparison to the localizations of Sections 1 and 15,
     including arbitrary pairs of vertices and the induced isomorphisms
     on the homotopy groups of the realized fibres.
+    TerminalWalkingPoint proves terminality of the image of the walking
+    point in any quasicategorical localization of the strict model in
+    the universe of its nerve, in every finite dimension. A directed
+    prism extending the transformation to the singleton contracts the
+    incoming arrow complexes. TerminalInvariance transports this result
+    along equivalences of vertices and categorical equivalences.
     HomotopyWords proves the canonical equivalence between words
     and the homotopy category of the localized quasicategory.
     WordComponents computes the components of every localized

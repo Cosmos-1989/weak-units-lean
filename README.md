@@ -775,6 +775,23 @@ Corollary 15.2. They include the maps of the arrow fibres for arbitrary
 vertices of the localized quasicategories, with their induced maps on
 homotopy groups after realization.
 
+### The walking point in a quasicategorical localization
+
+[TerminalWalkingPoint](Geometry/Geometry/TerminalWalkingPoint.lean)
+proves that the image of `J_m` is terminal for every finite dimension
+and every quasicategorical localization in the universe of the nerve.
+For each vertex, the Kan complex of arrows to this image admits a
+simplicial contraction, and its geometric realization is contractible.
+
+[DirectedLocalization](Geometry/Geometry/DirectedLocalization.lean)
+extends a natural transformation along a monomorphic localization with
+both endpoint functors prescribed. Applied to the arrows into a terminal
+object, it gives a prism on the localized quasicategory.
+[TerminalSlide](Geometry/Geometry/TerminalSlide.lean) uses the minimum
+on the simplicial interval to give two homotopies with endpoints fixed.
+[QuasiTerminalLocalization](Geometry/Geometry/QuasiTerminalLocalization.lean)
+transports the conclusion across a weak arrow and a change of localization.
+
 ### Comparing the two homotopy categories
 
 The horizontal simplicial set maps naturally to the simplicial set of

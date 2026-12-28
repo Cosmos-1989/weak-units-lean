@@ -63,3 +63,4 @@ public import Geometry.BlockFunctoriality
 public import Geometry.TerminalLocalization
 public import Geometry.LocalizedPoint
 public import Geometry.ArrowWords
+public import Geometry.TerminalWalkingPoint
