@@ -927,8 +927,7 @@ words and checks compatibility with the induced map of homotopy fibres.
 [RealizedMorphisms](Geometry/Geometry/RealizedMorphisms.lean) applies
 it to both strict sources in dimension four and the Tamsamani source
 in every dimension. It also proves Corollary 15.2 through the full
-image inside all multisimplicial spaces. The comparison with the original
-enriched mapping spaces here is on π₀.
+image inside all multisimplicial spaces.
 
 ### Localization of the simplicial category of presheaf models
 
@@ -956,11 +955,44 @@ an isomorphism from each mapping complex to the corresponding arrow fibre.
    reflection of the simplicial nerve. [EnrichedLocalization](Geometry/Geometry/EnrichedLocalization.lean)
    constructs an equivalence with the complete reflection of the Rezk
    nerve that agrees strictly on ordinary arrows. All fixed arrow fibres
-   of the two completions are homotopy equivalent. This last statement
-   compares the completed models. The identification in the preceding
-   paragraph uses the original mapping complexes.
+   of the two completions are homotopy equivalent.
+5. [EnrichedCompletion](WeakUnits/EnrichedCompletion.lean) proves that
+   the map from each **original** mapping complex to its completed fibre
+   is a simplicial homotopy equivalence. [StrictUnderSpace](WeakUnits/StrictUnderSpace.lean)
+   adjusts the inverse comparison relative to the subcomplex of ordinary
+   arrows. The resulting map to the localization takes each ordinary
+   arrow to its specified image in every parameter degree.
+
+[OriginalMappingSpaces](Geometry/Geometry/OriginalMappingSpaces.lean)
+and [PresheafMappingSpaces](Geometry/Geometry/PresheafMappingSpaces.lean)
+give the actual maps of Mathlib simplicial sets after a universe lift.
+They induce equivalences of fundamental groupoids and homotopy equivalences
+on geometric realizations, with isomorphisms on all positive homotopy
+groups at every basepoint. [OriginalComponents](Geometry/Geometry/OriginalComponents.lean)
+identifies the induced map on π₀ with the word calculation above.
+
+In the opposite direction, [RealizedMappingSpaces](Geometry/Geometry/RealizedMappingSpaces.lean)
+computes the localized mapping spaces of both strict sources by the
+mapping complexes of their Θ₄ realizations, and those of Tamsamani sets
+by their completed grids in each dimension. The map uses a chosen
+homotopy inverse. Its triangle with the relative functor commutes by a
+single simplicial homotopy. It recovers the formula for ordinary arrows
+on components.
 
 ### Fixed tuples and change of universe
+
+The discrete object space of the simplicial nerve can be large. For
+a small set of labels, [LabelledSpines](WeakUnits/LabelledSpines.lean)
+recovers a string from its adjacent arrows and [LabelledFibrancy](WeakUnits/LabelledFibrancy.lean)
+checks the fibrations required before injective replacement.
+[PreparedReflection](WeakUnits/PreparedReflection.lean) handles this
+replacement on strict fibres. Every small family of simplices in the
+large nerve uses only a small set of objects. [CompletedSupports](WeakUnits/CompletedSupports.lean)
+propagates this bound through completion. [FamilyDescent](WeakUnits/FamilyDescent.lean)
+uses the resulting small subobjects to descend a homotopy equivalence,
+and [FullCompletionDK](WeakUnits/FullCompletionDK.lean) gives the
+Dwyer–Kan conclusion for the large nerve, including every fixed tuple.
+
 
 [SmallSegalDK](WeakUnits/SmallSegalDK.lean) proves that the unit of
 complete Segal reflection is a Dwyer–Kan equivalence for a small

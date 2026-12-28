@@ -38,3 +38,4 @@ public import Geometry.FullTargetComparison
 public import Geometry.RealizedMorphisms
 public import Geometry.DirectThetaPresentation
 public import Geometry.EnrichedLocalization
+public import Geometry.RealizedMappingSpaces

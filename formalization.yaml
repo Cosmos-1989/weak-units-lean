@@ -829,6 +829,18 @@ fidelity:
     injectively fibrant Segal space, including all strict tuple fibres.
     SupportedCompletion proves the corresponding fixed-tuple theorem
     on stages supported on a small Segal subobject.
+    PreparedReflection handles the injective replacement of a small
+    simplicial nerve with fibrant rows and fibrant endpoint evaluation.
+    LabelledSpines and LabelledFibrancy verify the hypotheses on each
+    small full family of objects. FamilyDescent and FullCompletionDK
+    pass to the entire simplicial nerve. EnrichedCompletion identifies
+    each original mapping complex with the corresponding fibre after
+    completion. PresheafMappingSpaces gives a simplicial homotopy
+    equivalence to the localized mapping space respecting all ordinary
+    arrows strictly. RealizedMappingSpaces computes the mapping spaces
+    of the strict and Tamsamani sources by the original presheaf mapping
+    complexes of their images. The triangle commutes by one simplicial
+    homotopy and its map on components agrees with the calculation by words.
     PresheafResults uses full subcategories of Mathlib simplicial
     presheaves for the complete targets. Weak equivalences are tested
     objectwise by internal homs into all Mathlib Kan complexes. The
