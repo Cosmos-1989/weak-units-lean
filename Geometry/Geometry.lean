@@ -69,3 +69,4 @@ public import Geometry.IntrinsicPresentation
 public import Geometry.FreeTowerPushouts
 public import Geometry.CylinderRealization
 public import Geometry.CylinderPresentationTheorems
+public import Geometry.JointPureTarget

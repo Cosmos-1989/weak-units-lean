@@ -823,6 +823,31 @@ model. [ChoiceNaturality](Geometry/Geometry/ChoiceNaturality.lean) proves
 naturality up to homotopy with both endpoints fixed when the square of
 localization units commutes strictly.
 
+### Strict comparisons of small diagrams
+
+[StrictDiagramSpan](Geometry/Geometry/StrictDiagramSpan.lean)
+proves Proposition 12.3 for ordinary functors on any small mathlib category.
+The labellings are natural transformations on the pure site, with the
+rectangular comparison of §9 tested separately at each value. The two
+sides may use different presentations of each value. The proof also
+gives the natural path extensions in Lemma 12.1.
+
+[EmptyAtTerminal](Geometry/Geometry/EmptyAtTerminal.lean) and
+[RestrictFibrant](Geometry/Geometry/RestrictFibrant.lean) justify
+the auxiliary terminal object used internally. On the original pure
+site [JointPureTarget](Geometry/Geometry/JointPureTarget.lean)
+constructs the common injective target of a diagram of complete Θ₄
+models. The unit is a natural monomorphism and a homotopy equivalence
+at every index and every shape.
+
+[StrictSpanTheorem](Geometry/Geometry/StrictSpanTheorem.lean)
+transports the span to the cell source used for the mapping cylinders.
+Both legs are strict, and the middle diagram sends exactly the same
+arrows of the index to DK equivalences as either side.
+[SpanAfterLocalization](Geometry/Geometry/SpanAfterLocalization.lean)
+compares the entire diagrams under every ordinary or quasicategorical
+functor that inverts the weak maps.
+
 ### The same realization for representation, localization and the Tamsamani comparison
 
 [CylinderPresentationTheorems](Geometry/Geometry/CylinderPresentationTheorems.lean)

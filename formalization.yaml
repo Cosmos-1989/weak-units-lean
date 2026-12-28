@@ -815,6 +815,11 @@ fidelity:
     fibres with these actual arrow complexes, preserving generators
     and evaluating all words in ordinary localization. When the units
     commute strictly, ChoiceNaturality keeps both endpoints fixed.
+    StrictDiagramSpan works directly with mathlib natural transformations
+    on the pure site for any small index. It uses rectangular comparisons
+    at each value. JointPureTarget constructs the common injective target
+    for a diagram of complete models. SpanAfterLocalization identifies
+    the resulting diagrams under functors inverting the weak arrows.
     CylinderPresentationTheorems relates the completed pushout to
     the chosen inverse functor, the full target and the Tamsamani
     comparison. CylinderAtEndpoints computes the mapping spaces in
