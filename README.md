@@ -744,6 +744,37 @@ marked edges and factors the resulting functor through the ordinary
 localization by words. The mapping universal property used here is
 formulated for complete Segal targets.
 
+### Mapping spaces of the underlying quasicategories
+
+[EndpointMappingSpace](Geometry/Geometry/EndpointMappingSpace.lean) identifies
+the Kan complex of arrows from `x` to `y` in a quasicategory `X` by a
+pullback of the source and target map from the internal hom
+`Fun(Δ[1], X)` over the ordered pair `(x, y)`.
+[SimplexEvaluation](Geometry/Geometry/SimplexEvaluation.lean)
+classifies arbitrary simplicial families with fixed vertices.
+[FixedVertexPullback](Geometry/Geometry/FixedVertexPullback.lean) gives
+the analogous pullback for any simplex dimension.
+
+For a complete Segal space, [HorizontalNerve](Geometry/Geometry/HorizontalNerve.lean)
+compares it to the rectangular nerve of its horizontal row by two natural
+DK equivalences through the nerve of its diagonal.
+[HorizontalFibreMaps](Geometry/Geometry/HorizontalFibreMaps.lean) proves
+strict naturality of both legs on fixed-vertex fibres.
+[DirectHorizontalComparison](Geometry/Geometry/DirectHorizontalComparison.lean)
+uses one retraction for the entire space. The resulting map is a simplicial
+homotopy equivalence, natural up to simplicial homotopy.
+It preserves the original arrows on the nose.
+
+[DirectQuasiMapping](Geometry/Geometry/DirectQuasiMapping.lean) applies
+this map to the original objects of a localization.
+[ArrowWords](Geometry/Geometry/ArrowWords.lean) identifies its action on
+components with localization by words, including generators, identities
+and composition. [QuasiMappingResults](Geometry/Geometry/QuasiMappingResults.lean)
+gives the full comparisons for Theorem 1.2, Proposition 15.1 and
+Corollary 15.2. They include the maps of the arrow fibres for arbitrary
+vertices of the localized quasicategories, with their induced maps on
+homotopy groups after realization.
+
 ### Comparing the two homotopy categories
 
 The horizontal simplicial set maps naturally to the simplicial set of

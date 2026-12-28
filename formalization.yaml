@@ -790,6 +790,15 @@ fidelity:
     supplies both commuting squares and the inverse equivalences
     on these full subquasicategories for Theorem 1.2, Proposition
     15.1 and Corollary 15.2.
+    EndpointMappingSpace constructs the Kan complex of arrows by a
+    pullback from the simplicial internal hom. HorizontalFibreMaps gives
+    a strictly natural zigzag comparing every fixed-vertex simplex fibre
+    with the corresponding fibre of the complete Segal space.
+    DirectQuasiMapping gives a single homotopy equivalence natural up to
+    homotopy, with a prescribed value on each arrow. QuasiMappingResults
+    applies the comparison to the localizations of Sections 1 and 15,
+    including arbitrary pairs of vertices and the induced isomorphisms
+    on the homotopy groups of the realized fibres.
     HomotopyWords proves the canonical equivalence between words
     and the homotopy category of the localized quasicategory.
     WordComponents computes the components of every localized
