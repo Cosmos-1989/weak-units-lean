@@ -451,6 +451,37 @@ dimension. Completeness of X is unnecessary for this step.
   the corresponding fibre of X. [FixedNatural](WeakUnits/FixedNatural.lean)
   proves naturality of both arrows of the span and of the lower isomorphism.
 
+[Skeleton.lemma_6_1](Geometry/Geometry/ChosenBoundary.lean) accepts any
+Mathlib complete Θ₄-space and a map from the lower nerve to its
+restriction. Its [conclusion](Geometry/Geometry/KanBoundaryTheorem.lean)
+uses Mathlib's chosen right Kan extensions, the adjunction unit, the
+pullback and the functor of components. The result holds in every
+positive dimension under the Segal and injective lifting assumptions.
+
+* [CollapseLeftKan](Geometry/Geometry/CollapseLeftKan.lean) proves the
+  pointwise left extension formula on arbitrary lower diagrams.
+  [SkeletonRightKan](Geometry/Geometry/SkeletonRightKan.lean) proves the
+  right extension formula. The [pullback comparison](Geometry/Geometry/LabelComparison.lean)
+  is natural for simultaneous changes of the labelling and target.
+* To lift through the unit, adjoin the lower sections of the larger
+  diagram to the smaller one. The resulting map is
+  [monic](WeakUnits/RelativeSkeleton.lean) by the split projections
+  and a [weak equivalence](WeakUnits/RelativeSkeletonTest.lean) by
+  mapping into injective targets. This proves
+  [injective fibrancy](WeakUnits/AssignedFibrancy.lean) of the apex.
+  [LabelFibreSquare](Geometry/Geometry/LabelFibreSquare.lean) also
+  checks the pullback of Kan complexes and fibrations at each shape.
+* [PrescribedLower](Geometry/Geometry/PrescribedLower.lean) identifies
+  the entire restriction to Θ₃ with the discrete input. The value on
+  the four-globe is a [coproduct](Geometry/Geometry/TopGlobeCoproduct.lean)
+  of the two-face subcomplexes, indexed by actual parallel pairs.
+  This decomposition holds before truncation. Applying Mathlib's
+  `mapπ₀` to a summand inclusion gives the
+  [cell bijection](Geometry/Geometry/PrescribedCells.lean).
+  It [commutes](Geometry/Geometry/PrescribedCellMaps.lean) with maps of
+  both the lower nerve and the target. If the top fibres are 0-types,
+  the quotient is an objectwise trivial fibration onto a strict nerve.
+
 [Geometry.lemma_6_1](Geometry/Geometry/FixedBoundary.lean) realizes the
 two legs as natural transformations of Mathlib topological presheaves.
 The identification of the discrete target commutes with every operator

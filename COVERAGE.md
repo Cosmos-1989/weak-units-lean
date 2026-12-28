@@ -47,7 +47,7 @@ notions in the paper also requires reading the definitions.
 | Proposition 4.3 | [proposition_4_3](Geometry/Geometry/FreeFibreCategories.lean), [ambient version](Geometry/Geometry/AmbientCategories.lean) | The path, plane and volume cases use actual nondegenerate label categories. Keep the hypothesis excluding generators. |
 | Lemma 5.1 | [lemma_5_1](Geometry/Geometry/ProperRestriction.lean) | The source is the union indexed by proper least supports, with the nonglobe hypothesis. |
 | Lemma 5.2 | [lemma_5_2](WeakUnits/FreeCollapseTest.lean), [FreeDimensions](WeakUnits/FreeDimensions.lean) | The effective presentations provide collapse factorization, uniqueness and stability under factorization through a dimension-preserving map. |
-| Lemma 6.1 | [lemma_6_1](Geometry/Geometry/FixedBoundary.lean) | The fixed-boundary pullback is Segal. The further comparison and the computation of the set of four-cells use 0-truncated top fibres. |
+| Lemma 6.1 | [lemma_6_1](Geometry/Geometry/ChosenBoundary.lean), [sum over parallel pairs](Geometry/Geometry/TopGlobeCoproduct.lean), [cell maps](Geometry/Geometry/PrescribedCellMaps.lean), [topological span](Geometry/Geometry/FixedBoundary.lean) | The chosen pullback is injectively fibrant and Segal. Its four-globe splits before truncation. The weak equivalence to a strict nerve uses 0-truncated top fibres. |
 
 ## Realization and recognition
 

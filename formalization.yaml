@@ -527,6 +527,13 @@ fidelity:
     The fixed-boundary construction takes a strict Segal set presheaf
     as the lower nerve. We prove the Segal property directly and use
     trivial fibrations to discrete components to express 0-truncation.
+    Skeleton.lemma_6_1 proves the result on Mathlib's chosen right Kan
+    extensions and pullback. The apex is injectively fibrant by adjoining
+    lower sections to a trivial subdiagram. Its restriction is isomorphic
+    to the input nerve before taking components. Its value at the top
+    globe is a coproduct of the two-face subcomplexes over parallel pairs.
+    Applying mapπ₀ to the inclusions gives the natural bijections with
+    strict top cells. The Segal statement does not require truncation.
     For Lemma 6.1 we identify the realized fixed-boundary fibre with
     the closed subspace defined by the two realized face maps. This uses
     preservation of arbitrary intersections and pullback along simplicial

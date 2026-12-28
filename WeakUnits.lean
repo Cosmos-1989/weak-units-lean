@@ -3147,3 +3147,11 @@ public import WeakUnits.DiscreteFunctionComplex
 public import WeakUnits.SphericalExtension
 public import WeakUnits.SphericalTop
 public import WeakUnits.SphericalTruncation
+public import WeakUnits.AssignedFibrancy
+public import WeakUnits.RelativeSkeleton
+public import WeakUnits.RelativeSkeletonTest
+public import WeakUnits.SkeletonLifts
+public import WeakUnits.TopPairCoproduct
+public import WeakUnits.TopPairLabels
+public import WeakUnits.TopPairStrata
+public import WeakUnits.TopPairInclusion

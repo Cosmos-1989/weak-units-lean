@@ -73,3 +73,4 @@ public import Geometry.JointPureTarget
 public import Geometry.CylinderDiagramSections
 public import Geometry.CylinderDiagramMapping
 public import Geometry.SphericalRepresentation
+public import Geometry.ChosenBoundary
