@@ -1035,7 +1035,11 @@ fidelity:
     proves invariance of localization under this change of source and
     applies it to all three universal comparisons in dimension four.
     COVERAGE.md indexes the numbered results of the paper. The geometry
-    audit checks the first declaration link for every entry.
+    audit checks the result kinds and numbering and every linked
+    declaration by full name, declaration kind and defining module.
+    Both libraries check import coverage and audit theorems and
+    definitions by their module of origin, including auxiliary
+    declarations generated in other namespaces.
     DefinitionSeven characterizes admissibility using the maps of spaces
     induced by the strict composition functors. ProductNerveIso and
     CompositionTriangles prove the comparison on marked positive nerves

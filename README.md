@@ -297,7 +297,9 @@ lake build Solution
 ```
 
 The audit runs leanchecker and inspects the dependencies of theorems
-and definitions in the `WeakUnits` namespace, including private auxiliaries.
+and definitions by their defining modules, including private auxiliaries
+and generated equations in other namespaces. It checks that Solution
+imports every proof module in the root library.
 It counts the compiler-generated unsafe `ctorIdx._impl` tag readers separately
 and checks their associated safe definitions. The permitted axioms are
 `propext`, `Classical.choice` and `Quot.sound`.
@@ -312,7 +314,12 @@ Run its checks from the repository root with
 
 This command downloads the Mathlib cache for the imports in use, builds
 the package, runs leanchecker and audits both definitions and theorems
-in `WeakUnits.Geometry`. Omit `--cache` with an existing build. The
+in every module of Geometry. It also checks that the aggregate import
+reaches every source module. For every link in the 37 numbered rows of
+[COVERAGE.md](COVERAGE.md), Lean verifies the declaration kind, full name
+and defining module. For example, it checks the two separate isomorphisms
+in Lemma 4.1 and all three cases of Proposition 4.3.
+Omit `--cache` with an existing build. The
 geometry statements are checked in their own CI job and lie outside the
 Comparator selections.
 

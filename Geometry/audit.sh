@@ -22,46 +22,90 @@ run_cmd do
   let mut seen : Array Name := #[]
   let mut thms : Nat := 0
   let mut defs : Nat := 0
-  for (n, c) in env.constants.toList do
-    let root := (privateToUserName? n).getD n
-    unless (`WeakUnits.Geometry).isPrefixOf root do continue
-    match c with
-    | .axiomInfo _ => throwError "Project axiom {n}"
-    | .thmInfo _ => thms := thms + 1
-    | .defnInfo _ => defs := defs + 1
-    | _ => continue
-    if c.isUnsafe then throwError "Unsafe declaration {n}"
-    for a in ← collectAxioms n do
-      unless allowed.contains a do throwError "Forbidden dependency {a} of {n}"
-      unless seen.contains a do seen := seen.push a
+  -- Use the defining module, since equation lemmas can have another namespace.
+  let mut modules : Std.HashSet Name := {}
+  let mut constantNames : Std.HashSet Name := {}
+  for modName in env.header.moduleNames, data in env.header.moduleData do
+    unless (`Geometry).isPrefixOf modName do continue
+    modules := modules.insert modName
+    for c in data.constants do
+      let n := c.name
+      if constantNames.contains n then continue
+      constantNames := constantNames.insert n
+      match c with
+      | .axiomInfo _ => throwError "Project axiom {n}"
+      | .thmInfo _ => thms := thms + 1
+      | .defnInfo _ => defs := defs + 1
+      | _ => continue
+      if c.isUnsafe then throwError "Unsafe declaration {n}"
+      for a in ← collectAxioms n do
+        unless allowed.contains a do throwError "Forbidden dependency {a} of {n}"
+        unless seen.contains a do seen := seen.push a
+  let root : System.FilePath := "Geometry"
+  for file in ← root.readDir do
+    unless file.path.extension == some "lean" do continue
+    let stem := (file.fileName.dropSuffix ".lean").toString
+    unless modules.contains (Name.str `Geometry stem) do
+      throwError "Module {file.fileName} missing from audit imports"
   if thms == 0 || defs == 0 then throwError "Geometry is missing"
-  logInfo m!"Checked {thms} theorems and {defs} definitions, including auxiliaries. Axioms: {seen}"
-  -- Compare the ordered list with the numbering of the published paper.
-  let counts := [3,3,4,3,2,1,4,1,2,4,2,3,1,2,2]
-  let wanted := counts.zipIdx.flatMap fun (size, i) =>
-    (List.range size).map fun j => s!"{i + 1}.{j + 1}"
+  logInfo m!"Checked {thms} theorems and {defs} definitions, including auxiliaries across {modules.size} modules. Axioms: {seen}"
+  -- Match both the numbering and the kind of each item in v1.
+  let sections := ["TTT", "LLL", "LTLL", "LLP", "LL", "L", "DLLP", "L",
+    "LL", "LELL", "LT", "LLP", "L", "LP", "PC"]
+  let mut wanted : Array String := #[]
+  for sectionKinds in sections, i in [:sections.length] do
+    for code in sectionKinds.toList, j in [:sectionKinds.length] do
+      let word := match code with
+        | 'T' => "Theorem"
+        | 'L' => "Lemma"
+        | 'P' => "Proposition"
+        | 'C' => "Corollary"
+        | 'E' => "Example"
+        | 'D' => "Definition"
+        | _ => "Invalid"
+      wanted := wanted.push s!"{word} {i+1}.{j+1}"
   let index ← IO.FS.readFile "../COVERAGE.md"
-  let mut refs : Array (String × String × String) := #[]
+  let mut labels : Array String := #[]
+  let mut links : Nat := 0
+  let mut references : Nat := 0
   for row in index.splitOn "\n" do
-    unless row.startsWith "| " && row.contains " | [" do continue
-    let [label, links, _] := (row.drop 2).toString.splitOn " | "
+    unless row.startsWith "| " do continue
+    if row.startsWith "| Result " || row.startsWith "| --- " then continue
+    let [label, entries, _] := (row.drop 2).toString.splitOn " | "
       | throwError "Malformed paper index entry {row}"
-    let [_, number] := label.splitOn " " | throwError "Malformed result label {label}"
-    let link := ((links.drop 1).toString.splitOn ")").head!
-    let [decl, path] := link.splitOn "](" | throwError "Malformed link {link}"
-    unless path.endsWith ".lean" && (← System.FilePath.pathExists ("../" ++ path)) do
-      throwError "Missing module file {path}"
-    let mod := if path.startsWith "Geometry/" then (path.drop 9).toString else path
-    refs := refs.push (number, decl, (mod.dropSuffix ".lean").toString.replace "/" ".")
-  unless refs.toList.map Prod.fst == wanted do throwError "Wrong paper numbering"
-  let names := Std.HashSet.ofList (refs.toList.map fun r => r.2.1)
-  let mut found : Std.HashSet (String × String) := {}
-  for (n, c) in env.constants.toList do
-    unless n.isStr && names.contains n.getString! do continue
-    unless c matches .thmInfo _ | .defnInfo _ do continue
-    let some idx := env.getModuleIdxFor? n | continue
-    found := found.insert (n.getString!, env.header.moduleNames[idx.toNat]!.toString)
-  for (number, decl, mod) in refs do
-    unless found.contains (decl, mod) do throwError "No {decl} in {mod} for {number}"
-  logInfo m!"Verified the first declaration link for each of {refs.size} numbered results."
+    labels := labels.push label
+    unless entries.startsWith "[" do throwError "Missing reference for {label}"
+    let principal := ((entries.drop 1).toString.splitOn "](").head!
+    let mut first := true
+    for part in (row.splitOn "](").drop 1 do
+      let [path, title] := ((part.splitOn ")").head!).splitOn " \""
+        | throwError "Missing declarations for {label}: {part}"
+      unless path.endsWith ".lean" && title.endsWith "\"" &&
+          (← System.FilePath.pathExists ("../" ++ path)) do
+        throwError "Bad link for {label}: {path}"
+      let file := if path.startsWith "Geometry/" then (path.drop 9).toString else path
+      let modName := ((file.dropSuffix ".lean").toString.replace "/" ".").toName
+      let mut inLink : Std.HashSet Name := {}
+      for ref in (title.dropEnd 1).toString.splitOn ", " do
+        let [kind, fullName] := ref.splitOn " " | throwError "Malformed reference {ref}"
+        let n := fullName.toName
+        unless (`WeakUnits).isPrefixOf n && !n.isInternal && n.toString == fullName do
+          throwError "Expected a public project declaration at {ref}"
+        if inLink.contains n then throwError "Duplicate reference {ref}"
+        inLink := inLink.insert n
+        let some info := env.find? n | throwError "Unknown declaration {n} in {label}"
+        let some idx := env.getModuleIdxFor? n | throwError "No module for {n}"
+        let actual := env.header.moduleNames[idx.toNat]!
+        unless actual == modName do throwError "{n} is in {actual}, expected {modName}"
+        match kind, info with
+        | "theorem", .thmInfo _ | "def", .defnInfo _ => pure ()
+        | _, _ => throwError "Wrong declaration kind for {ref}"
+        if first then
+          unless n.getString! == principal do throwError "Wrong first declaration for {label}"
+          first := false
+        references := references + 1
+      links := links + 1
+    if first then throwError "No declarations for {label}"
+  unless labels == wanted do throwError "Wrong paper numbering or result kind {labels}"
+  logInfo m!"Verified {references} declaration references in {links} links for {labels.size} numbered entries."
 LEAN
