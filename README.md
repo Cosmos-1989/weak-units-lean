@@ -823,6 +823,36 @@ model. [ChoiceNaturality](Geometry/Geometry/ChoiceNaturality.lean) proves
 naturality up to homotopy with both endpoints fixed when the square of
 localization units commutes strictly.
 
+### The full target defined by top fibres
+
+[FullPresentationTheorems](Geometry/Geometry/FullPresentationTheorems.lean)
+uses two predicates on complete objects. The Θ predicate tests each
+top fibre over a prescribed parallel pair. The multifold predicate
+uses the corresponding condition on top hom spaces.
+[TargetProperty](Geometry/Geometry/TargetProperty.lean) takes the full
+subquasicategory on objects equivalent to an object with that property,
+in any localization of the unrestricted complete models.
+
+[FullTargetUnit](Geometry/Geometry/FullTargetUnit.lean) factors the map
+of ordinary nerves uniquely through this subcategory. The factor itself
+is a localization. [ArbitraryImage](Geometry/Geometry/ArbitraryImage.lean)
+and [ImageByComparison](Geometry/Geometry/ImageByComparison.lean) give
+the test on arbitrary representatives and on functors induced between
+chosen models. [FullTupleIsomorphism](Geometry/Geometry/FullTupleIsomorphism.lean)
+and [IsomorphicTuples](Geometry/Geometry/IsomorphicTuples.lean) identify
+the fixed-vertex fibres of each full inclusion, including diagrams of
+arbitrary shape. [FullImageFibres](Geometry/Geometry/FullImageFibres.lean)
+deduces the mapping-space comparisons in the ambient category.
+
+[IntrinsicPresentation](Geometry/Geometry/IntrinsicPresentation.lean)
+combines Theorems 1.1 and 1.2 for one realization on the intrinsic cell
+source. A strict arrow passes the cellwise DK test exactly when its
+image becomes invertible in the unrestricted target.
+[CorollaryOverGrid](Geometry/Geometry/CorollaryOverGrid.lean) identifies
+both units of Corollary 15.2 over the same full fourfold target.
+[TrianglesGiveInverses](Geometry/Geometry/TrianglesGiveInverses.lean)
+recovers the two inverse identities from the comparison triangles.
+
 ### Comparing the two homotopy categories
 
 The horizontal simplicial set maps naturally to the simplicial set of

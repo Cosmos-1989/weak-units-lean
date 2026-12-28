@@ -65,3 +65,4 @@ public import Geometry.LocalizedPoint
 public import Geometry.ArrowWords
 public import Geometry.TerminalWalkingPoint
 public import Geometry.ChoiceNaturality
+public import Geometry.IntrinsicPresentation

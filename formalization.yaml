@@ -815,6 +815,14 @@ fidelity:
     fibres with these actual arrow complexes, preserving generators
     and evaluating all words in ordinary localization. When the units
     commute strictly, ChoiceNaturality keeps both endpoints fixed.
+    The full target in FullPresentationTheorems is specified by the
+    top-fibre predicate on complete objects. For any localization of
+    the unrestricted complete objects, the actual map of ordinary
+    nerves factors uniquely into this full subcategory and the factor
+    is a localization. IntrinsicPresentation gives the cellwise DK
+    criterion for this very map in both ambient targets. The two
+    comparisons in CorollaryOverGrid commute with the localization units
+    into the same full fourfold target up to natural equivalence.
     HomotopyWords proves the canonical equivalence between words
     and the homotopy category of the localized quasicategory.
     WordComponents computes the components of every localized
