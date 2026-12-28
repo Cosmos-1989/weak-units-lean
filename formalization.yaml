@@ -7,7 +7,13 @@ project:
     drawings. Full regions give linear contexts and pairwise compatibility
     produces a unique signed cube. Both braid words lift through actual
     square swaps. The resulting unmarked histories are in bijection with
-    linear extensions, and positive factorizations with chains of cuts. We realize chains of ideals, contract the poset
+    linear extensions, and positive factorizations with chains of cuts.
+    The same event coordinates give order isomorphisms for disjoint
+    products, for slot substitutions and for the refinement order on
+    factorizations. For the comparison on free towers we recover the
+    top ordinal map by counting the finer blocks below each cut and
+    prove the formula for iterated restriction.
+    We realize chains of ideals, contract the poset
     of proper nonempty ideals when there is a comparable pair, and prove
     trivial monodromy after unary padding in a projected cut model.
     For Example 10.2 we construct the actual typed free word and

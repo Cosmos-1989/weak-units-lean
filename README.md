@@ -2354,6 +2354,16 @@ arity and coarity.
   the legal readings and the flags of ideals. [TopStringFlags](WeakUnits/TopStringFlags.lean)
   identifies these flags with composable lists at the specified endpoints.
   Identities correspond exactly to an empty event set.
+  [RegisteredSchedule](WeakUnits/RegisteredSchedule.lean) uses the very same
+  event indices as the subdivision functor. In the geometry package,
+  [OccurrenceHistories](Geometry/Geometry/OccurrenceHistories.lean) gives a
+  bijection between order-preserving bijections to a finite ordinal and
+  based sequential histories. [OccurrenceExchange](Geometry/Geometry/OccurrenceExchange.lean)
+  characterizes the unique swap at a specified position by incomparability.
+  [OccurrenceRefinement](Geometry/Geometry/OccurrenceRefinement.lean) identifies
+  the refinement order on lists of nonidentity factors with sublist
+  inclusion on strict chains in the open interval between the empty and
+  full lower sets. Removing the one-term list removes exactly the empty chain.
 * [OccurrenceAssembly](WeakUnits/OccurrenceAssembly.lean) records changes
   of presentations inside iterated substitutions, including both unit
   laws, associativity and middle-four interchange. Tagging individual
@@ -2367,6 +2377,29 @@ arity and coarity.
   generators with the required faces.
 
 ### Active subdivisions and contraction of top strings (§4)
+
+**Tracing an event through the comparison.**
+[RegisteredProduct](WeakUnits/RegisteredProduct.lean) identifies the map
+on histories with the map detected by all simultaneous cuts.
+[GlobalSlotNames](WeakUnits/GlobalSlotNames.lean) constructs a product
+expression for each planar label and for every local restriction.
+The tag of an event is independent of these expressions.
+[OccurrenceSlots](Geometry/Geometry/OccurrenceSlots.lean) gives an order
+isomorphism from the dependent sum of the visited event posets and proves
+that the embeddings compose along refinements.
+
+For an arbitrary tower of free extensions, [UniversalRanks](Geometry/Geometry/UniversalRanks.lean)
+computes the object of the Grothendieck construction in Lemma 4.1.
+Each slot carries a monotone surjection to a finite ordinal.
+[UniversalRankMaps](Geometry/Geometry/UniversalRankMaps.lean) tests an
+individual map of Θ₃ against these ranks. For every visited pair of slots
+the finer blocks map monotonically to the coarse blocks. Their image is
+exactly the set of coarse blocks meeting the finer slot.
+[SurvivingBlocks](Geometry/Geometry/SurvivingBlocks.lean) counts the
+finer blocks below each cut, including the cases of empty slots and
+stationary cuts. [BlockFunctoriality](Geometry/Geometry/BlockFunctoriality.lean)
+proves the composition formulas for both the block assignment and the top
+ordinal map.
 
 [Regions](WeakUnits/Regions.lean) separates labelled occurrences in a
 product, including repeated generators. Its proof tests all simultaneous
