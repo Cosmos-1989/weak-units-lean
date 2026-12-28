@@ -821,6 +821,14 @@ fidelity:
     the complete reflection of the simplicial nerve. Its comparison with
     the complete reflection of the relative nerve is strict on ordinary
     arrows and a homotopy equivalence on each completed mapping complex.
+    SmallTargetPrinciple transfers universality from small complete
+    targets to all universes by constructing small subobjects closed
+    under a set of extension operations. ThetaLineEquivalence identifies
+    both completeness tests on the ordinal category. SmallSegalDK proves
+    the full Dwyer–Kan statement on the large reflection of a small
+    injectively fibrant Segal space, including all strict tuple fibres.
+    SupportedCompletion proves the corresponding fixed-tuple theorem
+    on stages supported on a small Segal subobject.
     PresheafResults uses full subcategories of Mathlib simplicial
     presheaves for the complete targets. Weak equivalences are tested
     objectwise by internal homs into all Mathlib Kan complexes. The

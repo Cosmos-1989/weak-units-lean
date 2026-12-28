@@ -18,7 +18,7 @@ namespace Pin
 open Repeat
 variable {A B D : Space.{0} 1} {a : Hom (row 1) A} {b : Hom (row 1) B} {i : Hom A B}
 
-theorem over_identity (d : CSS.Complete Z) {T : Space.{0} 0}
+theorem over_identity (d : Spinal Z) {T : Space.{0} 0}
     (x : Hom T (layer Z 0)) :
     Over (arrow Z) (x.comp (act Z (Delta.drop 1))) := by
   let a := x.comp (act Z (Delta.drop 1))
@@ -37,13 +37,13 @@ theorem over_identity (d : CSS.Complete Z) {T : Space.{0} 0}
   exact ⟨w,v,(congrArg (fun y => Hom.comp y (evaluateRow Z 1)) t).trans
     (congrArg (Hom.comp a) (row_id _ _))⟩
 
-theorem over_components (d : CSS.Complete Z) (a : Hom (Simplex.disk m) (layer Z 1))
+theorem over_components (d : Spinal Z) (a : Hom (Simplex.disk m) (layer Z 1))
     (h : Lands (units Z) a) : Over (arrow Z) a := by
   let z : (Simplex.disk m).pt () 0 := ((),Delta.point 0)
   obtain ⟨x,k⟩ := units_iff.mp (h z)
   have v := (Simplex.retract a).trans
     (Simplex.same (X := layer Z 1) (x := a.app z) (y := identity Z x) k)
-  apply (Over.path (arrow_fibre d.fibrant) v).mpr
+  apply (Over.path (arrow_fibre d.1) v).mpr
   let b := Simplex.fixed (Simplex.disk m) (X := layer Z 0) x
   have e : Simplex.fixed (Simplex.disk m) (X := layer Z 1) (identity Z x) =
       b.comp (act Z (Delta.drop 1)) :=
@@ -53,12 +53,16 @@ theorem over_components (d : CSS.Complete Z) (a : Hom (Simplex.disk m) (layer Z 
 
 def gate (d : CSS.Complete Z) := land _ (arrow_lands d)
 
-theorem gate_trivial (d : CSS.Complete Z) : Trivial (gate d) := by
+theorem gate_of (d : Spinal Z) (v : Lands (units Z) (arrow Z)) :
+    Trivial (land _ v) := by
   apply Simplex.trivial
   intro m U a b e
   obtain ⟨w,l,r⟩ := over_components d (b.comp (incl _)) (fun x => (b.app x).property) U a
     (congrArg (fun h => Hom.comp h (incl (units Z))) e)
   exact ⟨w,l,Hom.ext fun x => Subtype.ext (app_eq r x)⟩
+
+theorem gate_trivial (d : CSS.Complete Z) : Trivial (gate d) :=
+  gate_of (spinal d) (arrow_lands d)
 
 end Pin
 

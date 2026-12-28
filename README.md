@@ -960,6 +960,36 @@ an isomorphism from each mapping complex to the corresponding arrow fibre.
    compares the completed models. The identification in the preceding
    paragraph uses the original mapping complexes.
 
+### Fixed tuples and change of universe
+
+[SmallSegalDK](WeakUnits/SmallSegalDK.lean) proves that the unit of
+complete Segal reflection is a Dwyer–Kan equivalence for a small
+injectively fibrant Segal space. It is surjective on components of the
+object space. For every finite tuple of objects the map of strict
+fibres has a vertical simplicial homotopy inverse. In particular the
+endpoints of arrows stay fixed. The target of this unit is the same
+large reflection used in the localization construction.
+
+* [BoundedSegalTests](WeakUnits/BoundedSegalTests.lean) reduces the
+  lifting tests to subobjects of quotients of individual representables.
+  [SmallClosedModels](WeakUnits/SmallClosedModels.lean) uses terms for
+  chosen fillers to construct small complete Segal subobjects.
+  [SmallTargetPrinciple](WeakUnits/SmallTargetPrinciple.lean) then
+  transfers the universal property to arbitrary target universes.
+* [ThetaLineFibrancy](WeakUnits/ThetaLineFibrancy.lean) and
+  [ThetaLineSpines](WeakUnits/ThetaLineSpines.lean) identify the cylinder
+  and spine tests with injective fibrancy and core restriction on Θ₁.
+  [ThetaLineEquivalence](WeakUnits/ThetaLineEquivalence.lean) identifies
+  the walking-isomorphism test with saturation and the inverse-triangle
+  condition. The proof extends an inverse pair through the horizontal
+  Kan core and proves the converse by the two alternating triangles.
+* [ThetaLineFixed](WeakUnits/ThetaLineFixed.lean) applies the Θ completion
+  theorem to each tuple. [SmallReflectorTransfer](WeakUnits/SmallReflectorTransfer.lean)
+  proves independence from the particular complete target satisfying the
+  universal property. [SupportedCompletion](WeakUnits/SupportedCompletion.lean)
+  applies this to the stages of the large reflector supported on small
+  Segal subobjects.
+
 ### Complete Θₙ-spaces as Mathlib simplicial presheaves
 
 [SmallInternalHom](Geometry/Geometry/SmallInternalHom.lean) identifies

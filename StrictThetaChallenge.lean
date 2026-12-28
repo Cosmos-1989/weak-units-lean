@@ -2,15 +2,10 @@ module
 public import Std
 @[expose] public section
 
-/-!
-# Strict composition and weak units in dimension four
-
-Theorem `strict_theta` at the end compares the cellwise source of §14
-with complete Θ₄-spaces. Its inverse selects representatives as in
-Theorem 1.1. The same two functors satisfy the diagram comparison
-of §13 used for Theorem 1.2. No unit selector is part of an object.
--/
-
+/-! # Strict composition and weak units in dimension four
+Theorem `strict_theta` compares the cellwise source of §14 with complete Θ₄-spaces.
+The same functors select representatives and give the diagram comparison in §13.
+No unit selector belongs to the input data. -/
 /-! ## Cells over parallel boundaries and strict partial compositions -/
 namespace WeakUnits.Fibres
 universe u v
@@ -45,8 +40,10 @@ structure Layer (S : Signature B d directions) where
 def initial (directions : Nat := 4) : Signature PUnit.{u+1} 0 directions :=
   ⟨fun _ _ _ _ => False, fun h => False.elim h, fun h => False.elim h, fun h => False.elim h,
    fun _ h => False.elim h⟩
-def objects (O : Type u) (directions : Nat := 4) : Layer (initial directions) :=
-  ⟨fun _ => O, fun h => False.elim h, ⟨fun h => False.elim h,fun _ h => False.elim h⟩⟩
+def objects (O : Type u) (directions : Nat := 4) : Layer (initial directions) where
+  X _ := O
+  op h := False.elim h
+  laws := ⟨fun h => False.elim h,fun _ h => False.elim h⟩
 namespace Layer
 variable (A : Layer S)
 structure Ends where
@@ -126,7 +123,6 @@ theorem rect {i j a b c e f g h l} (ij : i < j) (ab : A.Join j a b f)
           exact ⟨_,.low r _ _ _ _,.top h _ _ _⟩
 def next : Signature A.Ends (d+1) directions := ⟨A.Join,A.bound,A.unique,A.triple,A.rect⟩
 end Layer
-
 /-! ## Free extension by typed binary products, modulo associativity and interchange -/
 inductive Term (S : Signature B d directions) (G : B → Type u) : B → Type u
   | gen {a} (x : G a) : Term S G a
@@ -198,7 +194,6 @@ end WeakUnits.Cells
 namespace WeakUnits.Cells
 universe u
 variable {B C : Type u} {d directions : Nat} {S : Signature B d directions} {T : Signature C d directions}
-
 /-! ## Identity actions and isomorphisms in successive ordinary truncations -/
 abbrev Parallel (A : Layer S) := ∀ b, A.X b → A.X b → Prop
 variable {X : Layer S} (Y : Layer X.next) (i : Fin directions) (h : i.val = d)
@@ -255,7 +250,6 @@ def seq (p : Step f X Y) (q : Step g Y Z) : Step (f.seq g) X Z where
 end Step
 def onObjects (f : B → C) : Step (FaceMap.ident initial) (objects B) (objects C) :=
   ⟨fun _ => f,fun h => False.elim h⟩
-
 /-! ## Strict maps and the recursive tests for preserving units and detecting equivalences -/
 structure StrictMap (A B : Four) where
   obj : A.O → B.O
@@ -303,7 +297,6 @@ structure Weak (f : StrictMap A B) : Prop where
   three : ∀ a, OnFibre (f.three.val a) (A.rel3 a) (B.rel3 _)
   four : ∀ a, Function.Injective (f.four.val a) ∧ Function.Surjective (f.four.val a)
 end WeakUnits.Cells.StrictMap
-
 /-! ## The lower-dimensional tests on free resolutions of a point -/
 namespace WeakUnits.Cells.Native
 variable {B C : Type} {d directions : Nat} {S : Signature B d directions}
@@ -334,8 +327,10 @@ def DK (h : d < 4) (u : A.X a → A'.X b)
   ∀ x y, Function.Injective (v x y) ∧ Function.Surjective (v x y)
 end OneMap
 namespace Arrays.PointModel
-def indiscrete (S : Signature B d) : Layer S :=
-  ⟨fun _ => Unit, fun _ _ _ => (), ⟨fun _ _ _ _ _ _ _ => rfl,fun _ _ _ _ _ _ _ _ _ _ _ => rfl⟩⟩
+def indiscrete (S : Signature B d) : Layer S where
+  X _ := Unit
+  op _ _ _ := ()
+  laws := ⟨fun _ _ _ _ _ _ _ => rfl,fun _ _ _ _ _ _ _ _ _ _ _ => rfl⟩
 abbrev vertex (d : Nat) := indiscrete (Slice.signature d)
 abbrev level (A : Layer S) := free A.next (fun _ => Unit)
 def selectObj (x : A.X a) : Step (Slice.atWall S a) (vertex d) A := ⟨fun _ _ => x, fun p => False.elim p⟩
@@ -454,7 +449,6 @@ end Arrays
 end WeakUnits.Cells.Native.Labels
 namespace WeakUnits.Cells.Native.FourNerve
 open Labels.Arrays
-
 /-! ## The four weak unit tests with compatibility under lower products -/
 structure Intrinsic (U : Four.{0}) : Prop where
   inFour : CompatibleUnits U.four 3 rfl U.equal4
@@ -465,7 +459,6 @@ structure Intrinsic (U : Four.{0}) : Prop where
   secondTest : AtTwo.Test (by decide) (by decide) (by decide) U.four
   firstTest : AtThree.Test (by decide) (by decide) (by decide) (by decide) U.four
 end WeakUnits.Cells.Native.FourNerve
-
 /-! ## Relative categories, natural weak equivalences and zigzags on small diagrams -/
 namespace WeakUnits.Ordinary
 universe u v w z
@@ -518,12 +511,16 @@ end WeakUnits.Ordinary
 namespace WeakUnits.Cells.Algebraic
 open Ordinary (Relative)
 open Native.FourNerve StrictMap
-def source : Relative.{1,0} :=
-  ⟨⟨{A : Four.{0} // Intrinsic A}, fun A B => {f : StrictMap A.val B.val // Unital f},
-    fun A => ⟨ident A.val,unital_id _⟩, fun f g => ⟨f.val.seq g.val,unital_seq f.property g.property⟩,
-    fun _ => rfl, fun _ => rfl, fun _ _ _ => rfl⟩, fun f => Weak f.val⟩
+def source : Relative.{1,0} where
+  Obj := {A : Four.{0} // Intrinsic A}
+  Hom A B := {f : StrictMap A.val B.val // Unital f}
+  one A := ⟨ident A.val,unital_id _⟩
+  mul f g := ⟨f.val.seq g.val,unital_seq f.property g.property⟩
+  left _ := rfl
+  right _ := rfl
+  assoc _ _ _ := rfl
+  weak f := Weak f.val
 end WeakUnits.Cells.Algebraic
-
 /-! ## Simplicial homotopy and the mapping test for weak equivalences -/
 namespace WeakUnits.Pasting
 structure Arrow (m n : Nat) where
@@ -688,7 +685,6 @@ def collapse (m : Nat) : Arrow m 0 := ⟨fun _ _ => 0, fun _ _ => Nat.le_refl _,
 end WeakUnits.Pasting.Graph
 namespace WeakUnits.Theta
 open Pasting
-
 /-! ## The iterated wreath category, with one inner arrow per crossed slot -/
 structure Shape (C : Cat) where
   len : Nat
@@ -821,7 +817,6 @@ theorem up_mul (f : C.hom x y) (g : C.hom y z) :
   exact component (up f) (up g) i i i (self i) (self i) h
 end Strings
 end WeakUnits.Theta
-
 /-! ## The lifting test for restriction along a union of representables -/
 namespace WeakUnits.Theta.Site
 structure SetPre (C : Cat) where
@@ -873,14 +868,19 @@ namespace Strings
 def endpoints (i j : Nat) (h : i ≤ j) (k : j ≤ n) : Arrow 1 n where
   atV a _ := if a = 0 then i else j
   bound _ _ := by split; exact Nat.le_trans h k; exact k
-  mono a b _ _ e := by split <;> split <;> omega
+  mono a b _ _ e := by
+    split <;> split
+    · exact Nat.le_refl _
+    · exact h
+    · rename_i ha hb
+      exact False.elim (ha (Nat.eq_zero_of_le_zero (Nat.le_trans e (Nat.le_of_eq hb))))
+    · exact Nat.le_refl _
 end Strings
 end WeakUnits.Theta
 namespace WeakUnits.Theta.Direct
 open Site Pasting
 noncomputable section
 variable {C : Cat} {n : Nat}
-
 /-! ## Inert globes, horizontal completeness on each suspension, and top fibres -/
 structure Cells (C : Cat) where
   disk : C.Obj → Prop
@@ -889,9 +889,9 @@ def step (s : Cells C) : Cells (wreath C) where
   disk x := x.len ≤ 1 ∧ ∀ i, s.disk (x.slot i)
   inert f := (∀ i h, f.outer.atV i h = f.outer.first + i) ∧
     ∀ i j h, s.inert (f.inner i j h)
-def cells : (n : Nat) → Cells (theta n)
-  | 0 => ⟨fun _ => True, fun _ => True⟩
-  | n+1 => step (cells n)
+def cells : (n : Nat) → Cells (theta n) :=
+  Nat.rec (motive := fun n => Cells (theta n)) ⟨fun _ => True,fun _ => True⟩
+    (fun _ s => step s)
 def Core (z : (theta n).Obj) (A : Part (yo z)) : Prop :=
   ∀ {x} (f : (theta n).hom x z), A.has f ↔
     ∃ y, ∃ a : (theta n).hom x y, ∃ b : (theta n).hom y z,
@@ -899,6 +899,8 @@ def Core (z : (theta n).Obj) (A : Part (yo z)) : Prop :=
 def Segal (T : Pre (theta n)) : Prop := InjectiveFor WeakMap T ∧ ∀ z A, Core z A → Exact T A (full _)
 open Strings Collapse.Wreath
 variable {X : Pre (wreath C)} {m : Nat}
+def axisLast (i j : Nat) (h : i ≤ j) : Arrow 1 j := endpoints i j h (Nat.le_refl j)
+
 def face (X : Pre (wreath C)) (f : Arrow m n) :
     Map (X.obj (horizontal C n)) (X.obj (horizontal C m)) :=
   X.act (lift (horizontal C m) f)
@@ -906,9 +908,9 @@ def Axis (X : Pre (wreath C)) : Prop :=
   let d := face X (Graph.collapse 1)
   IdentityFamilies d (face X (Arrow.pick (0 : Fin 2))) ∧
   ∀ t : (X.obj (horizontal C 3)).obj 0,
-    Meets d ((face X (endpoints 0 2 (by decide) (by decide))).app t) →
-    Meets d ((face X (endpoints 1 3 (by decide) (by decide))).app t) →
-    Meets d ((face X (endpoints 1 2 (by decide) (by decide))).app t)
+    Meets d ((face X (endpoints 0 2 (Nat.le.step (Nat.le_succ 0)) (Nat.le_succ _))).app t) →
+    Meets d ((face X (axisLast 1 3 (Nat.le.step (Nat.le_succ _)))).app t) →
+    Meets d ((face X (endpoints 1 2 (Nat.le_succ _) (Nat.le_succ _))).app t)
 def inner (X : Pre (wreath C)) : Pre C where
   obj x := X.obj (susp x)
   act f := X.act (up f)
@@ -938,14 +940,15 @@ def hom (X : Pre (wreath C)) (a b : Objects X) : Pre C where
   obj := fibre X a b
   act f := {
     app := fun t => ⟨(X.act (up f)).app t.val,
-      (fixed X f 0 (by decide) t.val).trans t.property.1,
-      (fixed X f 1 (by decide) t.val).trans t.property.2⟩
+      (fixed X f 0 (Nat.le_succ _) t.val).trans t.property.1,
+      (fixed X f 1 (Nat.le_of_eq rfl) t.val).trans t.property.2⟩
     natural := fun u t => Subtype.ext ((X.act (up f)).natural u t.val) }
   ident t := Subtype.ext ((inner X).ident t.val)
   comp f g t := Subtype.ext ((inner X).comp f g t.val)
-def Top : (n : Nat) → Pre (theta n) → Prop
-  | 0, T => ∃ (D : Type) (p : Map (T.obj ()) (discrete D)), HEquiv p
-  | n+1, T => ∀ a b : Objects (C := theta n) T, Top n (hom T a b)
+def Top : (n : Nat) → Pre (theta n) → Prop :=
+  Nat.rec (motive := fun n => Pre (theta n) → Prop)
+    (fun T => ∃ (D : Type) (p : Map (T.obj ()) (discrete D)), HEquiv p)
+    (fun n recTop T => ∀ a b : Objects (C := theta n) T, recTop (hom T a b))
 def Models (T : Pre (theta n)) : Prop := Segal T ∧ Axes n T ∧ Top n T
 end
 end WeakUnits.Theta.Direct
@@ -954,10 +957,15 @@ open Ordinary (Relative)
 open Pasting (WeakMap)
 noncomputable section
 variable {C : Cat}
-def category (P : Pre C → Prop) : Relative.{1,0} :=
-  ⟨⟨{X : Pre C // P X}, fun X Y => Transform X.val Y.val, fun _ => Transform.id _,
-    fun f g => f.thenMap g, fun _ => rfl, fun _ => rfl, fun _ _ _ => rfl⟩,
-    fun f => ∀ t, WeakMap (f.val t)⟩
+def category (P : Pre C → Prop) : Relative.{1,0} where
+  Obj := {X : Pre C // P X}
+  Hom X Y := Transform X.val Y.val
+  one _ := Transform.id _
+  mul f g := f.thenMap g
+  left _ := rfl
+  right _ := rfl
+  assoc _ _ _ := rfl
+  weak f := ∀ t, WeakMap (f.val t)
 end
 end WeakUnits.Theta.Positive.Rect.Direct
 namespace WeakUnits.Tamsamani
@@ -971,7 +979,6 @@ open Positive Cells.Algebraic
 open Ordinary (RelFun DiagramInverses)
 open Tamsamani (DetectsWeak)
 def spaces (n : Nat) := Rect.Direct.category (C := theta n) Models
-
 /-! ## A single pair of functors for the two main conclusions -/
 theorem strict_theta :
     ∃ (F : RelFun source (spaces 4)) (G : RelFun (spaces 4) source),

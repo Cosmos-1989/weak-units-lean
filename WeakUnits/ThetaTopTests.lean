@@ -36,15 +36,16 @@ def hom (X : Pre (wreath C)) (a b : Objects X) : Pre C where
   obj := fibre X a b
   act f := {
     app := fun t => ⟨(X.act (up f)).app t.val,
-      (fixed X f 0 (by decide) t.val).trans t.property.1,
-      (fixed X f 1 (by decide) t.val).trans t.property.2⟩
+      (fixed X f 0 (Nat.le_succ _) t.val).trans t.property.1,
+      (fixed X f 1 (Nat.le_of_eq rfl) t.val).trans t.property.2⟩
     natural := fun u t => Subtype.ext ((X.act (up f)).natural u t.val) }
   ident t := Subtype.ext ((inner X).ident t.val)
   comp f g t := Subtype.ext ((inner X).comp f g t.val)
 
-def Top : (n : Nat) → Pre (theta n) → Prop
-  | 0, T => ∃ (D : Type) (p : Map (T.obj ()) (discrete D)), HEquiv p
-  | n+1, T => ∀ a b : Objects (C := theta n) T, Top n (hom T a b)
+def Top : (n : Nat) → Pre (theta n) → Prop :=
+  Nat.rec (motive := fun n => Pre (theta n) → Prop)
+    (fun T => ∃ (D : Type) (p : Map (T.obj ()) (discrete D)), HEquiv p)
+    (fun n recTop T => ∀ a b : Objects (C := theta n) T, recTop (hom T a b))
 
 def Models (T : Pre (theta n)) : Prop := Segal T ∧ Axes n T ∧ Top n T
 
@@ -61,7 +62,8 @@ theorem top_iff {T : Pre (theta n)} (k : Outer.CompleteSegal T) :
     intro h
     exact ⟨_,(T.obj ()).quotient,.of_trivial h⟩
   | succ n ih =>
-    rw [Top,Rect.Multi.top_iff k]
+    rw [Rect.Multi.top_iff k]
+    change (∀ a b : Objects (C := theta n) T, Top n (hom T a b)) ↔ _
     exact forall_congr' fun a => forall_congr' fun b => ih (k.hom a b)
 
 theorem models_iff (T : Pre (theta n)) : Models T ↔ (truncated n).contains T := by

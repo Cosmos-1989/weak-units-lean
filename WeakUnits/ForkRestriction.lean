@@ -27,10 +27,10 @@ theorem branch_law (m : Nat) (Z : Space.{1} 1) :
       Hom.id (MapSpace (row m) Z) := congrArg (fun a => restrict a Z) e
   exact congrArg (fun f => Hom.comp f (double m Z)) j
 
-theorem fork_trivial (m : Nat) (d : CSS.Complete Z) :
+theorem fork_trivial (m : Nat) (d : Spinal Z) :
     Trivial (forget (forkEdge m) (incl (fork m)) Z) := by
   let f := forget (forkEdge m) (incl (fork m)) Z
-  have k : FibreMap f := fibre _ (fun _ _ _ _ h => Subtype.ext h) d.fibrant
+  have k : FibreMap f := fibre _ (fun _ _ _ _ h => Subtype.ext h) d.1
   obtain ⟨b,h⟩ := collapse m d (Hom.id _)
   have j := h.post (f.comp (shrink m Z))
   have u : (b.comp (double m Z)).comp (f.comp (shrink m Z)) = b.comp (double m Z) :=
@@ -43,12 +43,12 @@ theorem fork_trivial (m : Nat) (d : CSS.Complete Z) :
   exact .refl _
 
 theorem cancel (a : Hom (row 1) A) (i : Hom A B) {j : Hom B D}
-    (m : Mono j) (d : CSS.Complete Z)
+    (m : Mono j) (d : Spinal Z)
     (h : Trivial (forget a i Z)) (w : Trivial (forget a (i.comp j) Z)) :
     Trivial (forget (a.comp i) j Z) := by
   have t : Invertible (forget (a.comp i) j Z) := h.invertible.cancel_right w.invertible
   obtain ⟨s,l,r⟩ := t
-  exact (fibre _ m d.fibrant).trivial s (fun x => l.pre x) r.symm
+  exact (fibre _ m d.1).trivial s (fun x => l.pre x) r.symm
 
 end Pin
 

@@ -12,6 +12,8 @@ variable {C : Cat} {n : Nat}
 open Strings Collapse.Wreath
 variable {X : Pre (wreath C)} {m : Nat}
 
+def axisLast (i j : Nat) (h : i ≤ j) : Arrow 1 j := endpoints i j h (Nat.le_refl j)
+
 def face (X : Pre (wreath C)) (f : Arrow m n) :
     Map (X.obj (horizontal C n)) (X.obj (horizontal C m)) :=
   X.act (lift (horizontal C m) f)
@@ -22,9 +24,9 @@ def Axis (X : Pre (wreath C)) : Prop :=
   let d := face X (Graph.collapse 1)
   IdentityFamilies d (face X (Arrow.pick (0 : Fin 2))) ∧
   ∀ t : (X.obj (horizontal C 3)).obj 0,
-    Meets d ((face X (endpoints 0 2 (by decide) (by decide))).app t) →
-    Meets d ((face X (endpoints 1 3 (by decide) (by decide))).app t) →
-    Meets d ((face X (endpoints 1 2 (by decide) (by decide))).app t)
+    Meets d ((face X (endpoints 0 2 (Nat.le.step (Nat.le_succ 0)) (Nat.le_succ _))).app t) →
+    Meets d ((face X (axisLast 1 3 (Nat.le.step (Nat.le_succ _)))).app t) →
+    Meets d ((face X (endpoints 1 2 (Nat.le_succ _) (Nat.le_succ _))).app t)
 
 def inner (X : Pre (wreath C)) : Pre C where
   obj x := X.obj (susp x)

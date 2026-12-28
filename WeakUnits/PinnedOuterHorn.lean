@@ -35,7 +35,7 @@ theorem expansion (m : Nat) : Expansion (forkEdge (m+1)) (initial m) (cells m) w
 
 end Faces
 
-theorem horn_trivial (d : CSS.Complete Z) (m : Nat) :
+theorem horn_trivial (d : Spinal Z) (m : Nat) :
     Trivial (forget (hornEdge m) (incl (horn m)) Z) := by
   induction m using Nat.strongRecOn with
   | ind m ih =>

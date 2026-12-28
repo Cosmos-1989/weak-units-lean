@@ -48,7 +48,7 @@ theorem expansion : Expansion (Hom.id _) (alt 1) cells where
     exact ⟨rfl,rigid h (parity e)⟩
   covers := covers
 
-theorem pinned (d : CSS.Complete Z) : Trivial (forget (Hom.id _) (alt 1) Z) :=
+theorem pinned (d : Spinal Z) : Trivial (forget (Hom.id _) (alt 1) Z) :=
   expansion.trivial (fun m _ _ => horn_trivial d m)
 
 end Alternating

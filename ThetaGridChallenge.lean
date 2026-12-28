@@ -592,9 +592,9 @@ def step (s : Cells C) : Cells (wreath C) where
   inert f := (∀ i h, f.outer.atV i h = f.outer.first + i) ∧
     ∀ i j h, s.inert (f.inner i j h)
 
-def cells : (n : Nat) → Cells (theta n)
-  | 0 => ⟨fun _ => True, fun _ => True⟩
-  | n+1 => step (cells n)
+def cells : (n : Nat) → Cells (theta n) :=
+  Nat.rec (motive := fun n => Cells (theta n)) ⟨fun _ => True,fun _ => True⟩
+    (fun _ s => step s)
 
 /-- The union of the images of all inert maps from globes. -/
 def Core (z : (theta n).Obj) (A : Part (yo z)) : Prop :=
@@ -607,6 +607,8 @@ def Segal (T : Pre (theta n)) : Prop :=
 open Strings Collapse.Wreath
 variable {X : Pre (wreath C)} {m : Nat}
 
+def axisLast (i j : Nat) (h : i ≤ j) : Arrow 1 j := endpoints i j h (Nat.le_refl j)
+
 def face (X : Pre (wreath C)) (f : Arrow m n) :
     Map (X.obj (horizontal C n)) (X.obj (horizontal C m)) :=
   X.act (lift (horizontal C m) f)
@@ -617,9 +619,9 @@ def Axis (X : Pre (wreath C)) : Prop :=
   let d := face X (Graph.collapse 1)
   IdentityFamilies d (face X (Arrow.pick (0 : Fin 2))) ∧
   ∀ t : (X.obj (horizontal C 3)).obj 0,
-    Meets d ((face X (endpoints 0 2 (by decide) (by decide))).app t) →
-    Meets d ((face X (endpoints 1 3 (by decide) (by decide))).app t) →
-    Meets d ((face X (endpoints 1 2 (by decide) (by decide))).app t)
+    Meets d ((face X (endpoints 0 2 (Nat.le.step (Nat.le_succ 0)) (Nat.le_succ _))).app t) →
+    Meets d ((face X (axisLast 1 3 (Nat.le.step (Nat.le_succ _)))).app t) →
+    Meets d ((face X (endpoints 1 2 (Nat.le_succ _) (Nat.le_succ _))).app t)
 
 def inner (X : Pre (wreath C)) : Pre C where
   obj x := X.obj (susp x)
@@ -654,15 +656,16 @@ def hom (X : Pre (wreath C)) (a b : Objects X) : Pre C where
   obj := fibre X a b
   act f := {
     app := fun t => ⟨(X.act (up f)).app t.val,
-      (fixed X f 0 (by decide) t.val).trans t.property.1,
-      (fixed X f 1 (by decide) t.val).trans t.property.2⟩
+      (fixed X f 0 (Nat.le_succ _) t.val).trans t.property.1,
+      (fixed X f 1 (Nat.le_of_eq rfl) t.val).trans t.property.2⟩
     natural := fun u t => Subtype.ext ((X.act (up f)).natural u t.val) }
   ident t := Subtype.ext ((inner X).ident t.val)
   comp f g t := Subtype.ext ((inner X).comp f g t.val)
 
-def Top : (n : Nat) → Pre (theta n) → Prop
-  | 0, T => ∃ (D : Type) (p : Map (T.obj ()) (discrete D)), HEquiv p
-  | n+1, T => ∀ a b : Objects (C := theta n) T, Top n (hom T a b)
+def Top : (n : Nat) → Pre (theta n) → Prop :=
+  Nat.rec (motive := fun n => Pre (theta n) → Prop)
+    (fun T => ∃ (D : Type) (p : Map (T.obj ()) (discrete D)), HEquiv p)
+    (fun n recTop T => ∀ a b : Objects (C := theta n) T, recTop (hom T a b))
 
 def Models (T : Pre (theta n)) : Prop := Segal T ∧ Axes n T ∧ Top n T
 end

@@ -20,9 +20,9 @@ def step (s : Cells C) : Cells (wreath C) where
   inert f := (∀ i h, f.outer.atV i h = f.outer.first + i) ∧
     ∀ i j h, s.inert (f.inner i j h)
 
-def cells : (n : Nat) → Cells (theta n)
-  | 0 => ⟨fun _ => True, fun _ => True⟩
-  | n+1 => step (cells n)
+def cells : (n : Nat) → Cells (theta n) :=
+  Nat.rec (motive := fun n => Cells (theta n)) ⟨fun _ => True,fun _ => True⟩
+    (fun _ s => step s)
 
 /-- The union of the images of all inert maps from globes. -/
 def Core (z : (theta n).Obj) (A : Part (yo z)) : Prop :=
@@ -38,7 +38,8 @@ theorem cells_eq (n : Nat) :
   induction n with
   | zero => rfl
   | succ n ih =>
-    rw [cells,ih]
+    change step (cells n) = _
+    rw [ih]
     rfl
 
 theorem segal_iff (T : Pre (theta n)) :

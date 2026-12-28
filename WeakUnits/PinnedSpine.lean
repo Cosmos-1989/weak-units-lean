@@ -51,13 +51,13 @@ theorem strict_dup (m) (Z : Space.{1} 1) :
 
 def double (m) (Z : Space.{1} 1) := land _ (strict_dup m Z)
 
-theorem collapse {T : Space.{1} 0} (m : Nat) (d : CSS.Complete Z)
+theorem collapse {T : Space.{1} 0} (m : Nat) (d : Spinal Z)
     (a : Hom T (maps (first m) Z).obj) :
     ∃ b : Hom T (MapSpace (row m) Z), Homotopic a (b.comp (double m Z)) := by
   let v := a.comp (incl (maps (first m) Z))
   let f := v.comp (evaluateRow Z (m+1))
   have j {k} (x : T.pt () k) : StrictAt 0 (f.app x) := strict_at (a.app x).property
-  obtain ⟨b,e⟩ := lift_spine d (descend 0 f j)
+  obtain ⟨b,e⟩ := d.lift_spine (descend 0 f j)
   let g := b.comp (element Z m)
   have r : (g.comp (restrict (rowMap (dup 0)) Z)).comp (restrict (incl (spine (m+1))) Z) =
       v.comp (restrict (incl (spine (m+1))) Z) := by
@@ -68,7 +68,7 @@ theorem collapse {T : Space.{1} 0} (m : Nat) (d : CSS.Complete Z)
     have u : f.comp (element Z (m+1)) = v := congrArg (Hom.comp v) (elem_id _ _)
     rw [l,u] at t
     exact t
-  obtain ⟨w,p,q⟩ := homotopy (((CSS.tests Z).mp d).2.1 (m+1)).lifts
+  obtain ⟨w,p,q⟩ := homotopy (d.2 (m+1)).lifts
     v (g.comp (restrict (rowMap (dup 0)) Z)) (fun x => app_eq r.symm x)
   have l : Lands (maps (first m) Z) w := fun x =>
     (congrArg (fun y => (maps (spineEdge m) Z).has y) (q x)).mpr (a.app x.2).property

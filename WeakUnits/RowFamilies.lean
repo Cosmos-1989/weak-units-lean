@@ -46,15 +46,28 @@ theorem same_spine (d : CSS.Complete Z)
   rw [p,p] at w
   exact w
 
-theorem lift_spine (d : CSS.Complete Z)
+/-- The two conditions used to extend a pinned identity through the alternating
+simplices of the walking isomorphism. Neither uses completeness. -/
+def Spinal (X : Space.{v} 1) : Prop :=
+  Fibrant X ∧ ∀ m, Trivial (restrict (incl (spine m)) X)
+
+theorem spinal (d : CSS.Complete Z) : Spinal Z :=
+  ⟨d.fibrant,((CSS.tests Z).mp d).2.1⟩
+
+theorem Spinal.lift_spine (d : Spinal Z)
     (f : Hom (prod (spine m).obj (vert 1 T)) Z) :
     ∃ u : Hom T (layer Z m), restrictSpine u = f := by
-  obtain ⟨s,t⟩ := section_of_lifts (((CSS.tests _).mp d).2.1 m).lifts
+  obtain ⟨s,t⟩ := section_of_lifts (d.2 m).lifts
   let v := (enclose f).comp s
   let u := v.comp (evaluateRow Z m)
   have e := (as_spine u).trans ((congrArg (fun w => Hom.comp w (restrict (incl (spine m)) Z))
     (congrArg (Hom.comp v) (elem_id Z m))).trans (Hom.ext (fun x => t ((enclose f).app x))))
   exact ⟨u,(unpack_enclose _).symm.trans ((congrArg unpack e).trans (unpack_enclose _))⟩
+
+theorem lift_spine (d : CSS.Complete Z)
+    (f : Hom (prod (spine m).obj (vert 1 T)) Z) :
+    ∃ u : Hom T (layer Z m), restrictSpine u = f :=
+  (spinal d).lift_spine f
 
 end MG
 
