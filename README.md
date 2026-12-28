@@ -56,6 +56,30 @@ the strict inverse with the input through presheaf homotopies.
 includes these families and the universal properties for the same pair
 in a single theorem, `Localization.Wreath.joint`.
 
+[LabelledCylinderPresentation](Geometry/Geometry/LabelledCylinderPresentation.lean)
+uses the mapping-cylinder realization and its chosen inverse. The
+[labels of the representative](Geometry/Geometry/RepresentativeCellLabels.lean)
+lie in the original complete target. Each map of targets induces a
+[single path](Geometry/Geometry/InputLabelNaturality.lean) in the full
+space of positive labellings between the two composites.
+
+In every finite dimension, [ExactCells](Geometry/Geometry/AllCellComponents.lean)
+recovers the intrinsic quotient of parallel cells as the path components
+of the topological fibre over the two specified labels. This classification
+is equivalent to the original coverage test. It holds for
+[every strict representative](Geometry/Geometry/RectangularCellComponents.lean)
+of a covered coherent rectangular labelling. At the top degree the
+[deformation](Geometry/Geometry/TopCellCentres.lean) fixes the named
+vertex of each component throughout the interval. For a commuting
+square the [map on fibres](Geometry/Geometry/BoundaryClassMaps.lean)
+is the restriction of the ambient continuous map.
+[BoundaryGroupMaps](Geometry/Geometry/BoundaryGroupMaps.lean) detects
+the Dwyer–Kan condition using these maps, either by bijections on path
+components at all levels or by homotopy equivalences. The same maps
+induce isomorphisms of positive homotopy groups at every basepoint.
+[CylinderBoundaryMaps](Geometry/Geometry/CylinderBoundaryMaps.lean)
+applies these tests to the completed cylinder functor.
+
 [PresentationChallenge](PresentationChallenge.lean) states a joint version
 of Theorems 1.1 and 1.2 for complete four-fold spaces. It specifies the
 categories, both relative functors up to existence, reflection of weak

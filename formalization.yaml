@@ -371,6 +371,16 @@ status:
     detects all globe markings on the projections. We derive a
     sufficient condition for the universal comparison in terms of
     presentations of the source rows and coverage of outer units.
+    For strict labellings, AllCellComponents identifies every intrinsic
+    cell quotient with the components of its prescribed topological
+    fibre. The top reductions are stationary on all the named cells.
+    This holds for every strict representative of a covered coherent
+    rectangular labelling. On a commuting square, the continuous map
+    of these fibres restricts the map of ambient spaces. Testing its
+    components in every dimension is equivalent to the cellwise
+    Dwyer–Kan condition and to testing for homotopy equivalences.
+    LabelledCylinderPresentation supplies these tests and the labels in
+    the original target for the same functors as the localization.
     For arbitrary finite towers we prove Lemma 8.1 for coherent
     rectangular labellings, including spans with a backwards objectwise
     equivalence. We read the tests on components by homotopy right

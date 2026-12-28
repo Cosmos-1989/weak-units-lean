@@ -79,3 +79,4 @@ public import Geometry.UnitPresentation
 public import Geometry.CylinderRowsTheorem
 public import Geometry.IntegralSquareTheorem
 public import Geometry.RealizedSquareClass
+public import Geometry.LabelledCylinderPresentation

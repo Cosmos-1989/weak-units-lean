@@ -3179,3 +3179,7 @@ public import WeakUnits.DirectGlobeLabels
 public import WeakUnits.GlobeLabelNaturality
 public import WeakUnits.GlobeLabelTransfer
 public import WeakUnits.PresheafIntervals
+public import WeakUnits.ChosenContraction
+public import WeakUnits.ChosenVertices
+public import WeakUnits.LabelSquareDetection
+public import WeakUnits.TowerLabelSquare
