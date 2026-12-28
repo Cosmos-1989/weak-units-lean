@@ -22,6 +22,12 @@ project:
     preserves this class and labelled padding kills its multiples.
     The proof of Cells.Plane.SquareExample.summand uses the functorial
     quotient of integral cycles by two-simplex boundaries.
+    HomologyClassNaturality and CocyclePairing carry the class into
+    Mathlib simplicial homology, naturally for simplicial maps.
+    IntegralSquareTheorem splits off the integers by the same
+    eight-edge cycle. PaddingHomology proves vanishing of the induced
+    maps on all positive simplicial and singular homology groups
+    with the same substitution as the factor estimate in Lemma 10.3.
     Geometry.SquareLoop.example_10_2 computes the winding number via
     the real covering of the circle. It proves that the loop has
     infinite order in the topological fundamental group before and

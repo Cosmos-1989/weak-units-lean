@@ -3442,6 +3442,23 @@ of the integers into first homology whose entire image lies in the
 kernel of the induced map. No classification of other components or
 cycles is needed for this conclusion.
 
+[HomologyClassNaturality](Geometry/Geometry/HomologyClassNaturality.lean)
+sends an integral cycle to Mathlib's simplicial homology with any
+coefficient object in a preadditive category with small coproducts and
+homology. The map respects addition and commutes with simplicial maps.
+[CocyclePairing](Geometry/Geometry/CocyclePairing.lean) computes the
+composite with a cocycle as multiplication by the integral period.
+In [IntegralSquareTheorem](Geometry/Geometry/IntegralSquareTheorem.lean)
+this gives a split injection of ℤ into the standard integral first
+homology of the original presentation nerve, taking one to the class
+of the eight-edge cycle.
+
+[PaddingHomology](Geometry/Geometry/PaddingHomology.lean) uses a single
+substitution satisfying the factor estimate in Lemma 10.3 to kill
+simplicial homology in all positive degrees. Its realization kills
+positive singular homology, including the version on vertical strings.
+These vanishing statements use homotopy invariance on each side.
+
 The [circle map](Geometry/Geometry/CircleCocycle.lean) sends a simplex
 to the weighted average of the heights of its vertices modulo one.
 Restriction changes the origin of the heights by an integer, so this
