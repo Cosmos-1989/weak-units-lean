@@ -68,3 +68,4 @@ public import Geometry.ChoiceNaturality
 public import Geometry.IntrinsicPresentation
 public import Geometry.FreeTowerPushouts
 public import Geometry.CylinderRealization
+public import Geometry.CylinderPresentationTheorems

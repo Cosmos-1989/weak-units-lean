@@ -815,6 +815,10 @@ fidelity:
     fibres with these actual arrow complexes, preserving generators
     and evaluating all words in ordinary localization. When the units
     commute strictly, ChoiceNaturality keeps both endpoints fixed.
+    CylinderPresentationTheorems relates the completed pushout to
+    the chosen inverse functor, the full target and the Tamsamani
+    comparison. CylinderAtEndpoints computes the mapping spaces in
+    any chosen localization of the source on the marked sites.
     CylinderRealization attaches an individual cylinder for each
     marked image and completes the resulting pushout. It gives a
     strict functor and a natural comparison to the prescribed marked
