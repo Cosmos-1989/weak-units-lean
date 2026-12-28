@@ -530,7 +530,14 @@ fidelity:
     For Lemma 6.1 we identify the realized fixed-boundary fibre with
     the closed subspace defined by the two realized face maps. This uses
     preservation of arbitrary intersections and pullback along simplicial
-    inclusions. The topological component projection admits a continuous
+    inclusions. For a Kan complex we prove that the component test
+    is equivalent to free nullhomotopy of every map from a simplicial
+    sphere of positive dimension. Equivalently the canonical comparison
+    from each internal hom into that complex to the discrete functions on
+    components is a trivial fibration. These tests characterize existence
+    of a strict representative and the full target of the localization
+    in the theta and multisimplicial models.
+    The topological component projection admits a continuous
     section and a strong deformation onto it over the set of strict cells.
     The span is natural as a diagram of topological presheaves.
     The independent component_descent statement isolates the propagation

@@ -987,6 +987,37 @@ presented classes of models.
 [HomotopyAmalgamation](Geometry/Geometry/HomotopyAmalgamation.lean)
 specializes the comparison to the attaching square.
 
+### Recognizing zero-truncated fibres by spheres
+
+A Kan complex is a zero type exactly when every simplicial map
+from the boundary of a simplex of dimension at least two is freely
+nullhomotopic. The vertex of the constant map may vary with the map.
+[SphericalExtension](WeakUnits/SphericalExtension.lean) lifts the
+homotopy through the restriction of function complexes, so the filler
+has the original boundary.
+[SphericalTruncation](WeakUnits/SphericalTruncation.lean) supplies the
+converse and [FreeSphereTest](Geometry/Geometry/FreeSphereTest.lean)
+uses the standard boundaries in mathlib. This includes the empty complex.
+
+For any simplicial set `K` and zero type `L`, the canonical map
+from the internal hom to the discrete set of functions from π₀ K to
+π₀ L is a trivial fibration.
+[ComponentFunctionSpace](WeakUnits/ComponentFunctionSpace.lean)
+constructs it on simplices and
+[InternalComponents](Geometry/Geometry/InternalComponents.lean)
+identifies its value on each map with the induced map on components.
+[MappingClassNaturality](Geometry/Geometry/MappingClassNaturality.lean)
+proves naturality of the resulting bijection in both variables.
+
+[SphericalRepresentation](Geometry/Geometry/SphericalRepresentation.lean)
+shows that a complete Θ₄-space has a strict representative precisely
+when every fixed top fibre passes the sphere test. One can instead test
+the projection to components for weak equivalence, or test all internal
+homs as above. [SphericalPresentations](Geometry/Geometry/SphericalPresentations.lean)
+carries these criteria to the essential images in Theorem 1.2 and
+Proposition 15.1. The iterated comparison uses every pair of endpoints
+in each direction and works in every finite dimension.
+
 ### The full target defined by top fibres
 
 [FullPresentationTheorems](Geometry/Geometry/FullPresentationTheorems.lean)

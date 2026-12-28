@@ -3142,3 +3142,8 @@ public import WeakUnits.RelativeDiagramInverses
 public import WeakUnits.RelativeDiagramProduct
 public import WeakUnits.RelativeDiagrams
 public import WeakUnits.StrictDiagramLocalizations
+public import WeakUnits.ComponentFunctionSpace
+public import WeakUnits.DiscreteFunctionComplex
+public import WeakUnits.SphericalExtension
+public import WeakUnits.SphericalTop
+public import WeakUnits.SphericalTruncation
