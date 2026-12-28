@@ -3,10 +3,12 @@ public import WeakUnits.PointResolutions
 
 @[expose] public section
 
+variable {width : Nat}
+
 /-! # Assembling strict selectors on the marked point resolutions -/
 namespace WeakUnits.Cells
 open Theta Theta.Site Theta.Strings Theta.Collapse.Wreath Fibres
-variable {B C : Type} {n d : Nat} {S : Signature B d} {T : Signature C d}
+variable {B C : Type} {n d : Nat} {S : Signature B d width} {T : Signature C d width}
     {f : FaceMap S T} {a : B}
 noncomputable section
 
@@ -19,7 +21,7 @@ open Disks (globes)
 open Realization (insert realize send marked Pointwise)
 namespace Labels
 variable {A : Layer S} {N : System A.next (site n)}
-    {h : d < 4} {e : A.Ends}
+    {h : d < width} {e : A.Ends}
     {R H : (theta n).Obj}
 
 namespace Arrays
@@ -64,7 +66,7 @@ theorem lift_preserves (u : UnitMarking D') (e : Labels.Preserves m D (down D'))
 variable {L : Layer A.next} {F : FamilyOf (n := 1) (extend h (Native.constant L (site 0)))}
 
 def oneArrow (v : Cells.Hom L x x) (r : Cells.times L ⟨d,h⟩ rfl v v = v) :
-    Step (selectObj x).next (indiscrete (vertex d).next) L where
+    Step (selectObj x).next (indiscrete (vertex d width).next) L where
   val _ _ := v
   mult := by
     intro i a b c s t u
@@ -92,7 +94,7 @@ def oneSelector (u : UnitMarking F) {v : Cells.Hom L x x} (r : IsIdentity F a x 
 
 theorem one_selected (u : UnitMarking F) {v : Cells.Hom L x x} (r : IsIdentity F a x v) :
     ((oneSelector u r).map.val (theta 1).pt).app (m := 0)
-      (String.point (Native.constant (indiscrete (vertex d).next) (site 0)) (a := ()) ()) =
+      (String.point (Native.constant (indiscrete (vertex d width).next) (site 0)) (a := ()) ()) =
         String.point (Native.constant L (site 0)) x :=
   String.point_map (a := ()) (topMap (oneArrow v (idempotent r))) ()
 

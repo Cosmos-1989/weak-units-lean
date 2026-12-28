@@ -5,6 +5,8 @@ public import WeakUnits.NativeSelectorProduct
 
 @[expose] public section
 
+variable {width : Nat}
+
 /-! # Idempotence and the two translations for each actual selector -/
 
 namespace WeakUnits.Cells.Native.J
@@ -13,14 +15,14 @@ open Labels (FamilyOf atoms down)
 open Labels.Arrays
 open Labels.Arrays.PointModel (indiscrete level vertex selectObj)
 noncomputable section
-variable {B C : Type} {d m n : Nat} {S : Signature B d} {T : Signature C d}
+variable {B C : Type} {d m n : Nat} {S : Signature B d width} {T : Signature C d width}
     {A : Layer S} {a : B}
 
 open Labels.Arrays.PointModel
 open Tower (Strict)
 open Tower.Coord
 
-variable {U : Tower 4 A.next n} {h : d < 4} {x : A.X a} {e : d+1+n ≤ 4}
+variable {U : Tower width A.next n} {h : d < width} {x : A.X a} {e : d+1+n ≤ width}
     {q : U.layer.X (bd x x)}
 
 open Labels (ClassOf)
@@ -48,7 +50,7 @@ theorem right_cells (t : Selector e U q) (y : A.X a) :
     fun i u s => strict_right (t := i) w t.markedMap s u
   exact g.iff.trans (right_iff r (resolution _ _ e).recursive t.map (b := ()) _ ⟨_,g⟩)
 
-def cellTests (h : d < 4) (t : Selector e U q) : Prop :=
+def cellTests (h : d < width) (t : Selector e U q) : Prop :=
   equivalent U (bd x x) (U.layer.op (high h x x x) q q) q ∧
     (∀ y : A.X a, leftDK t.map (b := ()) (high h x x y)) ∧
     ∀ y : A.X a, rightDK t.map (b := ()) (high h y x x)

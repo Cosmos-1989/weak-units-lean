@@ -3,15 +3,17 @@ public import WeakUnits.TwoCellSelector
 
 @[expose] public section
 
+variable {width : Nat}
+
 /-! # Recovering a cancellable pseudo-idempotent from a weak unit -/
 namespace WeakUnits.Cells.Native.Labels.Arrays.PointModel
 open WeakUnits.Ordinary
 open WeakUnits.Theta WeakUnits.Theta.Site WeakUnits.Theta.Positive
 open Realization (send realize Pointwise)
 open Rect.Prolong.Tables (ProductCompatible)
-variable {B : Type} {d : Nat} {S : Signature B d} {A : Layer S}
+variable {B : Type} {d : Nat} {S : Signature B d width} {A : Layer S}
     {a : B} {x : A.X a} {L : Layer A.next} {K : Layer L.next}
-    {h : d < 4} {j : d+1 < 4}
+    {h : d < width} {j : d+1 < width}
 noncomputable section
 
 variable {F : FamilyOf (n := 2) (extend h (extend j (Native.constant K (site 0))))}

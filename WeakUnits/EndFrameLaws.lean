@@ -3,18 +3,20 @@ public import WeakUnits.EndFrameProducts
 
 @[expose] public section
 
+variable {width : Nat}
+
 /-! # Realization of the strict laws on the frame of invertible cells -/
 namespace WeakUnits.Cells.Native.Labels.Arrays.PointModel
 open WeakUnits.Ordinary
 open WeakUnits.Theta WeakUnits.Theta.Site WeakUnits.Theta.Positive
 open Realization (send realize Pointwise)
 open Rect.Prolong.Tables (ProductCompatible)
-variable {B : Type} {d : Nat} {S : Signature B d} {A : Layer S}
+variable {B : Type} {d : Nat} {S : Signature B d width} {A : Layer S}
     {a : B} {x : A.X a} {L : Layer A.next} {K : Layer L.next}
-    {h : d < 4} {j : d+1 < 4}
+    {h : d < width} {j : d+1 < width}
 noncomputable section
 
-variable {Y : Layer K.next} {l : d+2 < 4}
+variable {Y : Layer K.next} {l : d+2 < width}
 
 variable {F : FamilyOf (n := 3) (extend h (extend j (extend l (Native.constant Y (site 0)))))}
   {k : ProductCompatible (down (down (down F)))}
@@ -64,7 +66,7 @@ theorem laws (x : A.X a) : (frame u v w x).Laws := by
   let ac := low y p q s t
   let bd := low y q r t z
   let gh := high j (L.op y p s) (L.op y q t) (L.op y r z)
-  have ij : (⟨d,h⟩ : Fin 4) < ⟨d+1,j⟩ := Nat.lt_succ_self _
+  have ij : (⟨d,h⟩ : Fin width) < ⟨d+1,j⟩ := Nat.lt_succ_self _
   refine node_eq rfl rfl (rect_heq K ij ab cd ef ac bd gh a c e g)
     (rect_heq K ij ab cd ef ac bd gh b d₀ f k) ?_
   exact rect_heq Y ij (low ab a b c d₀) (low cd e f g k) (low ef _ _ _ _)

@@ -3,10 +3,12 @@ public import WeakUnits.WhiskeringFunctor
 
 @[expose] public section
 
+variable {width : Nat}
+
 /-! # Detecting equivalences of both strict whiskering functors -/
 namespace WeakUnits.Cells
 open Theta Theta.Site Theta.Strings Theta.Collapse.Wreath Fibres
-variable {B C : Type} {n d : Nat} {S : Signature B d} {T : Signature C d}
+variable {B C : Type} {n d : Nat} {S : Signature B d width} {T : Signature C d width}
     {f : FaceMap S T} {a : B}
 noncomputable section
 
@@ -19,7 +21,7 @@ open Disks (globes)
 open Realization (insert realize send marked Pointwise)
 namespace Labels
 variable {A : Layer S} {N : System A.next (site n)}
-    {h : d < 4} {e : A.Ends}
+    {h : d < width} {e : A.Ends}
     {R H : (theta n).Obj}
 
 namespace Arrays
@@ -39,7 +41,7 @@ open Theta.Positive.Selector
 
 namespace AtOne
 open PointModel OneMap
-variable {L : Layer A.next} {K : Layer L.next} {j : d+1 < 4}
+variable {L : Layer A.next} {K : Layer L.next} {j : d+1 < width}
   {F : FamilyOf (n := 2) (extend h (extend j (Native.constant K (site 0))))}
   {k : ProductCompatible (down (down F))}
   (u : LayerTest (n := 0) (down F) k) (w : Closed h (down F) a)

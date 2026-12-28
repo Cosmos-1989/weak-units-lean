@@ -4,6 +4,8 @@ public import WeakUnits.NativeSelector
 
 @[expose] public section
 
+variable {width : Nat}
+
 /-! # A strict selector induces a marked nerve map selecting the given vertex -/
 
 namespace WeakUnits.Cells.Native.J
@@ -12,14 +14,14 @@ open Labels (FamilyOf atoms down)
 open Labels.Arrays
 open Labels.Arrays.PointModel (indiscrete level vertex selectObj)
 noncomputable section
-variable {B C : Type} {d m n : Nat} {S : Signature B d} {T : Signature C d}
+variable {B C : Type} {d m n : Nat} {S : Signature B d width} {T : Signature C d width}
     {A : Layer S} {a : B}
 
 open Labels.Arrays.PointModel
 open Tower (Strict)
 open Tower.Coord
 
-variable {R : Tower 4 S n} {e : d+n ≤ 4} {p : R.layer.X a}
+variable {R : Tower width S n} {e : d+n ≤ width} {p : R.layer.X a}
 
 def Selector.markedMap (t : Selector e R p) :
     Marking.Hom ((point d n e).marks ()) (R.marks a) :=
@@ -32,15 +34,15 @@ theorem Selector.vertex (t : Selector e R p) (v : Obj (point d n e) ()) :
   rw [← h]
   exact (natural t.map y).trans (congrArg (fun x => name R (a := a) x) (t.picks y))
 
-variable {U : Tower 4 A.next n} {h : d < 4} {x : A.X a}
-    {q : U.layer.X (bd x x)} {g : d+1+n ≤ 4}
+variable {U : Tower width A.next n} {h : d < width} {x : A.X a}
+    {q : U.layer.X (bd x x)} {g : d+1+n ≤ width}
 
 theorem picks (t : Selector g U q) :
     Picks (N := U.system) (h := h) (Tower.step h A U).marks
       (name U q) (star g) t.markedMap :=
   t.vertex _
 
-theorem good (r : U.Recursive) (g : d+1+n ≤ 4) :
+theorem good (r : U.Recursive) (g : d+1+n ≤ width) :
     GoodPoint (N := U.system) (h := h) (Tower.step h A U).marks x ((point (d+1) n g).marks ()) :=
   good_point g (ready r) ((resolution _ _ g).resolved.point ())
     (ready (resolution _ _ g).recursive ())

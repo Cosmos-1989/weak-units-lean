@@ -4,6 +4,8 @@ public import WeakUnits.BinaryPresentation
 
 @[expose] public section
 
+variable {width : Nat}
+
 /-! # Restriction commutes with collecting hom systems -/
 namespace WeakUnits.Cells.Native.Labels
 open WeakUnits.Theta WeakUnits.Theta.Site WeakUnits.Theta.Positive
@@ -13,7 +15,7 @@ open Rect.Prolong.Tables (ProductCompatible)
 open Arrays (LayerTest)
 noncomputable section
 namespace Mixed
-variable {I : Type} {d n : Nat} {h : d < 4}
+variable {I : Type} {d n : Nat} {h : d < width}
 
 
 variable (r : I → Piece h n)

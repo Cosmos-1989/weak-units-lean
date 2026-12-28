@@ -5,10 +5,12 @@ public import WeakUnits.NativeSelectorProduct
 
 @[expose] public section
 
+variable {width : Nat}
+
 /-! # Both strict actions of an arbitrary two-dimensional selector -/
 namespace WeakUnits.Cells
 open Theta Theta.Site Theta.Strings Theta.Collapse.Wreath Fibres
-variable {B C : Type} {n d : Nat} {S : Signature B d} {T : Signature C d}
+variable {B C : Type} {n d : Nat} {S : Signature B d width} {T : Signature C d width}
     {f : FaceMap S T} {a : B}
 noncomputable section
 
@@ -21,7 +23,7 @@ open Disks (globes)
 open Realization (insert realize send marked Pointwise)
 namespace Labels
 variable {A : Layer S} {N : System A.next (site n)}
-    {h : d < 4} {e : A.Ends}
+    {h : d < width} {e : A.Ends}
     {R H : (theta n).Obj}
 
 namespace Arrays
@@ -42,7 +44,7 @@ open Theta.Positive.Selector
 
 namespace AtTwo
 open PointModel
-variable {L : Layer A.next} {K : Layer L.next} {Y : Layer K.next} {j : d+1 < 4} {l : d+2 < 4}
+variable {L : Layer A.next} {K : Layer L.next} {Y : Layer K.next} {j : d+1 < width} {l : d+2 < width}
   {F : FamilyOf (n := 3) (extend h (extend j (extend l (Native.constant Y (site 0)))))}
   {k : ProductCompatible (down (down (down F)))}
   (u : LayerTest (n := 0) (down (down F)) k)
@@ -66,7 +68,7 @@ theorem right_cells (y : A.X a) :
     fun t q s => strict_right (t := t) w (r.marked u v) s q
   exact e.iff.trans (Binary.right_two u v (b := ()) _ r.cells ⟨_,e⟩)
 
-abbrev node (Y : Layer K.next) (l : d+2 < 4) (p : Cells.Hom L x x) :=
+abbrev node (Y : Layer K.next) (l : d+2 < width) (p : Cells.Hom L x x) :=
   String.point (extend l (Native.constant Y (site 0))) p
 
 include u v in

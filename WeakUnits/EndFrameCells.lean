@@ -3,18 +3,20 @@ public import WeakUnits.EndFrameSteps
 
 @[expose] public section
 
+variable {width : Nat}
+
 /-! # The three strict products on the indiscrete last layer -/
 namespace WeakUnits.Cells.Native.Labels.Arrays.PointModel
 open WeakUnits.Ordinary
 open WeakUnits.Theta WeakUnits.Theta.Site WeakUnits.Theta.Positive
 open Realization (send realize Pointwise)
 open Rect.Prolong.Tables (ProductCompatible)
-variable {B : Type} {d : Nat} {S : Signature B d} {A : Layer S}
+variable {B : Type} {d : Nat} {S : Signature B d width} {A : Layer S}
     {a : B} {x : A.X a} {L : Layer A.next} {K : Layer L.next}
-    {h : d < 4} {j : d+1 < 4}
+    {h : d < width} {j : d+1 < width}
 noncomputable section
 
-variable {Y : Layer K.next} {l : d+2 < 4}
+variable {Y : Layer K.next} {l : d+2 < width}
 
 variable {F : FamilyOf (n := 3) (extend h (extend j (extend l (Native.constant Y (site 0)))))}
   {k : ProductCompatible (down (down (down F)))}
@@ -31,7 +33,7 @@ variable (E : Frame.Generator (units u v w x) p)
 
 local notation "Λ" => laws u v w x
 
-def cells : Step (faces u v w E).next (indiscrete (Faces d).next) Y where
+def cells : Step (faces u v w E).next (indiscrete (Faces d width).next) Y where
   val b _ := (Reading.top Λ E b.wall b.src b.tgt).to
   mult := by
     intro i a b r q _ _

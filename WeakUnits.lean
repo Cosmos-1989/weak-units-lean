@@ -3122,3 +3122,8 @@ public import WeakUnits.SlotEvents
 public import WeakUnits.SlotExpressions
 public import WeakUnits.SlotRankLaws
 public import WeakUnits.SlotSubstitution
+public import WeakUnits.CellSourceComparison
+public import WeakUnits.NativeSelectorTheorem
+public import WeakUnits.PointEvaluation
+public import WeakUnits.WalkingModel
+public import WeakUnits.WalkingProjection

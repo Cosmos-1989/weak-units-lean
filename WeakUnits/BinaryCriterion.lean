@@ -4,6 +4,8 @@ public import WeakUnits.BinarySets
 
 @[expose] public section
 
+variable {width : Nat}
+
 /-! # The binary Dwyer–Kan test at arbitrary depth -/
 namespace WeakUnits.Cells
 open Theta Theta.Site Theta.Strings Theta.Collapse.Wreath Fibres
@@ -18,13 +20,13 @@ open Realization (insert realize send marked Pointwise)
 open Outer.DK (sends onHomAt)
 open Pasting (HEquiv)
 
-variable {B C : Type} {n d : Nat} {S : Signature B d} {T : Signature C d}
+variable {B C : Type} {n d : Nat} {S : Signature B d width} {T : Signature C d width}
     {a : B} {b : C} {A : Layer S} {A' : Layer T} {N : System A.next (site n)}
-    {N' : System A'.next (site n)} {h : d < 4}
+    {N' : System A'.next (site n)} {h : d < width}
     {D : FamilyOf (n := n+1) (extend h N)}
     {E : FamilyOf (n := n+1) (extend h N')}
 open NamedColumn (V Column Chart)
-variable {R : Type} {U : Signature R d} {Z : Layer U} {K : System Z.next (site n)}
+variable {R : Type} {U : Signature R d width} {Z : Layer U} {K : System Z.next (site n)}
     {F : FamilyOf (n := n+1) (extend h K)} {z : R}
 
 namespace Binary

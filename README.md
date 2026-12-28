@@ -7,7 +7,9 @@ units in dimension four*, v1](https://hexagonmath.org/2612.01452v1)
 ([archived source and PDF](https://doi.org/10.5281/zenodo.25134091)).
 The library develops the combinatorics of pasting, strict globular
 resolutions, path extension, ordinary localization, relative nerves and
-the multisimplicial construction in the final section. Numbering follows v1.
+the multisimplicial construction in the final section. The
+[paper-to-code index](COVERAGE.md) follows all 37 numbered entries of v1.
+It records the principal hypotheses and identifies the modules to inspect.
 The [geometry package](Geometry/Geometry.lean) proves the join and
 contractibility results of §4 on ordinary geometric realizations,
 detects infinite order in the fundamental group of Example 10.2 and
@@ -155,23 +157,36 @@ proves that the four tests on cells characterize the recursive source.
 [WalkingPointChallenge](WalkingPointChallenge.lean) states six results
 on §14 entirely in cells. [PointTerminal](WeakUnits/PointTerminal.lean)
 gives the unique projection to the terminal tower.
+[WalkingModel](WeakUnits/WalkingModel.lean) gives a section of evaluation
+for heights at most three with exactly as many directions as the height.
+[PointEvaluation](WeakUnits/PointEvaluation.lean) identifies all maps out
+of this object with pairs consisting of an object and a selector.
+[WalkingProjection](WeakUnits/WalkingProjection.lean) proves the projection
+is a DK equivalence in every finite dimension.
+[LocalizedPoint](Geometry/Geometry/LocalizedPoint.lean) proves the image
+of the walking point terminal in any ordinary localization at those maps.
 [StrictPointSelection](WeakUnits/StrictPointSelection.lean) builds an
 actual strict map from the walking point, with its proof of preservation
 of all weak units. [CellSelectors](WeakUnits/CellSelectors.lean)
 identifies the recursive realization test with idempotence up to
 equivalence and the two Dwyer–Kan tests. The quantifiers range over
 **all** strict unit-preserving selectors. Only the inner hypotheses
-enter this identification. If just one choice passes at an object,
+enter this identification.
+[NativeSelectorTheorem](WeakUnits/NativeSelectorTheorem.lean) applies it
+to each globular category of dimension one through four, with both
+translations expressed as composites of strict maps.
+If just one choice passes at an object,
 [IntrinsicChoice](WeakUnits/IntrinsicChoice.lean) determines every passing
 choice there by its class in the ordinary truncation.
 
 [CellularTower](WeakUnits/CellularTower.lean) iterates the test down to
 sets and bijections. It also tests preservation of lower units by every
 binary operation. [CellSourceIso](WeakUnits/CellSourceIso.lean) gives a
-strict isomorphism of relative categories in dimension four, preserving
+strict isomorphism of relative categories through dimension four, preserving
 the underlying cells and maps. [IntrinsicLocalization](Geometry/Geometry/IntrinsicLocalization.lean)
-transfers the universal localization comparisons to this presentation
-for Θ₄, four-fold and Tamsamani targets.
+transports this isomorphism through localization for each of these
+dimensions. In dimension four this gives the comparisons with Θ₄,
+four-fold and Tamsamani targets.
 
 **Realized composition in Definition 7.1.** In every finite dimension,
 [TowerProduct](WeakUnits/TowerProduct.lean) constructs the strict product

@@ -4,6 +4,8 @@ public import WeakUnits.CancellationByUnits
 
 @[expose] public section
 
+variable {width : Nat}
+
 /-! # The selected coordinate is homotopic to the fixed input over every simplex -/
 
 namespace WeakUnits.Cells.Native.J
@@ -12,14 +14,14 @@ open Labels (FamilyOf atoms down)
 open Labels.Arrays
 open Labels.Arrays.PointModel (indiscrete level vertex selectObj)
 noncomputable section
-variable {B C : Type} {d m n : Nat} {S : Signature B d} {T : Signature C d}
+variable {B C : Type} {d m n : Nat} {S : Signature B d width} {T : Signature C d width}
     {A : Layer S} {a : B}
 
 open Labels.Arrays.PointModel
 open Tower (Strict)
 open Tower.Coord
 
-variable {U : Tower 4 A.next n} {h : d < 4} {x : A.X a} {e : d+1+n ≤ 4}
+variable {U : Tower width A.next n} {h : d < width} {x : A.X a} {e : d+1+n ≤ width}
     {q : U.layer.X (bd x x)}
 
 open Tower.Tensor
@@ -37,7 +39,7 @@ theorem fixed_point {K J L : Pasting.Simp} (j : Pasting.Map K J) (m : Pasting.Ma
   rw [hold_apply] at c
   exact c.trans (hold_path K b)
 
-theorem chosen_fixed (h : d < 4) (r : U.Recursive) (t : Choice e U q) (z : (theta n).Obj)
+theorem chosen_fixed (h : d < width) (r : U.Recursive) (t : Choice e U q) (z : (theta n).Obj)
     {K : Pasting.Simp} (j : Pasting.Map K (((point _ _ e).real ()).obj z)) :
     Homotopic (j.thenMap (((t.selector r).marked.action ()).val z)) (hold K (visit q z)) := by
   have l := (picks (h := h) (t.selector r)).selected
@@ -45,7 +47,7 @@ theorem chosen_fixed (h : d < 4) (r : U.Recursive) (t : Choice e U q) (z : (thet
   exact fixed_point j _ _ _ ((good (h := h) (x := x) r e).1 z) c
 
 section
-variable {F : FaceMap S T} {X : Tower 4 S n} {Y : Tower 4 T n}
+variable {F : FaceMap S T} {X : Tower width S n} {Y : Tower width T n}
     {p l : Strict F X Y}
 
 theorem same_action (a : p.Marked) (b : l.Marked) (g : p = l) (i : B) :

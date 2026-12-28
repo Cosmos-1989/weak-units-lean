@@ -13,16 +13,18 @@ open Ordinary (Relative RelFun)
 noncomputable section
 variable {n : Nat}
 
-abbrev Model (n : Nat) := {U : Tower 4 (initial 4) n // J.Cellular U}
+abbrev Model (n : Nat) := {U : Globular n // J.Cellular U}
+
+variable [J.UpToFour n]
 
 theorem recursive (X : Model n) : X.val.Recursive := (J.cellular_iff X.val).mp X.property
 
 structure Arrow (X Y : Model n) where
-  code : Strict.Code (FaceMap.ident (initial 4)) X.val Y.val
+  code : Strict.Code (FaceMap.ident (initial n)) X.val Y.val
   preserves : (Strict.decode code).preservesCells
 
 namespace Arrow
-variable {X Y Z : Model n} {u : Strict (FaceMap.ident (initial 4)) X.val Y.val}
+variable {X Y Z : Model n} {u : Strict (FaceMap.ident (initial n)) X.val Y.val}
 
 def read (p : Arrow X Y) := Strict.decode p.code
 
@@ -37,6 +39,7 @@ def pack (e : Marked u) : Arrow X Y :=
 theorem read_pack (e : Marked u) : (pack (X := X) (Y := Y) e).read = u :=
   Strict.decode_encode u
 
+omit [J.UpToFour n] in
 theorem ext {p q : Arrow X Y} (h : p.read = q.read) : p = q := by
   have e := congrArg Strict.encode h
   unfold read at e
@@ -56,7 +59,7 @@ theorem read_seq (p : Arrow X Y) (q : Arrow Y Z) : (p.seq q).read = p.read.seq q
 
 end Arrow
 
-def source (n : Nat) : Relative.{1,0} where
+def source (n : Nat) [J.UpToFour n] : Relative.{1,0} where
   Obj := Model n
   Hom := Arrow
   one := Arrow.id

@@ -12,7 +12,7 @@ open Disks (globes)
 open Realization (insert realize send Pointwise)
 open Pasting (HEquiv discrete_iff)
 open Theta.Positive.Selector
-variable {B C : Type} {d k : Nat} {S : Signature B d} {T : Signature C k}
+variable {B C : Type} {d k w v : Nat} {S : Signature B d w} {T : Signature C k v}
 
 noncomputable section
 namespace SelectorZero

@@ -4,18 +4,20 @@ public import WeakUnits.ReductionPowers
 
 @[expose] public section
 
+variable {width : Nat}
+
 /-! # The strict tensor on the category of endomorphisms at a fixed cell -/
 namespace WeakUnits.Cells.Native.Labels.Arrays.PointModel
 open WeakUnits.Ordinary
 open WeakUnits.Theta WeakUnits.Theta.Site WeakUnits.Theta.Positive
 open Realization (send realize Pointwise)
 open Rect.Prolong.Tables (ProductCompatible)
-variable {B : Type} {d : Nat} {S : Signature B d} {A : Layer S}
+variable {B : Type} {d : Nat} {S : Signature B d width} {A : Layer S}
     {a : B} {x : A.X a} {L : Layer A.next} {K : Layer L.next}
-    {h : d < 4} {j : d+1 < 4}
+    {h : d < width} {j : d+1 < width}
 noncomputable section
 
-structure Identities (h : d < 4) (j : d+1 < 4) (x : A.X a) (K : Layer L.next) where
+structure Identities (h : d < width) (j : d+1 < width) (x : A.X a) (K : Layer L.next) where
   id : ∀ p : Cells.Hom L x x, Cells.Hom K p p
   acts : ∀ p, Acts K ⟨d+1,j⟩ rfl (fun _ => Eq) (id p)
   paired : ∀ p q, K.op (low (high h x x x) p p q q) (id p) (id q) =

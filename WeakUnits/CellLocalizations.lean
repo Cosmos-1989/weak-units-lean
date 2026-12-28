@@ -1,5 +1,5 @@
 module
-public import WeakUnits.CellSourceIso
+public import WeakUnits.CellSourceComparison
 public import WeakUnits.GlobularInverses
 
 @[expose] public section
@@ -20,11 +20,9 @@ open Rezk.Kan
 open Theta.Positive.Rect.Multi (truncated four_laws)
 open Tamsamani.Coordinates.Completion (sets_laws)
 
-theorem laws : Rezk.WeakLaws (source 4) := iso.laws Globular.source_laws
+theorem laws : Rezk.WeakLaws (source 4) := cell_laws
 
-theorem identities : MG.Ids (source 4) := by
-  intro X
-  exact ofGlobular.weak _ (Globular.identities 4 (toModel X))
+theorem identities : MG.Ids (source 4) := cell_ids
 
 def realization := toGlobular.follow (Globular.realization 4)
 def folded := toGlobular.follow (Globular.folded 4)
@@ -34,13 +32,13 @@ def fromFolded := Globular.fromFolded.follow ofGlobular
 def fromSets := Globular.fromSets.follow ofGlobular
 
 theorem theta_diagrams : DiagramInverses realization fromTheta :=
-  iso.transport Globular.theta_diagrams
+  (iso (n := 4)).transport Globular.theta_diagrams
 
 theorem folded_diagrams : DiagramInverses folded fromFolded :=
-  iso.transport Globular.folded_diagrams
+  (iso (n := 4)).transport Globular.folded_diagrams
 
 theorem sets_diagrams : DiagramInverses toSets fromSets :=
-  iso.transport Globular.sets_diagrams
+  (iso (n := 4)).transport Globular.sets_diagrams
 
 theorem theta_inverses : LocalizedInverses realization fromTheta :=
   theta_diagrams.localize_both laws weak_laws identities (MG.globular_ids _)

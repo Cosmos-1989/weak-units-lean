@@ -3,6 +3,8 @@ public import WeakUnits.SingleTranslation
 
 @[expose] public section
 
+variable {width : Nat}
+
 /-! # Two reductions of the strict test to endomorphisms -/
 
 namespace WeakUnits.Cells.Native.J
@@ -11,14 +13,14 @@ open Labels (FamilyOf atoms down)
 open Labels.Arrays
 open Labels.Arrays.PointModel (indiscrete level vertex selectObj)
 noncomputable section
-variable {B C : Type} {d m n : Nat} {S : Signature B d} {T : Signature C d}
+variable {B C : Type} {d m n : Nat} {S : Signature B d width} {T : Signature C d width}
     {A : Layer S} {a : B}
 
 open Labels.Arrays.PointModel
 open Tower (Strict)
 open Tower.Coord
 
-variable {U : Tower 4 A.next n} {h : d < 4} {x : A.X a} {e : d+1+n ≤ 4}
+variable {U : Tower width A.next n} {h : d < width} {x : A.X a} {e : d+1+n ≤ width}
     {q : U.layer.X (bd x x)}
 
 open Tower.Tensor
@@ -26,7 +28,7 @@ open Tower.Tensor
 open Tower.Tensor (Binary Functorial functorial_iff)
 
 /-- Once a passing choice exists at x, only one endomorphism test is needed. -/
-theorem one_sided (r : Cellular U) (g : ClosedAt h U a)
+theorem one_sided [UpToFour width] (r : Cellular U) (g : ClosedAt h U a)
     {p : Cells.Hom U.layer x x} (s : Choice e U p) (v : passes h s)
     (q : Cells.Hom U.layer x x) (t : Choice e U q) :
     (passes h t ↔ equivalent U (bd x x) (U.layer.op (high h x x x) q q) q ∧

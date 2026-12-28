@@ -3,18 +3,20 @@ public import WeakUnits.EndFrameGenerator
 
 @[expose] public section
 
+variable {width : Nat}
+
 /-! # The first two layers of the strict selector for a point -/
 namespace WeakUnits.Cells.Native.Labels.Arrays.PointModel
 open WeakUnits.Ordinary
 open WeakUnits.Theta WeakUnits.Theta.Site WeakUnits.Theta.Positive
 open Realization (send realize Pointwise)
 open Rect.Prolong.Tables (ProductCompatible)
-variable {B : Type} {d : Nat} {S : Signature B d} {A : Layer S}
+variable {B : Type} {d : Nat} {S : Signature B d width} {A : Layer S}
     {a : B} {x : A.X a} {L : Layer A.next} {K : Layer L.next}
-    {h : d < 4} {j : d+1 < 4}
+    {h : d < width} {j : d+1 < width}
 noncomputable section
 
-variable {Y : Layer K.next} {l : d+2 < 4}
+variable {Y : Layer K.next} {l : d+2 < width}
 
 variable {F : FamilyOf (n := 3) (extend h (extend j (extend l (Native.constant Y (site 0)))))}
   {k : ProductCompatible (down (down (down F)))}
@@ -31,14 +33,14 @@ variable (E : Frame.Generator (units u v w x) p)
 
 local notation "Λ" => laws u v w x
 
-def arrows : Step (selectObj x).next (Words d) L where
+def arrows : Step (selectObj x).next (Words d width) L where
   val _ z := Reading.obj Λ E z
   mult := by
     intro i a b r q s t
     obtain rfl : i = ⟨d,h⟩ := Fin.ext (direction q)
     exact Reading.obj_mul Λ E q s t
 
-def faces : Step (arrows u v w E).next (Faces d) K where
+def faces : Step (arrows u v w E).next (Faces d width) K where
   val b t := Reading.face Λ E b t
   mult := by
     intro i a b r q s t

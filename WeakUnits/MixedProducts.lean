@@ -4,6 +4,8 @@ public import WeakUnits.RealizedMaps
 
 @[expose] public section
 
+variable {width : Nat}
+
 /-! # Transporting product presentations back to the original factors -/
 namespace WeakUnits.Cells.Native.Labels
 open WeakUnits.Theta WeakUnits.Theta.Site WeakUnits.Theta.Positive
@@ -13,7 +15,7 @@ open Rect.Prolong.Tables (ProductCompatible)
 open Arrays (LayerTest)
 noncomputable section
 namespace Mixed
-variable {I : Type} {d n : Nat} {h : d < 4}
+variable {I : Type} {d n : Nat} {h : d < width}
 
 open Assembly (stable productMap productMarks)
 open Outer (CompleteSegal)

@@ -3,6 +3,8 @@ public import WeakUnits.BinaryOperations
 
 @[expose] public section
 
+variable {width : Nat}
+
 /-! # The bijection test at the last pair of layers -/
 namespace WeakUnits.Cells
 open Theta Theta.Site Theta.Strings Theta.Collapse.Wreath Fibres
@@ -20,7 +22,7 @@ open Pasting (HEquiv)
 
 namespace Binary
 open Assembly (pairMarks)
-variable {B C R : Type} {d : Nat} {S : Signature B d} {T : Signature C d} {U : Signature R d}
+variable {B C R : Type} {d : Nat} {S : Signature B d width} {T : Signature C d width} {U : Signature R d width}
     {a : B} {b : C} {z : R}
     {M : System S (site 0)} {L : System T (site 0)} {P : System U (site 0)}
     {D : FamilyOf M} {E : FamilyOf L} {F : FamilyOf P}

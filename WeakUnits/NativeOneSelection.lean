@@ -4,10 +4,12 @@ public import WeakUnits.PointProjections
 
 @[expose] public section
 
+variable {width : Nat}
+
 /-! # The strict selector and the two explicit tests on ordinary hom categories -/
 namespace WeakUnits.Cells
 open Theta Theta.Site Theta.Strings Theta.Collapse.Wreath Fibres
-variable {B C : Type} {n d : Nat} {S : Signature B d} {T : Signature C d}
+variable {B C : Type} {n d : Nat} {S : Signature B d width} {T : Signature C d width}
     {f : FaceMap S T} {a : B}
 noncomputable section
 
@@ -20,7 +22,7 @@ open Disks (globes)
 open Realization (insert realize send marked Pointwise)
 namespace Labels
 variable {A : Layer S} {N : System A.next (site n)}
-    {h : d < 4} {e : A.Ends}
+    {h : d < width} {e : A.Ends}
     {R H : (theta n).Obj}
 
 namespace Arrays
@@ -41,9 +43,9 @@ namespace PointModel
 open Pasting (HEquiv)
 open Pasting.Translation (IsPoint)
 
-variable (h : d < 4)
+variable (h : d < width)
 
-abbrev pointObj := String.point (Native.constant (indiscrete (vertex d).next) (site 0)) (a := ()) ()
+abbrev pointObj := String.point (Native.constant (indiscrete (vertex d width).next) (site 0)) (a := ()) ()
 
 def terminal : Terminal (J₁ h ()) where
   atLevel _ _ := ⟨fun _ _ => (),fun _ => ()⟩
@@ -60,7 +62,7 @@ end PointModel
 
 namespace AtOne
 open PointModel
-variable {L : Layer A.next} {K : Layer L.next} {j : d+1 < 4}
+variable {L : Layer A.next} {K : Layer L.next} {j : d+1 < width}
   {F : FamilyOf (n := 2) (extend h (extend j (Native.constant K (site 0))))}
 
 theorem good : GoodPoint F x (J₁ j ()) :=

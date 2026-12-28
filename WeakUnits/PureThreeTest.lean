@@ -3,10 +3,12 @@ public import WeakUnits.PureThreeActions
 
 @[expose] public section
 
+variable {width : Nat}
+
 /-! # The cell criterion for each chosen three-dimensional selector -/
 namespace WeakUnits.Cells
 open Theta Theta.Site Theta.Strings Theta.Collapse.Wreath Fibres
-variable {B C : Type} {n d : Nat} {S : Signature B d} {T : Signature C d}
+variable {B C : Type} {n d : Nat} {S : Signature B d width} {T : Signature C d width}
     {f : FaceMap S T} {a : B}
 noncomputable section
 
@@ -19,7 +21,7 @@ open Disks (globes)
 open Realization (insert realize send marked Pointwise)
 namespace Labels
 variable {A : Layer S} {N : System A.next (site n)}
-    {h : d < 4} {e : A.Ends}
+    {h : d < width} {e : A.Ends}
     {R H : (theta n).Obj}
 
 namespace Arrays
@@ -40,7 +42,7 @@ open Theta.Positive.Selector
 namespace AtThree
 open PointModel
 variable {L : Layer A.next} {K : Layer L.next} {Y : Layer K.next} {Z : Layer Y.next}
-    {j : d+1 < 4} {l : d+2 < 4} {o : d+3 < 4}
+    {j : d+1 < width} {l : d+2 < width} {o : d+3 < width}
     {F : FamilyOf (n := 4) (extend h (extend j (extend l (extend o (Native.constant Z (site 0))))))}
     {k : ProductCompatible (down (down (down (down F))))}
     (u : LayerTest (n := 0) (down (down (down F))) k)

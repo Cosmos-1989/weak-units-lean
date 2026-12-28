@@ -3,6 +3,8 @@ public import WeakUnits.TowerSelectors
 
 @[expose] public section
 
+variable {width : Nat}
+
 /-! # Point selection in dimensions zero through three over every ambient boundary -/
 
 namespace WeakUnits.Cells.Native.J
@@ -11,18 +13,18 @@ open Labels (FamilyOf atoms down)
 open Labels.Arrays
 open Labels.Arrays.PointModel (indiscrete level vertex selectObj)
 noncomputable section
-variable {B C : Type} {d m n : Nat} {S : Signature B d} {T : Signature C d}
+variable {B C : Type} {d m n : Nat} {S : Signature B d width} {T : Signature C d width}
     {A : Layer S} {a : B}
 
 open Labels.Arrays.PointModel
 open Tower (Strict)
 
-theorem boundary {U : Tower 4 S n} : d ≤ 4 → d+n ≤ 4 := by
+theorem boundary {U : Tower width S n} : d ≤ width → d+n ≤ width := by
   induction U with
   | last => exact id
   | @step B d n S h A U ih => exact fun _ => (Nat.add_right_comm d 1 n) ▸ ih h
 
-def choose (e : d+n ≤ 4) (b : n ≤ 3) {U : Tower 4 S n} (r : U.Recursive)
+def choose (e : d+n ≤ width) (b : n ≤ 3) {U : Tower width S n} (r : U.Recursive)
     (x : U.layer.X a) : Selector e U x := by
   cases U with
   | last X => exact zero (A := X) e x
@@ -37,7 +39,7 @@ def choose (e : d+n ≤ 4) (b : n ≤ 3) {U : Tower 4 S n} (r : U.Recursive)
         | last Y => exact select3 (h := h) (j := j) (l := l) (Y := Y) e r x
         | step => omega
 
-theorem point_object (d n : Nat) (e : d+n ≤ 4) :
+theorem point_object (d n : Nat) (e : d+n ≤ width) :
     ∃ p : (point d n e).layer.X (), ∀ q, p = q := by
   cases n with
   | zero => exact ⟨(),fun _ => rfl⟩
@@ -46,7 +48,7 @@ theorem point_object (d n : Nat) (e : d+n ≤ 4) :
     | zero => exact ⟨(),fun _ => rfl⟩
     | succ => exact ⟨(),fun _ => rfl⟩
 
-theorem lemma_14_1 (e : d+n ≤ 4) (b : n ≤ 3) {U : Tower 4 S n} (r : U.Recursive)
+theorem lemma_14_1 (e : d+n ≤ width) (b : n ≤ 3) {U : Tower width S n} (r : U.Recursive)
     (x : U.layer.X a) :
     (point d n e).Recursive ∧ Nonempty (Selector e U x) ∧
       ∃ p : (point d n e).layer.X (), ∀ q, p = q :=

@@ -6,17 +6,19 @@ public import WeakUnits.BinarySets
 
 @[expose] public section
 
+variable {width : Nat}
+
 /-! # Equivalence of the strict operations via the two recursive cell tests -/
 
 namespace WeakUnits.Cells.Native.Tower.Coord
 open Theta Theta.Site Theta.Strings Theta.Collapse.Wreath Theta.Positive
 open Labels (FamilyOf ClassOf Related atoms down)
 noncomputable section
-variable {B C : Type} {d n : Nat} {S : Signature B d} {T : Signature C d}
+variable {B C : Type} {d n : Nat} {S : Signature B d width} {T : Signature C d width}
     {a : B}
 
 open Labels.Binary
-variable {V : Tower 4 T n} {U : Tower 4 S n} {f : FaceMap T S} {i : Fin 4} {b : C} {z : B}
+variable {V : Tower width T n} {U : Tower width S n} {f : FaceMap T S} {i : Fin width} {b : C} {z : B}
 
 theorem left_iff (r : U.Recursive) (s : V.Recursive) (u : Strict f V U)
     (j : S.P i (f.map b) a z)

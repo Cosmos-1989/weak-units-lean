@@ -60,3 +60,5 @@ public import Geometry.UniversalRankMaps
 public import Geometry.BlockOrigins
 public import Geometry.SurvivingBlocks
 public import Geometry.BlockFunctoriality
+public import Geometry.TerminalLocalization
+public import Geometry.LocalizedPoint

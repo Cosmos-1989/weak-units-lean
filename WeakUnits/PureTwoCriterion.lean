@@ -3,10 +3,12 @@ public import WeakUnits.PureTwoActions
 
 @[expose] public section
 
+variable {width : Nat}
+
 /-! # An intrinsic weak-unit test in ambient dimension three -/
 namespace WeakUnits.Cells
 open Theta Theta.Site Theta.Strings Theta.Collapse.Wreath Fibres
-variable {B C : Type} {n d : Nat} {S : Signature B d} {T : Signature C d}
+variable {B C : Type} {n d : Nat} {S : Signature B d width} {T : Signature C d width}
     {f : FaceMap S T} {a : B}
 noncomputable section
 
@@ -19,7 +21,7 @@ open Disks (globes)
 open Realization (insert realize send marked Pointwise)
 namespace Labels
 variable {A : Layer S} {N : System A.next (site n)}
-    {h : d < 4} {e : A.Ends}
+    {h : d < width} {e : A.Ends}
     {R H : (theta n).Obj}
 
 namespace Arrays
@@ -39,7 +41,7 @@ open Theta.Positive.Selector
 
 namespace AtTwo
 open PointModel
-variable {L : Layer A.next} {K : Layer L.next} {Y : Layer K.next} {j : d+1 < 4} {l : d+2 < 4}
+variable {L : Layer A.next} {K : Layer L.next} {Y : Layer K.next} {j : d+1 < width} {l : d+2 < width}
   {F : FamilyOf (n := 3) (extend h (extend j (extend l (Native.constant Y (site 0)))))}
   {k : ProductCompatible (down (down (down F)))}
   (u : LayerTest (n := 0) (down (down F)) k)
@@ -66,13 +68,13 @@ theorem intrinsic_cells :
 
 include u v in
 theorem full_right (e : WeakAt (U := F) w (node Y l p)) (q t : Cells.Hom L y x) :
-    Binary.right1 l (b := bd (a := ()) (A := PointModel.vertex (d+1)) () ())
+    Binary.right1 l (b := bd (a := ()) (A := PointModel.vertex (d+1) width) () ())
       (low (high h y x x) q t p p) r.cells :=
   (((algebraic u v w p r).mp e).2.2 y).2 q t () ()
 
 include u v in
 theorem full_left (e : WeakAt (U := F) w (node Y l p)) (q t : Cells.Hom L x y) :
-    Binary.left1 l (b := bd (a := ()) (A := PointModel.vertex (d+1)) () ())
+    Binary.left1 l (b := bd (a := ()) (A := PointModel.vertex (d+1) width) () ())
       (low (high h x x y) p p q t) r.cells :=
   (((algebraic u v w p r).mp e).2.1 y).2 () () q t
 

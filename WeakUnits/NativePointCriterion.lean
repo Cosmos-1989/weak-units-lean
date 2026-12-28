@@ -4,10 +4,12 @@ public import WeakUnits.DiscreteCompleteness
 
 @[expose] public section
 
+variable {width : Nat}
+
 /-! # Recognition of a point resolution from nonempty objects and contractible homs -/
 namespace WeakUnits.Cells
 open Theta Theta.Site Theta.Strings Theta.Collapse.Wreath Fibres
-variable {B C : Type} {n d : Nat} {S : Signature B d} {T : Signature C d}
+variable {B C : Type} {n d : Nat} {S : Signature B d width} {T : Signature C d width}
     {f : FaceMap S T} {a : B}
 noncomputable section
 
@@ -20,7 +22,7 @@ open Disks (globes)
 open Realization (insert realize send marked Pointwise)
 namespace Labels
 variable {A : Layer S} {N : System A.next (site n)}
-    {h : d < 4} {T : Pre (theta (n+1))} {e : A.Ends}
+    {h : d < width} {T : Pre (theta (n+1))} {e : A.Ends}
     {R H : (theta n).Obj}
 
 namespace Arrays

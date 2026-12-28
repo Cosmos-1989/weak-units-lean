@@ -4,18 +4,20 @@ public import WeakUnits.PureTwoCriterion
 
 @[expose] public section
 
+variable {width : Nat}
+
 /-! # Strict selectors in dimension three expressed entirely on cells -/
 namespace WeakUnits.Cells.Native.Labels.Arrays.PointModel
 open WeakUnits.Ordinary
 open WeakUnits.Theta WeakUnits.Theta.Site WeakUnits.Theta.Positive
 open Realization (send realize Pointwise)
 open Rect.Prolong.Tables (ProductCompatible)
-variable {B : Type} {d : Nat} {S : Signature B d} {A : Layer S}
+variable {B : Type} {d : Nat} {S : Signature B d width} {A : Layer S}
     {a : B} {x : A.X a} {L : Layer A.next} {K : Layer L.next}
-    {h : d < 4} {j : d+1 < 4}
+    {h : d < width} {j : d+1 < width}
 noncomputable section
 
-variable {Y : Layer K.next} {l : d+2 < 4}
+variable {Y : Layer K.next} {l : d+2 < width}
 
 variable {F : FamilyOf (n := 3) (extend h (extend j (extend l (Native.constant Y (site 0)))))}
   {k : ProductCompatible (down (down (down F)))}
@@ -28,7 +30,7 @@ variable (r : Choice3 h j l x Y)
 
 include u v in
 theorem middle :
-    Labels.Preserves (n := 2) (Binary.action2 j l r.cells) (two (Words d) j l) (down F) := by
+    Labels.Preserves (n := 2) (Binary.action2 j l r.cells) (two (Words d width) j l) (down F) := by
   refine lift_preserves v.marks (lift_preserves u.marks (fun _ i => Fin.elim0 i) ?_) ?_
   · intro b q _
     unfold IsIdentity
@@ -50,8 +52,8 @@ theorem preserves :
 
 def marked : Marking.Hom (J₃ h j l ()) (F a) := arrowAt (r.preserves u v w) ()
 
-abbrev point (j : d+1 < 4) (l : d+2 < 4) :=
-  String.point (extend j (extend l (Native.constant (indiscrete (Faces d).next) (site 0)))) (a := ()) ()
+abbrev point (j : d+1 < width) (l : d+2 < width) :=
+  String.point (extend j (extend l (Native.constant (indiscrete (Faces d width).next) (site 0)))) (a := ()) ()
 
 theorem picks : ((r.marked u v w).map.val (theta 3).pt).app (m := 0) (point j l) =
     String.point (extend j (extend l (Native.constant Y (site 0)))) x :=

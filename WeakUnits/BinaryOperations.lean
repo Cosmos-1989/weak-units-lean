@@ -5,6 +5,8 @@ public import WeakUnits.NativeBeadReading
 
 @[expose] public section
 
+variable {width : Nat}
+
 /-! # Binary operations on strict positive nerves -/
 namespace WeakUnits.Cells
 open Theta Theta.Site Theta.Strings Theta.Collapse.Wreath Fibres
@@ -22,7 +24,7 @@ open Pasting (HEquiv)
 
 namespace Binary
 open Assembly (pairMarks)
-variable {B C R : Type} {d n : Nat} {S : Signature B d} {T : Signature C d} {U : Signature R d}
+variable {B C R : Type} {d n : Nat} {S : Signature B d width} {T : Signature C d width} {U : Signature R d width}
     {a : B} {b : C} {z : R}
     {M : System S (site n)} {L : System T (site n)} {P : System U (site n)}
     {D : FamilyOf M} {E : FamilyOf L} {F : FamilyOf P}

@@ -3,6 +3,8 @@ public import WeakUnits.IntrinsicChoice
 
 @[expose] public section
 
+variable {width : Nat}
+
 /-! # Cancellation in the ordinary endomorphism classes of a tower -/
 
 namespace WeakUnits.Cells.Native.J
@@ -11,19 +13,19 @@ open Labels (FamilyOf atoms down)
 open Labels.Arrays
 open Labels.Arrays.PointModel (indiscrete level vertex selectObj)
 noncomputable section
-variable {B C : Type} {d m n : Nat} {S : Signature B d} {T : Signature C d}
+variable {B C : Type} {d m n : Nat} {S : Signature B d width} {T : Signature C d width}
     {A : Layer S} {a : B}
 
 open Labels.Arrays.PointModel
 open Tower (Strict)
 open Tower.Coord
 
-variable {U : Tower 4 A.next n} {h : d < 4} {x : A.X a} {e : d+1+n ≤ 4}
+variable {U : Tower width A.next n} {h : d < width} {x : A.X a} {e : d+1+n ≤ width}
     {q : U.layer.X (bd x x)}
 
 
 /-- The same single test needs only cancellation modulo equivalence. -/
-theorem endomorphism_cancel (r : Cellular U) (g : ClosedAt h U a)
+theorem endomorphism_cancel [UpToFour width] (r : Cellular U) (g : ClosedAt h U a)
     {p : Cells.Hom U.layer x x} (s : Choice e U p) (v : passes h s)
     (q : Cells.Hom U.layer x x) (t : Choice e U q) :
     let mul := U.layer.op (high h x x x)

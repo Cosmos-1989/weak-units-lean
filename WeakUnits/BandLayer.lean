@@ -3,6 +3,8 @@ public import WeakUnits.BandWords
 
 @[expose] public section
 
+variable {width : Nat}
+
 /-! # A strict two-directional layer over the free words -/
 namespace WeakUnits.Cells.Native.Labels.Arrays.PointModel
 open WeakUnits.Tiles
@@ -10,22 +12,22 @@ open WeakUnits.Theta WeakUnits.Theta.Site WeakUnits.Theta.Positive
 noncomputable section
 
 namespace Model
-variable {d : Nat} {i j : Fin 4} {G : Grid} {D : Domain G}
-    (E : Free D) {b c f : (vertex d).Ends} {r s t : (Words d).Ends}
+variable {d : Nat} {i j : Fin width} {G : Grid} {D : Domain G}
+    (E : Free D) {b c f : (vertex d width).Ends} {r s t : (Words d width).Ends}
 
 
-theorem directions (p : (Words d).next.P i r s t) : i.val = d ∨ i.val = d+1 := by
+theorem directions (p : (Words d width).next.P i r s t) : i.val = d ∨ i.val = d+1 := by
   cases p with
   | low p => exact Or.inl (direction p)
   | top h => exact Or.inr h
 
-theorem aligned (p : (Words d).next.P i r s t) (P : Wall E r) (Q : Wall E s)
+theorem aligned (p : (Words d width).next.P i r s t) (P : Wall E r) (Q : Wall E s)
     (h : i.val ≠ d) : P.val.tgt = Q.val.src := by
   cases p with
   | top _ => exact nextTo E P Q
   | low p => exact False.elim (h (direction p))
 
-def layer (E : Free D) (d : Nat) : Layer (Words d).next where
+def layer (E : Free D) (d : Nat) : Layer (Words d width).next where
   X := Wall E
   op := glue E
   laws := by
@@ -50,17 +52,17 @@ def layer (E : Free D) (d : Nat) : Layer (Words d).next where
     simp only [mix,ite_eq_left t,ite_eq_right u]
     exact (Band.exchange (aligned E p x y u) (aligned E q z w u)).symm
 
-def read (r : (Words d).Ends) (x : (Faces d).X r) : Band D (G.src E.p) :=
+def read (r : (Words d width).Ends) (x : (Faces d width).X r) : Band D (G.src E.p) :=
   (extension (layer E d) (G := fun _ => Unit) (fun r _ => generate E r) r x).val
 
-theorem read_src (x : (Faces d).X r) : (read E r x).src = word E r.src :=
+theorem read_src (x : (Faces d width).X r) : (read E r x).src = word E r.src :=
   (extension (layer E d) (G := fun _ => Unit) (fun r _ => generate E r) r x).property.1
 
-theorem read_tgt (x : (Faces d).X r) : (read E r x).tgt = word E r.tgt :=
+theorem read_tgt (x : (Faces d width).X r) : (read E r x).tgt = word E r.tgt :=
   (extension (layer E d) (G := fun _ => Unit) (fun r _ => generate E r) r x).property.2
 
-theorem read_mul (p : (Words d).next.P i r s t) (x : (Faces d).X r) (y : (Faces d).X s) :
-    read E t ((Faces d).op p x y) = mix E d i (read E r x) (read E s y) :=
+theorem read_mul (p : (Words d width).next.P i r s t) (x : (Faces d width).X r) (y : (Faces d width).X s) :
+    read E t ((Faces d width).op p x y) = mix E d i (read E r x) (read E s y) :=
   congrArg Subtype.val ((free_extension (layer E d) (G := fun _ => Unit)
     (fun r _ => generate E r)).1 p x y)
 

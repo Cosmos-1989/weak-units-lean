@@ -3,6 +3,8 @@ public import WeakUnits.BinaryLastCells
 
 @[expose] public section
 
+variable {width : Nat}
+
 /-! # Equivalence of an action at the last two layers -/
 namespace WeakUnits.Cells
 open Theta Theta.Site Theta.Strings Theta.Collapse.Wreath Fibres
@@ -17,9 +19,9 @@ open Realization (insert realize send marked Pointwise)
 open Outer.DK (sends onHomAt)
 open Pasting (HEquiv)
 
-variable {B C : Type} {n d : Nat} {S : Signature B d} {T : Signature C d}
+variable {B C : Type} {n d : Nat} {S : Signature B d width} {T : Signature C d width}
     {a : B} {b : C} {A : Layer S} {A' : Layer T} {N : System A.next (site n)}
-    {N' : System A'.next (site n)} {h : d < 4}
+    {N' : System A'.next (site n)} {h : d < width}
     {D : FamilyOf (n := n+1) (extend h N)}
     {E : FamilyOf (n := n+1) (extend h N')}
 
@@ -28,7 +30,7 @@ namespace Binary
 open Arrays (LayerTest)
 open Arrays.PointModel (indiscrete one topMap)
 open Rect.Prolong.Tables (ProductCompatible)
-variable {f : FaceMap T S} {i : Fin 4} {z : B} {p : Step f A' A}
+variable {f : FaceMap T S} {i : Fin width} {z : B} {p : Step f A' A}
     {K : Layer A.next} {V : FamilyOf (n := 1) (extend h (Native.constant K (site 0)))}
     {k : ProductCompatible (down V)}
 

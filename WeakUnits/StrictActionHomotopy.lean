@@ -3,6 +3,8 @@ public import WeakUnits.SelectorConstant
 
 @[expose] public section
 
+variable {width : Nat}
+
 /-! # The realized strict left action is the projection followed by translation, up to homotopy -/
 
 namespace WeakUnits.Cells.Native.J
@@ -11,14 +13,14 @@ open Labels (FamilyOf atoms down)
 open Labels.Arrays
 open Labels.Arrays.PointModel (indiscrete level vertex selectObj)
 noncomputable section
-variable {B C : Type} {d m n : Nat} {S : Signature B d} {T : Signature C d}
+variable {B C : Type} {d m n : Nat} {S : Signature B d width} {T : Signature C d width}
     {A : Layer S} {a : B}
 
 open Labels.Arrays.PointModel
 open Tower (Strict)
 open Tower.Coord
 
-variable {U : Tower 4 A.next n} {h : d < 4} {x : A.X a} {e : d+1+n ≤ 4}
+variable {U : Tower width A.next n} {h : d < width} {x : A.X a} {e : d+1+n ≤ width}
     {q : U.layer.X (bd x x)}
 
 open Tower.Tensor
@@ -44,19 +46,19 @@ theorem compare_span {K J X Y Z : Pasting.Simp} {f : Pasting.Map X Y}
 include r in
 theorem left_proj_marked :
     (leftSpan h t y).projection.Marked :=
-  second_marked (root (d+1)) (homs x y) (resolution _ _ e).recursive r
+  second_marked (root (d+1) width) (homs x y) (resolution _ _ e).recursive r
 
 include r in
 theorem right_proj_marked :
     (rightSpan h t y).projection.Marked :=
-  first_marked (homs y x) (root (d+1)) r (resolution _ _ e).recursive
+  first_marked (homs y x) (root (d+1) width) r (resolution _ _ e).recursive
 
-theorem lambda_span (z : (theta n).Obj) :
+theorem lambda_span [UpToFour width] (z : (theta n).Obj) :
     Homotopic (((left_marked r ((diagram_iff r).mp D.toDiagram) t y).action ()).val z)
       ((((left_proj_marked (h := h) r t y).action ()).val z).thenMap (lambda D q y z)) := by
-  let P := product (root (d+1)) (homs x y) (point _ _ e) U
-  have b := zip_proj (l := root (d+1)) (f := homs x x) (g := homs x y) (P.fst.seq t.map) P.snd
-  have f := first_marked (root (d+1)) (homs x y) (resolution _ _ e).recursive r
+  let P := product (root (d+1) width) (homs x y) (point _ _ e) U
+  have b := zip_proj (l := root (d+1) width) (f := homs x x) (g := homs x y) (P.fst.seq t.map) P.snd
+  have f := first_marked (root (d+1) width) (homs x y) (resolution _ _ e).recursive r
   have k := pair_left_marked (h := h) r t y
   have c := (diagram_iff r).mp D.toDiagram
   refine compare_span (D.comparison x x y z) ((k.action ()).val z)

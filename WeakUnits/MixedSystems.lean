@@ -3,6 +3,8 @@ public import WeakUnits.RecursiveUnitPath
 
 @[expose] public section
 
+variable {width : Nat}
+
 /-! # Assembling positive nerves with different underlying signatures -/
 namespace WeakUnits.Cells.Native.Labels
 open WeakUnits.Theta WeakUnits.Theta.Site WeakUnits.Theta.Positive
@@ -12,11 +14,11 @@ open Rect.Prolong.Tables (ProductCompatible)
 open Arrays (LayerTest)
 noncomputable section
 namespace Mixed
-variable {I : Type} {d n : Nat} {h : d < 4}
+variable {I : Type} {d n : Nat} {h : d < width}
 
-structure Piece {d : Nat} (h : d < 4) (n : Nat) where
+structure Piece {d : Nat} (h : d < width) (n : Nat) where
   B : Type
-  S : Signature B d
+  S : Signature B d width
   A : Layer S
   K : System A.next (site n)
   a : B
@@ -24,7 +26,7 @@ structure Piece {d : Nat} (h : d < 4) (n : Nat) where
   k : ProductCompatible (down F)
   test : LayerTest F k
 
-def plain (I : Type) (d : Nat) : Signature I d where
+def plain (I : Type) (d width : Nat) : Signature I d width where
   P _ _ _ _ := False
   below h := False.elim h
   unique h := False.elim h
@@ -33,7 +35,7 @@ def plain (I : Type) (d : Nat) : Signature I d where
 
 variable (r : I → Piece h n)
 
-def objects : Layer (plain I d) where
+def objects : Layer (plain I d width) where
   X i := (r i).A.X (r i).a
   op h := False.elim h
   laws := ⟨fun h => False.elim h,fun _ h => False.elim h⟩
@@ -44,7 +46,7 @@ def wall (b : (objects r).Ends) : (r b.wall).A.Ends :=
 abbrev carrier (t : (theta n).Obj) (b : (objects r).Ends) :=
   ((r b.wall).K.atShape t).X (wall r b)
 
-theorem faces {i : Fin 4} {a b c : (objects r).Ends}
+theorem faces {i : Fin width} {a b c : (objects r).Ends}
     (p : (objects r).next.P i a b c) :
     b.wall = a.wall ∧ c.wall = a.wall ∧ HEq b.src a.tgt ∧ HEq c.src a.src ∧ HEq c.tgt b.tgt := by
   cases p with
@@ -55,7 +57,7 @@ def opAt (t : (theta n).Obj) (i : I) (x y z : (objects r).X i) :
     carrier r t (bd x y) → carrier r t (bd y z) → carrier r t (bd x z) :=
   ((r i).K.atShape t).op (high (A := (r i).A) (a := (r i).a) h x y z)
 
-def operation (t : (theta n).Obj) {i : Fin 4} {a b c : (objects r).Ends}
+def operation (t : (theta n).Obj) {i : Fin width} {a b c : (objects r).Ends}
     (p : (objects r).next.P i a b c) : carrier r t a → carrier r t b → carrier r t c := by
   obtain ⟨l,m,u,v,w⟩ := faces r p
   rcases a with ⟨a,x,y⟩
@@ -68,7 +70,7 @@ def operation (t : (theta n).Obj) {i : Fin 4} {a b c : (objects r).Ends}
   cases w
   exact opAt r t a _ _ _
 
-theorem levelDir {i : Fin 4} {a b c : (objects r).Ends}
+theorem levelDir {i : Fin width} {a b c : (objects r).Ends}
     (p : (objects r).next.P i a b c) : i.val = d := by
   cases p with
   | low e => exact False.elim e

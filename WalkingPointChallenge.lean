@@ -4,8 +4,8 @@ public import Std
 /-! # The walking point and the intrinsic test for weak units
 
 These statements use only sets of cells, strict operations and recursive
-Dwyer–Kan tests. All four directions are available, with only the first
-d usable at a boundary of depth d. A selector is quantified over.
+Dwyer–Kan tests. The ambient width ranges from zero through four. Only the
+first d directions are usable at a boundary of depth d. A selector is quantified over.
 It is never a field of the ambient model. -/
 /-! ## Cells over parallel boundaries and strict partial compositions -/
 namespace WeakUnits.Fibres
@@ -246,15 +246,16 @@ def atWall (S : Signature B d directions) (a : B) : FaceMap (signature (directio
   ⟨fun _ => a,fun h => False.elim h⟩
 end Slice
 end WeakUnits.Cells.Native
+variable {width : Nat}
 namespace WeakUnits.Cells.Native.Labels
-variable {B C : Type} {d : Nat} {S : Signature B d} {T : Signature C d}
+variable {B C : Type} {d : Nat} {S : Signature B d width} {T : Signature C d width}
     {a : B} {b : C} {A : Layer S} {A' : Layer T}
 namespace Arrays.PointModel
-def indiscrete (S : Signature B d) : Layer S where
+def indiscrete (S : Signature B d width) : Layer S where
   X _ := Unit
   op _ _ _ := ()
   laws := ⟨fun _ _ _ _ _ _ _ => rfl,fun _ _ _ _ _ _ _ _ _ _ _ => rfl⟩
-abbrev vertex (d : Nat) := indiscrete (Slice.signature d)
+abbrev vertex (d : Nat) (width : Nat := 4) := indiscrete (Slice.signature (directions := width) d)
 abbrev level (A : Layer S) := free A.next (fun _ => Unit)
 end Arrays.PointModel
 end WeakUnits.Cells.Native.Labels
@@ -360,79 +361,85 @@ noncomputable section
 open Labels.Arrays.PointModel
 open Tower (Strict)
 open Tower.Coord
-variable {B : Type} {d n : Nat} {S : Signature B d} {A : Layer S} {a : B}
-theorem room {d n : Nat} (e : d+(n+1) ≤ 4) : d < 4 :=
+
+/-- The proof of existence of a selector uses at most three inner
+dimensions. The ambient signature may use any width up to four. -/
+class UpToFour (width : Nat) : Prop where
+  le : width ≤ 4
+
+
+variable {B : Type} {d n : Nat} {S : Signature B d width} {A : Layer S} {a : B}
+theorem room {d n : Nat} (e : d+(n+1) ≤ width) : d < width :=
   Nat.le_trans (Nat.succ_le_succ (Nat.le_add_right d n)) e
 
-theorem rest {d n : Nat} (e : d+(n+1) ≤ 4) : d+1+n ≤ 4 :=
+theorem rest {d n : Nat} (e : d+(n+1) ≤ width) : d+1+n ≤ width :=
   (Nat.add_right_comm d n 1) ▸ e
 
 /-- One generator over every pair of parallel faces before the last layer.
 The last layer has exactly one cell at each boundary. -/
-def above : {B : Type} → {d : Nat} → {S : Signature B d} →
-    (A : Layer S) → (n : Nat) → d + (n+1) ≤ 4 → Tower 4 S (n+1)
+def above : {B : Type} → {d : Nat} → {S : Signature B d width} →
+    (A : Layer S) → (n : Nat) → d + (n+1) ≤ width → Tower width S (n+1)
   | _,_,_,A,0,e => .step (room e) A (.last (indiscrete A.next))
   | _,_,_,A,n+1,e => .step (room e) A (above (level A) n (rest e))
 
-def point (d : Nat) : (n : Nat) → d+n ≤ 4 → Tower 4 (Slice.signature d) n
-  | 0,_ => .last (vertex d)
-  | n+1,e => above (vertex d) n e
-def terminal : {B : Type} → {d : Nat} → (S : Signature B d) → (n : Nat) → d+n ≤ 4 → Tower 4 S n
+def point (d : Nat) : (n : Nat) → d+n ≤ width → Tower width (Slice.signature (directions := width) d) n
+  | 0,_ => .last (vertex d width)
+  | n+1,e => above (vertex d width) n e
+def terminal : {B : Type} → {d : Nat} → (S : Signature B d width) → (n : Nat) → d+n ≤ width → Tower width S n
   | _,_,S,0,_ => .last (indiscrete S)
   | _,_,S,n+1,e => .step (room e) (indiscrete S) (terminal (indiscrete S).next n (rest e))
 /-- The tests in this structure mention only the tower and its strict operations. -/
-structure Choice (e : d+n ≤ 4) (R : Tower 4 S n) {a : B} (p : R.layer.X a) where
+structure Choice (e : d+n ≤ width) (R : Tower width S n) {a : B} (p : R.layer.X a) where
   map : Strict (Slice.atWall S a) (point d n e) R
   preserves : map.preservesCells
   picks : ∀ b : (point d n e).layer.X (), (head map).val () b = p
-variable {U : Tower 4 A.next n} {h : d < 4} {x : A.X a} {e : d+1+n ≤ 4}
+variable {U : Tower width A.next n} {h : d < width} {x : A.X a} {e : d+1+n ≤ width}
     {q : U.layer.X (bd x x)}
 
-def passes (h : d < 4) (t : Choice e U q) : Prop :=
+def passes (h : d < width) (t : Choice e U q) : Prop :=
   equivalent U (bd x x) (U.layer.op (high h x x x) q q) q ∧
     (∀ y : A.X a, leftDK t.map (b := ()) (high h x x y)) ∧
     ∀ y : A.X a, rightDK t.map (b := ()) (high h y x x)
 
-def intrinsicUnit (h : d < 4) (e : d+1+n ≤ 4) (q : U.layer.X (bd x x)) : Prop :=
+def intrinsicUnit (h : d < width) (e : d+1+n ≤ width) (q : U.layer.X (bd x x)) : Prop :=
   ∃ t : Choice e U q, passes h t
-theorem boundary {U : Tower 4 S n} : d ≤ 4 → d+n ≤ 4 := by
+theorem boundary {U : Tower width S n} : d ≤ width → d+n ≤ width := by
   induction U with
   | last => exact id
   | @step B d n S h A U ih => exact fun _ => (Nat.add_right_comm d 1 n) ▸ ih h
-def UnitsAt (h : d < 4) (U : Tower 4 A.next n) (a : B) : Prop :=
+def UnitsAt (h : d < width) (U : Tower width A.next n) (a : B) : Prop :=
   ∀ x : A.X a, ∃ q : Cells.Hom U.layer x x, intrinsicUnit h (boundary (U := U) h) q
 
 /-- A recursive test in sets. No outer unit is required to test the inner operations. -/
-def Cellular : {B : Type} → {d n : Nat} → {S : Signature B d} → Tower 4 S n → Prop
-  | _,_,_,_,.last _ => True
-  | _,_,_,_,.step h _ U =>
-    Cellular U ∧ ∀ a, ClosedAt h U a ∧ UnitsAt h U a
-variable {R : Tower 4 S n}
+def Cellular {B : Type} {d n : Nat} {S : Signature B d width} (X : Tower width S n) : Prop :=
+  Tower.rec (motive := fun {_ _} _ _ _ => Prop) (fun _ => True)
+    (fun h _ U tail => tail ∧ ∀ a, ClosedAt h U a ∧ UnitsAt h U a) X
+variable {R : Tower width S n}
 
 /-! ## The six assertions -/
 /-- The map to a point is an equivalence for the recursive cell test. -/
-theorem walking_point (d n : Nat) (e : d+n ≤ 4) :
-    Cellular (point d n e) ∧ Cellular (terminal (Slice.signature d) n e) ∧
-    ∃ t : Strict (FaceMap.ident (Slice.signature d)) (point d n e)
-        (terminal (Slice.signature d) n e),
+theorem walking_point [UpToFour width] (d n : Nat) (e : d+n ≤ width) :
+    Cellular (point d n e) ∧ Cellular (terminal (Slice.signature (directions := width) d) n e) ∧
+    ∃ t : Strict (FaceMap.ident (Slice.signature (directions := width) d)) (point d n e)
+        (terminal (Slice.signature (directions := width) d) n e),
       t.preservesCells ∧ t.cellDK ∧ ∀ u, u = t := by sorry
 
-theorem selector_exists (e : d+n ≤ 4) (b : n ≤ 3) (r : Cellular R) (p : R.layer.X a) :
+theorem selector_exists [UpToFour width] (e : d+n ≤ width) (b : n ≤ 3) (r : Cellular R) (p : R.layer.X a) :
     Nonempty (Choice e R p) := by sorry
 
 /-- Both quantifiers give the same condition before assuming any outer unit exists. -/
-theorem strict_choices (r : Cellular U) (g : ClosedAt h U a) (e : d+1+n ≤ 4)
+theorem strict_choices [UpToFour width] (r : Cellular U) (g : ClosedAt h U a) (e : d+1+n ≤ width)
     (q : Cells.Hom U.layer x x) :
     (∃ t : Choice e U q, passes h t) ↔ ∀ t : Choice e U q, passes h t := by sorry
 
 /-- A single passing choice over x determines all other passing choices there. -/
-theorem unit_class (r : Cellular U) (g : ClosedAt h U a)
+theorem unit_class [UpToFour width] (r : Cellular U) (g : ClosedAt h U a)
     {p : Cells.Hom U.layer x x} (s : Choice e U p) (v : passes h s)
     (q : Cells.Hom U.layer x x) (t : Choice e U q) :
     (passes h t ↔ UnitCell h U q) ∧ (passes h t ↔ equivalent U (bd x x) q p) := by sorry
 
 /-- Once a passing choice exists at x, only one endomorphism test is needed. -/
-theorem one_sided (r : Cellular U) (g : ClosedAt h U a)
+theorem one_sided [UpToFour width] (r : Cellular U) (g : ClosedAt h U a)
     {p : Cells.Hom U.layer x x} (s : Choice e U p) (v : passes h s)
     (q : Cells.Hom U.layer x x) (t : Choice e U q) :
     (passes h t ↔ equivalent U (bd x x) (U.layer.op (high h x x x) q q) q ∧
@@ -441,7 +448,7 @@ theorem one_sided (r : Cellular U) (g : ClosedAt h U a)
       rightDK t.map (b := ()) (high h x x x)) := by sorry
 
 /-- The same single test needs only cancellation modulo equivalence. -/
-theorem endomorphism_cancel (r : Cellular U) (g : ClosedAt h U a)
+theorem endomorphism_cancel [UpToFour width] (r : Cellular U) (g : ClosedAt h U a)
     {p : Cells.Hom U.layer x x} (s : Choice e U p) (v : passes h s)
     (q : Cells.Hom U.layer x x) (t : Choice e U q) :
     let mul := U.layer.op (high h x x x)
