@@ -2,6 +2,7 @@ module
 public import WeakUnits.ThetaToGrid
 public import WeakUnits.CellwiseRepresentation
 public import WeakUnits.FourPresentation
+public import WeakUnits.RealizedDiagramSpans
 
 @[expose] public section
 
@@ -44,6 +45,9 @@ categories. The maps from the representatives are natural up to homotopy. -/
 theorem strict_theta :
     ∃ (F : RelFun source (spaces 4)) (G : RelFun (spaces 4) source),
       DetectsWeak F ∧ DetectsWeak G ∧ DiagramInverses F G ∧
+      (∀ (I : Ordinary.Relative.{0,0}) (A B : RelFun I source),
+        Ordinary.Zigzag (A.follow F) (B.follow F) ↔ ∃ M : RelFun I source,
+          Nonempty (Ordinary.Change M A) ∧ Nonempty (Ordinary.Change M B)) ∧
       ∃ (p : ∀ X, (spaces 4).Hom (F.obj (G.obj X)) X)
         (q : ∀ X, (spaces 4).Hom X (F.obj (G.obj X))),
         (∀ X, (spaces 4).weak (p X) ∧ (spaces 4).weak (q X)) ∧
@@ -58,7 +62,7 @@ theorem strict_theta :
     exact ⟨realize,choose,reflects.1,reflects.2,theta_diagrams⟩
   obtain ⟨F,G,e,k,d⟩ := p
   obtain ⟨p,q,h,s⟩ := families d.2
-  refine ⟨F,G,e,k,d,p.val,q.val,fun X => ⟨?_,?_⟩,fun X t => ⟨?_,?_⟩,?_⟩
+  refine ⟨F,G,e,k,d,(fun _ _ _ => (single_refinement.through d).symm),p.val,q.val,fun X => ⟨?_,?_⟩,fun X t => ⟨?_,?_⟩,?_⟩
   · exact (weak_iff (X := F.obj (G.obj X)) (Y := X) (p.val X)).mpr (p.equiv X)
   · exact (weak_iff (X := X) (Y := F.obj (G.obj X)) (q.val X)).mpr (q.equiv X)
   · exact Rect.Direct.component (p := (p.val X).thenMap (q.val X)) (q := Transform.id _) (h X) t

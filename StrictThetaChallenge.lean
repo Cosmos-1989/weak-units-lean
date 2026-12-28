@@ -984,6 +984,9 @@ def spaces (n : Nat) := Rect.Direct.category (C := theta n) Models
 theorem strict_theta :
     ∃ (F : RelFun source (spaces 4)) (G : RelFun (spaces 4) source),
       DetectsWeak F ∧ DetectsWeak G ∧ DiagramInverses F G ∧
+      (∀ (I : Ordinary.Relative.{0,0}) (A B : RelFun I source),
+        Ordinary.Zigzag (A.follow F) (B.follow F) ↔ ∃ M : RelFun I source,
+          Nonempty (Ordinary.Change M A) ∧ Nonempty (Ordinary.Change M B)) ∧
       ∃ (p : ∀ X, (spaces 4).Hom (F.obj (G.obj X)) X)
         (q : ∀ X, (spaces 4).Hom X (F.obj (G.obj X))),
         (∀ X, (spaces 4).weak (p X) ∧ (spaces 4).weak (q X)) ∧

@@ -3127,3 +3127,8 @@ public import WeakUnits.NativeSelectorTheorem
 public import WeakUnits.PointEvaluation
 public import WeakUnits.WalkingModel
 public import WeakUnits.WalkingProjection
+public import WeakUnits.CommonDiagramTarget
+public import WeakUnits.DiagramSpan
+public import WeakUnits.RealizedDiagramSpans
+public import WeakUnits.SingleRefinement
+public import WeakUnits.StrictDiagramRefinement

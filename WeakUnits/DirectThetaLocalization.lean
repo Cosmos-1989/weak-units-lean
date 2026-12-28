@@ -47,6 +47,9 @@ spaces of inverting functors. -/
 theorem strict_theta_localizations :
     ∃ (F : RelFun source (spaces 4)) (G : RelFun (spaces 4) source),
       DetectsWeak F ∧ DetectsWeak G ∧ DiagramInverses F G ∧ LocalizedInverses F G ∧
+      (∀ (I : Ordinary.Relative.{0,0}) (A B : RelFun I source),
+        Ordinary.Zigzag (A.follow F) (B.follow F) ↔ ∃ M : RelFun I source,
+          Nonempty (Ordinary.Change M A) ∧ Nonempty (Ordinary.Change M B)) ∧
       ∃ (p : ∀ X, (spaces 4).Hom (F.obj (G.obj X)) X)
         (q : ∀ X, (spaces 4).Hom X (F.obj (G.obj X))),
         (∀ X, (spaces 4).weak (p X) ∧ (spaces 4).weak (q X)) ∧
@@ -55,8 +58,8 @@ theorem strict_theta_localizations :
         ∀ {X Y} (f : (spaces 4).Hom X Y) t,
           Pasting.Homotopic (((F.map (G.map f)).thenMap (p Y)).val t)
             (((p X).thenMap f).val t) := by
-  obtain ⟨F,G,a,b,d,pq⟩ := strict_theta
-  exact ⟨F,G,a,b,d,d.localize_both laws (space_laws 4) ids (space_ids 4),pq⟩
+  obtain ⟨F,G,a,b,d,r,pq⟩ := strict_theta
+  exact ⟨F,G,a,b,d,d.localize_both laws (space_laws 4) ids (space_ids 4),r,pq⟩
 
 end
 end WeakUnits.Theta.Direct

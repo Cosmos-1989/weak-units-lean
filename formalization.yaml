@@ -667,7 +667,11 @@ fidelity:
     pure site. We transport the section comparison into that diagram
     and prove all the tests by iterating the hom comparisons on
     strict globular fibres. The construction is natural within each
-    specified diagram.
+    specified diagram. Given any zigzag of objectwise weak
+    equivalences in the target, joint replacement supplies one strict
+    span for the two source diagrams. The default comparison includes
+    this equivalence for marked small indices. We also prove it for
+    the specified cylinder functor on mathlib functor categories.
     The multisimplicial construction assumes boundary
     filling in each component of every iterated strict tuple fibre at
     dimension zero. Its intermediate relative category uses the discrete
@@ -1033,7 +1037,7 @@ alignment:
       module: "WeakUnits.ThetaPresentation"
       comparator_config: "comparator.json"
       status: "adapted"
-      note: "The source uses the intrinsic tests of §14. The target is defined by inert globes, completeness along the axes and iterated fibres. The relative functors detect weak equivalences, compare all small source diagrams and admit a global target zigzag. The representative maps are pointwise homotopy inverses and natural up to homotopy. The localization consequences and the identification with the specific realization functor are proved separately."
+      note: "The source uses the intrinsic tests of §14. The target is defined by inert globes, completeness along the axes and iterated fibres. The functors detect weak equivalences and admit a global target zigzag. A zigzag between the realized diagrams is equivalent to the existence of one natural DK span over the same marked index. The representative maps are pointwise homotopy inverses and natural up to homotopy. The localization consequences and the identification with the specific realization functor are proved separately."
     - source: "Sections 7, 13 and 15, comparison of the complete Θₙ and n-fold models"
       lean: "WeakUnits.Theta.Direct.theta_grid"
       module: "WeakUnits.ThetaToGrid"

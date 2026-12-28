@@ -848,6 +848,25 @@ arrows of the index to DK equivalences as either side.
 compares the entire diagrams under every ordinary or quasicategorical
 functor that inverts the weak maps.
 
+[CommonDiagramTarget](WeakUnits/CommonDiagramTarget.lean) extends the
+construction to a zigzag of any finite length. It keeps the maps from
+both endpoints into a common injectively fibrant diagram. Thus two
+strict diagrams admit a single natural DK span precisely when their
+realizations are joined by a zigzag of objectwise weak equivalences.
+The [default challenge](StrictThetaChallenge.lean) includes this
+criterion with an arbitrary marking on the small category. The middle
+object in the statement must itself be a relative functor.
+
+[CylinderDiagramPaths](Geometry/Geometry/CylinderDiagramPaths.lean)
+proves the same criterion in mathlib functor categories. One can test
+the zigzag using the cylinder realization, the complete grid or the
+Tamsamani diagram of sets.
+[CylinderDiagramSections](Geometry/Geometry/CylinderDiagramSections.lean)
+gives a representative for each diagram in these models. Its uniqueness
+is up to a single strict span. In particular the span comparing a
+diagram to the section of its cylinder realization gives a homotopy
+after any quasicategorical localization of the source.
+
 ### The same realization for representation, localization and the Tamsamani comparison
 
 [CylinderPresentationTheorems](Geometry/Geometry/CylinderPresentationTheorems.lean)
