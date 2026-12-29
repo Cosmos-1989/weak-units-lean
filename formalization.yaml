@@ -611,6 +611,15 @@ fidelity:
     VaryingTupleTransport only requires weak equivalences on rows zero
     and m and agreement of the individual labels on components. Its
     comparisons of strict and derived fibres commute up to homotopy.
+    TotalFibreTest detects maps of Kan fibrations over a weak
+    equivalence on all strict vertex fibres. RowEquivalenceTest uses
+    globularity to reduce this test to tuples at the inner zero index.
+    RecursiveBoundaryCriterion for complete grids with top truncation
+    tests only surjectivity on components at each positive stage and
+    bijectivity at dimension zero. It works with strict or derived
+    fibres throughout. AllBoundaryReplacements applies the criterion
+    to arbitrary fibrant completions of the Tamsamani inputs in a
+    commuting square. CellBoundaryTest gives its strict cell version.
     ArbitraryHornCriterion uses the Kan classifier of labelled
     families to prove the horn test over arbitrary bases. Extension
     across a horn follows by two transports using the two endpoint
@@ -917,9 +926,26 @@ fidelity:
     successor the hom comparison restricts exactly to the labels
     of the bottom cells. All positive dimensional targets are
     unchanged and the labels are stable under arbitrary products.
-    We do not compare it to a separate implementation of categorical
-    algebras or to the published comparison functors for iterated Segal
-    spaces. The spans on the strict side give the finite word tests and
+    MixedGenerators presents all intermediate sites with r simplex
+    directions over a theta category. MixedModelStructures verifies
+    the individual diagonal Quillen equivalences in the chain of
+    Bergner and Rezk, Section 7. The indexing functors compose to
+    the rectangular functor. RectangularQuillenTheorem verifies
+    the adjunction with Mathlib's right Kan extension both with and
+    without the top truncation condition.
+    DirectUnit uses the adjunction unit and counit to compare the
+    actual relative functors on all diagrams. DirectGridCorollary proves
+    Corollary 15.2 for this choice and gives natural zigzags to the
+    recursive comparison in both directions. DirectCellDetection tests
+    the restriction of any theta map by iterated homs.
+    MixedTopTransfer compares the fibre conditions at every intermediate
+    site. TruncatedMixedModels proves the diagonal Quillen equivalences
+    with this truncation at every stage. MixedTupleModel verifies the
+    vertex fibration in the inner complete model and MixedDerivedTuples
+    determines the homotopy class of the comparison to the product of homs.
+    The comparison with a separate implementation of categorical
+    algebras remains outside this development. The spans on the
+    strict side give the finite word tests and
     the tests on products of small preorders.
     The full-subcategory nerve criterion uses a global natural comparison,
     stronger than separate comparisons for individual diagrams in Section 13.

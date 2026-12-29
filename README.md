@@ -2705,6 +2705,80 @@ cofibrant, and between fibrant objects weak equivalence is pointwise.
   proves Theorem 1.2 with this entire model category as target and
   identifies the marked arrows with its weak equivalences.
 
+### Diagonal comparison of the complete models (§§7 and 15)
+
+[MixedAxes](WeakUnits/MixedAxes.lean) uses the intermediate sites
+Δʳ × Θₙ of [Bergner and Rezk, §7](https://arxiv.org/pdf/1406.4182v3#page=18).
+The fibrant objects are injectively fibrant. At a simplex direction
+they satisfy the Segal conditions, essential constancy of row zero,
+completeness at the inner terminal object and the recursive condition
+on all rows. [MixedGenerators](WeakUnits/MixedGenerators.lean) constructs
+a small family of tests defining the model structure at each step.
+
+The diagonal sends a pair `([m], c)` to the string of m copies of c.
+[MixedExtension](WeakUnits/MixedExtension.lean) proves that right Kan
+extension sends complete objects to complete objects. Its evaluation
+is a pointwise homotopy equivalence. The enriched adjunction then tests
+local equivalences on arbitrary input maps.
+[DiagonalRoute](WeakUnits/DiagonalRoute.lean) identifies the composite
+of n successive diagonals with `rho n`, including its action on maps.
+
+[QuillenComparison](Geometry/Geometry/QuillenComparison.lean) states the
+two lifting conditions and the adjoint map test in terms of the
+Mathlib model structures. [MixedModelStructures](Geometry/Geometry/MixedModelStructures.lean)
+proves them for every link of this chain.
+[RectangularQuillenTheorem](Geometry/Geometry/RectangularQuillenTheorem.lean)
+uses the actual restriction and Mathlib's right Kan extension on the
+product of simplex categories. The same adjunction is a Quillen
+equivalence both on complete objects and after imposing 0-truncation
+on the top homs. Restriction preserves and reflects weak equivalences
+on the entire presheaf categories.
+
+### The two functors of Corollary 15.2 on all diagrams
+
+[DirectRestriction](Geometry/Geometry/DirectRestriction.lean) uses
+restriction on presheaves and Mathlib's right Kan extension on a
+fibrant replacement of a grid. Both functors detect weak equivalences.
+The transpose of the replacement map and the counit give
+[natural comparisons](Geometry/Geometry/DirectUnit.lean) on both entire
+categories. [DirectModelComparison](Geometry/Geometry/DirectModelComparison.lean)
+localizes this pair with and without the top truncation.
+
+In [DirectGridCorollary](Geometry/Geometry/DirectGridCorollary.lean) one can
+therefore pass from the cylinder realization of a strict four-dimensional
+object to a multisimplicial set by diagonal restriction, replacement
+and the tuple construction. In the reverse direction one starts with
+the discrete inclusion and uses the derived right Kan extension.
+The [forward zigzag](Geometry/Geometry/DirectZigzag.lean) compares the
+restriction after replacement with rowwise fibrant replacement. It
+also determines a comparison of the two inverse functors. The
+[boundary tests](Geometry/Geometry/DirectCellDetection.lean) then
+apply directly to the diagonal of any map of Θ-presheaves and, in
+particular, to the diagonal of the cylinder realization of a strict map.
+
+### Truncation at intermediate sites (§§7 and 15)
+
+[MixedHomClosure](WeakUnits/MixedHomClosure.lean) takes the fibre over
+a specified pair of vertices and proves the complete conditions in
+the remaining directions. The top condition is imposed on those
+fibres. On reaching Θₙ it is the condition on Θ-globes.
+[MixedTopTransfer](WeakUnits/MixedTopTransfer.lean) proves its invariance
+in both directions, one diagonal at a time. The proof transports the
+endpoints and uses essential surjectivity to cover arbitrary endpoints
+after replacement. [MixedPaths](WeakUnits/MixedPaths.lean) and
+[TruncatedMixedModels](Geometry/Geometry/TruncatedMixedModels.lean)
+exhibit the same chain of Quillen equivalences for the two choices
+of truncation.
+
+At each step the row and the vertex product are fibrant in the inner
+complete model. [MixedTupleModel](Geometry/Geometry/MixedTupleModel.lean)
+proves that evaluation at the vertices is a fibration there.
+The fibres over a tuple, both strict and derived, inherit the top
+condition of the outer object. [MixedDerivedTuples](Geometry/Geometry/MixedDerivedTuples.lean)
+identifies the resulting map to the product of consecutive homs.
+It is a pointwise equivalence and its homotopy class is the unique
+one restricting to the Segal map from the strict fibre.
+
 ### Grid model structures and the discrete inclusion (§15)
 
 [MultisimplicialModel](Geometry/Geometry/MultisimplicialModel.lean)
@@ -2784,6 +2858,39 @@ from a fibrant parameter into a fibrant base. The pullbacks of an
 injective fibration along those maps admit a homotopy equivalence over
 the base up to homotopy. [TupleObjectPaths](Geometry/Geometry/TupleObjectPaths.lean)
 assembles the paths of all coordinates into a path of tuple sections.
+
+### Detecting equivalences by fixed boundaries (§15)
+
+[SimplexFibreCriterion](Geometry/Geometry/SimplexFibreCriterion.lean)
+tests an acyclic Kan fibration on all its vertex fibres. Pulling back
+to a simplex reduces to the initial vertex by right properness.
+A boundary lifting problem can then be solved over that simplex.
+[TotalFibreTest](Geometry/Geometry/TotalFibreTest.lean) proves that for
+a map of Kan fibrations over a weak equivalence, the total map is a
+weak equivalence exactly when all induced vertex fibre maps are.
+Neither base needs to be Kan.
+
+[EveryTupleVertex](Geometry/Geometry/EveryTupleVertex.lean) identifies
+each vertex of the product of object spaces with a tuple taken at the
+inner zero index. Degeneracies give a weak equivalence from this
+product to the vertex product evaluated at any inner index.
+[RowEquivalenceTest](Geometry/Geometry/RowEquivalenceTest.lean) uses
+this to recover equivalence of an outer row from the strict or derived
+fibres over those tuples, given equivalence on row zero.
+
+For complete grids the test reduces to surjectivity on components of
+objects and equivalence on the derived homs of each ordered pair.
+With top truncation, [RecursiveBoundaryCriterion](Geometry/Geometry/RecursiveBoundaryCriterion.lean)
+iterates this rule until the test is bijectivity of a map of sets.
+Both recursions use Mathlib's `SSet.mapπ₀`.
+[ModelBoundaryTest](Geometry/Geometry/ModelBoundaryTest.lean) applies
+the test after fibrant replacement of an arbitrary map in the
+truncated grid model. [AllBoundaryReplacements](Geometry/Geometry/AllBoundaryReplacements.lean)
+permits any fibrant completions of the discrete images of Tamsamani
+objects and any comparison making the square commute.
+[CellBoundaryTest](Geometry/Geometry/CellBoundaryTest.lean) identifies
+the same condition with the recursive Dwyer–Kan test on strict cells
+in both directions of Corollary 15.2.
 
 ### Properness and fibre comparisons
 
@@ -3163,8 +3270,8 @@ with the completed marked adjunction. [RecursiveRealization](WeakUnits/Recursive
 also gives the four-dimensional version in the original coordinates
 used to construct the relative section. The translations are tested by
 families of triangles in the same Θ model.
-No identification with an independently implemented Haugseng or
-Bergner–Rezk model is used or claimed.
+The proof constructs unitalization internally. The diagonal comparison
+with complete iterated Segal spaces is given above.
 
 [MarkedSubspaces](Geometry/Geometry/MarkedSubspaces.lean) describes the
 marked components on geometric realization by continuous evaluation and

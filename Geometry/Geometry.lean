@@ -108,3 +108,7 @@ public import Geometry.RecursiveNerveLocalization
 public import Geometry.RecursiveMapTheorem
 public import Geometry.ExactRecursiveTheorem
 public import Geometry.DiscreteBaseTheorem
+public import Geometry.CellBoundaryTest
+public import Geometry.RectangularQuillenTheorem
+public import Geometry.DirectCellDetection
+public import Geometry.MixedDerivedTuples
