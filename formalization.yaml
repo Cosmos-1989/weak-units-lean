@@ -884,6 +884,15 @@ fidelity:
     simplicial set of choices above each functor. Projection from all
     replacements and evaluation in dimension four give localization
     equivalences separately in each simplex degree.
+    For one replacement per object we also construct the simplicial
+    space of arbitrary composable strings with common simplex parameter.
+    Its projection is a homotopy equivalence at each string length.
+    A prism compares evaluation with the strict realization on the
+    entire simplicial space. This gives the marked mapping property
+    against every complete target in dimension four and the comparison
+    with the Tamsamani target. The chosen recursive representatives
+    also admit direct maps to their original targets, with inverses
+    up to homotopy.
     We do not compare it to a separate implementation of categorical
     algebras or to the published comparison functors for iterated Segal
     spaces. The spans on the strict side give the finite word tests and

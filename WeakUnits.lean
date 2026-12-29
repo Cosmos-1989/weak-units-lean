@@ -3417,3 +3417,17 @@ public import WeakUnits.ReplacementComposition
 public import WeakUnits.ReplacementEvaluation
 public import WeakUnits.ReplacementLocalizations
 public import WeakUnits.SquareComposition
+public import WeakUnits.ChainReconstruction
+public import WeakUnits.ChosenChainLifts
+public import WeakUnits.ChosenComparisonTheorem
+public import WeakUnits.ChosenDeformation
+public import WeakUnits.ChosenLocalizations
+public import WeakUnits.ChosenMappingTest
+public import WeakUnits.ChosenMarks
+public import WeakUnits.ChosenPrism
+public import WeakUnits.ChosenProjection
+public import WeakUnits.ChosenReplacements
+public import WeakUnits.ChosenStrings
+public import WeakUnits.MarkedStringPresentation
+public import WeakUnits.PrismReindexing
+public import WeakUnits.RecursiveRepresentatives

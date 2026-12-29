@@ -815,6 +815,34 @@ test. Its arrows are strict maps preserving these units.
   functors for the relative nerves, the inverting functor spaces and
   the localized words.
 
+### Arbitrary strings of compatible lifts
+
+Fix one labelled replacement of the realization of each strict object.
+[ChosenStrings](WeakUnits/ChosenStrings.lean) allows a common simplex
+parameter on every arrow of a composable string. The projection to
+ordinary strings admits a section at each string length. Lift the
+successive arrows and take composites. Contracting these arrows
+independently gives a deformation over the projection that fixes the
+section. The section need only respect the parameter direction.
+[ChosenProjection](WeakUnits/ChosenProjection.lean) deduces equivalence
+on mapping spaces into every fibrant simplicial space.
+
+[ChosenPrism](WeakUnits/ChosenPrism.lean) compares evaluation of the
+lifts with the original functor on all strings by one simplicial
+homotopy. Both directions of the nerve enter the naturality proof.
+The projection covers every marked edge and induces an equivalence
+on the unions of components of DK-inverting functors.
+[ChosenMappingTest](WeakUnits/ChosenMappingTest.lean) gives a criterion
+in each dimension and proves it in dimension four.
+[RecursiveNerveLocalization](Geometry/Geometry/RecursiveNerveLocalization.lean)
+uses the actual simplicial mapping complexes of truncated models. It
+proves the universal property against all complete targets and the
+comparison with the Tamsamani localization. In the recursive case
+the vertices here are the labelled cylinder replacements.
+[RecursiveRepresentatives](WeakUnits/RecursiveRepresentatives.lean)
+compares the selected representative after successive unitalizations
+and completions directly to the original four-dimensional target.
+
 ### The ordinary localization and the classifying diagram in Mathlib
 
 * [WordLocalization](Geometry/Geometry/WordLocalization.lean) proves

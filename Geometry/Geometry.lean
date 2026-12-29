@@ -104,3 +104,4 @@ public import Geometry.SpaceProduct
 public import Geometry.FreeContinuousLifts
 public import Geometry.VaryingTupleTransport
 public import Geometry.RecursiveCylinderTheorem
+public import Geometry.RecursiveNerveLocalization
