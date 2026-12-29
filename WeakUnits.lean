@@ -3257,3 +3257,13 @@ public import WeakUnits.TypedPortReadings
 public import WeakUnits.TypedPortTheorem
 public import WeakUnits.TypedSubstitutions
 public import WeakUnits.WalkAtPorts
+public import WeakUnits.CoordinateEquations
+public import WeakUnits.CoordinateExtension
+public import WeakUnits.LiteralBoundary
+public import WeakUnits.LiteralFaces
+public import WeakUnits.LiteralFunctor
+public import WeakUnits.LiteralMaps
+public import WeakUnits.LiteralQuotient
+public import WeakUnits.LiteralSkeleton
+public import WeakUnits.NewCoordinates
+public import WeakUnits.TaggedTopCells

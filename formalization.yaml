@@ -576,7 +576,12 @@ fidelity:
     to the input nerve before taking components. Its value at the top
     globe is a coproduct of the two-face subcomplexes over parallel pairs.
     Applying mapπ₀ to the inclusions gives the natural bijections with
-    strict top cells. The Segal statement does not require truncation.
+    strict top cells. LiteralBoundary and ExactBoundaryTheorem choose
+    carriers so that restriction of the strict nerve equals the given
+    lower presheaf. The value on the highest globe equals the sum of
+    the component sets over parallel pairs. The two faces, the quotient
+    on vertices and the maps induced by changing the labels are computed
+    on these carriers. The Segal statement does not require truncation.
     Skeleton.atShape computes the right extension as the simplicial
     complex of maps from the restricted representable, a strict lower
     nerve in every dimension. Testing the apex on the top globe for

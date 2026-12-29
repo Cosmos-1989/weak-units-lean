@@ -599,6 +599,18 @@ positive dimension under the Segal and injective lifting assumptions.
   It [commutes](Geometry/Geometry/PrescribedCellMaps.lean) with maps of
   both the lower nerve and the target. If the top fibres are 0-types,
   the quotient is an objectwise trivial fibration onto a strict nerve.
+* [LiteralBoundary](WeakUnits/LiteralBoundary.lean) chooses the carriers
+  of this nerve so that its entire restriction equals the given lower
+  nerve as a presheaf. Its value on the top globe is the dependent sum
+  of the component sets over parallel pairs. Both faces recover the
+  original sides. [LiteralFunctor](WeakUnits/LiteralFunctor.lean)
+  proves the identity and composition laws for changes of labelling.
+  [ExactBoundaryTheorem](Geometry/Geometry/ExactBoundaryTheorem.lean)
+  makes the same choice with Mathlib's `π₀` and the chosen pullback.
+  The projection sends a vertex in each summand to its own component.
+  [ExactGlobeFaces](Geometry/Geometry/ExactGlobeFaces.lean) computes the
+  induced map there by `mapπ₀`, and [ExactGlobeSquare](Geometry/Geometry/ExactGlobeSquare.lean)
+  checks naturality of both legs on every shape.
 
 The [strictness proof for representables](WeakUnits/StrictRepresentable.lean)
 works in all dimensions. It reconstructs the outer string from the
