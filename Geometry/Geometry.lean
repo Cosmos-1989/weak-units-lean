@@ -103,3 +103,4 @@ public import Geometry.GridModelResults
 public import Geometry.SpaceProduct
 public import Geometry.FreeContinuousLifts
 public import Geometry.VaryingTupleTransport
+public import Geometry.RecursiveCylinderTheorem

@@ -1206,6 +1206,38 @@ fibration with a fibrewise deformation after realization.
 transports top truncation and the equivalence test through the same
 natural isomorphism.
 
+### Recursive realization on strict maps
+
+[LayerRealization](WeakUnits/LayerRealization.lean) takes the target
+constructed from the rows, the adjoined units and completion at each
+successor stage. For a pair of named objects,
+[IndependentLayerHoms](WeakUnits/IndependentLayerHoms.lean) identifies
+its hom object with the realization chosen recursively for the lower
+tower. The comparison is pointwise invertible up to homotopy and its
+component is determined by the common source. At height zero the
+marked realization provides the base.
+
+For each such target the comparison from the marked realization can be
+replaced by a monomorphism using a mapping cylinder and fibrant
+replacement. [DisplayedRealization](WeakUnits/DisplayedRealization.lean)
+retains the labels under the comparison back to the chosen target.
+[ReplacementArrows](WeakUnits/ReplacementArrows.lean) gives the
+simplicial set of strict functors equipped with a compatible arrow
+of the enlarged targets. Projection to the discrete set of strict
+functors is a trivial fibration. Composition is strictly associative
+and unital there. After returning to the chosen targets,
+[RecursiveRealizationTheorem](WeakUnits/RecursiveRealizationTheorem.lean)
+gives the action on components, determined by the positive labels.
+
+[RecursiveCylinderTheorem](Geometry/Geometry/RecursiveCylinderTheorem.lean)
+compares this action with the presheaf colimit construction. Continuous
+families of lifts through the two trivial fibrations, for arrows and
+for restriction to labels, have contractible spaces of choices. Over
+each simplex degree the relative category allowing all replacements
+projects to the strict source by a localization equivalence. In
+dimension four evaluation also gives a localization equivalence to
+simplex families of truncated models.
+
 ### Attaching globes to an arbitrary free skeleton
 
 [FreeTowerPushouts](Geometry/Geometry/FreeTowerPushouts.lean) proves
@@ -2500,8 +2532,10 @@ For a Segal fibrant diagram on Θₙ₊₁ complete in the inner n directions,
 the diagonal replacement is complete. Naturality of the reflector then
 shows that its unit preserves the spaces of diagrams with prescribed
 vertices and meets every component of the completed object space.
-A positive nonunital input still requires a comparison with an
-inner-complete Segal diagram before this theorem applies.
+For the recursive towers, [RecursiveLayer](WeakUnits/RecursiveLayer.lean)
+supplies the step from the positive input and its chosen inner models.
+The adjacent realizations are compared by
+[IndependentLayerHoms](WeakUnits/IndependentLayerHoms.lean).
 
 ### Functorial attachment
 

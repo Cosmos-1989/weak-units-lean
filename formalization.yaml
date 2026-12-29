@@ -878,6 +878,12 @@ fidelity:
     comparison for the selected representatives using the general
     marked realization. The four-dimensional recursive criterion
     identifies the source of this relative section in the marked model.
+    The recursive choices agree on adjacent homs and have an induced
+    action of strict maps on homotopy classes. A category of labelled
+    replacements has strictly composable lifts, with a contractible
+    simplicial set of choices above each functor. Projection from all
+    replacements and evaluation in dimension four give localization
+    equivalences separately in each simplex degree.
     We do not compare it to a separate implementation of categorical
     algebras or to the published comparison functors for iterated Segal
     spaces. The spans on the strict side give the finite word tests and
