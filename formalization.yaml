@@ -958,6 +958,17 @@ fidelity:
     LabelledSystemLocalization compares actual diagrams on the category
     of labelled simplices with families. LabelledFamilyCriterion tests
     their maps using the reconstructed total spaces.
+    SegalStringLocalization restricts the comparison to concrete Segal
+    families over powers of a varying object space and labelled algebras
+    with a presented inner model. SegalStringCriterion tests their maps
+    on objects and homs. This step does not impose outer completeness.
+    GlobularFamilyLocalization identifies the category before the Segal
+    condition with based families over object strings, using a pushout
+    of the degenerate row and two global natural zigzags.
+    CategoricalAlgebraLocalization proves the comparison for category
+    objects defined by globularity, the outer Segal maps and a condition
+    on the inner homs. AlgebraValuesIso identifies the prescribed values
+    and the spine maps in the simplicial presheaf category.
     The comparison with a separate implementation of categorical
     algebras remains outside this development. The spans on the
     strict side give the finite word tests and

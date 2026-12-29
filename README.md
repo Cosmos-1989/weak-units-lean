@@ -3286,6 +3286,54 @@ also for varying parameters and small marked diagrams.
 identifies weak maps of these functors by the parameter and the
 Kan–Quillen weak equivalences of the reconstructed total spaces.
 
+### Categorical algebras on object strings (§7)
+
+[SegalStringLocalization](WeakUnits/SegalStringLocalization.lean)
+restricts the comparison to families over the powers of a varying
+Kan space and to diagrams over simplices of object strings. On both
+sides the specified maps to products of consecutive hom objects must
+be equivalences, including the empty product in degree zero.
+[StringFibreIdentification](WeakUnits/StringFibreIdentification.lean)
+identifies the inner presheaves at vertices, naturally in the string
+operators and family maps. Restriction along simplex operators and
+transport across components extend the test to all simplex labels.
+[InnerStringModels](WeakUnits/InnerStringModels.lean) allows a
+presented inner model such as complete iterated Segal spaces.
+
+[SegalStringCriterion](Geometry/Geometry/SegalStringCriterion.lean)
+reduces the test on total maps over an equivalence of object spaces
+to the hom maps at pairs of vertices. The statement here concerns
+the Segal condition. It imposes no completeness condition on the
+outer direction.
+
+### The object row and globularity (§7)
+
+[GlobularFamilyLocalization](WeakUnits/GlobularFamilyLocalization.lean)
+compares injectively fibrant outer simplicial presheaves with
+homotopically constant object row to families over the object strings
+whose zero row projects by equivalences. The forward functor splits
+off the vertices for every simplex operator. The inverse forgets
+the projection and applies injective replacement. For the inverse
+comparison, [NormalizeObjectRows](WeakUnits/NormalizeObjectRows.lean)
+replaces the totally degenerate row by the given object space in a
+pushout. This makes the two maps of families natural without any
+choice of representatives. [DegenerateRowPushout](Geometry/Geometry/DegenerateRowPushout.lean)
+proves the pushout and its fibrant mapping square in the functor category.
+
+### Category objects with specified inner homs (§7)
+
+[CategoricalAlgebraLocalization](WeakUnits/CategoricalAlgebraLocalization.lean)
+combines the object-row and string comparisons. On the presheaf side
+one asks for a globular, injectively fibrant simplicial diagram with
+the Segal condition and inner homs in the specified class.
+[TupleSpineDetection](WeakUnits/TupleSpineDetection.lean) proves both
+directions of the Segal test on fixed tuples. The result identifies
+the two relative categories after localization, also for small marked
+diagrams. [AlgebraValuesIso](Geometry/Geometry/AlgebraValuesIso.lean)
+gives the natural isomorphism of inner presheaves at every tuple,
+with the square for the spine map. [CategoryObjectMaps](WeakUnits/CategoryObjectMaps.lean)
+tests a map on the object space and the homs at pairs of vertices.
+
 ### Marked realization before fibrant replacement (§7, Proposition 7.4)
 
 We mark vertices of a positive simplicial presheaf at the upper

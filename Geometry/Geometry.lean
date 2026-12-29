@@ -116,3 +116,6 @@ public import Geometry.SliceStraightening
 public import Geometry.FamiliesAsFunctors
 public import Geometry.IndexedFamilyCriterion
 public import Geometry.LabelledFamilyCriterion
+public import Geometry.SegalStringCriterion
+public import Geometry.DegenerateRowPushout
+public import Geometry.AlgebraValuesIso
