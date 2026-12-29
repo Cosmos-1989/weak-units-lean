@@ -334,6 +334,13 @@ status:
     deduces recursive weak units from a pure comparison. PureLabelRelations
     identifies the kernel of every map to components. ChangingTwoCells
     proves Lemma 11.1 for changes by cells equivalent in the iterated hom.
+    FullChangeTheorem and FullPureTheorem use the full pure site in
+    dimension four. HeightSubdomains proves that every subpresheaf of
+    the free nerve comes from the generating height. PrescribedFullLabels
+    identifies the transported endpoints with the strict composites.
+    FullHeightOrders gives order isomorphisms of Mathlib subfunctors.
+    RealizedPathChange preserves the space of extensions up to
+    homeomorphism, with the edge and both endpoints prescribed.
     SectionNine identifies the rectangular comparison hypothesis with
     the five pure component tests. InducingPureMaps proves recognition
     and uniqueness up to homotopy for a specified pure label. Given

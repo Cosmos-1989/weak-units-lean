@@ -3654,6 +3654,23 @@ without a seam and with at least two branches.
 
 ### Relative comparison (Theorem 11.2)
 
+[FullComparison.theorem_11_2](Geometry/Geometry/FullComparisonTheorem.lean)
+works on the pure four-dimensional site in all three cases. The source is
+the four-dimensional nerve with empty higher cell sets. The endpoints are
+the composites of the strict source maps with the two given labels.
+[PrescribedFullLabels](WeakUnits/PrescribedFullLabels.lean) verifies these
+equalities for the extension from each generating height. A closed family
+contributes all its presentations in addition to the lower skeleton and
+the generating globes.
+
+The [order isomorphisms](Geometry/Geometry/FullHeightOrders.lean)
+identify the complete lattices of Mathlib subfunctors. For any inclusion,
+[solutionHomeo](Geometry/Geometry/RealizedPathChange.lean) identifies
+the realized extension spaces with both endpoints and the edge fixed.
+This also lets [Lemma 11.1](WeakUnits/FullChangeTheorem.lean) quantify
+over every subpresheaf of the four-dimensional nerve containing the
+generators and the lower skeleton.
+
 [Geometry.theorem_11_2](Geometry/Geometry/TheoremEleven.lean)
 gives continuous lifts with the parametrization of the prescribed
 edge unchanged. It also contracts the realization of the space of

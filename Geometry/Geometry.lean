@@ -86,3 +86,4 @@ public import Geometry.DiscreteCylinderTheorem
 public import Geometry.LabelledTupleCorollary
 public import Geometry.TypedContractionTheorem
 public import Geometry.ExactBoundaryTheorem
+public import Geometry.FullComparisonTheorem
