@@ -1,5 +1,6 @@
 module
 public import WeakUnits.FreeDimensions
+public import WeakUnits.CollapseDescent
 
 @[expose] public section
 
@@ -19,12 +20,27 @@ def KeepsGenerators (S : Support C) (X : SetPre C) {x} (a : X.obj x) :=
   ∀ {g} (f : C.hom g x), S.globe g → S.inert f → ∀ d,
     AtMost S X (X.res f a) d → S.size g ≤ d
 
+/-- A generator is lowered precisely when the label factors through
+a globe of smaller dimension. -/
+def Drops (S : Support C) (X : SetPre C) {x} (a : X.obj x) :=
+  ∃ d, d < S.size x ∧ AtMost S X a d
+
+/-- The specified generating relations suffice for maps into every
+strict Segal target, including targets that have no positivity hypothesis. -/
+def UniversalQuotient (S : Support C) (X : SetPre C) {x y}
+    (p : C.hom x y) (a : X.obj x) :=
+  ∀ (Y : SetPre C), Strict S Y → ∀ b : Y.obj x,
+    (∀ {g} (i : C.hom g x), S.globe g → S.inert i →
+      Drops S X (X.res i a) → Drops S Y (Y.res i b)) ↔
+    ∃ c : Y.obj y, Y.res p c = b ∧ ∀ c', Y.res p c' = b → c' = c
+
 def ReductionTest (S : Support C) (X : SetPre C) :=
   (∀ {x} (a : X.obj x), KeepsGenerators S X a →
     ∀ {g} (f : C.hom g x), S.globe g → ∀ d,
       AtMost S X (X.res f a) d ↔ AtMost S (yo x) f d) ∧
   ∀ {x} (a : X.obj x), ∃ (y : C.Obj) (p : C.hom x y) (b : X.obj y),
     Split p ∧ S.active p ∧ KeepsGenerators S X b ∧ X.res p b = a ∧
+    UniversalQuotient S X p a ∧
     (∀ {w} (q : C.hom x w) (c : X.obj w), Split q → KeepsGenerators S X c →
       X.res q c = a → y = w ∧ HEq p q ∧ HEq b c) ∧
     ∀ {z} (c : X.obj z) (f : C.hom x z), KeepsGenerators S X c → X.res f c = a →
@@ -55,6 +71,30 @@ theorem atMost_iff (a : X.obj z) (g : (Support.thetaSystem n).globe z) (d : Nat)
   obtain ⟨k,p,b,_,_,e⟩ := through_globe a g
   exact ⟨_,disk_globe n _,(disk_size _ _ k).symm ▸ u,p,b,e⟩
 
+theorem drops_iff (a : X.obj z) (g : (Support.thetaSystem n).globe z) :
+    Drops (Support.thetaSystem n) X a ↔ Quotients.Lowered X a := by
+  constructor
+  · rintro ⟨d,l,k⟩
+    exact Nat.lt_of_le_of_lt ((atMost_iff _ g _).mp k) l
+  exact fun h => ⟨_,h,(atMost_iff _ g _).mpr (Nat.le_refl _)⟩
+
+theorem universal {y} {p : (theta n).hom z y} (u : Split p) {a : X.obj z}
+    (v : Quotients.Respects X (yo y) a p) (t : Quotients.Respects (yo y) X p a) :
+    UniversalQuotient (Support.thetaSystem n) X p a := by
+  intro Y k b
+  refine Iff.trans ?_ (Quotients.strict_quotient u (a := b) (strict_iff.mp k))
+  constructor
+  · intro h
+    apply Quotients.trans t
+    intro g i l r d
+    exact (drops_iff _ l).mp (h i l r ((drops_iff _ l).mpr d))
+  intro h g i l r d
+  exact (drops_iff _ l).mpr (h i l r (v i l r ((drops_iff _ l).mp d)))
+
+theorem all_quotients (n : Nat) {x y} (p : (theta n).hom x y) (u : Split p) :
+    UniversalQuotient (Support.thetaSystem n) (yo y) p p :=
+  universal u (fun _ _ _ h => h) (fun _ _ _ h => h)
+
 theorem keeps_iff (a : X.obj z) :
     KeepsGenerators (Support.thetaSystem n) X a ↔ OnGenerators X a := by
   constructor
@@ -72,8 +112,9 @@ theorem reductions (h : Effective X) : ReductionTest (Support.thetaSystem n) X :
     rw [atMost_iff _ l,atMost_iff (X := yo x) f l d,
       (Effective.composites h a).mp ((keeps_iff _).mp k) f l]
   intro x a
-  obtain ⟨y,p,b,u,v,_,e,_,m,w⟩ := Effective.classification h a
+  obtain ⟨y,p,b,u,v,v',e,_,m,w⟩ := Effective.classification h a
   refine ⟨y,p,b,u,active_of_split _ u,(keeps_iff _).mpr v,e,
+    universal u (e ▸ Quotients.reflected p v') (e ▸ Quotients.imposed p b),
     fun q c l k => m q c l ((keeps_iff _).mp k),?_⟩
   intro z c f l r
   obtain ⟨d,k,j,t,_,s⟩ := w c f ((keeps_iff _).mp l) r

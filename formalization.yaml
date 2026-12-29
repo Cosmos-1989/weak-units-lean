@@ -1668,6 +1668,12 @@ alignment:
         and reduced presentation are unique in the skeletal site. The
         same quotient reduces any factorization through another such
         presentation. PrincipalReduction also identifies the total cell.
+        UniversalQuotient quantifies over all strict Segal targets. A
+        labelling factors uniquely exactly when it lowers every indicated
+        generator. The test holds for every split epimorphism in each Θₙ
+        and for the displayed generator relations of all three free
+        skeletons. StrictMulticoequalizer constructs the corresponding
+        colimit in the full subcategory of strict Segal presheaves.
     - source: "Theorem 1.3, dimension one"
       lean: "WeakUnits.Pasting.Graph.pasting_mapping"
       module: "WeakUnits.PastingDiagram"

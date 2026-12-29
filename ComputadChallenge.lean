@@ -509,12 +509,27 @@ def KeepsGenerators (S : Support C) (X : SetPre C) {x} (a : X.obj x) :=
   ∀ {g} (f : C.hom g x), S.globe g → S.inert f → ∀ d,
     AtMost S X (X.res f a) d → S.size g ≤ d
 
+/-- A generator is lowered precisely when the label factors through
+a globe of smaller dimension. -/
+def Drops (S : Support C) (X : SetPre C) {x} (a : X.obj x) :=
+  ∃ d, d < S.size x ∧ AtMost S X a d
+
+/-- The specified generating relations suffice for maps into every
+strict Segal target, including targets that have no positivity hypothesis. -/
+def UniversalQuotient (S : Support C) (X : SetPre C) {x y}
+    (p : C.hom x y) (a : X.obj x) :=
+  ∀ (Y : SetPre C), Strict S Y → ∀ b : Y.obj x,
+    (∀ {g} (i : C.hom g x), S.globe g → S.inert i →
+      Drops S X (X.res i a) → Drops S Y (Y.res i b)) ↔
+    ∃ c : Y.obj y, Y.res p c = b ∧ ∀ c', Y.res p c' = b → c' = c
+
 def ReductionTest (S : Support C) (X : SetPre C) :=
   (∀ {x} (a : X.obj x), KeepsGenerators S X a →
     ∀ {g} (f : C.hom g x), S.globe g → ∀ d,
       AtMost S X (X.res f a) d ↔ AtMost S (yo x) f d) ∧
   ∀ {x} (a : X.obj x), ∃ (y : C.Obj) (p : C.hom x y) (b : X.obj y),
     Split p ∧ S.active p ∧ KeepsGenerators S X b ∧ X.res p b = a ∧
+    UniversalQuotient S X p a ∧
     (∀ {w} (q : C.hom x w) (c : X.obj w), Split q → KeepsGenerators S X c →
       X.res q c = a → y = w ∧ HEq p q ∧ HEq b c) ∧
     ∀ {z} (c : X.obj z) (f : C.hom x z), KeepsGenerators S X c → X.res f c = a →
@@ -544,6 +559,7 @@ theorem lemma_5_2 :
       let susp := fun (n : Nat) (x : (C n).Obj) => (w n).form (columnRow x 1)
       (∀ n, (S n).size (C n).pt = 0) ∧
       (∀ n x, (S (n+1)).size (susp n x) = (S n).size x + 1) ∧
+      (∀ n {x y} (p : (C n).hom x y), Split p → UniversalQuotient (S n) (Site.yo y) p p) ∧
       let y := susp 3 (C 3).pt
       let x := susp 2 (C 2).pt
       let u := susp 3 (susp 2 (susp 1 (C 1).pt))

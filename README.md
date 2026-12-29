@@ -3121,6 +3121,19 @@ gives the unique collapse of every label and identifies the same
 collapse for maps into any such presentation. [FreeCollapseTest](WeakUnits/FreeCollapseTest.lean)
 proves the version of Lemma 5.2 in the independent computad statement,
 including all three stages on the common ambient site.
+Its quotient test describes the maps out of every split quotient on Θₙ.
+They are precisely the labellings that lower the dimension of each
+specified generating globe. The test applies to every strict Segal target.
+[Lifts of surviving generators](WeakUnits/ConnectedGeneratorLifts.lean)
+are connected by the side identifications. This makes the descended core
+well defined. [CollapseDescent](WeakUnits/CollapseDescent.lean) proves
+unique descent by induction on the dimension of the remaining cells.
+[StrictMulticoequalizer](Geometry/Geometry/StrictMulticoequalizer.lean)
+presents the relations as a Mathlib colimit in the full subcategory of
+strict Segal presheaves. The two maps for each relation represent the
+generator and the identity on an immediate side. The
+[three instances](Geometry/Geometry/FreeGeneratorQuotients.lean) retain
+the principal arrow and the uniqueness of the reduced presentation.
 
 In [FreeFibreCategories](Geometry/Geometry/FreeFibreCategories.lean)
 objects correspond bijectively to dimension-preserving labellings

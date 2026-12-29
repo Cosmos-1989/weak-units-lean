@@ -92,3 +92,4 @@ public import Geometry.InertPastingTheorem
 public import Geometry.BinaryPushoutTheorem
 public import Geometry.PlainChangeTheorem
 public import Geometry.ProperFaceTheorem
+public import Geometry.FreeGeneratorQuotients

@@ -3331,3 +3331,12 @@ public import WeakUnits.LeastProperSupport
 public import WeakUnits.ProperBarComparison
 public import WeakUnits.ProperBarTheorem
 public import WeakUnits.ProperFaceOrder
+public import WeakUnits.CollapseDescent
+public import WeakUnits.CommonGlobeDegeneracy
+public import WeakUnits.ConnectedGeneratorLifts
+public import WeakUnits.GeneratorDegeneracy
+public import WeakUnits.GeneratorImages
+public import WeakUnits.GeneratorLift
+public import WeakUnits.LiftedCoreDescent
+public import WeakUnits.LoweredGenerators
+public import WeakUnits.SideRelations
