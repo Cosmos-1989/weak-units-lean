@@ -2,7 +2,9 @@
   "challenge_module": "ContextsChallenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "WeakUnits.Rewriting.PortContexts.contexts"
+    "WeakUnits.Rewriting.PortContexts.contexts",
+    "WeakUnits.Rewriting.PortContexts.typed_history",
+    "WeakUnits.Rewriting.PortContexts.legal_context"
   ],
   "permitted_axioms": [
     "propext",

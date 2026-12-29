@@ -84,3 +84,4 @@ public import Geometry.IndependentCylinderTheorem
 public import Geometry.UniformCorollary
 public import Geometry.DiscreteCylinderTheorem
 public import Geometry.LabelledTupleCorollary
+public import Geometry.TypedContractionTheorem

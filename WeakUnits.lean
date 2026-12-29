@@ -3248,3 +3248,12 @@ public import WeakUnits.NamedStageMaps
 public import WeakUnits.ReadAllLabels
 public import WeakUnits.StrictLabelAction
 public import WeakUnits.UniversalSetLabels
+public import WeakUnits.BasedContexts
+public import WeakUnits.BasedContraction
+public import WeakUnits.ForcedBoundary
+public import WeakUnits.ManyObjectContexts
+public import WeakUnits.TypedPlanes
+public import WeakUnits.TypedPortReadings
+public import WeakUnits.TypedPortTheorem
+public import WeakUnits.TypedSubstitutions
+public import WeakUnits.WalkAtPorts

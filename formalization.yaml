@@ -263,7 +263,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Thirty-four separate Comparator configurations select 98 statements. The root
+    Thirty-four separate Comparator configurations select 100 statements. The root
     comparator.json selects the joint result for Theorems 1.1 and 1.2
     with the original Θ₄ target. The comparison of complete Θₙ and
     n-fold models in all finite dimensions is in comparator/theta_grid.json.
@@ -273,8 +273,8 @@ status:
     of strict natural transformations.
     The file comparator/core.json selects ten results on supports, histories, cuts, padding,
     four-cell components and units. The remaining files in comparator/
-    select five results on port histories, drawings and regions (wires.json), one
-    on simultaneous contexts (contexts.json), four on
+    select five results on port histories, drawings and regions (wires.json), three
+    on typed readings and simultaneous contexts (contexts.json), four on
     cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), three on ordinary
     localization and one on word selectors (ordinary.json), one on strict selectors in
     dimension three (selector.json), six on the walking point and the recursive unit
@@ -1339,7 +1339,7 @@ alignment:
       module: "WeakUnits.PlaneOrder"
       comparator_config: "comparator/wires.json"
       status: "adapted"
-      note: "Every legal positive word history admits a drawing whose strict wire order gives the histories bijectively as linear extensions. Edge incidence at different objects is outside the signature."
+      note: "Every legal positive word history admits a drawing whose strict wire order gives the histories bijectively as linear extensions. The two object endpoints of each step are treated in typed_history."
     - source: "Lemma 2.1, port incidence and rigidity"
       lean: "WeakUnits.Rewriting.Connections.port_history"
       module: "WeakUnits.PortOrderSpecification"
@@ -1358,6 +1358,18 @@ alignment:
       comparator_config: "comparator/contexts.json"
       status: "adapted"
       note: "Positive histories and their port connections specify placements of arbitrary full fillings. Existence gives uniqueness modulo exchange. The two characterizations use single placements and acyclicity after disjoint contraction, or single placements and all pair placements."
+    - source: "Lemma 2.1, object incidence throughout the readings"
+      lean: "WeakUnits.Rewriting.PortContexts.typed_history"
+      module: "WeakUnits.TypedPortTheorem"
+      comparator_config: "comparator/contexts.json"
+      status: "adapted"
+      note: "The given positive arrows have legal boundaries in a directed graph. Every linear extension of the port order respects the same local object labels, including repeated rules."
+    - source: "Lemmas 2.2 and 2.3, incidence in simultaneous substitutions"
+      lean: "WeakUnits.Rewriting.PortContexts.legal_context"
+      module: "WeakUnits.ManyObjectContexts"
+      comparator_config: "comparator/contexts.json"
+      status: "adapted"
+      note: "A placement and a legal input walk force both object endpoints of every hole. All representatives and every new filling with these sides type-check between the prescribed external objects."
     - source: "Lemma 2.2"
       lean: "WeakUnits.Rewriting.Block.determined"
       module: "WeakUnits.BlockIdentity"

@@ -435,10 +435,10 @@ geometry statements are checked in their own CI job and lie outside the
 Comparator selections.
 
 There are thirty-four independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 98 deliberate `sorry` markers are confined to
+Each imports only Std. The 100 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all thirty-four statement files and prints the 98
+A default `lake build` includes all thirty-four statement files and prints the 100
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -467,7 +467,7 @@ expected warnings.
 | One-dimensional pasting | [PastingChallenge](PastingChallenge.lean) | [comparator/pasting.json](comparator/pasting.json) | 1 |
 | Positive restriction, left Kan extension and markings | [PositiveChallenge](PositiveChallenge.lean) | [comparator/positive.json](comparator/positive.json) | 4 |
 | Planar histories and contraction | [WiresChallenge](WiresChallenge.lean) | [comparator/wires.json](comparator/wires.json) | 5 |
-| Simultaneous substitution | [ContextsChallenge](ContextsChallenge.lean) | [comparator/contexts.json](comparator/contexts.json) | 1 |
+| Simultaneous substitution | [ContextsChallenge](ContextsChallenge.lean) | [comparator/contexts.json](comparator/contexts.json) | 3 |
 | Cubes and event orders | [ReplacementsChallenge](ReplacementsChallenge.lean) | [comparator/replacements.json](comparator/replacements.json) | 4 |
 | Relative extension | [RelativeChallenge](RelativeChallenge.lean) | [comparator/relative.json](comparator/relative.json) | 3 |
 | Large classifying diagrams and their reflections | [ClassifyingChallenge](ClassifyingChallenge.lean) | [comparator/classifying.json](comparator/classifying.json) | 3 |
@@ -2856,6 +2856,20 @@ arity and coarity.
   criteria on the input history. A one-hole or two-hole witness is a
   linear history with the specified expanded supports. Uniqueness is up to
   exchanges of disjoint steps, with the given hole names kept fixed.
+* [TypedPortTheorem](WeakUnits/TypedPortTheorem.lean) fixes the two objects
+  at each occurrence throughout the linear extensions.
+  [ManyObjectContexts](WeakUnits/ManyObjectContexts.lean) deduces the
+  incidence of each hole from its original filling. This also covers
+  alternative histories and alternative fillings with the given sides.
+  [TypedSubstitutions](WeakUnits/TypedSubstitutions.lean) recovers the
+  original two-arrow and both external one-arrows after substitution.
+  In the mathlib library, [PortOccurrenceOrder](Geometry/Geometry/PortOccurrenceOrder.lean)
+  identifies the subdivision order with port reachability.
+  [TypedCutTheorem](Geometry/Geometry/TypedCutTheorem.lean) proves that
+  cutting a linear extension at any rank produces the unique typed pair
+  with that support. Prescribing the two histories recovers the extension.
+  [TypedContractionTheorem](Geometry/Geometry/TypedContractionTheorem.lean)
+  tests simultaneous substitution on this same finite partial order.
 * [CubeAssembly](WeakUnits/CubeAssembly.lean) constructs the unique cube
   from pairwise compatible signed replacements at a common vertex.
   [Braid](WeakUnits/Braid.lean) proves both braid routes by using two

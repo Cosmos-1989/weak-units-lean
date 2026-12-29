@@ -9,10 +9,10 @@ public import Std
 Every port is numbered from the left. A support singles out the original
 boxes of the occurrence, including when several occurrences use the same
 word of generators. The comparison is modulo exchange of disjoint steps.
+For a directed graph the final two statements keep the object endpoints
+of all the steps, both before and after substitution.
 -/
-
 namespace WeakUnits.Rewriting
-
 structure Rules where
   Edge : Type
   Box : Type
@@ -22,20 +22,16 @@ structure Rules where
   coPositive : ∀ a, output a ≠ []
 variable {P : Rules}
 abbrev Word (P : Rules) := List P.Edge
-
 structure Step (P : Rules) where
   left : Word P
   rule : P.Box
   right : Word P
 namespace Step
-
 def src (a : Step P) : Word P := a.left ++ P.input a.rule ++ a.right
 def dst (a : Step P) : Word P := a.left ++ P.output a.rule ++ a.right
-
 def pad (u v : Word P) (a : Step P) : Step P := ⟨u ++ a.left,a.rule,a.right ++ v⟩
 end Step
 abbrev History (P : Rules) := List (Step P)
-
 def frame (u v : Word P) (l : History P) : History P := l.map (Step.pad u v)
 inductive Run : Word P → History P → Word P → Prop where
   | nil (x : Word P) : Run x [] x
@@ -48,7 +44,6 @@ def NW (u v w : Word P) (a b : P.Box) : Step P := ⟨u,a,v ++ P.input b ++ w⟩
 def SE (u v w : Word P) (a b : P.Box) : Step P := ⟨u ++ P.output a ++ v,b,w⟩
 def NE (u v w : Word P) (a b : P.Box) : Step P := ⟨u ++ P.input a ++ v,b,w⟩
 def SW (u v w : Word P) (a b : P.Box) : Step P := ⟨u,a,v ++ P.output b ++ w⟩
-
 /-- Exchange equivalence on words. We restrict this relation to actual
 runs in each hom set. -/
 inductive Exchange : History P → History P → Prop where
@@ -233,5 +228,68 @@ theorem contexts (v : Path P) :
         (Unique v p name F S → ∀ (J : Type) (u : J → A.Box), Function.Injective u →
           Unique v p name (pick F u) (fun j => S (u j))) := by sorry
 
+end PortContexts
+end WeakUnits.Rewriting
+
+namespace WeakUnits.Orders
+universe u
+variable {E : Type u}
+def Extends (R : E → E → Prop) (w : List E) : Prop :=
+  w.Pairwise (fun a b => ¬ R b a)
+end WeakUnits.Orders
+namespace WeakUnits.Rewriting
+structure Incidence (E : Type) where
+  Obj : Type
+  src : E → Obj
+  dst : E → Obj
+namespace Incidence
+variable {E : Type}
+inductive Walk (G : Incidence E) : G.Obj → List E → G.Obj → Prop where
+  | nil (x : G.Obj) : Walk G x [] x
+  | cons (a : E) {x y : G.Obj} {u : List E} : G.src a = x → Walk G (G.dst a) u y →
+      Walk G x (a::u) y
+end Incidence
+variable {P : Rules} {A : Signature P.Edge} {E : Type}
+def Incidence.Legal (G : Incidence E) (A : Signature E) :=
+  ∀ b, ∃ x y, G.Walk x (A.input b) y ∧ G.Walk x (A.output b) y
+namespace PortContexts
+variable {G : Incidence P.Edge} {i j : G.Obj}
+def At (G : Incidence P.Edge) (i j : G.Obj) (s : Step P) (a b : G.Obj) :=
+  G.Walk i s.left a ∧ G.Walk a (P.input s.rule) b ∧
+  G.Walk a (P.output s.rule) b ∧ G.Walk b s.right j
+
+def Typed (G : Incidence P.Edge) (i j : G.Obj) (l : History P) :=
+  ∀ s ∈ l, ∃ a b, At G i j s a b ∧ ∀ c d, At G i j s c d → c = a ∧ d = b
+open Connections
+/-- For any numbering by position, one endpoint assignment works
+throughout all linear extensions, including repeated occurrences. -/
+theorem typed_history (v : Path P) (k : G.Legal P.sig) (w : G.Walk i v.src j) :
+    let l := v.steps
+    let p := List.finRange l.length
+    let R := Relation.TransGen (Feeds p l)
+    G.Walk i v.dst j ∧ ∀ name : Fin l.length → P.Box, l.map Step.rule = p.map name →
+      ∃ a b : P.Box → G.Obj,
+        (∀ r, G.Walk (a r) (P.input r) (b r) ∧ G.Walk (a r) (P.output r) (b r)) ∧
+        (∀ q m, Recorded v.src v.dst l p name q m → Typed G i j m ∧
+          ∀ e s, (e,s) ∈ q.zip m → At G i j s (a (name e)) (b (name e))) ∧
+        (∀ q, p.Perm q ∧ Orders.Extends R q ↔
+          ∃ m, Recorded v.src v.dst l p name q m ∧
+            ∀ t, Recorded v.src v.dst l p name q t → t = m) ∧
+        ∀ m, Exchange l m ↔ ∃ q, Recorded v.src v.dst l p name q m ∧
+          ∀ r, Recorded v.src v.dst l p name r m → r = q := by sorry
+variable {v : Path P} {p : List E} {name : E → P.Box} {F : Fill A P.sig}
+    {S : A.Box → E → Prop} {s : Path (slots P A).rules}
+/-- Every representation of the context is a composable history
+with the original endpoints. Every other filling has the same external
+boundary. No object labels for the holes are assumed. -/
+theorem legal_context (k : G.Legal P.sig) (w : G.Walk i v.src j)
+    (t : Witness v p name F S s) :
+    s.src = v.src ∧ s.dst = v.dst ∧ G.Walk i s.src j ∧ G.Walk i s.dst j ∧ G.Legal A ∧
+    (∀ b : A.Box, ∃ x y, G.Walk x (A.input b) y ∧ G.Walk x (A.output b) y ∧
+      ∀ c d, G.Walk c (A.input b) d ∨ G.Walk c (A.output b) d → c = x ∧ d = y) ∧
+    ∀ l, Exchange s.steps l →
+      Typed (P := (slots P A).rules) G i j l ∧
+      ∀ H : Fill A P.sig,
+        Run v.src (l.flatMap (portion H)) v.dst ∧ Typed G i j (l.flatMap (portion H)) := by sorry
 end PortContexts
 end WeakUnits.Rewriting
