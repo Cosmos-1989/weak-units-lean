@@ -765,6 +765,32 @@ by the image of its universal cell, and every cell occurs this way.
 `StrictThreeFaces` checks all six face maps used in the tower.
 `CorepresentedCells` makes these identifications natural in Mathlib.
 
+The generating cells can be given as internal cells of the enriched
+categories before any nerve is taken. `InternalThreeAttachments`
+proves the equivalence of this formulation with the globe-map condition
+for all three attachments. A free set of vertices also determines the
+discrete nerve, by `InternalVertices`. In arbitrary dimension
+`InternalAttachmentCriterion` gives the equivalence between the universal
+assignment of cells to strict functors and the multispan colimit.
+
+The three-column computation can be performed in the strict category.
+Pair the two cells recursively in the cartesian product and apply the
+enriched composition map. This horizontal product is associative and
+natural under strict functors. `StrictHorizontalProduct` identifies
+restriction along the two maps of the actual four-dimensional test with
+the product of three such cells and its middle factor. The natural
+bijection for the whole panel is `Geometry.Unital.Disks.rowIso`.
+
+The input to `ThreePasting.theorem_1_3_cells` can be specified before
+constructing the third skeleton. `Internal.Plane` uses the universal
+properties on objects, arrows and two-cells. Its `empty` lemma tests
+for the empty word, and `history` identifies the horizontal test on a
+two-cell with the presence of a box and the absence of an input wire
+bypassing all boxes in any chosen representative history.
+`InternalComputadExistence` proves existence at every stage. For every
+choice of the free three-skeleton, the comparison is tested on the
+specified generating cells at each of the three stages.
+
 ### Strict nerve and construction from the target (§§6, 8)
 
 [StrictNerve](WeakUnits/StrictNerve.lean) proves a characterization in
@@ -3801,6 +3827,52 @@ arity and coarity.
   both kinds of generating letters and both products. The extension theorem
   allows maps of the underlying graph and arbitrary values on the added
   generators with the required faces.
+
+### Subdivisions by strict functors (§4)
+
+`StrictLabelDimension` measures a globular arrow by the least dimension
+of a free globe through which the corresponding strict functor factors.
+The minimum exists and agrees with reduction of the nerve label.
+`StrictPrincipal` proves that preservation of the total composite is
+equivalent to activity. In `Geometry.StrictCharts` a morphism is a strict
+functor between the two shapes, commuting with both the labels and
+the principal arrows. For an effective target the comparisons with the
+labelled categories are isomorphisms before and after deletion of the
+globe. Neither comparison uses thinness. A refinement preserves generator
+dimensions, and every chart has the dimension of its principal arrow.
+
+For a free strict three-category `P`, an arrow can be supplied directly
+as a strict functor from the three-globe. The theorem `stratification` in
+`WeakUnits/PrincipalStrata.lean` separates
+objects from the three positive strata. Images of the original generators
+are computed by applying the skeleton inclusions to the internal cells.
+`Geometry.StrictComputadCharts` identifies the strict subdivision
+category with the ambient one and computes the operator on each morphism.
+`StrictComputad.proposition_4_3` proves contractibility of the ordinary
+nerve realization for a positive-dimensional nongenerator.
+The same module proves that the initial globe is precisely the object
+removed, and that the proper category is empty exactly for objects and
+generators.
+
+The two cases of Lemmas 4.1 and 4.2 are in `PlaneCuts` and
+`VolumeCuts` in [StrictChartPartitions](Geometry/Geometry/StrictChartPartitions.lean).
+The base is the full subcategory of strict charts whose columns
+(respectively, strings within the columns) have at most one top cell.
+The isomorphism to the Grothendieck construction lies over the
+collapse of top strings. This collapse is a right adjoint and retracts
+the inclusion of base charts. The punctured comparison is induced by
+a functor to the categorical join with the punctured full subcategory.
+
+### Histories of internal cells (§§2–3)
+
+`StrictGlobeReading` identifies the internal cells of the second and
+third stages with the corresponding based globe labels. The object
+index is retained even for empty paths. `StrictTypedReadings` proves
+surjectivity of realization of legal paths and equality exactly up to
+the indicated exchanges at a fixed source. `StrictHistoryOrders`
+uses these same internal cells for the bijection from monotone
+numberings to histories, the adjacent exchange test and the order
+isomorphism from based top factorizations to ideal chains.
 
 ### Active subdivisions and contraction of top strings (§4)
 

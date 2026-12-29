@@ -136,3 +136,10 @@ public import Geometry.EnrichedNerveEquivalence
 public import Geometry.AdjoiningColimit
 public import Geometry.StrictThreePasting
 public import Geometry.CorepresentedCells
+public import Geometry.InternalAttachmentCriterion
+public import Geometry.CorepresentedTriples
+public import Geometry.InternalCellPasting
+public import Geometry.StrictCharts
+public import Geometry.StrictComputadSubdivisionTheorem
+public import Geometry.StrictChartProjection
+public import Geometry.StrictHistoryOrders

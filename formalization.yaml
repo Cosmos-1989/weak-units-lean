@@ -1028,6 +1028,29 @@ fidelity:
     InternalGlobeCells defines cells from iterated enrichment.
     CorepresentedCells gives natural corepresenting globes in Mathlib,
     and StrictThreeFaces matches the six actual attaching faces.
+    InternalThreeAttachments and InternalVertices use only cells and
+    strict functors for the generating data. InternalAttachmentCriterion
+    identifies the cellwise property with the strict colimit in Mathlib.
+    StrictHorizontalProduct and CorepresentedTriples identify the total
+    and middle restrictions in the fullness test with horizontal composition
+    and projection to the middle internal cell.
+    InternalComputadExistence and InternalCellPasting prove the cellwise
+    pasting theorem using freely generated strict three-categories. The
+    hypothesis is tested on histories in the two-skeleton before adjoining
+    the three-generators.
+    StrictPrincipal and StrictLabelDimension identify the two tests on strict
+    functors in the definition of subdivisions. Geometry.StrictCharts compares
+    the unpunctured and punctured categories with their nerve descriptions.
+    PrincipalStrata and StrictComputadSubdivisionTheorem prove Proposition
+    4.3 for strict charts of an arbitrary arrow of the final three-category.
+    The dimension and generator hypotheses use internal cells and strict
+    functors out of globes.
+    StrictChartPartitions and StrictChartProjection identify the projections
+    and the punctured joins of Lemmas 4.1 and 4.2 over the full subcategories
+    of strict base charts for two-cells and three-cells.
+    StrictTypedReadings, StrictCellHistories and StrictHistoryOrders apply
+    the history and ideal chain descriptions to the internal two-cells
+    and three-cells of the free strict categories, retaining object indices.
     The comparison with a separate implementation of categorical
     algebras remains outside this development. The spans on the
     strict side give the finite word tests and
