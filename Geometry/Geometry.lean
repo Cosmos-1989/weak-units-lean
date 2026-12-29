@@ -101,3 +101,4 @@ public import Geometry.DerivedTupleTheorem
 public import Geometry.NaturalDerivedTuples
 public import Geometry.GridModelResults
 public import Geometry.SpaceProduct
+public import Geometry.FreeContinuousLifts

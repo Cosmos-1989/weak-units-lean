@@ -602,6 +602,14 @@ fidelity:
     to simplicial sets. The fibrant objects are Kan complexes.
     SpaceProduct proves the cartesian product axiom and TwoModelLifting
     uses this structure on both sides of the enriched adjunction.
+    ArbitraryHornCriterion uses the Kan classifier of labelled
+    families to prove the horn test over arbitrary bases. Extension
+    across a horn follows by two transports using the two endpoint
+    projections of a path space and strict restoration of labels.
+    KanQuillenModel uses the existing Mathlib horn fibrations and
+    cofibrations. KanQuillenTests proves both acyclic lifting tests.
+    FreeContinuousLifts proves contractibility of the spaces of lifts
+    for continuous families in the resulting attachment comparison.
     ModelPushoutProduct and SimplicialModelLifts prove the simplicial
     lifting axiom. EnrichedPastingModel specializes its relative mapping
     space comparison to each of the three free attachments.

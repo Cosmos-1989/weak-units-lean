@@ -2629,8 +2629,45 @@ equivalence of function complexes into every Kan complex.
 [SmallSpaceFibrations](Geometry/Geometry/SmallSpaceFibrations.lean)
 identifies the fibrant objects with Mathlib Kan complexes.
 [HornComparison](Geometry/Geometry/HornComparison.lean) proves the
-boundary lifting test for trivial fibrations. Model fibrations lift
-against all horns, and the converse here uses a Kan base.
+boundary lifting test for trivial fibrations.
+
+[ArbitraryHornCriterion](WeakUnits/ArbitraryHornCriterion.lean) proves
+that the lifting condition against all horns suffices over **every**
+base. We record a family by labelling each simplex and all its
+restrictions. The [classifier](WeakUnits/FamilyCodes.lean) of these
+families has a [universal projection](WeakUnits/UniversalHornFamily.lean)
+with horn lifting. A [bounded set of labels](WeakUnits/BoundedLabels.lean)
+suffices because gluing records only a simplex and data indexed by
+operators into it.
+
+To fill a horn in the classifier we first extend the constant family
+at its apex. We then follow the two contractions of the horn, using
+[extension along a homotopy](WeakUnits/ExtendAlongHomotopy.lean).
+The argument uses the fibration extension method of
+[Gambino, Sattler and Szumiło, §4.2](https://doi.org/10.1093/qmath/haab057).
+Here the path space gives a span of two trivial fibrations.
+[FibreSpanCorrection](WeakUnits/FibreSpanCorrection.lean) supplies a
+homotopy fixed on the prescribed data. [GluedFibrations](WeakUnits/GluedFibrations.lean)
+uses it to fill a horn after gluing, and
+[StrictFibreExtension](WeakUnits/StrictFibreExtension.lean) restores
+the original labels literally. Thus the classifier is Kan. Pullback
+of its universal projection proves the general criterion.
+
+[KanQuillenModel](Geometry/Geometry/KanQuillenModel.lean) now uses
+Mathlib's own cofibrations and horn fibrations. The weak equivalences
+are the maps passing the Kan mapping test. [KanQuillenTests](Geometry/Geometry/KanQuillenTests.lean)
+identifies the acyclic cofibrations with Mathlib anodyne extensions
+and the acyclic fibrations with maps lifting against all boundaries.
+[KanQuillenProduct](Geometry/Geometry/KanQuillenProduct.lean) and
+[KanQuillenEnrichment](Geometry/Geometry/KanQuillenEnrichment.lean)
+give the cartesian and simplicial axioms with these classes.
+[PastingContinuousLifts](Geometry/Geometry/PastingContinuousLifts.lean)
+applies them to Theorem 1.3. The realized map of relative mapping
+spaces has a continuous section and a fibrewise contraction fixed
+on the section. The compact-open space of lifts of every continuous
+family is contractible. [FreeContinuousLifts](Geometry/Geometry/FreeContinuousLifts.lean)
+allows arbitrary choices of the free solution and the pushout.
+
 [SpaceProduct](Geometry/Geometry/SpaceProduct.lean) proves the cartesian
 pushout product axiom for arbitrary choices of the pushout.
 [TwoModelLifting](Geometry/Geometry/TwoModelLifting.lean) states both
