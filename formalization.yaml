@@ -893,6 +893,30 @@ fidelity:
     with the Tamsamani target. The chosen recursive representatives
     also admit direct maps to their original targets, with inverses
     up to homotopy.
+    PrescribedRecursiveTheorem extends the comparison paths to a
+    homotopy on the full localization, with exact recursive vertices
+    at the endpoint. The induced equivalence for each fixed tuple is
+    independent up to homotopy of the extension of the given paths.
+    RecursiveMapTheorem compares the mapping spaces directly with
+    the presheaf mapping complexes of the recursively constructed
+    objects. The image class of each generator is characterized by
+    the components of its positive labels.
+    A simultaneous specification of all edge images preserving the
+    identities is possible exactly when the corresponding positive
+    labels agree on components. We prove this criterion by extension
+    from the first skeleton relative to the object paths. A family
+    of cylinder lifts provides an explicit specification after
+    normalization at the identities. The induced comparison into
+    each presheaf mapping complex is chosen under all the strict
+    arrows. Composition there is respected up to homotopy.
+    GroundedTargets uses discrete sets at dimension zero. The
+    zero-dimensional strict source is isomorphic to sets with
+    bijections. Taking components gives the inverse to realization
+    on localizations. Each realized localized mapping space has
+    contractible components indexed by functions. At the first
+    successor the hom comparison restricts exactly to the labels
+    of the bottom cells. All positive dimensional targets are
+    unchanged and the labels are stable under arbitrary products.
     We do not compare it to a separate implementation of categorical
     algebras or to the published comparison functors for iterated Segal
     spaces. The spans on the strict side give the finite word tests and

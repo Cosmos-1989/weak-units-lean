@@ -843,6 +843,89 @@ the vertices here are the labelled cylinder replacements.
 compares the selected representative after successive unitalizations
 and completions directly to the original four-dimensional target.
 
+### Specifying the recursive objects in the localization
+
+[PrescribedLocalization](WeakUnits/PrescribedLocalization.lean)
+extends the paths given by the weak comparison arrows on objects to
+a single homotopy on the completed relative nerve. Its endpoint takes
+each original vertex to the prescribed vertex by equality.
+[PrescribedRecursiveTheorem](WeakUnits/PrescribedRecursiveTheorem.lean)
+applies this to the outputs of the recursion. Every fixed tuple gives
+an equivalence of spaces of strings, independent up to homotopy of
+how the same vertex paths were extended. Postcomposition with
+discretization gives the comparison of Corollary 15.2.
+
+For an arrow, the horizontal and vertical edges of a square give two
+factorizations of its diagonal in the homotopy category.
+[TransportImageCriterion](Geometry/Geometry/TransportImageCriterion.lean)
+uses this relation and the invertibility of the vertical arrows to
+test a proposed representative.
+[RecursiveArrowClasses](Geometry/Geometry/RecursiveArrowClasses.lean)
+identifies the test with equality of the components of the positive
+labels. [RecursiveMapTheorem](Geometry/Geometry/RecursiveMapTheorem.lean)
+gives a map from the localized mapping space to the original presheaf
+mapping complex between the recursive objects. It preserves composition
+up to a homotopy on the full product. Geometric realization gives a
+homotopy equivalence and the induced isomorphisms of homotopy groups
+at every basepoint. Evaluation on a strict functor detects the
+recursive DK condition.
+
+### Prescribing the images of all strict arrows
+
+For a fixed assignment on vertices, choose a transformation for each
+strict arrow and preserve identities exactly.
+[PrescribedEdgeTheorem](WeakUnits/PrescribedEdgeTheorem.lean) proves
+that a single map on the complete localization realizes the assignment
+exactly if and only if every arrow has the required component in its
+fixed-endpoint mapping space. This criterion works for arbitrary
+relative categories with the stated closure hypotheses. A path on
+each arrow may be taken constant on identities. To assemble the
+paths, [OneSkeletonDescent](WeakUnits/OneSkeletonDescent.lean) proves
+that different presentations of a simplex of the first skeleton
+give the same value. Extend the resulting homotopy, then paste
+relative to the original object paths. The new map supplies the
+coherence for longer strings.
+
+For recursive targets [PrescribedArrowLabels](Geometry/Geometry/PrescribedArrowLabels.lean)
+expresses the criterion solely in terms of the positive labels.
+One can use any family of cylinder lifts after normalizing its
+values at identities. The preferred choice leaves every
+nonidentity arrow unchanged.
+[ExactRecursiveTheorem](Geometry/Geometry/ExactRecursiveTheorem.lean)
+also makes the comparison into each presheaf mapping complex agree
+with the assigned maps on the entire discrete set of strict
+functors. This is an equivalence in dimension four, compatible
+with composition up to homotopy on products. The specified
+vertices and arrows map to their discretizations in
+[ExactDiscreteTarget](Geometry/Geometry/ExactDiscreteTarget.lean).
+
+### The discrete base of the recursion
+
+[ZeroSourceIso](WeakUnits/ZeroSourceIso.lean) identifies the category
+of strict zero-dimensional towers with the category of sets, including
+the weak arrows. The objects contain no extra operations at this level.
+[ZeroLocalization](WeakUnits/ZeroLocalization.lean) proves that taking
+components is an inverse after localization for both the marked and
+the discrete realizations. The projection from the former to the
+latter is strictly natural.
+[ZeroHomComplex](WeakUnits/ZeroHomComplex.lean) identifies every simplex
+of the presheaf mapping complex with an ordinary function.
+[DiscreteBaseTheorem](Geometry/Geometry/DiscreteBaseTheorem.lean)
+computes the entire mapping space in the localization. Its realized
+space of components is homeomorphic to the discrete function set,
+each component is contractible, and all positive homotopy groups vanish.
+
+[DiscreteBottomHom](WeakUnits/DiscreteBottomHom.lean) maps the discrete
+set of bottom cells into the corresponding hom of the first completed
+layer, preserving its positive label exactly. The comparison with the
+marked realization is a homotopy fixed on these labels.
+[DiscreteBaseRecursion](WeakUnits/DiscreteBaseRecursion.lean) starts at
+these sets, uses the same successive completions in every positive
+dimension and compares each independently realized lower layer to
+the corresponding hom. Arbitrary products of the labels retain
+their universal property. In dimension four the specified comparison
+of Theorem 1.2 is unchanged.
+
 ### The ordinary localization and the classifying diagram in Mathlib
 
 * [WordLocalization](Geometry/Geometry/WordLocalization.lean) proves

@@ -105,3 +105,6 @@ public import Geometry.FreeContinuousLifts
 public import Geometry.VaryingTupleTransport
 public import Geometry.RecursiveCylinderTheorem
 public import Geometry.RecursiveNerveLocalization
+public import Geometry.RecursiveMapTheorem
+public import Geometry.ExactRecursiveTheorem
+public import Geometry.DiscreteBaseTheorem
