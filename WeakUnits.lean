@@ -3323,3 +3323,11 @@ public import WeakUnits.DiscardAugmentation
 public import WeakUnits.FixedEndpointEquations
 public import WeakUnits.FixedEndpointFamilies
 public import WeakUnits.SiteHomotopyEndpoints
+public import WeakUnits.BarCoreInclusion
+public import WeakUnits.FaceCoefficientDiagram
+public import WeakUnits.FaceCoherentCones
+public import WeakUnits.FaceSimplicialReplacement
+public import WeakUnits.LeastProperSupport
+public import WeakUnits.ProperBarComparison
+public import WeakUnits.ProperBarTheorem
+public import WeakUnits.ProperFaceOrder

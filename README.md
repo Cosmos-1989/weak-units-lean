@@ -3287,6 +3287,19 @@ The following steps explain which geometry enters the theorem.
    gives the simultaneous extension result for realized mapping spaces,
    label spaces and evaluation at the shape. It includes all topological
    changes of base and the contractibility of the strict extension fibres.
+   A [second proof of Lemma 5.1](WeakUnits/ProperBarTheorem.lean) follows
+   the two homotopy colimits in the paper. For each section, the
+   [fibre of the category of elements](Geometry/Geometry/ProperFaceElements.lean)
+   has an initial object given by the least support. This contracts both
+   augmentations objectwise. [Mapping out](WeakUnits/FaceCoherentCones.lean)
+   identifies the first-vertex replacement with the Bousfield–Kan limit
+   of the mapping complexes by an explicit simplicial isomorphism.
+   Replacing each face by its core therefore gives a trivial fibration
+   on mapping spaces into a Segal fibrant target.
+   [YonedaFaceColimit](Geometry/Geometry/YonedaFaceColimit.lean) constructs
+   the ordinary colimits and their induced map. The
+   [full-site theorem](Geometry/Geometry/ProperFaceTheorem.lean) uses the
+   actual inclusion of the subfunctor of sections supported on proper faces.
 2. [Collapse.decompose and Collapse.unique](WeakUnits/ThetaCollapse.lean)
    give a unique nondegenerate reduction along a split epimorphism for
    every set-valued presheaf on a site satisfying the collapse laws.

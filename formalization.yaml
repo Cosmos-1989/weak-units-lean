@@ -41,7 +41,12 @@ project:
     For a free path category we prove a pasting result by testing maps into
     simplicial spaces satisfying spine and deformation retract lifting.
     On every iterated wreath category we construct least supports and
-    prove unique decomposition by split epimorphisms. We construct the
+    prove unique decomposition by split epimorphisms. The homotopy colimit
+    proof of Lemma 5.1 identifies maps from the two replacements with
+    coherent cones. The category of factorizations of each section has
+    its principal image as initial object. The two augmentations admit
+    objectwise deformations, and the core tests on the faces give the
+    Segal equivalence of the actual Yoneda inclusion on each Θₙ. We construct the
     nerves of the free computad on Θ₂ and Θ₃, identify nondegenerate
     labels, and verify that they preserve collapses. We characterize
     active maps by restriction of cuts and identify both subdivision
