@@ -99,3 +99,5 @@ public import Geometry.NaturalSectionLemma
 public import Geometry.EnrichedPastingModel
 public import Geometry.DerivedTupleTheorem
 public import Geometry.NaturalDerivedTuples
+public import Geometry.GridModelResults
+public import Geometry.SpaceProduct

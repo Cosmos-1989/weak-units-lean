@@ -2560,6 +2560,30 @@ cofibrant, and between fibrant objects weak equivalence is pointwise.
   proves Theorem 1.2 with this entire model category as target and
   identifies the marked arrows with its weak equivalences.
 
+### Grid model structures and the discrete inclusion (§15)
+
+[MultisimplicialModel](Geometry/Geometry/MultisimplicialModel.lean)
+transports the model structures to the Mathlib functor category on a
+finite product of simplex categories. [GridModelTests](Geometry/Geometry/GridModelTests.lean)
+identifies the injective weak equivalences and the fibrant objects of
+the two localizations. [DiscreteReplacements](Geometry/Geometry/DiscreteReplacements.lean)
+proves that the same unit on a discrete Tamsamani input is a trivial
+cofibration with fibrant target in both localizations. The two weak
+equivalence tests on these inputs both recover recursive equivalence.
+
+[GridModelResults](Geometry/Geometry/GridModelResults.lean) compares
+the localization of the discrete source with the entire truncated model
+category and with the full image in complete grids. The functor into
+the model category is the discrete inclusion itself. Its
+[inverse](Geometry/Geometry/GridFibrantSection.lean) first takes a
+fibrant replacement, then discretizes along the specified tuples.
+[ThetaGridModels](Geometry/Geometry/ThetaGridModels.lean) gives inverse
+relative functors after localization between the two full presheaf
+models. [GridModelCorollary](Geometry/Geometry/GridModelCorollary.lean)
+composes this pair with the cylinder functor and the grid comparison
+in dimension four. The resulting comparison holds for the concrete
+localizations, for independent choices and for ordinary localization.
+
 ### Derived tuple fibres (Proposition 15.1)
 
 [InnerVertexProduct](Geometry/Geometry/InnerVertexProduct.lean)
@@ -2594,6 +2618,24 @@ identifies the action on the strict fibre with the action on the named
 tuple of the Tamsamani discretization, for any row length. It also
 compares both actions with the derived one. The formulas respect the
 actual images of the vertices under maps of inputs.
+
+### A model structure on the parameter spaces
+
+[SingleSite](Geometry/Geometry/SingleSite.lean) identifies simplicial
+sets with diagrams on the terminal site. [SmallSpaceModel](Geometry/Geometry/SmallSpaceModel.lean)
+transports the injective structure across that equivalence.
+Cofibrations are monomorphisms. A weak equivalence induces a homotopy
+equivalence of function complexes into every Kan complex.
+[SmallSpaceFibrations](Geometry/Geometry/SmallSpaceFibrations.lean)
+identifies the fibrant objects with Mathlib Kan complexes.
+[HornComparison](Geometry/Geometry/HornComparison.lean) proves the
+boundary lifting test for trivial fibrations. Model fibrations lift
+against all horns, and the converse here uses a Kan base.
+[SpaceProduct](Geometry/Geometry/SpaceProduct.lean) proves the cartesian
+pushout product axiom for arbitrary choices of the pushout.
+[TwoModelLifting](Geometry/Geometry/TwoModelLifting.lean) states both
+simplicial lifting axioms for presheaves using actual model structures
+on the presheaves and on the simplicial parameters.
 
 ### Simplicial lifting and relative attachment maps
 
