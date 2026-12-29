@@ -102,3 +102,4 @@ public import Geometry.NaturalDerivedTuples
 public import Geometry.GridModelResults
 public import Geometry.SpaceProduct
 public import Geometry.FreeContinuousLifts
+public import Geometry.VaryingTupleTransport

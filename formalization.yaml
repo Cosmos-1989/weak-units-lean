@@ -602,6 +602,15 @@ fidelity:
     to simplicial sets. The fibrant objects are Kan complexes.
     SpaceProduct proves the cartesian product axiom and TwoModelLifting
     uses this structure on both sides of the enriched adjunction.
+    PullbackHorn and FrobeniusLifting prove stability of anodyne
+    extensions under pullback along a Kan fibration. KanRightProper
+    deduces right properness without a fibrant base. PresheafProperness
+    proves left properness on all presented sites and right properness
+    for the injective model. PointwiseCube compares cospans when one
+    specified leg is a fibration. For injectively fibrant diagrams
+    VaryingTupleTransport only requires weak equivalences on rows zero
+    and m and agreement of the individual labels on components. Its
+    comparisons of strict and derived fibres commute up to homotopy.
     ArbitraryHornCriterion uses the Kan classifier of labelled
     families to prove the horn test over arbitrary bases. Extension
     across a horn follows by two transports using the two endpoint

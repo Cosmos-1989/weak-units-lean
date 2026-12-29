@@ -3394,3 +3394,10 @@ public import WeakUnits.RelativeOrbits
 public import WeakUnits.SimplicialLabels
 public import WeakUnits.StrictFibreExtension
 public import WeakUnits.UniversalHornFamily
+public import WeakUnits.DependentCurrying
+public import WeakUnits.DependentFibration
+public import WeakUnits.DependentLifting
+public import WeakUnits.DependentOperations
+public import WeakUnits.FrobeniusLifting
+public import WeakUnits.PullbackHorn
+public import WeakUnits.TwoStageContraction

@@ -2619,6 +2619,50 @@ tuple of the Tamsamani discretization, for any row length. It also
 compares both actions with the derived one. The formulas respect the
 actual images of the vertices under maps of inputs.
 
+### Change of tuples along paths (§15)
+
+[TupleRowsWeak](Geometry/Geometry/TupleRowsWeak.lean) tests the map of
+fibres of an injectively fibrant diagram using just rows 0 and m.
+For a map between two such diagrams, suppose the images of the source
+labels and the prescribed target labels lie in the same components.
+[VaryingTupleTransport](Geometry/Geometry/VaryingTupleTransport.lean)
+constructs equivalences on both the strict and the derived fibres.
+The square of comparisons commutes up to homotopy, as does the square
+of projections to row m. The transport depends on paths between labels.
+The theorem asserts existence and makes no assertion of independence
+from a choice of path.
+
+The proof passes through a pullback over the simplicial interval.
+[TransportByComponents](Geometry/Geometry/TransportByComponents.lean)
+works for any two maps in the same component of the mapping space
+from a fibrant parameter into a fibrant base. The pullbacks of an
+injective fibration along those maps admit a homotopy equivalence over
+the base up to homotopy. [TupleObjectPaths](Geometry/Geometry/TupleObjectPaths.lean)
+assembles the paths of all coordinates into a path of tuple sections.
+
+### Properness and fibre comparisons
+
+[PullbackHorn](WeakUnits/PullbackHorn.lean) lifts two stages of a
+contraction to show that the pullback of a horn along a Kan fibration
+is anodyne. [DependentFibration](WeakUnits/DependentFibration.lean)
+and [FrobeniusLifting](WeakUnits/FrobeniusLifting.lean) use dependent
+products to pass from horns to all anodyne extensions.
+[HornBaseChange](Geometry/Geometry/HornBaseChange.lean) proves this for
+Mathlib pullbacks and [KanRightProper](Geometry/Geometry/KanRightProper.lean)
+deduces right properness over arbitrary simplicial sets.
+
+[PresheafProperness](Geometry/Geometry/PresheafProperness.lean) proves left
+properness for every presented model. The injective model is also right
+proper. For any presented model the pullback of an objectwise weak
+equivalence along a model fibration is an objectwise weak equivalence.
+[ProperPullbackCube](Geometry/Geometry/ProperPullbackCube.lean) allows
+all three objects of a cospan to vary by weak equivalences if the
+same leg of each cospan is a fibration in a right proper model.
+[PointwiseCube](Geometry/Geometry/PointwiseCube.lean) applies the result
+at each object of the site. [BrownProducts](Geometry/Geometry/BrownProducts.lean)
+uses Mathlib's Brown factorization to treat products of weak equivalences
+between fibrant objects.
+
 ### A model structure on the parameter spaces
 
 [SingleSite](Geometry/Geometry/SingleSite.lean) identifies simplicial
