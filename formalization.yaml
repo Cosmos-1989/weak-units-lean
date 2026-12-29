@@ -994,6 +994,18 @@ fidelity:
     CoproductTupleFibres separates empty mixed fibres from fibres in one
     summand. CoproductCompletions proves closure under disjoint unions.
     OuterCoproductComparison identifies the comparison out of the coproduct.
+    DerivedFamilyTests verifies both mapping properties in simplicial sets.
+    CompletedComponentTests detects Dwyer–Kan equivalences on components
+    using only the source and target as test objects.
+    OuterArrowCorrespondence compares completed mapping spaces to the
+    actual localized arrow fibres under all ordinary maps. OuterLocalizationLimits
+    verifies the product and coproduct tests on those fibres.
+    FaithfulAssembly proves faithfulness on labelled maps. LabelledArrowCorrespondence
+    computes the localized homotopy fibres, preserving ordinary arrows.
+    LabelledArrowClasses compares the two models on the diagonal homotopy category.
+    IteratedEnrichment constructs strict unital categories and functors
+    by cartesian enrichment starting at sets. CartesianTower exhibits the
+    chosen terminal objects and products as limits in Mathlib.
     The comparison with a separate implementation of categorical
     algebras remains outside this development. The spans on the
     strict side give the finite word tests and

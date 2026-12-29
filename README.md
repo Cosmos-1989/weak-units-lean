@@ -697,6 +697,15 @@ proves independence of representatives, and
 union of closed pieces in each simplex to prove closedness of the
 realized inclusion.
 
+### Unital categories by iterated enrichment (§§1–2)
+
+`StrictTower.strict` starts at sets. At each successor it takes categories
+enriched in the previous cartesian category, with strict enriched functors
+as morphisms. Hom objects, identities and composition use just the chosen
+terminal object and binary products. The laws are equalities of maps
+tested on generalized elements of all domains. `CartesianTower` verifies
+the two product universal properties in Mathlib at every level.
+
 ### Strict nerve and construction from the target (§§6, 8)
 
 [StrictNerve](WeakUnits/StrictNerve.lean) proves a characterization in
@@ -3431,6 +3440,51 @@ comparison runs from the sum of the completions to the completion of
 the sum. [OuterCoproductComparison](Geometry/Geometry/OuterCoproductComparison.lean)
 characterizes it by the coproduct injections and proves it is a
 pointwise weak equivalence.
+
+### Mapping spaces between completions (§7)
+
+[CompletedMappingSpaces](WeakUnits/CompletedMappingSpaces.lean) uses
+the simplicial presheaf mapping space between the two outer completions.
+It is Kan and invariant in both variables. Restricting along the unit
+in the source gives a trivial fibration.
+[DerivedFamilyTests](Geometry/Geometry/DerivedFamilyTests.lean) proves
+the Kan–Quillen equivalences for maps into arbitrary products and out
+of arbitrary disjoint unions, with the projections and injections given
+by the completed maps. [CompletedComponentTests](Geometry/Geometry/CompletedComponentTests.lean)
+shows that one surjectivity test and one injectivity test on connected
+components suffice to detect a Dwyer–Kan equivalence. Precomposition
+uses the source as the surjectivity test object and the target for
+injectivity. Postcomposition reverses their roles.
+
+### Cones in the Dwyer–Kan localization (§7)
+
+[FaithfulModelMaps](WeakUnits/FaithfulModelMaps.lean) transports a
+simplicial mapping space along a faithful relative functor inducing an
+equivalence of infinity categories. The comparison agrees exactly with
+the canonical point of every ordinary arrow. It respects composition
+and the two whiskering maps up to homotopy.
+[OuterArrowCorrespondence](Geometry/Geometry/OuterArrowCorrespondence.lean)
+applies this to outer completion. [OuterLocalizationLimits](Geometry/Geometry/OuterLocalizationLimits.lean)
+tests the product and disjoint union cones on the actual arrow fibres
+of the localized complete Segal space. The tests induce equivalences
+on geometric realizations and isomorphisms on all based homotopy groups.
+[LocalizedMappingCones](Geometry/Geometry/LocalizedMappingCones.lean)
+exhibits their codomains as limits of the families of arrow fibres.
+
+### Labelled arrows before and after normalization (§7)
+
+[FaithfulDiagonal](WeakUnits/FaithfulDiagonal.lean) recovers a
+bisimplicial map from its diagonal by splitting the two ordinal
+projections from a common larger ordinal. [FaithfulAssembly](WeakUnits/FaithfulAssembly.lean)
+recovers the base map of a labelled family from its total map using
+the trivial fibration in degree zero. The resulting faithful functor
+gives a [mapping-space comparison](Geometry/Geometry/LabelledArrowCorrespondence.lean)
+with the localization of labelled algebras. It fixes all ordinary
+arrows and preserves composition up to homotopy.
+[LabelledArrowClasses](Geometry/Geometry/LabelledArrowClasses.lean)
+detects equality of two such arrows in the homotopy category of the
+diagonal, both with the original total model and with the model used
+for the direct normalized completion map.
 
 ### Marked realization before fibrant replacement (§7, Proposition 7.4)
 

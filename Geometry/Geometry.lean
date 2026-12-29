@@ -126,3 +126,7 @@ public import Geometry.AlgebraDKMapping
 public import Geometry.AlgebraObjectComponents
 public import Geometry.OuterProductComparison
 public import Geometry.OuterCoproductComparison
+public import Geometry.DerivedFamilyTests
+public import Geometry.OuterLocalizationLimits
+public import Geometry.LabelledArrowClasses
+public import Geometry.CartesianTower
