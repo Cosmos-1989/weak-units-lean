@@ -706,6 +706,65 @@ terminal object and binary products. The laws are equalities of maps
 tested on generalized elements of all domains. `CartesianTower` verifies
 the two product universal properties in Mathlib at every level.
 
+For a fully faithful description with strict Segal image, realize
+each representable as a shape. Evaluating a map out of the shape
+on its generic section gives a bijection with the displayed sections.
+`RepresentingShapes` proves the two inverse laws and naturality in both
+variables. `ModelTestNerve` constructs the resulting restricted Yoneda
+equivalence with the full strict Segal subcategory in Mathlib, and
+`StrictShapeInclusion` identifies its restriction along the shape functor
+with the Yoneda embedding. The starting description is the one for sets.
+
+One induction step sends an enriched category to its column nerve.
+Connectedness of each core keeps the two endpoint labels fixed, so
+strictness of the separate hom nerves implies strictness of the whole
+arrow object. `FullColumnNerve` recovers a unique enriched functor from
+each natural transformation: first read the two endpoint labels, then
+use the lower-dimensional density theorem on each hom object. The
+unit and composition identities follow by testing on all smaller shapes.
+`ColumnEvaluation` gives the fully faithful Mathlib functor and identifies
+its values with vertices and a strict map for every successive slot.
+
+The reverse construction takes the strict presheaf of arrows with each
+fixed pair of endpoints. The lower-dimensional equivalence realizes it
+as a hom object. Density descends the units and composition and proves
+their laws, and `ReassembleColumns` identifies every panel. Consequently
+`WeakUnits.StrictTower.recognition`
+characterizes strict nerves in every finite dimension.
+`EnrichedNerveEquivalence` supplies the Mathlib equivalence, realizes
+the Yoneda embedding and identifies a map from any string of shapes
+with its vertices and strict maps into the consecutive hom objects.
+
+For generators one level below the ambient site,
+`SkeletonCoreflection` factors maps uniquely through the lower nerve.
+The factorization is bijective at every included shape.
+`StrictAdjoining` proves that free extension among all strict functors
+is equivalent to the test among all strict Segal presheaves on the
+larger site. By `AdjoiningClosure` a free extension using lower shapes
+is itself a lower nerve. In Mathlib, `AdjoiningColimit` identifies the
+same condition with the colimit of the diagram containing the old
+skeleton, a globe for each generator and one relation per face.
+
+Theorem 1.3 is also given directly for towers of strict three-categories.
+`StrictThreeShapes` uses the raised three-dimensional nerve on Θ₄.
+`FreeVertices` and `StrictThreeAdjoinings` provide the universal
+vertex assignment and existence at each step. Nonempty paths and
+full sides are tested by strict maps; the middle-column test agrees
+with the planar support test. For any choices of the free skeletons
+`StrictTower.Computad.Tower.partitionTower` supplies the entire input to
+the partition construction. `Geometry.Unital.ThreePasting.theorem_1_3`
+gives the three colimits, unique boundary assignments and the comparison
+for every choice of boundary pushout, including monicity and the Segal test.
+
+The identification of globes is independent of the free skeleton.
+`InternalGlobeCells` defines a positive-dimensional cell to be two
+objects and a cell of their hom category. `SuspendedEvaluation`
+shows that a strict functor out of the globe is uniquely determined
+by the image of its universal cell, and every cell occurs this way.
+`GlobeSideEvaluation` identifies source and target by precomposition;
+`StrictThreeFaces` checks all six face maps used in the tower.
+`CorepresentedCells` makes these identifications natural in Mathlib.
+
 ### Strict nerve and construction from the target (§§6, 8)
 
 [StrictNerve](WeakUnits/StrictNerve.lean) proves a characterization in

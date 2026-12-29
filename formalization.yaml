@@ -1006,6 +1006,28 @@ fidelity:
     IteratedEnrichment constructs strict unital categories and functors
     by cartesian enrichment starting at sets. CartesianTower exhibits the
     chosen terminal objects and products as limits in Mathlib.
+    RepresentingShapes realizes theta via generic sections in any full and
+    faithful description with strict Segal image. ModelTestNerve and
+    StrictShapeInclusion give a Mathlib equivalence and a natural isomorphism
+    on representables. RepresentableTests provides the base case of sets.
+    FullColumnNerve proves the full and faithful part of the induction
+    step. ColumnEvaluation verifies the Mathlib functor and its value on
+    every string of shapes, including the empty string.
+    StrictNerveRecognition proves the strict theta nerve theorem for
+    categories built from sets by iterated enrichment. EnrichedNerveEquivalence
+    exhibits the equivalence in Mathlib in every finite dimension and
+    identifies sections, shape maps, strict functors and columns.
+    StrictAdjoining compares universal extension against strict functors
+    with extension against all strict Segal targets even on the next site.
+    AdjoiningClosure proves closure under these extensions and AdjoiningColimit
+    identifies their explicit multispan colimits in Mathlib.
+    StrictThreeAdjoinings constructs all three extensions in strict
+    three-categories, with unit fourth cells. StrictThreePasting transfers
+    these towers to the partition model and gives the Mathlib attachment
+    and comparison theorems for each skeleton.
+    InternalGlobeCells defines cells from iterated enrichment.
+    CorepresentedCells gives natural corepresenting globes in Mathlib,
+    and StrictThreeFaces matches the six actual attaching faces.
     The comparison with a separate implementation of categorical
     algebras remains outside this development. The spans on the
     strict side give the finite word tests and

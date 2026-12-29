@@ -130,3 +130,9 @@ public import Geometry.DerivedFamilyTests
 public import Geometry.OuterLocalizationLimits
 public import Geometry.LabelledArrowClasses
 public import Geometry.CartesianTower
+public import Geometry.StrictShapeInclusion
+public import Geometry.ColumnEvaluation
+public import Geometry.EnrichedNerveEquivalence
+public import Geometry.AdjoiningColimit
+public import Geometry.StrictThreePasting
+public import Geometry.CorepresentedCells
