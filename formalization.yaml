@@ -749,6 +749,12 @@ fidelity:
     criterion. Inert.binary_local gives the lifting equations for
     parametrized natural transformations before replacement when
     the target is already injectively fibrant.
+    BinaryShapeSquares constructs the binary pushout in every
+    dimension and proves the pullback property of the same square.
+    Gluing.region_eq identifies the required subfunctor for any
+    pushout as the union of the input images with the lower
+    skeleton. Gluing.lemma_12_2 supplies the derived extension test
+    on that union.
     NaturalFourTheorem proves Lemma 12.1 on the full pure site using
     objectwise presentations. DiagramRise establishes a bijection on
     stable subdiagrams. NaturalParameterProduct represents families

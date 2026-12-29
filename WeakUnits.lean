@@ -3310,3 +3310,12 @@ public import WeakUnits.InertConeCriterion
 public import WeakUnits.InertCoreCriterion
 public import WeakUnits.InertEvaluation
 public import WeakUnits.InertPastingTest
+public import WeakUnits.BinaryShapeIntersection
+public import WeakUnits.BinaryShapePushout
+public import WeakUnits.DeterminedByColumns
+public import WeakUnits.HorizontalAmalgam
+public import WeakUnits.JoiningFaces
+public import WeakUnits.MeetingColumns
+public import WeakUnits.SuspendedAmalgam
+public import WeakUnits.SuspendedIntersection
+public import WeakUnits.WreathAmalgam

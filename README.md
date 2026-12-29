@@ -346,6 +346,18 @@ sections. For every simplicial monomorphism, compatible families
 extend into any injectively fibrant Segal diagram. The derived
 version gives a functorial resolution for an arbitrary Segal diagram.
 
+[BinaryShapeSquares](Geometry/Geometry/BinaryShapeSquares.lean) proves
+that the two input globes form a pushout over the target and source
+copies of the common *i*-globe. The square is also a pullback in Θ,
+the positive subcategory and the pure site. For any such pushout,
+[YonedaBinaryIntersection](Geometry/Geometry/YonedaBinaryIntersection.lean)
+computes the intersection of the two images in the representable.
+[BinaryRegionEquality](Geometry/Geometry/BinaryRegionEquality.lean)
+shows that adjoining all lower sections to those images gives exactly
+the subfunctor in the lemma. [BinaryPushoutTheorem](Geometry/Geometry/BinaryPushoutTheorem.lean)
+then proves the extension test on this union, including the case of
+Mathlib's chosen pushout.
+
 Given the comparison on the
 lower nerve, [MatchingLower](WeakUnits/MatchingLower.lean) constructs
 the strict middle presheaf and proves the fixed-boundary projection
