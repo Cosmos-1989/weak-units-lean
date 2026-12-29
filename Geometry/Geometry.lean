@@ -112,3 +112,5 @@ public import Geometry.CellBoundaryTest
 public import Geometry.RectangularQuillenTheorem
 public import Geometry.DirectCellDetection
 public import Geometry.MixedDerivedTuples
+public import Geometry.SliceStraightening
+public import Geometry.FamiliesAsFunctors

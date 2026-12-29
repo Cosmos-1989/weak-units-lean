@@ -3213,6 +3213,48 @@ preserves monomorphisms and objectwise weak equivalences. The natural
 over each target after geometric realization, stable under arbitrary
 topological base change.
 
+### Families over an object space (§7)
+
+For any simplicial set `S`, a Kan fibration over `S` gives a diagram on
+its simplices. The value over a simplex σ of degree m is the Kan complex
+of lifts of σ, with k-simplices parametrized by Δ[k]. Restriction to
+each vertex is a trivial fibration. In the opposite direction,
+[CartesianDiagonalFibration](WeakUnits/CartesianDiagonalFibration.lean)
+takes the diagonal of an injectively fibrant cartesian family to a Kan
+fibration over the same base. The proof trivializes the family over one
+simplex, extends over a horn in a diagram of function complexes and
+adjusts the extension to preserve the prescribed data strictly.
+
+[ReconstructCartesianFamily](WeakUnits/ReconstructCartesianFamily.lean)
+proves the objectwise comparison in one direction. In the other,
+[LiftEvaluation](WeakUnits/LiftEvaluation.lean) gives two explicit
+homotopies preserving the diagonal value. The transformations satisfy
+the triangle identities and are natural for squares with changing base.
+[FamilyLocalization](WeakUnits/FamilyLocalization.lean) proves the
+inverse comparison on localizations for each fixed base.
+[FamilyWeakEquivalences](Geometry/Geometry/FamilyWeakEquivalences.lean)
+identifies the fibrewise test with weak equivalence on total spaces.
+[SliceStraightening](Geometry/Geometry/SliceStraightening.lean) extends
+the result to the whole Mathlib slice of simplicial sets over `S` by
+functorial horn factorization. This supplies the space-valued family
+comparison used with the bases of object tuples.
+
+[SimplexSystemLocalization](WeakUnits/SimplexSystemLocalization.lean)
+replaces the injective diagrams by contravariant functors on the
+simplex category of `S` taking every arrow to a homotopy equivalence
+of Kan complexes. The inverse takes the disjoint union in each degree
+and applies injective replacement over the original base. The
+comparison on individual fibres is natural, including on degeneracies.
+
+[FamiliesAsFunctors](Geometry/Geometry/FamiliesAsFunctors.lean) uses
+Mathlib's category of elements of `S`, whose arrows run in the
+restriction direction. Its target consists of all simplicial-set
+valued functors taking those arrows to weak equivalences. Localization
+at objectwise weak equivalences gives the same result as localizing
+the slice over `S`. The equivalence also holds on categories of diagrams
+over each small marked index and commutes with restriction of that
+index.
+
 ### Marked realization before fibrant replacement (§7, Proposition 7.4)
 
 We mark vertices of a positive simplicial presheaf at the upper

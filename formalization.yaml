@@ -943,6 +943,15 @@ fidelity:
     with this truncation at every stage. MixedTupleModel verifies the
     vertex fibration in the inner complete model and MixedDerivedTuples
     determines the homotopy class of the comparison to the product of homs.
+    FamilyLocalization compares Kan fibrations over any simplicial set
+    with cartesian diagrams of spaces indexed by its simplices, using
+    sections and the diagonal. FamilyWeakEquivalences verifies the
+    weak equivalence test on total spaces. SliceStraightening gives the
+    comparison with the whole Mathlib slice on localizations.
+    SimplexSystemLocalization removes the injective presentation from
+    the target. FamiliesAsFunctors compares the Mathlib slice to all
+    functors from the category of elements inverting its arrows, also
+    on diagrams with any small marked index.
     The comparison with a separate implementation of categorical
     algebras remains outside this development. The spans on the
     strict side give the finite word tests and
