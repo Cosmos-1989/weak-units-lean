@@ -2518,6 +2518,48 @@ of the inclusion against every map lifting against the generators.
 [CotensorSquare](WeakUnits/CotensorSquare.lean) deduces a trivial fibration
 of mapping spaces from the corresponding hypothesis on each generator.
 
+### Model categories of simplicial presheaves
+
+[PresheafModelStructure](Geometry/Geometry/PresheafModelStructure.lean)
+constructs a Mathlib `ModelCategory` on the entire presheaf category
+for each family of tests specified by a `Presented` structure.
+Cofibrations are monomorphisms. The weak equivalences are detected
+by the mapping complexes into all models. Both factorizations are
+functorial. [PresheafFibrantObjects](Geometry/Geometry/PresheafFibrantObjects.lean)
+identifies the fibrant objects with the given models. Every presheaf is
+cofibrant, and between fibrant objects weak equivalence is pointwise.
+
+* [MonomorphismTests](WeakUnits/MonomorphismTests.lean) reduces lifting
+  against all monomorphisms to the subobjects of quotients of a single
+  generator. The proof extends a maximal partial diagonal one simplex
+  at a time, retaining every coincidence among its restrictions.
+* [LocalSolutionSet](WeakUnits/LocalSolutionSet.lean) factors every square
+  from a fixed map to a local equivalence through a small family of
+  squares. The bound depends on the fixed map and the presenting tests.
+  The proof closes the two subobjects under the chosen pointwise inverse
+  and the runs of both homotopies on free cell trees. It also closes them
+  under taking branches, so that the trees on each subobject are exactly
+  the trees supported there.
+* [SmallFactorizations](Geometry/Geometry/SmallFactorizations.lean)
+  applies Mathlib's small object argument at a common regular cardinal.
+  [SolutionBoxes](Geometry/Geometry/SolutionBoxes.lean) replaces the
+  solution squares by weak monomorphisms using a pushout followed by the
+  first factorization. [LocalLiftingClass](Geometry/Geometry/LocalLiftingClass.lean)
+  proves closure by lifting against cotensor maps.
+* [ModelPresentations](Geometry/Geometry/ModelPresentations.lean)
+  specializes the construction to injective, Segal, complete and
+  top-truncated models. The [three attachment maps](Geometry/Geometry/PastingModelCategory.lean)
+  are trivial cofibrations in each of the last three structures, for
+  every choice of pushout. [FreeAttachmentModels](Geometry/Geometry/FreeAttachmentModels.lean)
+  gives the same test for any free solution with the prescribed faces.
+* [ModelRepresentation](Geometry/Geometry/ModelRepresentation.lean)
+  gives the comparison in both directions for a fibrant object.
+  Every presheaf admits a weak equivalence to the completed cylinder
+  of a strict representative in the top-truncated structure on Θ₄.
+  [ModelLocalization](Geometry/Geometry/ModelLocalization.lean)
+  proves Theorem 1.2 with this entire model category as target and
+  identifies the marked arrows with its weak equivalences.
+
 ### Enriched localization and Segalification
 
 [InjectiveLocalization](WeakUnits/InjectiveLocalization.lean) gives a

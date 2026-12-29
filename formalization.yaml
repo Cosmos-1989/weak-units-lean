@@ -588,8 +588,16 @@ fidelity:
     functorial fibrant replacement of the target. The proof
     constructs contractions on the mapping simplicial sets. Geometry
     realizes the deformation over the base, stationary on the section,
-    and preserves it under arbitrary topological base change. A model category
-    and its general existence theorem are outside this formulation.
+    and preserves it under arbitrary topological base change.
+    PresheafModelStructure constructs the Mathlib model category of
+    simplicial presheaves for every Presented family of tests. The
+    proof supplies both functorial factorizations and characterizes
+    the fibrant objects. It uses the solution set for local maps proved
+    in LocalSolutionSet and Mathlib's small object argument.
+    PastingModelCategory gives the three comparisons as trivial
+    cofibrations for the Segal, complete and top-truncated structures.
+    ModelLocalization uses all simplicial presheaves on the wreath
+    site with the weak equivalences of the top-truncated structure.
     The fixed-boundary construction takes a strict Segal set presheaf
     as the lower nerve. We prove the Segal property directly and use
     trivial fibrations to discrete components to express 0-truncation.
