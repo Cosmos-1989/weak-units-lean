@@ -93,3 +93,4 @@ public import Geometry.BinaryPushoutTheorem
 public import Geometry.PlainChangeTheorem
 public import Geometry.ProperFaceTheorem
 public import Geometry.FreeGeneratorQuotients
+public import Geometry.DeletionPushout

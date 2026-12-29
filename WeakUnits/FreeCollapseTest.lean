@@ -1,5 +1,5 @@
 module
-public import WeakUnits.GlobularReductions
+public import WeakUnits.DeletionTestTheorem
 
 @[expose] public section
 
@@ -19,6 +19,8 @@ theorem lemma_5_2 :
       (∀ n, (S n).size (C n).pt = 0) ∧
       (∀ n x, (S (n+1)).size (susp n x) = (S n).size x + 1) ∧
       (∀ n {x y} (p : (C n).hom x y), Split p → UniversalQuotient (S n) (Site.yo y) p p) ∧
+      (∀ n X, (S (n+1)).size ((w n).form X) = Support.Wreath.size (S n) X) ∧
+      (∀ n, DeletionTest (S n)) ∧
       let y := susp 3 (C 3).pt
       let x := susp 2 (C 2).pt
       let u := susp 3 (susp 2 (susp 1 (C 1).pt))
@@ -26,7 +28,8 @@ theorem lemma_5_2 :
         (f : GlobeFaces (S 4) y (susp 3 x)) (g : GlobeFaces (S 4) (susp 3 x) u)
         (r : ThreeColumns (w 3) x), Tower r d f g ∧ FreeReductions r d f g := by
   refine ⟨theta,Support.thetaSystem,coordinates,fun _ => rfl,trivial,
-    fun _ => ⟨trivial,trivial⟩,fun _ => rfl,?_,?_,all_quotients,faces₁,faces₂,faces₃,
+    fun _ => ⟨trivial,trivial⟩,fun _ => rfl,?_,?_,all_quotients,fun _ _ => rfl,elementary,
+    faces₁,faces₂,faces₃,
     HorizontalScreen.row,Rewriting.IntrinsicTower.tower,?_⟩
   · intro n
     cases n <;> rfl

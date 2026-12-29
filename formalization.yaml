@@ -1674,6 +1674,12 @@ alignment:
         and for the displayed generator relations of all three free
         skeletons. StrictMulticoequalizer constructs the corresponding
         colimit in the full subcategory of strict Segal presheaves.
+        ElementaryDeletion allows any lowered maximal generator as
+        the first step. Each step lowers a single generator by one
+        dimension. DeletionUniqueness proves order independence of
+        the arrow, the final label and the number of steps. The square
+        for distinct maximal generators is a pushout of shapes and of
+        their nerves in the full subcategory of strict Segal presheaves.
     - source: "Theorem 1.3, dimension one"
       lean: "WeakUnits.Pasting.Graph.pasting_mapping"
       module: "WeakUnits.PastingDiagram"

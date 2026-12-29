@@ -3135,6 +3135,17 @@ generator and the identity on an immediate side. The
 [three instances](Geometry/Geometry/FreeGeneratorQuotients.lean) retain
 the principal arrow and the uniqueness of the reduced presentation.
 
+[ElementaryDeletion](WeakUnits/ElementaryDeletion.lean) removes one maximal
+generator at a time. Each step lowers its dimension by one, identifies
+its two immediate sides and preserves the other generators as embedded
+globes. A specified collapsed maximal generator can be chosen first.
+[DeletionUniqueness](WeakUnits/DeletionUniqueness.lean) proves that all
+complete deletion sequences give the same quotient, label and length.
+The length is the difference of the two column weights. For two distinct
+maximal generators, the two orders of deletion give a
+[pushout square](Geometry/Geometry/DeletionPushout.lean) both in the
+category of shapes and after embedding in strict Segal presheaves.
+
 In [FreeFibreCategories](Geometry/Geometry/FreeFibreCategories.lean)
 objects correspond bijectively to dimension-preserving labellings
 with the prescribed principal cell. The globe is initial. Its deletion

@@ -3340,3 +3340,16 @@ public import WeakUnits.GeneratorLift
 public import WeakUnits.LiftedCoreDescent
 public import WeakUnits.LoweredGenerators
 public import WeakUnits.SideRelations
+public import WeakUnits.ColumnWeights
+public import WeakUnits.DeletionDiamond
+public import WeakUnits.DeletionTestTheorem
+public import WeakUnits.DeletionTests
+public import WeakUnits.DeletionUniqueness
+public import WeakUnits.ElementaryDeletion
+public import WeakUnits.ElementarySequences
+public import WeakUnits.LoweredCofaces
+public import WeakUnits.MaximalGenerator
+public import WeakUnits.RelationsOrder
+public import WeakUnits.SingleGeneratorLaw
+public import WeakUnits.SuspendedDeletion
+public import WeakUnits.TerminalColumnDeletion
