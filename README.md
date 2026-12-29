@@ -3334,6 +3334,50 @@ gives the natural isomorphism of inner presheaves at every tuple,
 with the square for the spine map. [CategoryObjectMaps](WeakUnits/CategoryObjectMaps.lean)
 tests a map on the object space and the homs at pairs of vertices.
 
+### Detecting complete rows by the hom objects (§7)
+
+[HomsDetermineRows](WeakUnits/HomsDetermineRows.lean) identifies the
+recursive condition on all rows with the outer category-object and
+completeness conditions and complete inner homs. It proves the same
+criterion for the recursively truncated models.
+[AxisOverAConstant](WeakUnits/AxisOverAConstant.lean) detects both the
+identity components and the two-out-of-six condition in strict fibres.
+The path argument uses the retraction of the identity map by the
+source and path lifting over the common parameter.
+[FibrewiseCompleteness](Geometry/Geometry/FibrewiseCompleteness.lean)
+gives the weak-equivalence test on the identity comparison in simplicial sets.
+
+### Completeness on the algebra side (§7)
+
+[AlgebraEquivalences](WeakUnits/AlgebraEquivalences.lean) forms the
+space of strings directly from the labelled simplices. The equivalence
+arrows are the components of middle edges of triples for which both
+binary composites belong to identity components. Completeness asks
+that their source map to the given object space be a weak equivalence.
+[WeakUnivalence](WeakUnits/WeakUnivalence.lean) transports this test
+across weak equivalences before fibrant replacement.
+[CompleteAlgebraCriterion](Geometry/Geometry/CompleteAlgebraCriterion.lean)
+identifies the test in simplicial sets with completeness on the outer
+axis in both directions.
+[IteratedAlgebraTheorem](WeakUnits/IteratedAlgebraTheorem.lean)
+gives inverse localizations in every positive height, including the
+truncated models and small marked diagrams. The weak equivalences here
+are still tested on objects and homs.
+
+### Dwyer–Kan completion for category objects (§7)
+
+[FibreWitnesses](WeakUnits/FibreWitnesses.lean) uses a triple labelled
+by four alternating objects. Its two long edges must belong to unit
+components in the prescribed endomorphism spaces.
+[CompletionOnObjects](WeakUnits/CompletionOnObjects.lean) proves that
+the completed object space identifies exactly the pairs admitting
+these witnesses. The unit is fully faithful and meets every object
+component. [DKCompletionLocalization](WeakUnits/DKCompletionLocalization.lean)
+localizes at this intrinsic test. [GridDKCriterion](Geometry/Geometry/GridDKCriterion.lean)
+gives the equivalent mapping-space test against all complete targets
+on products of simplex categories, without completeness of the source
+or target of the tested map.
+
 ### Marked realization before fibrant replacement (§7, Proposition 7.4)
 
 We mark vertices of a positive simplicial presheaf at the upper

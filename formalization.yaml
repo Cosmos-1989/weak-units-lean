@@ -969,6 +969,17 @@ fidelity:
     objects defined by globularity, the outer Segal maps and a condition
     on the inner homs. AlgebraValuesIso identifies the prescribed values
     and the spine maps in the simplicial presheaf category.
+    HomsDetermineRows proves the recursive criterion for complete
+    iterated Segal spaces and the bounded version. AxisOverAConstant
+    checks outer completeness in strict fibres over a common Kan space.
+    AlgebraEquivalences defines completeness by the source of equivalence
+    arrows, computed on the unreplaced diagonal. IteratedAlgebraTheorem
+    gives the corresponding equivalence of localized complete models at
+    all positive heights, also with truncation and on marked diagrams.
+    DKCompletionLocalization proves the localization of category objects
+    with complete inner homs at fully faithful, essentially surjective maps.
+    CompletionOnObjects uses witnesses with both endpoints fixed.
+    GridDKCriterion gives the mapping test on multisimplicial diagrams.
     The comparison with a separate implementation of categorical
     algebras remains outside this development. The spans on the
     strict side give the finite word tests and

@@ -119,3 +119,6 @@ public import Geometry.LabelledFamilyCriterion
 public import Geometry.SegalStringCriterion
 public import Geometry.DegenerateRowPushout
 public import Geometry.AlgebraValuesIso
+public import Geometry.FibrewiseCompleteness
+public import Geometry.CompleteAlgebraCriterion
+public import Geometry.GridDKCriterion
