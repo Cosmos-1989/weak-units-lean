@@ -163,7 +163,23 @@ and the Tamsamani target by its recursive Segal maps at every tuple of
 vertices. [AlgebraicComparison](WeakUnits/AlgebraicComparison.lean)
 constructs both relative functors. [CellwiseLocalization](WeakUnits/CellwiseLocalization.lean)
 derives the two localization conclusions for a single forward functor.
-The corresponding configuration is [comparator/corollary.json](comparator/corollary.json).
+The second statement, [labelled_corollary](WeakUnits/DiscreteComparison.lean),
+requires strict naturality of all five label maps. The labels detect
+the intrinsic equivalence relation over each pair of prescribed faces,
+hit every object class, and give bijections in degree four. Both
+functors detect weak equivalences. Comparing two diagrams on either
+side, or one on each side, reduces to finding one common strict
+refinement. See [comparator/corollary.json](comparator/corollary.json).
+
+[StrictLabelAction](WeakUnits/StrictLabelAction.lean) proves the five
+squares by following each original map through the endpoint fibres.
+[LabelledTupleCorollary](Geometry/Geometry/LabelledTupleCorollary.lean)
+gives the result for the same pair of functors used for both
+localizations. In every degree below four the intrinsic quotient and
+the Tamsamani object classes both classify the path components of
+the realized Θ hom. In degree four the projection to the discrete
+cell set has a deformation fixing all the original named vertices
+simultaneously.
 
 **The comparison in every finite dimension.** [FoldedChallenge](FoldedChallenge.lean)
 states the four natural transformations of Proposition 15.1. Its target
@@ -419,10 +435,10 @@ geometry statements are checked in their own CI job and lie outside the
 Comparator selections.
 
 There are thirty-four independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 97 deliberate `sorry` markers are confined to
+Each imports only Std. The 98 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all thirty-four statement files and prints the 97
+A default `lake build` includes all thirty-four statement files and prints the 98
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -431,7 +447,7 @@ expected warnings.
 | Complete Θₙ and n-fold models | [ThetaGridChallenge](ThetaGridChallenge.lean) | [comparator/theta_grid.json](comparator/theta_grid.json) | 1 |
 | Strict and complete four-fold models | [PresentationChallenge](PresentationChallenge.lean) | [comparator/presentation.json](comparator/presentation.json) | 2 |
 | Tamsamani and complete n-fold models | [FoldedChallenge](FoldedChallenge.lean) | [comparator/folded.json](comparator/folded.json) | 1 |
-| Strict and Tamsamani models in dimension four | [CorollaryChallenge](CorollaryChallenge.lean) | [comparator/corollary.json](comparator/corollary.json) | 1 |
+| Strict and Tamsamani models in dimension four | [CorollaryChallenge](CorollaryChallenge.lean) | [comparator/corollary.json](comparator/corollary.json) | 2 |
 | Orders, padding, components and units | [Challenge](Challenge.lean) | [comparator/core.json](comparator/core.json) | 10 |
 | Globular resolutions | [CellsChallenge](CellsChallenge.lean) | [comparator/cells.json](comparator/cells.json) | 2 |
 | Collapses | [CollapseChallenge](CollapseChallenge.lean) | [comparator/collapse.json](comparator/collapse.json) | 3 |
@@ -4573,9 +4589,11 @@ is a Dwyer–Kan equivalence. On the Tamsamani side there is one zigzag
 on the entire category. [DiagramRealization](WeakUnits/DiagramRealization.lean)
 obtains both comparisons from the strict spans and the natural section.
 
-The selected statement is
+The selected statements are
 `Cells.Algebraic.corollary_diagrams` in
-[AlgebraicComparison](WeakUnits/AlgebraicComparison.lean).
+[AlgebraicComparison](WeakUnits/AlgebraicComparison.lean) and
+`Tamsamani.Named.labelled_corollary` in
+[DiscreteComparison](WeakUnits/DiscreteComparison.lean).
 [DiagramLocalization](WeakUnits/DiagramLocalization.lean) uses the
 two comparisons to obtain trivial fibrations after replacement of the
 relative nerves and the universal test against all complete Segal
@@ -4585,7 +4603,7 @@ deduce the equivalence on ordinary categories of fractions. The proof
 places both finite words in a single small full subcategory, so their
 arrows are compared using the same natural isomorphisms.
 [CellwiseLocalization](WeakUnits/CellwiseLocalization.lean) applies
-both deductions to the selected theorem.
+both deductions to the first theorem.
 
 ### The Tamsamani comparison (Proposition 15.1)
 

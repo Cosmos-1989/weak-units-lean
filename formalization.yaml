@@ -263,7 +263,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Thirty-four separate Comparator configurations select 97 statements. The root
+    Thirty-four separate Comparator configurations select 98 statements. The root
     comparator.json selects the joint result for Theorems 1.1 and 1.2
     with the original Θ₄ target. The comparison of complete Θₙ and
     n-fold models in all finite dimensions is in comparator/theta_grid.json.
@@ -296,8 +296,8 @@ status:
     restriction and lifting (tamsamani.json), the two global comparisons in every finite
     dimension (folded.json), the joint representation and localization
     statement in the four-fold model and descent along strict covers
-    (presentation.json), and the comparison of
-    the strict and Tamsamani models in dimension four (corollary.json). Each configuration checks only
+    (presentation.json), and two statements comparing the strict and
+    Tamsamani models in dimension four (corollary.json). Each configuration checks only
     its own selection against Solution. The deliberate holes in the thirty-four
     independent challenge modules are excluded from the proof counts.
     Library results outside these selections include refinement of history
@@ -1160,6 +1160,12 @@ alignment:
       comparator_config: "comparator/corollary.json"
       status: "adapted"
       note: "There are relative functors in both directions between strict four-categories satisfying the cellwise unit tests and Tamsamani four-categories. The composite on strict objects is connected to the identity on every small relative diagram by objectwise weak equivalences through relative diagrams. In the other direction the zigzag is global. DiagramLocalization and OrdinaryDiagramInverses turn these data into the infinity-categorical and ordinary localization equivalences."
+    - source: "Corollary 15.2, named cells and strict refinement of diagrams"
+      lean: "WeakUnits.Tamsamani.Named.labelled_corollary"
+      module: "WeakUnits.DiscreteComparison"
+      comparator_config: "comparator/corollary.json"
+      status: "adapted"
+      note: "One pair of relative functors gives the diagram inverses and detects weak equivalences both ways. The forward labels are strictly natural at all five levels and classify objects up to equivalence in each specified hom. They are bijective at the top. Zigzags of strict, Tamsamani or mixed diagrams are tested by a single common strict refinement after applying the designated functors."
     - source: "Section 14, the walking point"
       lean: "WeakUnits.Cells.Native.J.walking_point"
       module: "WeakUnits.IntrinsicChoice"

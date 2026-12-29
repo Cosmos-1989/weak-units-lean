@@ -2,7 +2,8 @@
   "challenge_module": "CorollaryChallenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "WeakUnits.Cells.Algebraic.corollary_diagrams"
+    "WeakUnits.Cells.Algebraic.corollary_diagrams",
+    "WeakUnits.Tamsamani.Named.labelled_corollary"
   ],
   "permitted_axioms": [
     "propext",

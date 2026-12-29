@@ -3234,3 +3234,17 @@ public import WeakUnits.MatchedHoms
 public import WeakUnits.MatchedSquares
 public import WeakUnits.MatchingUnique
 public import WeakUnits.SentBoundaries
+public import WeakUnits.DiscreteComparison
+public import WeakUnits.DiscreteLabelling
+public import WeakUnits.FiveLabelSquares
+public import WeakUnits.GlobeAction
+public import WeakUnits.NamedCells
+public import WeakUnits.NamedGridObjects
+public import WeakUnits.NamedGridStep
+public import WeakUnits.NamedLayerMaps
+public import WeakUnits.NamedNaturality
+public import WeakUnits.NamedRestriction
+public import WeakUnits.NamedStageMaps
+public import WeakUnits.ReadAllLabels
+public import WeakUnits.StrictLabelAction
+public import WeakUnits.UniversalSetLabels
