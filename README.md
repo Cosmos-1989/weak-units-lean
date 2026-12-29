@@ -2560,6 +2560,91 @@ cofibrant, and between fibrant objects weak equivalence is pointwise.
   proves Theorem 1.2 with this entire model category as target and
   identifies the marked arrows with its weak equivalences.
 
+### Derived tuple fibres (Proposition 15.1)
+
+[InnerVertexProduct](Geometry/Geometry/InnerVertexProduct.lean)
+proves that restriction from the m-th outer row to the product of its
+m+1 vertices is a fibration for the inner injective model structure.
+[InnerTupleSquare](Geometry/Geometry/InnerTupleSquare.lean) identifies
+the strict fixed tuple of the discretization with the pullback over
+the constant sections of these vertices.
+
+To compute the homotopy fibre one can replace the point by a weakly
+equivalent object fibred over that product. [DerivedTupleFibre](Geometry/Geometry/DerivedTupleFibre.lean)
+constructs the comparison over the row for every such factorization
+and every choice of pullback. Its proof uses a [relative cylinder](Geometry/Geometry/RelativeFold.lean)
+and Mathlib's fibrant Brown factorization to prove [base change](Geometry/Geometry/FibrantPullback.lean)
+of weak equivalences between fibrant objects. The general argument
+requires every monomorphism to be a cofibration.
+[DerivedTupleTheorem](Geometry/Geometry/DerivedTupleTheorem.lean)
+then shows that the strict fibre, a functorially resolved fibre and the
+product of consecutive hom objects are complete and top-truncated
+in the inner directions. Both comparisons have inverses up to paths
+of natural transformations. These statements include m = 0.
+
+[TupleIndexCategory](Geometry/Geometry/TupleIndexCategory.lean)
+allows the diagram, the row and the tuple to vary at once. A morphism
+includes any monotone map of ordinals, including repetitions and skipped
+vertices. The [strict](Geometry/Geometry/TupleStrictFunctor.lean) and
+[resolved](Geometry/Geometry/TupleResolvedFunctor.lean) fibres are
+honest functors on this category. The [natural comparison](Geometry/Geometry/TupleNaturalComparison.lean)
+is an objectwise equivalence at every injectively fibrant input.
+[NaturalDerivedTuples](Geometry/Geometry/NaturalDerivedTuples.lean)
+identifies the action on the strict fibre with the action on the named
+tuple of the Tamsamani discretization, for any row length. It also
+compares both actions with the derived one. The formulas respect the
+actual images of the vertices under maps of inputs.
+
+### Simplicial lifting and relative attachment maps
+
+[ModelPushoutProduct](Geometry/Geometry/ModelPushoutProduct.lean)
+proves the pushout product axiom for a presheaf cofibration and a
+monomorphism of simplicial sets. The result holds for any choice of
+pushout. A weak equivalence in either input gives a trivial cofibration.
+The [enriched lifting axiom](Geometry/Geometry/SimplicialModelLifts.lean)
+uses the actual map
+
+```
+Map(B,X) → Map(A,X) ×_{Map(A,Y)} Map(B,Y).
+```
+
+For a cofibration A → B and a fibration X → Y this is a Mathlib
+Kan fibration. It lifts against every monomorphism of simplicial sets
+if either input is also a weak equivalence. The proof identifies
+[the lifting problems](Geometry/Geometry/CornerAdjunction.lean)
+using the tensor in simplicial presheaves. The weak equivalences of
+simplicial sets are detected by mapping into Kan complexes.
+[EnrichedPastingModel](Geometry/Geometry/EnrichedPastingModel.lean)
+applies this to each free attachment of Theorem 1.3 in all three
+localized structures. The target of the fibration can vary.
+
+### The natural section on fibrant objects (Lemma 13.1)
+
+[ReplacementWithSections](Geometry/Geometry/ReplacementWithSections.lean)
+constructs a functorial fibrant replacement with chosen extensions
+for any small family of trivial cofibrations in one of these models.
+Each restriction on Hom sets has a section natural in the input of
+the replacement functor. [GeneratorModelReplacement](Geometry/Geometry/GeneratorModelReplacement.lean)
+specializes this to the three generator tests. Reading the resulting
+objects, arrows and units gives exactly the algebraic replacement used
+to construct the strict section. On a fibrant top-truncated input the
+unit is an objectwise equivalence.
+
+[NaturalSectionLemma](Geometry/Geometry/NaturalSectionLemma.lean)
+compares the inclusion of the category of models with the actual
+composite of the section and the cylinder realization. All arrows in
+
+```
+X → RX → ΛRX ← RZ → realized labels ← realized nerve ← completed cylinder
+```
+
+are natural transformations of Mathlib functors. Each vertex has
+0-truncated top fibres. Every component has an inverse up to paths
+in the enriched mapping spaces and is a weak equivalence in every
+model structure constructed above. The section reflects as well as
+preserves weak equivalences. The inverses on individual components
+are not asserted to be natural.
+
 ### Enriched localization and Segalification
 
 [InjectiveLocalization](WeakUnits/InjectiveLocalization.lean) gives a

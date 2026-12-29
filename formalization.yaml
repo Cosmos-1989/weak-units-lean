@@ -598,6 +598,15 @@ fidelity:
     cofibrations for the Segal, complete and top-truncated structures.
     ModelLocalization uses all simplicial presheaves on the wreath
     site with the weak equivalences of the top-truncated structure.
+    ModelPushoutProduct and SimplicialModelLifts prove the simplicial
+    lifting axiom. EnrichedPastingModel specializes its relative mapping
+    space comparison to each of the three free attachments.
+    ReplacementWithSections adds any small family of trivial
+    cofibrations to the replacement tests. GeneratorModelReplacement
+    identifies the resulting functor and unit for the three generator
+    tests. NaturalSectionLemma gives Lemma 13.1 on the full category
+    of fibrant truncated objects. Its six natural comparisons include
+    the change to the recursive nerve and to the completed cylinder.
     The fixed-boundary construction takes a strict Segal set presheaf
     as the lower nerve. We prove the Segal property directly and use
     trivial fibrations to discrete components to express 0-truncation.
@@ -803,6 +812,16 @@ fidelity:
     span for the two source diagrams. The default comparison includes
     this equivalence for marked small indices. We also prove it for
     the specified cylinder functor on mathlib functor categories.
+    InnerVertexProduct and DerivedTupleFibre prove the injective
+    fibration and derived pullback assertions of Proposition 15.1.
+    DerivedTupleTheorem identifies the strict and resolved fibres
+    with the categorical product of the consecutive hom objects up
+    to objectwise equivalence. The base change argument uses a
+    relative cylinder and the fibrant Brown factorization.
+    TupleNaturalComparison proves naturality in all maps of diagrams
+    and all outer operators. NaturalDerivedTuples relates the fixed
+    and resolved fibres to the Tamsamani discretization, including
+    its action on tuples of arbitrary length.
     The multisimplicial construction assumes boundary
     filling in each component of every iterated strict tuple fibre at
     dimension zero. Its intermediate relative category uses the discrete

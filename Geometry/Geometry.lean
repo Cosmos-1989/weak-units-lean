@@ -95,3 +95,7 @@ public import Geometry.ProperFaceTheorem
 public import Geometry.FreeGeneratorQuotients
 public import Geometry.DeletionPushout
 public import Geometry.ModelLocalization
+public import Geometry.NaturalSectionLemma
+public import Geometry.EnrichedPastingModel
+public import Geometry.DerivedTupleTheorem
+public import Geometry.NaturalDerivedTuples
