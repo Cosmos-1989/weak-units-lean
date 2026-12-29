@@ -4106,6 +4106,20 @@ natural paths and for nested stable families.
 proves the deformation over the union of the core and the lower
 skeleton for binary products in arbitrary positive dimension.
 
+[Families.lemma_12_1](Geometry/Geometry/FullNaturalTheorem.lean)
+uses natural transformations on the original pure site in dimension
+four. The two endpoints are the [composites](Geometry/Geometry/DiagramStrictEndpoints.lean)
+of the strict projections with the supplied labels. For a fixed
+homotopy on the generators and lower cells, an
+[extension simplex](Geometry/Geometry/DiagramPrismComplex.lean) in
+degree `n` is a natural transformation from the source times
+`Δ[1] × Δ[n]` with the two time faces and the restricted homotopy
+prescribed. The [simplicial isomorphism](Geometry/Geometry/DiagramPrismIso.lean)
+commutes with every operator on the parameter. This complex admits
+extension across any monomorphism of simplicial sets and its realization
+is contractible. The conclusion holds for nested stable families as well.
+The same comparison data give the strict span of Proposition 12.3.
+
 [NaturalPathTheorem](WeakUnits/NaturalPathTheorem.lean) gives Lemma 12.1
 and its extension to any two nested families stable under the diagram maps.
 [FactorsDiagram](WeakUnits/FactorsDiagram.lean) derives stability of all

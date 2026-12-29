@@ -3290,3 +3290,14 @@ public import WeakUnits.RaisedEdges
 public import WeakUnits.RaisedJoins
 public import WeakUnits.RaisedStrictInput
 public import WeakUnits.RealHeightChanges
+public import WeakUnits.ClosedDomainImages
+public import WeakUnits.DiagramRise
+public import WeakUnits.DiagramSlices
+public import WeakUnits.FreeDiagramHeight
+public import WeakUnits.IndexedParameters
+public import WeakUnits.NaturalClosedImages
+public import WeakUnits.NaturalFourTheorem
+public import WeakUnits.NaturalFullHeights
+public import WeakUnits.ParameterizedExtensions
+public import WeakUnits.SpanningEndpoints
+public import WeakUnits.StrictDiagramHeight

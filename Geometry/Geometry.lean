@@ -87,3 +87,4 @@ public import Geometry.LabelledTupleCorollary
 public import Geometry.TypedContractionTheorem
 public import Geometry.ExactBoundaryTheorem
 public import Geometry.FullComparisonTheorem
+public import Geometry.FullNaturalTheorem

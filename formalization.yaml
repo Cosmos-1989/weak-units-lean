@@ -740,6 +740,14 @@ fidelity:
     for every continuous family of lifts of the resulting restriction
     map, with the compact-open topology. This also applies to natural
     paths in Lemma 12.1 and to binary restriction in Lemma 12.2.
+    NaturalFourTheorem proves Lemma 12.1 on the full pure site using
+    objectwise presentations. DiagramRise establishes a bijection on
+    stable subdiagrams. NaturalParameterProduct represents families
+    with arbitrary simplicial parameter by natural transformations
+    from the pointwise product. DiagramPrismIso identifies the strict
+    fibre with the simplicial set of natural homotopies on the
+    unaugmented site. FullNaturalTheorem gives fillers against every
+    monomorphism of parameters and contractibility after realization.
     For the strict planar
     inputs we use only the two middle surjectivity
     hypotheses of recognition, stated over the specified parallel
