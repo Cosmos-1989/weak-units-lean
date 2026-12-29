@@ -569,7 +569,11 @@ fidelity:
     Theorem 1.3 is implemented with
     the explicit free word and history model. Injective fibrancy uses
     objectwise monomorphisms with the parametric Kan test on their images.
-    Segal locality uses trivial fibrations on core restriction. The proof
+    InertSegalCriterion identifies core locality on injectively
+    fibrant objects with the derived unit for restriction to globes
+    on the inert site. Inert.attachment tests the map out of any
+    boundary pushout against all such derived Segal objects, with a
+    functorial fibrant replacement of the target. The proof
     constructs contractions on the mapping simplicial sets. Geometry
     realizes the deformation over the base, stationary on the section,
     and preserves it under arbitrary topological base change. A model category
@@ -740,6 +744,11 @@ fidelity:
     for every continuous family of lifts of the resulting restriction
     map, with the compact-open topology. This also applies to natural
     paths in Lemma 12.1 and to binary restriction in Lemma 12.2.
+    Inert.lemma_12_2 tests the inclusion of the union subfunctor
+    of the ordinary pure representable using the derived globe
+    criterion. Inert.binary_local gives the lifting equations for
+    parametrized natural transformations before replacement when
+    the target is already injectively fibrant.
     NaturalFourTheorem proves Lemma 12.1 on the full pure site using
     objectwise presentations. DiagramRise establishes a bijection on
     stable subdiagrams. NaturalParameterProduct represents families

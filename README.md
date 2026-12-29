@@ -338,7 +338,15 @@ endomorphism space. The test for **existence** in Proposition 14.2
 still uses both translations for every `y`.
 
 [PureReplacement](WeakUnits/PureReplacement.lean) establishes the
-binary Segal equivalence in Lemma 12.2. Given the comparison on the
+binary Segal equivalence in Lemma 12.2.
+[InertBinaryTheorem](Geometry/Geometry/InertBinaryTheorem.lean)
+tests the inclusion of a subfunctor of the Mathlib Yoneda presheaf on
+the pure site. Its domain is the core together with all lower
+sections. For every simplicial monomorphism, compatible families
+extend into any injectively fibrant Segal diagram. The derived
+version gives a functorial resolution for an arbitrary Segal diagram.
+
+Given the comparison on the
 lower nerve, [MatchingLower](WeakUnits/MatchingLower.lean) constructs
 the strict middle presheaf and proves the fixed-boundary projection
 test in the last degree. [PairedTowerCoverage](WeakUnits/PairedTowerCoverage.lean)
@@ -1194,6 +1202,16 @@ for a stage are the lower nerve and the two faces of each generator.
 [BoundaryFromFaces](Geometry/Geometry/BoundaryFromFaces.lean) shows
 that these data determine the entire attaching map. The same source
 works for every free solution with those faces.
+
+[InertSegalCriterion](Geometry/Geometry/InertSegalCriterion.lean)
+identifies core locality of injectively fibrant diagrams with the
+derived right Kan unit on inert globes. It treats both the full
+and the pure site. [InertPastingTheorem](Geometry/Geometry/InertPastingTheorem.lean)
+applies this criterion to any choice of the boundary pushout.
+For a target satisfying the derived unit test, the mapping complex
+of the comparison is a trivial fibration after injective replacement.
+The extension equations hold for actual natural transformations
+with arbitrary simplicial parameters.
 
 [GlobeAmalgamation](Geometry/Geometry/GlobeAmalgamation.lean) uses
 Mathlib's coproducts and pushout in precisely the order of the paper.

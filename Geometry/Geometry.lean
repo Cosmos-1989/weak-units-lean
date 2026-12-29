@@ -88,3 +88,4 @@ public import Geometry.TypedContractionTheorem
 public import Geometry.ExactBoundaryTheorem
 public import Geometry.FullComparisonTheorem
 public import Geometry.FullNaturalTheorem
+public import Geometry.InertPastingTheorem

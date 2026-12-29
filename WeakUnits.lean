@@ -3301,3 +3301,12 @@ public import WeakUnits.NaturalFullHeights
 public import WeakUnits.ParameterizedExtensions
 public import WeakUnits.SpanningEndpoints
 public import WeakUnits.StrictDiagramHeight
+public import WeakUnits.ActualBinaryRestriction
+public import WeakUnits.ActualPositiveMaps
+public import WeakUnits.CoreFromDensity
+public import WeakUnits.GlobeProbeMaps
+public import WeakUnits.GlobeReadingSquare
+public import WeakUnits.InertConeCriterion
+public import WeakUnits.InertCoreCriterion
+public import WeakUnits.InertEvaluation
+public import WeakUnits.InertPastingTest
