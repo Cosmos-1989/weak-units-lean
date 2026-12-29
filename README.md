@@ -3255,6 +3255,37 @@ the slice over `S`. The equivalence also holds on categories of diagrams
 over each small marked index and commutes with restriction of that
 index.
 
+### Families with changing bases and operators
+
+[IndexedLocalization](WeakUnits/IndexedLocalization.lean) allows the
+base to be a presheaf of spaces varying functorially in a parameter.
+A morphism acts on the parameter and on the total presheaf over the
+induced base map. In the description by sections, each label has its
+own value, and all simplex operators act on the values by homotopy
+equivalences. Presheaf operators may change both the space of labels
+and the values. The comparison uses global natural zigzags and gives
+inverse functors after localization, also on small marked diagrams.
+
+[IndexedFamilyCriterion](Geometry/Geometry/IndexedFamilyCriterion.lean)
+shows that, when weak parameter maps induce objectwise weak
+equivalences of bases, one can check the maps on all labelled values
+by testing the maps of total spaces at each presheaf index.
+
+### Functors on simplex labels
+
+[LabelledSystemLocalization](WeakUnits/LabelledSystemLocalization.lean)
+uses a category whose objects are triples of a presheaf index, a
+simplex dimension and a simplex of the base at that index. An arrow
+combines a presheaf arrow with a simplex operator. Contravariant
+functors into Kan complexes must take operators at fixed presheaf
+index to homotopy equivalences. Taking sections and taking the
+diagonal of a resolved disjoint union are inverse after localization,
+also for varying parameters and small marked diagrams.
+
+[LabelledFamilyCriterion](Geometry/Geometry/LabelledFamilyCriterion.lean)
+identifies weak maps of these functors by the parameter and the
+Kan–Quillen weak equivalences of the reconstructed total spaces.
+
 ### Marked realization before fibrant replacement (§7, Proposition 7.4)
 
 We mark vertices of a positive simplicial presheaf at the upper

@@ -114,3 +114,5 @@ public import Geometry.DirectCellDetection
 public import Geometry.MixedDerivedTuples
 public import Geometry.SliceStraightening
 public import Geometry.FamiliesAsFunctors
+public import Geometry.IndexedFamilyCriterion
+public import Geometry.LabelledFamilyCriterion

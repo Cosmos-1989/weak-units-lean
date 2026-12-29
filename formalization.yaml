@@ -952,6 +952,12 @@ fidelity:
     the target. FamiliesAsFunctors compares the Mathlib slice to all
     functors from the category of elements inverting its arrows, also
     on diagrams with any small marked index.
+    IndexedLocalization makes the comparison natural for a presheaf of
+    spaces depending on a parameter. IndexedFamilyCriterion gives the
+    weak equivalence test for this version with changing bases.
+    LabelledSystemLocalization compares actual diagrams on the category
+    of labelled simplices with families. LabelledFamilyCriterion tests
+    their maps using the reconstructed total spaces.
     The comparison with a separate implementation of categorical
     algebras remains outside this development. The spans on the
     strict side give the finite word tests and
