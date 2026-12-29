@@ -339,6 +339,13 @@ status:
     the free nerve comes from the generating height. PrescribedFullLabels
     identifies the transported endpoints with the strict composites.
     FullHeightOrders gives order isomorphisms of Mathlib subfunctors.
+    PlainRelativeComparison takes actual natural transformations as
+    the labels on the ordinary pure site. MovingPathExtension proves
+    extension with variable prescribed path relative to an arbitrary
+    subparameter. PlainPrismRealization gives the simplicial isomorphism
+    and homeomorphism of solution spaces for a fixed path.
+    PlainChangeTheorem treats the same assignments and homotopies
+    on any subfunctor containing the initial domain.
     RealizedPathChange preserves the space of extensions up to
     homeomorphism, with the edge and both endpoints prescribed.
     SectionNine identifies the rectangular comparison hypothesis with

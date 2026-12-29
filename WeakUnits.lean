@@ -3319,3 +3319,7 @@ public import WeakUnits.MeetingColumns
 public import WeakUnits.SuspendedAmalgam
 public import WeakUnits.SuspendedIntersection
 public import WeakUnits.WreathAmalgam
+public import WeakUnits.DiscardAugmentation
+public import WeakUnits.FixedEndpointEquations
+public import WeakUnits.FixedEndpointFamilies
+public import WeakUnits.SiteHomotopyEndpoints

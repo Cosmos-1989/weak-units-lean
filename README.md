@@ -3684,6 +3684,20 @@ without a seam and with at least two branches.
 
 ### Relative comparison (Theorem 11.2)
 
+[PlainRelativeComparison](Geometry/Geometry/PlainRelativeComparison.lean)
+takes the two labellings as natural transformations on the ordinary
+pure site. A family with parameter `K` is a transformation from the
+source tensored with `Δ[1] ⊗ K`. With both endpoints fixed,
+[MovingPathExtension](Geometry/Geometry/MovingPathExtension.lean)
+extends these families across every simplicial monomorphism, allowing
+the prescribed path on the smaller domain to vary. For one prescribed
+path, [PlainPrismRealization](Geometry/Geometry/PlainPrismRealization.lean)
+identifies the simplicial set of extensions and gives a homeomorphism
+on realizations. This applies to all three free sources, including
+nested closed families of terms. [PlainChangeTheorem](Geometry/Geometry/PlainChangeTheorem.lean)
+proves Lemma 11.1 for homotopies on any subfunctor containing the
+generators and the lower skeleton.
+
 [FullComparison.theorem_11_2](Geometry/Geometry/FullComparisonTheorem.lean)
 works on the pure four-dimensional site in all three cases. The source is
 the four-dimensional nerve with empty higher cell sets. The endpoints are

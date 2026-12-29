@@ -90,3 +90,4 @@ public import Geometry.FullComparisonTheorem
 public import Geometry.FullNaturalTheorem
 public import Geometry.InertPastingTheorem
 public import Geometry.BinaryPushoutTheorem
+public import Geometry.PlainChangeTheorem
