@@ -122,3 +122,7 @@ public import Geometry.AlgebraValuesIso
 public import Geometry.FibrewiseCompleteness
 public import Geometry.CompleteAlgebraCriterion
 public import Geometry.GridDKCriterion
+public import Geometry.AlgebraDKMapping
+public import Geometry.AlgebraObjectComponents
+public import Geometry.OuterProductComparison
+public import Geometry.OuterCoproductComparison

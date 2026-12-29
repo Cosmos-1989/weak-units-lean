@@ -980,6 +980,20 @@ fidelity:
     with complete inner homs at fully faithful, essentially surjective maps.
     CompletionOnObjects uses witnesses with both endpoints fixed.
     GridDKCriterion gives the mapping test on multisimplicial diagrams.
+    AlgebraDKLocalization proves the localization of categorical algebras
+    at the intrinsic Dwyer–Kan equivalences. The reverse functor is the
+    inclusion of complete algebras. AlgebraDKMapping compares the maps
+    of the completed values and the enriched mapping test.
+    DirectAlgebraCompletion supplies a single strictly natural completion
+    map. DirectCompletionLocalization uses its restriction to complete
+    objects for the second inverse comparison. AlgebraObjectComponents
+    identifies the completed components with equivalence classes of objects.
+    CompletionByTuples detects completions from all string fibres and
+    components. ProductCompletions proves closure under all small products.
+    OuterProductComparison identifies the comparison into the product cone.
+    CoproductTupleFibres separates empty mixed fibres from fibres in one
+    summand. CoproductCompletions proves closure under disjoint unions.
+    OuterCoproductComparison identifies the comparison out of the coproduct.
     The comparison with a separate implementation of categorical
     algebras remains outside this development. The spans on the
     strict side give the finite word tests and

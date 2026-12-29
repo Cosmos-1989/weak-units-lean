@@ -3378,6 +3378,60 @@ gives the equivalent mapping-space test against all complete targets
 on products of simplex categories, without completeness of the source
 or target of the tested map.
 
+### Localization of algebras at Dwyer–Kan equivalences (§7)
+
+[AlgebraDwyerKan](WeakUnits/AlgebraDwyerKan.lean) tests the hom map
+at each labelled pair and essential surjectivity by the existence
+of alternating triples in the target. The base need not be discrete.
+[AlgebraDKLocalization](WeakUnits/AlgebraDKLocalization.lean) proves
+that completion and the inclusion of complete algebras are inverse
+after localization, also on small marked diagrams. On the complete
+side the weak maps are exactly those inducing equivalences on the
+object space and all the hom objects.
+[AlgebraDKMapping](Geometry/Geometry/AlgebraDKMapping.lean) compares
+the tests with weak equivalences of simplicial sets.
+
+### A strict completion map for labelled algebras (§7)
+
+[DirectAlgebraCompletion](WeakUnits/DirectAlgebraCompletion.lean)
+constructs a natural map to the completed algebra. It passes through
+sections of the total family and normalizes the degenerate row before
+completing the outer category. The map is fully faithful and essentially
+surjective. It is a levelwise equivalence precisely for a complete source.
+[DirectCompletionLocalization](WeakUnits/DirectCompletionLocalization.lean)
+uses this same map for both inverse comparisons.
+[AlgebraObjectComponents](Geometry/Geometry/AlgebraObjectComponents.lean)
+identifies the quotient of objects by equivalence naturally with the
+components of the completed object space.
+
+### Arbitrary products of completion maps (Proposition 7.4)
+
+[CompletionByTuples](WeakUnits/CompletionByTuples.lean) recovers the
+Segal condition and the hom conditions on a reduced source from a map
+to a complete target and equivalences on every fixed string. Surjectivity
+on components then gives the mapping property. For a monomorphism the
+restriction on mapping spaces is a trivial fibration.
+[ProductCompletions](WeakUnits/ProductCompletions.lean) applies this
+test to arbitrary products, including the empty product. It also proves
+that a product of Dwyer–Kan equivalences between category objects is a
+Dwyer–Kan equivalence.
+[OuterProductComparison](Geometry/Geometry/OuterProductComparison.lean)
+identifies the pointwise weak equivalence to the categorical product of
+the completions by its projections.
+
+### Disjoint unions of completion maps (Proposition 7.4)
+
+[CoproductTupleFibres](WeakUnits/CoproductTupleFibres.lean) separates
+tuples within a single summand from tuples meeting different summands.
+In the first case inclusion gives a bijection on every simplicial degree
+of the fibre. In the second case both fibres are empty.
+[CoproductCompletions](WeakUnits/CoproductCompletions.lean) proves the
+completion and mapping properties for arbitrary disjoint unions. The
+comparison runs from the sum of the completions to the completion of
+the sum. [OuterCoproductComparison](Geometry/Geometry/OuterCoproductComparison.lean)
+characterizes it by the coproduct injections and proves it is a
+pointwise weak equivalence.
+
 ### Marked realization before fibrant replacement (§7, Proposition 7.4)
 
 We mark vertices of a positive simplicial presheaf at the upper
