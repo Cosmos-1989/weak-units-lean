@@ -1278,6 +1278,44 @@ fidelity:
     transformations on all constant simplices and respects products up to homotopy.
     The resulting maps induce isomorphisms on all homotopy groups after
     geometric realization. Discretization retains the same chosen values.
+    For independently chosen recursive targets the comparisons intertwine
+    both multiplications and the two translations. Idempotence and invertibility
+    of the latter agree with the weak-unit condition and the strict selector test.
+    The category of components is formed directly from the successive
+    realizations. Its comparison with the marked construction is an equivalence,
+    natural in strict enriched functors, and yields the stated DK test.
+    PureReplacementObject constructs an injective replacement by a trivial
+    monomorphism on the pure category. SingleRelativeComparison allows any
+    such replacement and the two given maps with this same target.
+    PureRelativeTheorem keeps the two endpoint maps on the original
+    nerve. Source transport identifies the spaces of extensions for
+    fixed and varying paths, with the same target for every source.
+    ChangedStrictMaps substitutes two-cell images as actual strict
+    maps. PureChangeTheorem proves Lemma 11.1 on any subpresheaf
+    containing the initial domain, for the original pure target.
+    LowerSetJoin realizes the punctured comparison with the chains
+    of proper nonempty Mathlib lower sets. Its left factor for a
+    three-cell can also be taken to be its nontrivial strings of
+    internal factors, ordered by refinement.
+    StrictSlotProducts identifies both strict chart categories over
+    their full bases with Grothendieck constructions of products of
+    lower-set chains. Transition maps restrict along the inclusions
+    of events and discard trivial and repeated cuts.
+    StrictSlotEvents uses the event order of each slot cell itself.
+    Over a given base map, the active refinement exists uniquely
+    exactly when every nontrivial inverse image occurs as a cut.
+    PreservesStrictGenerators characterizes preservation on globes
+    by the generator test on individual cells in all three degrees.
+    NaturalStrictSpan treats the projections as ordinary natural
+    transformations and preserves the two composite endpoints.
+    EnrichedDiagramNerve identifies the pure restriction of the
+    marked nerve on strict enrichments. EnrichedDiagramSpan proves
+    the path and span conclusions for this input. The span legs are
+    DK equivalences and remain pointwise weak after realization.
+    ComparisonOnNaturalMaps constructs the pure comparison from a
+    transformation on realizations and identifies the five tests with
+    componentwise weak equivalence. StandardComparisonSpan applies
+    both diagram conclusions to a cospan of these transformations.
     The comparison with a separate implementation of categorical
     algebras remains outside this development. The spans on the
     strict side give the finite word tests and

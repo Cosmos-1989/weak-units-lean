@@ -209,3 +209,13 @@ public import Geometry.CompletedEnrichedHomotopies
 public import Geometry.SelectedRecursiveTheorem
 public import Geometry.SuccessiveExactEdges
 public import Geometry.SuccessiveTheorem
+public import Geometry.SuccessiveCategoryChange
+public import Geometry.SingleRelativeComparison
+public import Geometry.PureRelativeTheorem
+public import Geometry.PureChangeTheorem
+public import Geometry.LowerSetJoin
+public import Geometry.StrictSlotProducts
+public import Geometry.StrictSlotEvents
+public import Geometry.NaturalStrictSpan
+public import Geometry.EnrichedDiagramSpan
+public import Geometry.StandardComparisonSpan

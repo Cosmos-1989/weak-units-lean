@@ -740,6 +740,27 @@ over the original model up to homotopy. The comparison out of successive
 completion is unique in the mapping space's set of components under
 this condition.
 
+**Realized translations (Definition 7.1).** Choose the successive
+realization of each hom and of each strict product, or any other
+presentation with maps representing the prescribed labels. The two
+[projections](WeakUnits/SuccessiveProjections.lean) give an equivalence
+with the product of the realizations. The resulting
+[multiplication](WeakUnits/SuccessiveMultiplication.lean) is associative
+up to a natural interval homotopy. The [weak-unit test](WeakUnits/SuccessiveUnitTest.lean)
+uses these actual translations. It is equivalent both to simultaneous
+identity homotopies and, in the indicated dimensions, to the strict
+selector test of Proposition 14.2.
+
+**The ordinary category in Definition 7.1.** The arrows of the
+[ordinary truncation](WeakUnits/SuccessiveOrdinaryCategory.lean)
+are now the components of the chosen successive realizations.
+Composition comes from the realized strict binary functor, and any
+weak unit represents the identity. Changing from marked to successive
+realization gives a [natural equivalence](Geometry/Geometry/SuccessiveCategoryChange.lean).
+The [DK test](Geometry/Geometry/SuccessiveOrdinaryTest.lean) uses
+Mathlib essential surjectivity and the actual assigned maps between
+the realizations of the homs.
+
 ### Representation and weak units (Theorem 1.1 and §§6–8, 14)
 
 [Cells.resolution_exists](WeakUnits/Resolution.lean) starts with a strict
@@ -4138,6 +4159,34 @@ collapse of top strings. This collapse is a right adjoint and retracts
 the inclusion of base charts. The punctured comparison is induced by
 a functor to the categorical join with the punctured full subcategory.
 
+**The top factors in the join.** The supports used by the subdivision
+comparison [recover each strict chain](Geometry/Geometry/NonemptyCutChains.lean)
+of proper nonempty lower sets. The [resulting comparison](Geometry/Geometry/LowerSetJoin.lean)
+has the nonempty chains of the actual box or event order as its left
+factor. For three-cells it also gives the join with the poset of
+nontrivial strings of composable internal three-cells from Theorem 3.2.
+[The order isomorphism](Geometry/Geometry/CutOrderCategories.lean) computes
+membership of each cut and preserves the order of refinement.
+
+**The slots in Lemma 4.1.** For both dimensions
+[the projection](Geometry/Geometry/StrictSlotProducts.lean) goes to the
+full subcategory of base charts in the given strict three-category.
+At a base chart the fibre is the categorical product of chains in the
+open intervals of the lattices of lower sets of the slot orders.
+[Restriction](Geometry/Geometry/SlotCutRestriction.lean) takes inverse
+images along the event inclusions and discards the two extreme cuts.
+Coincident cuts give one element of a set. An empty slot has only the
+empty chain. The restriction formula holds for every arrow of the base.
+
+**Events internal to a slot.** [The slot cell](Geometry/Geometry/IntrinsicSlotEvents.lean)
+has its own order of events. The isomorphism with the induced order
+inside the entire arrow commutes with passage to subslots.
+[The two chart isomorphisms](Geometry/Geometry/StrictSlotEvents.lean)
+use these internal orders in every fibre. A prescribed map of the base
+charts lifts uniquely precisely when the finer slots contain all the
+nontrivial inverse images of the coarse cuts. This includes slots
+without top events.
+
 ### Histories of internal cells (§§2–3)
 
 `StrictGlobeReading` identifies the internal cells of the second and
@@ -4967,6 +5016,31 @@ on any factor-closed family of these words containing the generators.
 common replacement and reduces general comparison to extension on words
 without a seam and with at least two branches.
 
+**The original pure target.** The injective replacement in §9
+[exists on the unaugmented category](Geometry/Geometry/PureReplacementObject.lean).
+[Theorem 11.2](Geometry/Geometry/SingleRelativeComparison.lean) uses
+two maps into any such replacement. The comparison condition is
+equivalent to the five component tests on these maps. The statement
+covers the full source, each factor-closed family and each nested
+pair of families. The same replacement supplies the obstruction
+tests in Lemma 9.2.
+
+**Paths on the whole nerve.** For a given pure replacement, the
+[relative comparison theorem](Geometry/Geometry/PureRelativeTheorem.lean)
+keeps both comparison maps and the prescribed boundary path on the
+original pure nerve. The [change of source](Geometry/Geometry/VaryingChangeSource.lean)
+identifies solution simplicial sets, including the version with a varying
+boundary path. The same replacement works for every strict source.
+
+**Changing the two-cell images.** [The substitution](WeakUnits/ChangedStrictMaps.lean)
+is a strict map from the same free source, agrees with the prescribed
+values on every generator and recovers the original map when the original
+values are used. [Lemma 11.1](Geometry/Geometry/PureChangeTheorem.lean)
+uses an arbitrary ordinary subpresheaf containing the initial domain,
+with both paths in the given pure replacement. It suffices to assume
+equivalence of the replacements on the first side. The extension on
+the second side already supplies the needed compatibility.
+
 ### Relative comparison (Theorem 11.2)
 
 [PlainRelativeComparison](Geometry/Geometry/PlainRelativeComparison.lean)
@@ -5425,6 +5499,35 @@ equations of `TileSlide`, including intervals crossing from a moving cut
 to a stationary one. [LabelledPadding](WeakUnits/LabelledPadding.lean)
 proves `Construction.padding_lemma` using this homotopy and the descent
 inequality for the very same labelled substitution.
+
+**Natural projections.** [StrictActionFunctors](Geometry/Geometry/StrictActionFunctors.lean)
+identifies diagrams of raw four-categories and their projections with
+Mathlib functors and natural transformations. In each of the three
+degrees the [generator criterion](WeakUnits/PreservesStrictGenerators.lean)
+is an equality on the images of individual cells with their boundaries.
+[The path theorem](Geometry/Geometry/NaturalStrictFamilies.lean) keeps
+the two given composites as endpoints. [NaturalStrictSpan](Geometry/Geometry/NaturalStrictSpan.lean)
+proves this result and Proposition 12.3 for the same pair of diagrams.
+
+**Spans of enrichments.** [The nerve comparison](Geometry/Geometry/EnrichedDiagramNerve.lean)
+identifies the pure restriction of the marked nerve from Proposition 7.4
+with the pure nerve of the underlying four-category. Thus
+[the path and span theorems](Geometry/Geometry/EnrichedDiagramSpan.lean)
+apply to the given diagrams of strict enrichments. Both legs of the span
+are strict natural transformations with DK components. Their marked
+realizations are objectwise weak equivalences. For every index arrow,
+either leg identifies the DK test on the middle diagram with the test
+on that end. [Detection](Geometry/Geometry/EnrichedDiagramTests.lean)
+uses exactness of the DK class under localization in every positive
+dimension.
+
+**Comparison from the realization.** The [unit](Geometry/Geometry/AlgebraicNerveUnit.lean)
+followed by a transformation from the realized diagram and the common
+target inclusion gives a natural pure-site labelling. Its [five tests](Geometry/Geometry/ComparisonOnNaturalMaps.lean)
+at each object are equivalent to weak equivalence of that component.
+For a cospan of objectwise weak equivalences, [the two comparisons](Geometry/Geometry/StandardComparisonSpan.lean)
+give the prescribed paths and a strict weak span. No separate choice
+of labels or proof of the tests is needed here.
 
 ### The pure site and diagram comparisons (§12)
 

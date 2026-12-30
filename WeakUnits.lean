@@ -4039,3 +4039,16 @@ public import WeakUnits.SuccessiveAssignments
 public import WeakUnits.SuccessiveChoice
 public import WeakUnits.SuccessiveLocalization
 public import WeakUnits.SuccessiveRestriction
+public import WeakUnits.SuccessiveAssociativity
+public import WeakUnits.SuccessiveClasses
+public import WeakUnits.SuccessiveMultiplication
+public import WeakUnits.SuccessiveOrdinaryCategory
+public import WeakUnits.SuccessiveOrdinaryFunctor
+public import WeakUnits.SuccessiveProductChange
+public import WeakUnits.SuccessiveProjections
+public import WeakUnits.SuccessiveTranslations
+public import WeakUnits.SuccessiveTruncationDK
+public import WeakUnits.SuccessiveUnitTest
+public import WeakUnits.ChangedStrictMaps
+public import WeakUnits.PreservesStrictGenerators
+public import WeakUnits.ReadStrictGenerators
