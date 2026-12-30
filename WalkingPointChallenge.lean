@@ -350,6 +350,19 @@ def cellDK : {B C : Type} → {d n : Nat} → {S : Signature B d w} → {T : Sig
   | _,_,_,_,_,_,_,_,_,.last p => ∀ a, Function.Injective (p.val a) ∧ Function.Surjective (p.val a)
   | _,_,_,_,_,_,_,_,_,@Strict.step _ _ _ _ _ _ _ _ h _ A' _ V p q =>
     p.OntoMod (equivalent (Tower.step h A' V)) ∧ cellDK q
+/-- Test both directions on the classes at every actual boundary.
+The relation in the last layer is equality. -/
+def exactFibre {B C : Type} {d n : Nat} {S : Signature B d w} {T : Signature C d w}
+    {f : FaceMap S T} {X : Tower w S n} {Y : Tower w T n} (p : Strict f X Y) : Prop :=
+  ∀ a, (∀ x y, equivalent X a x y ↔
+    equivalent Y (f.map a) ((head p).val a x) ((head p).val a y)) ∧
+    ∀ v, ∃ u, equivalent Y (f.map a) ((head p).val a u) v
+
+def exactCells : {B C : Type} → {d n : Nat} → {S : Signature B d w} → {T : Signature C d w} →
+    {f : FaceMap S T} → {X : Tower w S n} → {Y : Tower w T n} → Strict f X Y → Prop
+  | _,_,_,_,_,_,_,_,_,.last b => exactFibre (.last b)
+  | _,_,_,_,_,_,_,_,_,@Strict.step _ _ _ _ _ _ _ _ h _ _ _ _ b q =>
+    exactFibre (.step (h := h) b q) ∧ exactCells q
 end Strict
 end Tower
 end
@@ -416,7 +429,7 @@ def Cellular {B : Type} {d n : Nat} {S : Signature B d width} (X : Tower width S
     (fun h _ U tail => tail ∧ ∀ a, ClosedAt h U a ∧ UnitsAt h U a) X
 variable {R : Tower width S n}
 
-/-! ## The six assertions -/
+/-! ## The eight assertions -/
 /-- The map to a point is an equivalence for the recursive cell test. -/
 theorem walking_point [UpToFour width] (d n : Nat) (e : d+n ≤ width) :
     Cellular (point d n e) ∧ Cellular (terminal (Slice.signature (directions := width) d) n e) ∧
@@ -455,6 +468,31 @@ theorem endomorphism_cancel [UpToFour width] (r : Cellular U) (g : ClosedAt h U 
     let rel := equivalent U (bd x x)
     (passes h t ↔ rel (mul q q) q ∧ ∀ i j, rel (mul q i) (mul q j) → rel i j) ∧
     (passes h t ↔ rel (mul q q) q ∧ ∀ i j, rel (mul i q) (mul j q) → rel i j) := by sorry
+
+end
+end WeakUnits.Cells.Native.J
+
+namespace WeakUnits.Cells.Native.J
+open Tower (Strict)
+open Tower.Coord
+noncomputable section
+variable {width : Nat} {B C : Type} {d n : Nat} {S : Signature B d width} {T : Signature C d width}
+    {f : FaceMap S T} {X : Tower width S n} {Y : Tower width T n}
+
+/-- The recursive DK test enforces preservation of units and
+is equivalent to a bijection on classes in every parallel family. -/
+theorem intrinsic_dk [UpToFour width] (r : Cellular X) (s : Cellular Y) (p : Strict f X Y) :
+    (p.cellDK → p.preservesCells) ∧ (p.cellDK ↔ p.exactCells) := by sorry
+
+/-- Inner DK equivalence suffices for both directions at a pair
+of corresponding cells, independently of the two selectors. -/
+theorem transfer_selector [UpToFour width] {A : Layer S} {A' : Layer T}
+    {U : Tower width A.next n} {V : Tower width A'.next n} {h : d < width}
+    (r : Cellular (Tower.step h A U)) (s : Cellular (Tower.step h A' V))
+    {F : Step f A A'} (p : Strict F.next U V) (v : p.cellDK)
+    {a : B} {x : A.X a} {e : d+1+n ≤ width} (u : Cells.Hom U.layer x x)
+    (b : Choice e U u) (c : Choice e V ((head p).val (bd x x) u)) :
+    passes h b ↔ passes (x := F.val a x) h c := by sorry
 
 end
 end WeakUnits.Cells.Native.J

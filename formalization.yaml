@@ -268,7 +268,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Thirty-four separate Comparator configurations select 100 statements. The root
+    Thirty-four separate Comparator configurations select 102 statements. The root
     comparator.json selects the joint result for Theorems 1.1 and 1.2
     with the original Θ₄ target. The comparison of complete Θₙ and
     n-fold models in all finite dimensions is in comparator/theta_grid.json.
@@ -282,7 +282,7 @@ status:
     on typed readings and simultaneous contexts (contexts.json), four on
     cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), three on ordinary
     localization and one on word selectors (ordinary.json), one on strict selectors in
-    dimension three (selector.json), six on the walking point and the recursive unit
+    dimension three (selector.json), eight on the walking point and the recursive unit
     test (walking_point.json), four on path transport (transport.json),
     three on collapses (collapse.json), three on
     cuts and refinement orders (cuts.json), two on slot partitions
@@ -1122,6 +1122,34 @@ fidelity:
     span by a natural transformation. LocalizedWeakUnits gives
     Definition 7.1 with translations tested as equivalence edges
     in the localization of complete Theta spaces.
+    MultiplicationChoices retains the path to strict composition.
+    LocalizedMultiplicationChoices proves contractibility, and
+    ChoiceFreeUnitCriterion identifies the marks for every choice.
+    NaturalAssociativity lifts the strict law through the three-factor
+    comparison. LocalizedAssociativity gives its path and its image
+    in the homotopy category of the localized models.
+    NaturalIdentityLaws characterizes weak units by identity classes
+    on all hom presheaves. LocalizedIdentityLaws proves the criterion
+    for every choice with a comparison path.
+    NaturalCompositionSquare and TranslationNaturality compare strict
+    substitution with multiplication and both actions. The square
+    commutes after localization by LocalizedCompositionSquare.
+    AutomaticUnitPreservation derives markedness from the recursive
+    Dwyer–Kan test. AutomaticFourUnits specializes it to four layers.
+    AutomaticLocalizedEquivalence recognizes the corresponding
+    equivalence edges without an input marking hypothesis on the map.
+    IntrinsicDKTheorem tests the recursive equivalence on classes and
+    transports the selector test. CellwiseClassEquivalence identifies
+    these maps on representatives with the given topological maps
+    on path components.
+    RealizedOrdinaryCategory uses components of the realized homs.
+    RealizedOrdinaryTest tests essential surjectivity in this category
+    and equivalences on homs after localization. RealizedOrdinaryArrows
+    computes the action on geometric path components.
+    OrdinaryUnitPreservation reduces the outer condition to one unit
+    per object. OuterUnitRecognition tests invertibility of the image.
+    UnitalOrdinaryAction proves existence and uniqueness of ordinary
+    functors with the prescribed action exactly under this condition.
     The comparison with a separate implementation of categorical
     algebras remains outside this development. The spans on the
     strict side give the finite word tests and
@@ -1546,6 +1574,18 @@ alignment:
       comparator_config: "comparator/walking_point.json"
       status: "adapted"
       note: "Assume a passing selector at the object. For an idempotent modulo equivalence, left cancellation on the ordinary endomorphism classes, or right cancellation alone, characterizes the full test. This reduction depends on existence of a reference unit."
+    - source: "Consequences of Definition 7.1 and Proposition 7.4, detection on parallel classes"
+      lean: "WeakUnits.Cells.Native.J.intrinsic_dk"
+      module: "WeakUnits.IntrinsicDKTheorem"
+      comparator_config: "comparator/walking_point.json"
+      status: "adapted"
+      note: "For towers of width at most four satisfying the recursive selector criterion, a strict map passing the DK test must preserve units. The test is equivalent to bijectivity on equivalence classes at every fixed boundary, with equality as the final relation."
+    - source: "Consequence of Proposition 14.2, transport across strict maps"
+      lean: "WeakUnits.Cells.Native.J.transfer_selector"
+      module: "WeakUnits.IntrinsicDKTheorem"
+      comparator_config: "comparator/walking_point.json"
+      status: "adapted"
+      note: "For a pair of cellular successor towers and a strict map of the inner towers over a map of their preceding layers, the inner DK condition makes the selector test equivalent on corresponding endomorphisms. The two selectors can be chosen independently."
     - source: "Section 14, Lemma 14.1, the algebraic construction for dimension three"
       lean: "WeakUnits.Tiles.power_selector"
       module: "WeakUnits.TileSelector"

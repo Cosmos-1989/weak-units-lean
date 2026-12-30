@@ -265,8 +265,8 @@ translation test in all four ambient dimensions, including existence of
 the three-dimensional selector. [IntrinsicRecovery](WeakUnits/IntrinsicRecovery.lean)
 proves that the four tests on cells characterize the recursive source.
 
-[WalkingPointChallenge](WalkingPointChallenge.lean) states six results
-on §14 entirely in cells. [PointTerminal](WeakUnits/PointTerminal.lean)
+[WalkingPointChallenge](WalkingPointChallenge.lean) states eight results
+on §§7 and 14 entirely in cells. [PointTerminal](WeakUnits/PointTerminal.lean)
 gives the unique projection to the terminal tower.
 [WalkingModel](WeakUnits/WalkingModel.lean) gives a section of evaluation
 for heights at most three with exactly as many directions as the height.
@@ -455,10 +455,10 @@ geometry statements are checked in their own CI job and lie outside the
 Comparator selections.
 
 There are thirty-four independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 100 deliberate `sorry` markers are confined to
+Each imports only Std. The 102 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all thirty-four statement files and prints the 100
+A default `lake build` includes all thirty-four statement files and prints the 102
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -481,7 +481,7 @@ expected warnings.
 | Inverses and strict refinements on relative diagrams | [DiagramChallenge](DiagramChallenge.lean) | [comparator/diagrams.json](comparator/diagrams.json) | 2 |
 | Ordinary localization and the two-dimensional selector | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 4 |
 | Transport of cell labels over a boundary path | [TransportChallenge](TransportChallenge.lean) | [comparator/transport.json](comparator/transport.json) | 4 |
-| The walking point and the unit test | [WalkingPointChallenge](WalkingPointChallenge.lean) | [comparator/walking_point.json](comparator/walking_point.json) | 6 |
+| The walking point and the unit test | [WalkingPointChallenge](WalkingPointChallenge.lean) | [comparator/walking_point.json](comparator/walking_point.json) | 8 |
 | Three-dimensional selector on positive powers | [SelectorChallenge](SelectorChallenge.lean) | [comparator/selector.json](comparator/selector.json) | 1 |
 | Computad pasting on Θ₄ | [ComputadChallenge](ComputadChallenge.lean) | [comparator/computad.json](comparator/computad.json) | 3 |
 | One-dimensional pasting | [PastingChallenge](PastingChallenge.lean) | [comparator/pasting.json](comparator/pasting.json) | 1 |
@@ -541,6 +541,72 @@ mapping spaces. [LocalizedWeakUnits](Geometry/Geometry/LocalizedWeakUnits.lean)
 tests idempotence by a path and both translations by equivalence edges
 in the localization of complete Θ-spaces. The unit criterion needs no
 prior choice of a weak unit.
+
+[MultiplicationChoices](WeakUnits/MultiplicationChoices.lean)
+models natural compositions together with a comparison path to the
+realized strict map as a mapping-path fibre.
+[LocalizedMultiplicationChoices](Geometry/Geometry/LocalizedMultiplicationChoices.lean)
+proves its realization contractible. [ChoiceFreeUnitCriterion](Geometry/Geometry/ChoiceFreeUnitCriterion.lean)
+identifies the marked cells using all such choices and shows independence
+of the binary presentation.
+
+[NaturalAssociativity](WeakUnits/NaturalAssociativity.lean) compares the
+two parenthesizations simultaneously at every shape. It checks the strict
+law on a common labelled source and cancels the comparison to the triple
+product. [LocalizedAssociativity](Geometry/Geometry/LocalizedAssociativity.lean)
+gives a path in the realized mapping space and equality in the homotopy
+category of the localized complete models.
+
+[NaturalIdentityLaws](WeakUnits/NaturalIdentityLaws.lean) proves
+that a cell is a weak unit precisely when both translations are naturally
+homotopic to the identity. The converse reads off idempotence at the
+candidate itself. [LocalizedIdentityLaws](Geometry/Geometry/LocalizedIdentityLaws.lean)
+expresses this criterion by identity arrows for every multiplication with
+a comparison path.
+
+[NaturalCompositionSquare](WeakUnits/NaturalCompositionSquare.lean)
+proves preservation of multiplication by an inner marked strict map,
+with independent binary presentations at source and target.
+[TranslationNaturality](WeakUnits/TranslationNaturality.lean) restricts
+the square at an arbitrary candidate, and
+[LocalizedCompositionSquare](Geometry/Geometry/LocalizedCompositionSquare.lean)
+proves commutativity in the localized homotopy category.
+
+[UnitsOnEndomorphisms](WeakUnits/UnitsOnEndomorphisms.lean)
+detects units on a single endomorphism object and proves transport
+through an equivalence there.
+[AutomaticUnitPreservation](WeakUnits/AutomaticUnitPreservation.lean)
+deduces preservation of every marking by induction from the recursive
+Dwyer–Kan test alone. [AutomaticFourUnits](WeakUnits/AutomaticFourUnits.lean)
+and [AutomaticLocalizedEquivalence](Geometry/Geometry/AutomaticLocalizedEquivalence.lean)
+specialize this to the explicit four layers and identify the corresponding
+equivalence edges of the localization.
+
+[IntrinsicDKTheorem](WeakUnits/IntrinsicDKTheorem.lean) proves
+preservation of units, detection on parallel classes and transport of
+the selector criterion using strict cell data in the statements.
+[CellClassHomeomorphism](Geometry/Geometry/CellClassHomeomorphism.lean)
+and [CellwiseClassEquivalence](Geometry/Geometry/CellwiseClassEquivalence.lean)
+identify the class bijections with homeomorphisms of the spaces of path
+components on labelled boundaries.
+
+[RealizedOrdinaryCategory](WeakUnits/RealizedOrdinaryCategory.lean)
+takes components of the realized homs as arrows. Its product comes
+from realized multiplication. [RealizedOrdinaryIsomorphisms](WeakUnits/RealizedOrdinaryIsomorphisms.lean)
+represents an isomorphism and its inverse by original cells with the
+specified endpoints. [RealizedOrdinaryTest](Geometry/Geometry/RealizedOrdinaryTest.lean)
+uses Mathlib essential surjectivity and equivalence edges in the hom
+localizations. [RealizedOrdinaryArrows](Geometry/Geometry/RealizedOrdinaryArrows.lean)
+identifies these ordinary arrows, their products and the action of maps
+on path components.
+
+[OrdinaryUnitPreservation](WeakUnits/OrdinaryUnitPreservation.lean)
+tests preservation of the outer marking on one unit per object.
+[OuterUnitRecognition](Geometry/Geometry/OuterUnitRecognition.lean)
+uses invertibility of the induced idempotent in the target category.
+[UnitalOrdinaryAction](Geometry/Geometry/UnitalOrdinaryAction.lean)
+characterizes preservation by the existence of ordinary functors with
+the prescribed maps on objects and arrows and proves uniqueness.
 
 ### Representation and weak units (Theorem 1.1 and §§6–8, 14)
 

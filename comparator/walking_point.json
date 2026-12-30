@@ -7,7 +7,9 @@
     "WeakUnits.Cells.Native.J.strict_choices",
     "WeakUnits.Cells.Native.J.unit_class",
     "WeakUnits.Cells.Native.J.one_sided",
-    "WeakUnits.Cells.Native.J.endomorphism_cancel"
+    "WeakUnits.Cells.Native.J.endomorphism_cancel",
+    "WeakUnits.Cells.Native.J.intrinsic_dk",
+    "WeakUnits.Cells.Native.J.transfer_selector"
   ],
   "permitted_axioms": [
     "propext",

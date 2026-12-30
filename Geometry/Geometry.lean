@@ -163,3 +163,11 @@ public import Geometry.RecursiveFamilyMaps
 public import Geometry.RecursiveCoordinates
 public import Geometry.RecursiveCellComparison
 public import Geometry.LocalizedWeakUnits
+public import Geometry.ChoiceFreeUnitCriterion
+public import Geometry.LocalizedAssociativity
+public import Geometry.LocalizedIdentityLaws
+public import Geometry.LocalizedCompositionSquare
+public import Geometry.AutomaticLocalizedEquivalence
+public import Geometry.CellwiseClassEquivalence
+public import Geometry.RealizedOrdinaryArrows
+public import Geometry.UnitalOrdinaryAction
