@@ -171,3 +171,10 @@ public import Geometry.AutomaticLocalizedEquivalence
 public import Geometry.CellwiseClassEquivalence
 public import Geometry.RealizedOrdinaryArrows
 public import Geometry.UnitalOrdinaryAction
+public import Geometry.StrictSourceProducts
+public import Geometry.StrictProductArrows
+public import Geometry.NonunitalCoproducts
+public import Geometry.NerveOfDisjointUnion
+public import Geometry.PartitionRealization
+public import Geometry.RealizedStrictSums
+public import Geometry.StrictSumArrows

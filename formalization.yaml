@@ -1150,6 +1150,26 @@ fidelity:
     per object. OuterUnitRecognition tests invertibility of the image.
     UnitalOrdinaryAction proves existence and uniqueness of ordinary
     functors with the prescribed action exactly under this condition.
+    StrictSourceProducts constructs binary products in the strict source.
+    StrictSourceComparison proves the projection comparison and stability
+    of DK maps. The terminal object and these cones give finite products.
+    TransportLocalizedLimits and PresentedConeTests compare small cones
+    and cocones through localization. StrictProductArrows verifies binary
+    products of strict four-dimensional models on localized arrow fibres.
+    DisjointLayer and DisjointBoundaries propagate the summand of a cell
+    through every composition. NonunitalCoproducts gives colimits for
+    arbitrary small discrete families before imposing marks.
+    PositiveNerveSums and NerveOfDisjointUnion show that the positive
+    nerve preserves arbitrary small coproducts, including their injections.
+    PartitionFibres and PartitionHomFibres control truncation and homs
+    of the summands. PartitionRealization supplies an explicit
+    homeomorphism on topological realizations with all inclusion formulas.
+    PartitionCoverage and SumLabelling give recursive admissibility of
+    the disjoint union. CanonicalSumEquivalence and RealizedStrictSums
+    prove preservation by the actual inclusions, including on spaces.
+    StrictSourceSums constructs coproducts of marked strict maps and
+    proves stability under DK maps. StrictSumArrows identifies their
+    images as coproducts on mapping spaces in dimension four.
     The comparison with a separate implementation of categorical
     algebras remains outside this development. The spans on the
     strict side give the finite word tests and

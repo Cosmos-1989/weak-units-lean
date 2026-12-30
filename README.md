@@ -608,6 +608,65 @@ uses invertibility of the induced idempotent in the target category.
 characterizes preservation by the existence of ordinary functors with
 the prescribed maps on objects and arrows and proves uniqueness.
 
+[StrictSourceProducts](WeakUnits/StrictSourceProducts.lean) forms
+binary products of recursive globular models with marked strict maps.
+[StrictSourceComparison](WeakUnits/StrictSourceComparison.lean)
+identifies the pair of realized projections as a pointwise equivalence
+and proves stability of DK maps under products. The
+[Mathlib limit cones](Geometry/Geometry/StrictSourceProducts.lean)
+give finite products in each dimension.
+
+[TransportLocalizedLimits](WeakUnits/TransportLocalizedLimits.lean)
+compares the tests for small products and sums under equivalences of
+localizations. [PresentedConeTests](WeakUnits/PresentedConeTests.lean)
+allows the comparison functor to identify distinct arrows.
+[StrictProductMapping](WeakUnits/StrictProductMapping.lean) computes the
+map induced by the two projections in each dimension.
+[StrictProductArrows](Geometry/Geometry/StrictProductArrows.lean)
+proves the binary product property on localized mapping spaces in
+dimension four.
+
+[DisjointLayer](WeakUnits/DisjointLayer.lean) constructs a tagged
+family of cells over a common boundary signature and proves both
+strict product laws. [DisjointBoundaries](WeakUnits/DisjointBoundaries.lean)
+shows that composable boundaries retain one tag at every next layer.
+[DisjointUniversal](WeakUnits/DisjointUniversal.lean) and
+[NonunitalCoproducts](Geometry/Geometry/NonunitalCoproducts.lean)
+construct small coproducts of strict nonunital globular categories,
+including the empty family.
+
+[ConnectedStrings](WeakUnits/ConnectedStrings.lean) proves that a
+positive diagram has a single tag, determined by its first vertex.
+[PositiveNerveSums](WeakUnits/PositiveNerveSums.lean) splits the nerve
+naturally along the summands. [NerveOfDisjointUnion](Geometry/Geometry/NerveOfDisjointUnion.lean)
+proves that the positive nerve functor preserves these coproducts.
+
+[PartitionFibres](WeakUnits/PartitionFibres.lean) identifies the
+summands of a partition of simplicial sets with the fibres of the
+index map and transfers zero truncation.
+[PartitionHomFibres](WeakUnits/PartitionHomFibres.lean) recovers the
+hom diagram of a summand.
+[PartitionRealization](Geometry/Geometry/PartitionRealization.lean)
+identifies the geometric realization with the topological disjoint
+union by a homeomorphism carrying every inclusion to the realized map.
+
+[PartitionCoverage](WeakUnits/PartitionCoverage.lean) propagates the
+coverage and truncation tests down every labelled summand.
+[SumLabelling](WeakUnits/SumLabelling.lean) applies the result to
+the actual disjoint union of strict globular models.
+[CanonicalSumEquivalence](WeakUnits/CanonicalSumEquivalence.lean)
+proves that the map induced by the realized inclusions is a pointwise
+equivalence. [RealizedStrictSums](Geometry/Geometry/RealizedStrictSums.lean)
+identifies its topological realization on each summand.
+
+[StrictSumDescent](WeakUnits/StrictSumDescent.lean) proves that a
+family of marked strict maps has a marked copairing.
+[StrictSourceSums](Geometry/Geometry/StrictSourceSums.lean)
+exhibits the resulting small coproducts and their stability under DK
+equivalences. [StrictSumArrows](Geometry/Geometry/StrictSumArrows.lean)
+proves their universal property in the localized arrow fibres in
+dimension four, with the actual restrictions to all summands.
+
 ### Representation and weak units (Theorem 1.1 and §§6–8, 14)
 
 [Cells.resolution_exists](WeakUnits/Resolution.lean) starts with a strict
