@@ -1,0 +1,13 @@
+{
+  "challenge_module": "FixedChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Theta.BoundaryTest.lemma_6_1",
+    "WeakUnits.Theta.BoundaryTest.natural"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

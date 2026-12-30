@@ -4,7 +4,8 @@
   "theorem_names": [
     "WeakUnits.Theta.GlobularTest.theorem_1_3",
     "WeakUnits.Theta.GlobularTest.lemma_5_2",
-    "WeakUnits.Theta.GlobularTest.proposition_4_3"
+    "WeakUnits.Theta.GlobularTest.proposition_4_3",
+    "WeakUnits.Theta.GlobularTest.projection_test"
   ],
   "permitted_axioms": [
     "propext",

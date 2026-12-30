@@ -299,7 +299,8 @@ in dimensions one through three, allowing any choice of the previous
 free strict skeleton. [ComputadSpecification](WeakUnits/ComputadSpecification.lean)
 constructs the sites, globes and extensions. The same statement file
 includes Proposition 4.3 on all subdivisions of a fixed principal arrow
-and the dimension and unique collapse tests of Lemma 5.2. See
+and the dimension and unique collapse tests of Lemma 5.2. The fourth
+statement tests projection along each adjacent pair of sites. See
 [comparator/computad.json](comparator/computad.json) for the selection.
 
 **A comparison of both models.** [CorollaryChallenge](CorollaryChallenge.lean)
@@ -442,6 +443,16 @@ identifies the recursive realization test with idempotence up to
 equivalence and the two Dwyer–Kan tests. The quantifiers range over
 **all** strict unit-preserving selectors. Only the inner hypotheses
 enter this identification.
+[ActionsChallenge](ActionsChallenge.lean) checks both strict
+functors on products with the walking point. The equations in
+[StrictProductEquations](WeakUnits/StrictProductEquations.lean)
+determine the product, composition and pairing on every layer.
+The [two projections](WeakUnits/StrictActionProducts.lean) are
+DK equivalences and admit lifts over all prescribed boundaries.
+The actions preserve units before imposing any outer unit test.
+[StrictActionQuantifiers](WeakUnits/StrictActionQuantifiers.lean)
+identifies the two DK tests together with idempotence up to
+equivalence with the recursive test for any choice of selector.
 [NativeSelectorTheorem](WeakUnits/NativeSelectorTheorem.lean) applies it
 to each globular category of dimension one through four, with both
 translations expressed as composites of strict maps.
@@ -613,11 +624,11 @@ Omit `--cache` with an existing build. The
 geometry statements are checked in their own CI job and lie outside the
 Comparator selections.
 
-There are forty-nine independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 154 deliberate `sorry` markers are confined to
+There are fifty-one independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
+Each imports only Std. The 159 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all forty-nine statement files and prints the 154
+A default `lake build` includes all fifty-one statement files and prints the 159
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -650,14 +661,16 @@ expected warnings.
 | Rectangular density and left Kan extension | [DensityChallenge](DensityChallenge.lean) | [comparator/density.json](comparator/density.json) | 3 |
 | Occurrence naming and unary padding | [PaddingChallenge](PaddingChallenge.lean) | [comparator/padding.json](comparator/padding.json) | 3 |
 | Simultaneous substitution | [FlagChallenge](FlagChallenge.lean) | [comparator/flag.json](comparator/flag.json) | 2 |
+| Fixed boundaries and naturality | [FixedChallenge](FixedChallenge.lean) | [comparator/fixed.json](comparator/fixed.json) | 2 |
 | Recognition in all finite dimensions | [RecognitionChallenge](RecognitionChallenge.lean) | [comparator/recognition.json](comparator/recognition.json) | 7 |
 | Localization and translations | [LocalizationChallenge](LocalizationChallenge.lean) | [comparator/localization.json](comparator/localization.json) | 3 |
 | Inverses and strict refinements on relative diagrams | [DiagramChallenge](DiagramChallenge.lean) | [comparator/diagrams.json](comparator/diagrams.json) | 2 |
 | Ordinary localization and the two-dimensional selector | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 4 |
 | Transport of cell labels over a boundary path | [TransportChallenge](TransportChallenge.lean) | [comparator/transport.json](comparator/transport.json) | 4 |
+| Products and strict translations | [ActionsChallenge](ActionsChallenge.lean) | [comparator/actions.json](comparator/actions.json) | 2 |
 | The walking point and the unit test | [WalkingPointChallenge](WalkingPointChallenge.lean) | [comparator/walking_point.json](comparator/walking_point.json) | 8 |
 | Three-dimensional selector on positive powers | [SelectorChallenge](SelectorChallenge.lean) | [comparator/selector.json](comparator/selector.json) | 1 |
-| Computad pasting on Θ₄ | [ComputadChallenge](ComputadChallenge.lean) | [comparator/computad.json](comparator/computad.json) | 3 |
+| Computad pasting on Θ₄ | [ComputadChallenge](ComputadChallenge.lean) | [comparator/computad.json](comparator/computad.json) | 4 |
 | One-dimensional pasting | [PastingChallenge](PastingChallenge.lean) | [comparator/pasting.json](comparator/pasting.json) | 1 |
 | Positive restriction, left Kan extension and markings | [PositiveChallenge](PositiveChallenge.lean) | [comparator/positive.json](comparator/positive.json) | 4 |
 | Planar histories and contraction | [WiresChallenge](WiresChallenge.lean) | [comparator/wires.json](comparator/wires.json) | 5 |
@@ -994,6 +1007,19 @@ supply this identification.
 
 ### Fixed boundaries (Lemma 6.1)
 
+[FixedChallenge](FixedChallenge.lean) specifies the tower of sites
+by the wreath recursion, including the action of each inclusion on
+maps. [The first statement](WeakUnits/UniversalFixedTheorem.lean)
+constructs the pullback for every labelling. Its restriction is
+isomorphic to the prescribed lower diagram. On the top globe it
+is a coproduct of actual fibres indexed by parallel pairs. When
+the fibres are 0-truncated and the Segal and fibrancy hypotheses
+hold, passage to components gives a strict Segal presheaf. The
+summand inclusions induce the prescribed bijections on cells.
+[The second statement](WeakUnits/UniversalFixedMaps.lean) proves
+existence and uniqueness on both sides of the quotient under
+simultaneous changes of the labels and the target.
+
 For any test presheaf `F`, [BoundaryTestMaps](Geometry/Geometry/BoundaryTestMaps.lean)
 identifies maps to the fixed-boundary object with the pullback
 of maps from `F` to the target and maps from the restriction of
@@ -1268,6 +1294,17 @@ path components of the prescribed fibre. The comparison on vertices
 is the quotient map. [EnrichedBoundaryMaps](Geometry/Geometry/EnrichedBoundaryMaps.lean)
 gives the strict functor induced by a change of labelling, the two
 natural squares and the formula on the components.
+[FunctorialBoundaryTheorem](Geometry/Geometry/FunctorialBoundaryTheorem.lean)
+assembles them on the full comma subcategory of labels with a Segal
+target and 0-truncated top fibres. The functor takes values in strict
+four-categories. The [lower isomorphisms](Geometry/Geometry/LabelledLowerSpan.lean)
+identify the restrictions of the two legs with the comparison of
+three-skeleta and the original labelling.
+For a [moving parallel pair](Geometry/Geometry/ParallelInputPairs.lean)
+the actual globe fibre varies functorially. Its components identify
+naturally with the four-cells between the specified endpoints.
+This is also a homeomorphism for the quotient topology on the path
+components of each geometric realization.
 
 [GlobularProducts](WeakUnits/GlobularProducts.lean) proves the strict
 laws in all dimensions of an iterated cartesian enrichment.
@@ -4924,6 +4961,19 @@ initial exactly when its first map splits. The reduction of a map
 to any other dimension-preserving presentation has the same
 projection.
 
+[ProjectionTestTheorem](WeakUnits/ProjectionTestTheorem.lean) compares
+factorizations for any presheaf on Θₙ and its pullback to Θₙ₊₁. It
+recovers the shape, both maps and both equations of a morphism.
+[ReducedTestIsomorphism](Geometry/Geometry/ReducedTestIsomorphism.lean)
+gives a strict isomorphism of categories. For a free computad,
+[FourDimensionalCollapse](WeakUnits/FourDimensionalCollapse.lean)
+uses preservation of dimension to identify the reduced labels and
+the initial factorization. For every test on Θ₄ its collapse is the
+projection to Θ₃ followed by the inclusion of the decoded strict
+collapse. [AmbientCollapseTheorem](Geometry/Geometry/AmbientCollapseTheorem.lean)
+identifies the corresponding initial objects for the strict and
+ambient categories, allowing arbitrary first legs.
+
 ### Pasting (Theorem 1.3 and §5)
 
 The boundary sieve of a lower globe has a strict nerve model.
@@ -7330,7 +7380,7 @@ categorical localization is assumed in the proofs.
 ## Other checked results and limits
 
 The following results belong to the solution library. The full library
-audit covers them. They supplement the forty-nine Comparator selections.
+audit covers them. They supplement the fifty-one Comparator selections.
 
 * [Factorizations](WeakUnits/Factorizations.lean) completes the cut
   classification in the decorated history model of Theorem 3.2. Fix a

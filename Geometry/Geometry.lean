@@ -453,3 +453,17 @@ public import Geometry.NaturalMovingExtension
 public import Geometry.MultisimplicialProjection
 public import Geometry.MultisimplicialSpans
 public import Geometry.IteratedResolutionTheorem
+public import Geometry.ReducedTestCategory
+public import Geometry.ReducedTestIsomorphism
+public import Geometry.AmbientCollapseTheorem
+public import Geometry.LabelledStrictDiagrams
+public import Geometry.LabelledStrictOutput
+public import Geometry.LabelledStrictCoordinates
+public import Geometry.LabelledStrictRestriction
+public import Geometry.LabelledLowerSpan
+public import Geometry.ParallelInputPairs
+public import Geometry.ParallelFibreAction
+public import Geometry.ParallelFibreFunctor
+public import Geometry.ParallelCellAction
+public import Geometry.RealizedClassFunctor
+public import Geometry.FunctorialBoundaryTheorem

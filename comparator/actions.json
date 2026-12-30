@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ActionsChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Cells.Native.J.Actions.rules",
+    "WeakUnits.Cells.Native.J.Actions.proposition_14_2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -300,7 +300,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Forty-nine separate Comparator configurations select 154 statements. The root
+    Fifty-one separate Comparator configurations select 159 statements. The root
     comparator.json selects the joint result for Theorems 1.1 and 1.2
     with the original Θ₄ target and a separate version of Lemma 13.1.
     A common functor maps to the identity and to the realization of the
@@ -319,7 +319,8 @@ status:
     cubes, occurrence orders and factorizations (replacements.json), two on strict resolutions (cells.json), three on ordinary
     localization and one on word selectors (ordinary.json), one on strict selectors in
     dimension three (selector.json), eight on the walking point and the recursive unit
-    test (walking_point.json), four on path transport (transport.json),
+    test (walking_point.json), two on strict product actions (actions.json),
+    four on path transport (transport.json),
     three on collapses (collapse.json), three on
     cuts and refinement orders (cuts.json), two on slot partitions
     and their active maps (partitions.json), four on homotopy ends and limits (ends.json),
@@ -334,12 +335,14 @@ status:
     three on naming and unary padding (padding.json),
     two on coherent substitution (flag.json),
     seven on positive labellings and recognition (recognition.json),
+    two on fixed boundaries and naturality (fixed.json),
     five
     on Kan fibrations (kan.json), three on attachment and diagonal lifting (filling.json), three
     on localization and translations (localization.json), one
     on proper subpastings (support.json), one on paths (pasting.json),
-    three covering the free attachments, the subdivision theorem and
-    dimension-preserving reductions on Θ₄ (computad.json),
+    four covering the free attachments, the subdivision theorem,
+    dimension-preserving reductions on Θ₄ and comparison along the
+    projection of sites (computad.json),
     three on towers of simplicial sets (relative.json), three on relative
     nerves (rezk.json), three on large classifying diagrams and their
     reflections (classifying.json), two on the universal mapping property
@@ -351,7 +354,7 @@ status:
     statement in the four-fold model and descent along strict covers
     (presentation.json), and two statements comparing the strict and
     Tamsamani models in dimension four (corollary.json). Each configuration checks only
-    its own selection against Solution. The deliberate holes in the forty-nine
+    its own selection against Solution. The deliberate holes in the fifty-one
     independent challenge modules are excluded from the proof counts.
     Library results outside these selections include refinement of history
     factorizations, contractions on flags, ordinary truncations, horizontal
@@ -1318,9 +1321,15 @@ fidelity:
     StrictCollapseDescent proves the common collapse property of
     Lemma 5.2 for strict functors. StrictCollapseCategory identifies
     the initial factorizations by the splitting of the first map.
+    AmbientCollapseTheorem identifies the categories of strict and
+    ambient factorizations and the reduced objects for every Θ₄ test.
     EnrichedBoundaryTheorem constructs a strict four-category with the
     given lower nerve. EnrichedBoundaryFibres identifies its internal
     four-cells with the components over each actual parallel pair.
+    FunctorialBoundaryTheorem constructs the functor into strict
+    four-categories on the entire comma subcategory of labels and
+    exhibits the natural span, including natural homeomorphisms
+    on path components for varying parallel pairs.
     EnrichedBoundaryMaps proves naturality on both legs and on the
     prescribed pairs of faces.
     GlobularProducts proves associativity and interchange in iterated
@@ -2095,6 +2104,26 @@ alignment:
       comparator_config: "comparator/walking_point.json"
       status: "adapted"
       note: "For every recursive tower of height at most three with at most four available directions and an object in any prescribed fibre, there is a strict selector from the walking point. The condition on the map uses the identity classes in the ordinary truncations. CellularTower and CellMorphisms prove agreement with Definition 7.1."
+    - source: "Proposition 14.2, the two strict functors"
+      lean: "WeakUnits.Cells.Native.J.Actions.proposition_14_2"
+      module: "WeakUnits.StrictActionQuantifiers"
+      comparator_config: "comparator/actions.json"
+      status: "adapted"
+      note: >-
+        Over any prescribed boundary the products carry the strict
+        projections and actions. The projections are DK equivalences.
+        One or every selector gives the same test on the two actions
+        together with idempotence modulo equivalence. This statement
+        uses the recursive description in cells. EnrichedSelectorCriterion
+        compares the tests to translations in the realized homs.
+    - source: "Proposition 14.2, strict product equations"
+      lean: "WeakUnits.Cells.Native.J.Actions.rules"
+      module: "WeakUnits.StrictActionProducts"
+      comparator_config: "comparator/actions.json"
+      status: "adapted"
+      note: >-
+        The last and successor equations for products, composition
+        and pairing have exactly one solution at any fixed width.
     - source: "Proposition 14.2, existential and universal tests"
       lean: "WeakUnits.Cells.Native.J.strict_choices"
       module: "WeakUnits.IntrinsicChoice"
@@ -2689,6 +2718,25 @@ alignment:
       comparator_config: "comparator/core.json"
       status: "adapted"
       note: "Monodromy in the projected model. The library theorem Cells.Plane.Paths.Arms.lemma_10_3 in AllArmsPadding proves the nullhomotopy on the labelled subdivision nerves and descent for the same substitution with the all-arms measure of the paper."
+    - source: "Lemma 6.1, fixed boundaries in the wreath tower"
+      lean: "WeakUnits.Theta.BoundaryTest.lemma_6_1"
+      module: "WeakUnits.UniversalFixedTheorem"
+      comparator_config: "comparator/fixed.json"
+      status: "adapted"
+      note: >-
+        The statement specifies all sites recursively. It asks for the
+        pullback by its universal property. Strict categories are given
+        by strict Segal presheaves. The globe is a coproduct of actual
+        fibres, whose inclusions induce the bijections on components.
+        The arrow statement below gives naturality.
+    - source: "Lemma 6.1, naturality of the span"
+      lean: "WeakUnits.Theta.BoundaryTest.natural"
+      module: "WeakUnits.UniversalFixedMaps"
+      comparator_config: "comparator/fixed.json"
+      status: "adapted"
+      note: >-
+        Both the pullback arrow and its image on components exist
+        uniquely for every commutative square of labellings.
     - source: "Lemma 6.1"
       lean: "WeakUnits.Fibres.descent"
       module: "WeakUnits.Fibres"
@@ -2831,6 +2879,16 @@ alignment:
         generators. Otherwise the map of its nerve to the point is a weak
         equivalence tested against Kan complexes. Geometry.AmbientCategories
         proves contractibility of the corresponding Mathlib classifying space.
+    - source: "Lemma 5.2 and Section 6, comparison under projection"
+      lean: "WeakUnits.Theta.GlobularTest.projection_test"
+      module: "WeakUnits.ProjectionTestTheorem"
+      comparator_config: "comparator/computad.json"
+      status: "adapted"
+      note: >-
+        For adjacent sites the projection splits. Its transpose preserves
+        and reflects split first legs. For every presheaf the inclusion
+        recovers reduced labels and both equations of each triangle.
+        The signature fixes the action on wreath objects in every dimension.
     - source: "Lemma 5.2, dimension-preserving reduction on every free skeleton"
       lean: "WeakUnits.Theta.GlobularTest.lemma_5_2"
       module: "WeakUnits.FreeCollapseTest"

@@ -125,11 +125,15 @@ run_cmd do
     unless indexed.contains (label, path, name) do
       throwError "Guide points outside the indexed proof of {label}: {path}, {name}"
     if check != "— |" then
-      let [_, test] := check.splitOn "]("
-        | throwError "Malformed challenge link for {label}"
-      let filename := (test.dropEnd 3).toString
-      unless filename.endsWith "Challenge.lean" && (← System.FilePath.pathExists ("../" ++ filename)) do
-        throwError "Missing independent statement for {label}: {filename}"
+      unless check.startsWith "[" && check.endsWith ") |" do
+        throwError "Malformed challenge list for {label}"
+      let items := ((check.drop 1).dropEnd 3).toString.splitOn "), ["
+      for item in items do
+        let [title, filename] := item.splitOn "]("
+          | throwError "Malformed challenge link for {label}"
+        unless !title.isEmpty && filename.endsWith "Challenge.lean" &&
+            (← System.FilePath.pathExists ("../" ++ filename)) do
+          throwError "Missing independent statement for {label}: {filename}"
   unless routed == wanted do throwError "Guide and paper differ in order or numbering"
   logInfo m!"Verified {routed.size} principal declarations in the reading guide."
 LEAN

@@ -58,6 +58,7 @@ jobs:
           - comparator/padding.json
           - comparator/flag.json
           - comparator/recognition.json
+          - comparator/fixed.json
           - comparator/filling.json
           - comparator/localization.json
           - comparator/kan.json
@@ -76,6 +77,7 @@ jobs:
           - comparator/strict.json
           - comparator/selector.json
           - comparator/walking_point.json
+          - comparator/actions.json
           - comparator/transport.json
           - comparator/classifying.json
           - comparator/universal.json
