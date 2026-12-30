@@ -1,0 +1,14 @@
+{
+  "challenge_module": "PaddingChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Cells.Plane.Tiling.naming",
+    "WeakUnits.Cells.Plane.Tiling.Wires.named",
+    "WeakUnits.Cells.Plane.Tiling.Wires.lemma_10_3"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

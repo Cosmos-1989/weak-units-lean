@@ -300,7 +300,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Forty-six separate Comparator configurations select 137 statements. The root
+    Forty-seven separate Comparator configurations select 140 statements. The root
     comparator.json selects the joint result for Theorems 1.1 and 1.2
     with the original Θ₄ target. The comparison of complete Θₙ and
     n-fold models in all finite dimensions is in comparator/theta_grid.json.
@@ -327,6 +327,7 @@ status:
     interval tables (tables.json), four on the square (square.json),
     four on binary inclusions (binary.json), two on complete Segal
     localization (segal.json), three on both Kan extensions (density.json),
+    three on naming and unary padding (padding.json),
     five
     on Kan fibrations (kan.json), three on attachment and diagonal lifting (filling.json), three
     on localization and translations (localization.json), one
@@ -344,7 +345,7 @@ status:
     statement in the four-fold model and descent along strict covers
     (presentation.json), and two statements comparing the strict and
     Tamsamani models in dimension four (corollary.json). Each configuration checks only
-    its own selection against Solution. The deliberate holes in the forty-six
+    its own selection against Solution. The deliberate holes in the forty-seven
     independent challenge modules are excluded from the proof counts.
     Library results outside these selections include refinement of history
     factorizations, contractions on flags, ordinary truncations, horizontal
@@ -1917,6 +1918,10 @@ fidelity:
     relative lifting test with arbitrary markings. TestedStrictTheta
     applies it to the same pair supplied by StrictThetaChallenge.
     TestedGridComparison treats the grid comparison in every dimension.
+    IteratedWreathCorollary compares the independent source to the
+    recursive Tamsamani category. The equivalence between the two full
+    targets is compatible with both original nerves. IteratedWreathLabels
+    identifies the five labellings on the flattened image functor.
     DensityChallenge gives the two rectangle tests by homotopy
     limits over slices. It uses Kan complexes for spaces. On the
     left the universal property determines all induced morphisms.
@@ -1934,6 +1939,11 @@ fidelity:
     products, nested grouping maps and branch count directly.
     SquareChallenge also exceeds 300 lines to include the types,
     quotient, rows, refinement relation and boundary test.
+    PaddingChallenge exceeds 300 lines to define the quotient,
+    the interval order, the port paths and the actual unary insertions.
+    The finite sequence of common refinements gives a simplicial
+    homotopy in the library. RealizedPaddingTheorem transports it
+    to geometric realizations using the substitution square.
     BinaryChallenge exceeds 300 lines to define the full site,
     simplicial mapping spaces and vertical tests without imports
     from the solution.
@@ -2390,6 +2400,24 @@ alignment:
       comparator_config: "comparator/density.json"
       status: "adapted"
       note: "Any unit satisfying the universal property has both preservation properties. Testing against Kan complexes allows arbitrary input values."
+    - source: "Lemma 10.3, naming"
+      lean: "WeakUnits.Cells.Plane.Tiling.naming"
+      module: "WeakUnits.NamedStrings"
+      comparator_config: "comparator/padding.json"
+      status: "adapted"
+      note: "Erasure preserves and reflects every refinement and gives a bijection of interval strings."
+    - source: "Lemma 10.3, named words"
+      lean: "WeakUnits.Cells.Plane.Tiling.Wires.named"
+      module: "WeakUnits.WirePaddingStatement"
+      comparator_config: "comparator/padding.json"
+      status: "adapted"
+      note: "One substitution decreases the measure on every proper subword and contracts the string map by a bounded sequence of common refinements."
+    - source: "Lemma 10.3, arbitrary labels"
+      lean: "WeakUnits.Cells.Plane.Tiling.Wires.lemma_10_3"
+      module: "WeakUnits.WirePaddingStatement"
+      comparator_config: "comparator/padding.json"
+      status: "adapted"
+      note: "The source can have repeated labels. An explicit order inverse to erasure precedes the bounded contraction. The library also verifies the maps of actual nerves and their geometric realizations."
     - source: "Proposition 7.4, marked extension before fibrant replacement"
       lean: "WeakUnits.Theta.Positive.Marking.presentation"
       module: "WeakUnits.MarkedPresentation"
