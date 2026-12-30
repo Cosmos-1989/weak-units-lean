@@ -4948,6 +4948,123 @@ and three the proof gives an extension unconditionally.
 [ExtensionSpaces](Geometry/Geometry/ExtensionSpaces.lean) compares all
 choices of transports by continuous homotopy equivalences.
 
+[TaggedCover](Geometry/Geometry/TaggedCover.lean) takes the diagonal
+action on a profile and a discrete fibre. The quotient is a covering.
+[TaggedTransport](Geometry/Geometry/TaggedTransport.lean) uses path
+lifting to compute the terminal tag from the lifted profile.
+
+[TaggedCharts](Geometry/Geometry/TaggedCharts.lean) extends the fibre
+coordinates to the realization of the total simplicial set by compatible
+simplex charts. [FrameOnPaths](Geometry/Geometry/FrameOnPaths.lean)
+computes the endpoint action along an arbitrary continuous path.
+
+[FrameHomotopy](Geometry/Geometry/FrameHomotopy.lean) shows that a path
+whose projection is homotopic to a prescribed edge relative to its ends
+has exactly the transport of that edge.
+
+[ContinuousEdgeLift](Geometry/Geometry/ContinuousEdgeLift.lean) lifts the
+edge from one end and corrects the other within its fibre component.
+This gives a simplicial lift with the two specified vertices and the
+original base edge.
+
+[VertexSeparation](Geometry/Geometry/VertexSeparation.lean) extends
+arbitrary vertex colourings to continuous profiles, so equality of
+realized vertices implies equality before realization.
+[ContinuousLiftingCriterion](Geometry/Geometry/ContinuousLiftingCriterion.lean)
+proves that the continuous and simplicial lift tests agree for any Kan
+fibration, even if the projection is prescribed only up to homotopy
+relative to the endpoints.
+
+[ContinuousObstruction](Geometry/Geometry/ContinuousObstruction.lean)
+applies this to the restriction map on an attachment. The loop and
+nullhomotopy tests decide existence of an actual continuous path above
+the specified parametrization. Contractibility here concerns the
+realization of the simplicial space of strict extensions.
+
+[FreeContinuousObstructions](Geometry/Geometry/FreeContinuousObstructions.lean)
+specializes this test to every composite of the three free layers in
+Lemma 9.2.
+
+[VertexTrack](Geometry/Geometry/VertexTrack.lean)
+identifies the track of a vertex in the realized cylinder with
+the edge of the simplicial homotopy at that vertex.
+
+[RealizedPathMap](Geometry/Geometry/RealizedPathMap.lean)
+uses the contraction of based paths to construct a continuous map
+from the realization of the fixed-endpoint path object to the
+compact-open space of paths.
+
+[PathComponentReflection](Geometry/Geometry/PathComponentReflection.lean)
+applies the covering of labelled frames to the fibration which
+evaluates a based path at its free end. A homotopy of the resulting
+ordinary paths fixes the component of the chosen lift.
+
+[PathSpaceClasses](Geometry/Geometry/PathSpaceClasses.lean)
+proves that two points of the realized path object for a Kan complex
+are joined precisely when their images are homotopic relative to the
+endpoints. In particular the map on components is injective.
+
+[ExtensionHomeomorphism](Geometry/Geometry/ExtensionHomeomorphism.lean)
+identifies the realization of strict extensions with the point
+inverse of the restriction map between realized objects of paths
+with fixed endpoints.
+
+[TwoPathModels](Geometry/Geometry/TwoPathModels.lean)
+identifies the simplicial mapping space relative to the two ends of
+the interval with the fibre of the based path fibration.
+
+[RestrictionTracks](Geometry/Geometry/RestrictionTracks.lean)
+proves naturality of the map to ordinary paths under any map of
+simplicial sets, with equality for every value of the parameter.
+
+[TopologicalExtensions](Geometry/Geometry/TopologicalExtensions.lean)
+sends the whole realized extension space continuously into the space
+of ordinary lifts with the prescribed endpoints and parametrization.
+For a Kan fibration the two solution spaces are inhabited together.
+
+[PointFibreObstruction](Geometry/Geometry/PointFibreObstruction.lean)
+proves that the point inverse in the realized path model is
+contractible exactly when an ordinary lift exists. This statement
+does not require a contraction of the compact-open lift space.
+
+[OrdinaryObstruction](Geometry/Geometry/OrdinaryObstruction.lean)
+evaluates the obstruction in ordinary paths in the realized starting
+fibre. It is independent of the chosen cone and resolution up to
+homotopy. Changing the transport induces a comparison through the
+realized path objects. An extension gives an explicit nullhomotopy
+class after evaluation.
+
+**The entire homotopy fibre.** For a diagram of spaces of local
+solutions, [ConeFunctionPullback](WeakUnits/ConeFunctionPullback.lean) identifies the based limit with the pullback
+of the inclusion of constants along evaluation on coherent cones.
+[ConeHomotopyFibre](WeakUnits/ConeHomotopyFibre.lean) compares this pullback with the homotopy fibre at the chosen
+cone. The common resolution in [PointResolutionSpan](WeakUnits/PointResolutionSpan.lean) has two trivial fibrations
+with the same projection to the principal value.
+
+This computes the space of *strict* solutions as well.
+[DeformationOverBase](WeakUnits/DeformationOverBase.lean) and [RelativeFillerEquivalence](WeakUnits/RelativeFillerEquivalence.lean) keep both the base and the prescribed part fixed.
+[ResolvedFillers](WeakUnits/ResolvedFillers.lean) applies this to the relative simplicial replacement.
+[PresentationEntry](WeakUnits/PresentationEntry.lean) identifies the section at the start of a string of presentations.
+Evaluating there gives a coherent cone. In the other direction
+assembly gives a solution on the replacement. The maps in [ResolvedConeMaps](WeakUnits/ResolvedConeMaps.lean)
+are inverse in every degree by [EvaluatePacked](WeakUnits/EvaluatePacked.lean) and [RecoverResolved](WeakUnits/RecoverResolved.lean). Consequently
+[PrincipalHomotopyFibre](WeakUnits/PrincipalHomotopyFibre.lean) computes the full extension space over the principal value
+without any truncation or connectivity assumption.
+
+[PullbackOfEquivalences](WeakUnits/PullbackOfEquivalences.lean) and [BasedFibreTransport](WeakUnits/BasedFibreTransport.lean) allow changes of both the index nerve and the target
+of the obstruction. [PureHomotopyFibre](WeakUnits/PureHomotopyFibre.lean) gives the equivalence before and after
+boundary transport. In the latter case the map of spaces is
+from the extensions with the prescribed endpoints to the homotopy
+fibre of `K → Map(D,K)` at the actual obstruction `D → K`, where
+`D` is the nerve of proper presentations and `K` is the path
+object in the starting fibre.
+
+[ForkSquare](Geometry/Geometry/ForkSquare.lean) verifies the pullback in Mathlib simplicial sets.
+[BasedPointFactorization](Geometry/Geometry/BasedPointFactorization.lean) factors the specified point as a trivial cofibration followed
+by a Kan fibration. [OtherPointReplacement](Geometry/Geometry/OtherPointReplacement.lean) and [DerivedObstructionFibre](Geometry/Geometry/DerivedObstructionFibre.lean) compare the strict extensions
+with the pullback for every fibrant replacement of that point and
+give the topological homotopy equivalence for the based path model.
+
 Here is the argument recovering simplicial extension from the loop test.
 
 * [RealizedComponents](Geometry/Geometry/RealizedComponents.lean) identifies

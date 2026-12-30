@@ -843,7 +843,52 @@ fidelity:
     with continuous nullhomotopy of the realized obstruction map. Its
     target is the realization of the simplicial path space with both
     endpoints fixed. The comparison between these two models of path
-    lifting uses the ordered prism and monodromy in Mathlib. We reduce the
+    lifting uses the ordered prism and monodromy in Mathlib.
+    The diagonal action on profiles and discrete labels gives a
+    quotient covering that records the transport of a fibre component.
+    The simplex charts extend the labels on vertices to a continuous
+    map into this covering quotient.
+    Relative homotopy of the projected paths preserves the computed
+    transport by covering monodromy.
+    Adjusting a simplicial lift inside a strict fibre component
+    recovers the exact endpoint and projection.
+    The vertex inclusion is injective. For a Kan fibration existence
+    of a continuous lift, a lift up to relative homotopy and a strict
+    simplicial lift are equivalent.
+    For an attachment these tests characterize continuous lifts of the
+    prescribed path. The contraction is for the realized simplicial
+    space of extensions.
+    The result applies to all three free layers and every prescribed
+    pair of endpoints in Lemma 9.2.
+    Tracking a vertex along the realization of a simplicial
+    homotopy gives the parametrized edge at that vertex.
+    This gives a continuous comparison from the realized path
+    object to paths with the compact-open topology.
+    For the fibration of based paths the label of a lift detects
+    its component at the free end.
+    The comparison is injective on path components for Kan targets.
+    Realization identifies the extension space homeomorphically
+    with the point inverse of restriction between these objects.
+    The two simplicial constructions of fixed-endpoint paths are
+    isomorphic.
+    The comparison with ordinary paths commutes with restriction.
+    There is a continuous map from realized extensions to ordinary
+    lifts with exact parametrization. For Kan fibrations it reflects
+    nonemptiness.
+    The point inverse in the realized path model is contractible
+    if and only if an ordinary lift exists.
+    The obstruction also gives a continuous family of ordinary
+    paths in the realized starting fibre, with a comparison for
+    changes of the boundary transport.
+    PureHomotopyFibre identifies the full extension space with
+    the homotopy fibre of constants at the obstruction map before
+    and after transport. ResolvedConeMaps and PrincipalHomotopyFibre give the
+    comparison over the space of principal values. The comparison
+    uses the two inverse maps between coherent cones and solutions
+    on the relative replacement. DerivedObstructionFibre also covers
+    arbitrary fibrant replacements of the point in the Kan–Quillen
+    model and realizes the equivalence for the based path model.
+    We reduce the
     degree-two extension tests to horizontally indecomposable words
     with at least two branches and pairwise distinct occurrences.
     The simultaneous comparison in degree two uses the nullhomotopy
