@@ -3874,6 +3874,63 @@ uses these same internal cells for the bijection from monotone
 numberings to histories, the adjacent exchange test and the order
 isomorphism from based top factorizations to ideal chains.
 
+In [InternalCompositionAxes](WeakUnits/InternalCompositionAxes.lean)
+each composition is evaluated in the enriched category or inside a
+hom object. The induced triangle of the strict nerve gives the
+corresponding product of histories on each of the three axes.
+[StrictOrderSums](Geometry/Geometry/StrictOrderSums.lean) proves
+Lemma 3.3 as a disjoint sum of finite partial orders for the two
+lower products. The inclusions are the registered occurrence maps.
+`product_coherence` verifies compatibility for arbitrary presentations
+of both factors, including iterated substitutions.
+
+[StrictTopComparison](WeakUnits/StrictTopComparison.lean)
+characterizes top composition by matching based endpoints and
+concatenation, in both directions. The terms in
+[StrictFactorOrder](Geometry/Geometry/StrictFactorOrder.lean)
+are lists of internal three-cells. Their product is formed inside
+the iterated enrichment. The proof lifts each splitting with its
+actual object endpoints, identifies refinement with common-history
+refinement and proves that the singleton decomposition maps to
+the empty chain.
+
+[StrictIdentityDetection](WeakUnits/StrictIdentityDetection.lean)
+identifies a zero event count with the actual enriched identity on
+the source two-cell. The type of nonidentity strings in
+[IntrinsicTopStrings](WeakUnits/IntrinsicTopStrings.lean) uses only
+that identity and strict top composition. For an arrow of dimension
+three [IntrinsicTopDecomposition](Geometry/Geometry/IntrinsicTopDecomposition.lean)
+gives the bijection with chains of proper nonempty ideals, including
+the empty chain. Every string has at most as many factors as events.
+
+[StrictAntichainCells](Geometry/Geometry/StrictAntichainCells.lean)
+gives a bijection from the two-cells of the enlarged plane to the
+internal three-cells whose occurrence order is an antichain. It
+retains the endpoints, including at empty paths. Both lower
+products preserve and reflect independence of the two factors.
+[InternalDiscreteLetters](WeakUnits/InternalDiscreteLetters.lean)
+evaluates each old letter as the identity on the corresponding
+two-generator and each new letter as the given three-generator.
+
+[StrictLowerComparison](WeakUnits/StrictLowerComparison.lean)
+recovers the object and path matching tests from the internal
+boundaries. For both lower products,
+[StrictDiscretePlane](Geometry/Geometry/StrictDiscretePlane.lean)
+proves that three antichain cells form a composite precisely when
+their planar labels form the corresponding triangle in the free
+positive plane. The theorem includes the universal properties for
+the graph and the enlarged set of letters.
+
+[StrictPlaneGenerators](WeakUnits/StrictPlaneGenerators.lean)
+and [StrictPlaneVertices](WeakUnits/StrictPlaneVertices.lean)
+realize the same presentation among strict two-categories enriched
+in categories. The free extension properties quantify over strict
+two-functors into any strict two-category. The resulting internal
+two-cells are in bijection with the actual three-cells with unordered
+events. [EnrichedAntichainPlane](Geometry/Geometry/EnrichedAntichainPlane.lean)
+proves that this bijection identifies the two pairs of composition
+graphs, as well as both sorts of generators.
+
 ### Active subdivisions and contraction of top strings (§4)
 
 **Tracing an event through the comparison.**
@@ -4118,6 +4175,16 @@ independent statement for every choice of the free extensions. It
 specifies the presentations by preservation of generator dimensions,
 the morphisms by active operators and the weak equivalence by testing
 the nerve against all Kan complexes.
+
+[StrictSplitShapes](WeakUnits/StrictSplitShapes.lean)
+and [StrictCollapseDescent](WeakUnits/StrictCollapseDescent.lean)
+describe the factorization in Lemma 5.2 by a split strict functor
+between shapes followed by a labelling preserving dimensions.
+[StrictCollapseCategory](Geometry/Geometry/StrictCollapseCategory.lean)
+allows arbitrary first maps and shows that a factorization is
+initial exactly when its first map splits. The reduction of a map
+to any other dimension-preserving presentation has the same
+projection.
 
 ### Pasting (Theorem 1.3 and §5)
 

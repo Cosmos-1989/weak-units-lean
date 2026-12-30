@@ -143,3 +143,10 @@ public import Geometry.StrictCharts
 public import Geometry.StrictComputadSubdivisionTheorem
 public import Geometry.StrictChartProjection
 public import Geometry.StrictHistoryOrders
+public import Geometry.StrictOrderSums
+public import Geometry.StrictFactorOrder
+public import Geometry.IntrinsicTopDecomposition
+public import Geometry.StrictAntichainCells
+public import Geometry.StrictDiscretePlane
+public import Geometry.EnrichedAntichainPlane
+public import Geometry.StrictCollapseCategory

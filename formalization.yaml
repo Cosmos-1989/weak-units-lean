@@ -1051,6 +1051,30 @@ fidelity:
     StrictTypedReadings, StrictCellHistories and StrictHistoryOrders apply
     the history and ideal chain descriptions to the internal two-cells
     and three-cells of the free strict categories, retaining object indices.
+    InternalCompositionAxes and StrictAxisTranslation compute all three
+    products in the based history model. StrictOrderSums proves the two
+    disjoint sum formulas in Lemma 3.3 for the internal operations.
+    StrictTopComparison and InternalTopFactors identify the internal
+    top factorizations with the based ones in both directions. In
+    StrictFactorOrder their partially ordered set is order isomorphic
+    to the ideal chains of Theorem 3.2.
+    StrictIdentityDetection characterizes lower cells by the enriched
+    identity. IntrinsicTopDecomposition identifies nonidentity strings
+    defined using only strict operations with ideal chains and bounds
+    their length by the number of events.
+    StrictAntichainCells identifies the discrete part with the plane
+    on the enlarged set of generators. InternalDiscreteLetters computes
+    the two families of generators as actual cells of the enriched category.
+    StrictLowerComparison recovers the two lower boundary tests.
+    StrictDiscretePlane proves Lemma 3.4 with preservation and reflection
+    of both products, the original graph and the enlarged set of letters.
+    StrictPlaneGenerators and StrictPlaneVertices prove freeness for
+    strict two-functors into any strict two-category. The equivalence
+    in EnrichedAntichainPlane identifies the internal two-cells with
+    three-cells with unordered events, including both composition graphs.
+    StrictCollapseDescent proves the common collapse property of
+    Lemma 5.2 for strict functors. StrictCollapseCategory identifies
+    the initial factorizations by the splitting of the first map.
     The comparison with a separate implementation of categorical
     algebras remains outside this development. The spans on the
     strict side give the finite word tests and
