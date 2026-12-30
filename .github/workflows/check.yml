@@ -59,6 +59,7 @@ jobs:
           - comparator/flag.json
           - comparator/recognition.json
           - comparator/fixed.json
+          - comparator/mapping.json
           - comparator/filling.json
           - comparator/localization.json
           - comparator/kan.json

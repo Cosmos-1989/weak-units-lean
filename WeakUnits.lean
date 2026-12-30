@@ -4403,3 +4403,14 @@ public import WeakUnits.UniversalBoundaryTransport
 public import WeakUnits.UniversalDecompositions
 public import WeakUnits.UniversalFixedMaps
 public import WeakUnits.UniversalFixedTheorem
+public import WeakUnits.EnrichedPureCharts
+public import WeakUnits.FunctorialPositiveCylinder
+public import WeakUnits.LocalizedPathEndpoints
+public import WeakUnits.LocalizedTargetWords
+public import WeakUnits.LocalizedWeakCorner
+public import WeakUnits.PositiveAmbientCategory
+public import WeakUnits.PositiveArrowClasses
+public import WeakUnits.PositiveDerivedMaps
+public import WeakUnits.PositiveEqualArrows
+public import WeakUnits.PositiveHomTheorem
+public import WeakUnits.PositiveLocalizedHoms

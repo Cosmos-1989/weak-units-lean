@@ -122,6 +122,35 @@ by maps inverse up to a single natural homotopy in each direction.
 The [rectangular comparison](WeakUnits/VisibleCoherentLabels.lean)
 passes these results to arbitrary coherent labels using density.
 
+### Comparison arrows in a localization (§§9–12)
+
+For an injectively fibrant target, a component of the positive mapping
+space determines an arrow in the ordinary localization and every arrow
+arises exactly once. [MappingChallenge](MappingChallenge.lean) tests the
+bijection, its value on vertices, naturality in both variables and the
+existence of a weak equivalence realizing an isomorphism class.
+[PositiveHomTheorem](WeakUnits/PositiveHomTheorem.lean) works on any
+wide site. Its source can be nonfibrant.
+
+[LocalizedComparisonTheorem](Geometry/Geometry/LocalizedComparisonTheorem.lean)
+uses the homotopy category of any quasicategorical localization of the
+pure presheaves. If the target is injective and lies in the essential
+image of complete top-truncated models, a generator test on one
+representative suffices for all representatives. This retains the
+relative path problem with its actual boundary values.
+
+For a small index category the two arrows may instead be given in the
+localization of the functor category. [PureFamilyTargets](Geometry/Geometry/PureFamilyTargets.lean)
+extends across a natural cylinder. This gives simultaneous representatives
+into an injectively fibrant diagram. The component test at each index
+can use a separate witness. [NaturalClassTheorem](Geometry/Geometry/NaturalClassTheorem.lean)
+and [SpanClassTheorem](Geometry/Geometry/SpanClassTheorem.lean) give
+the natural relative extensions and a strict span with objectwise DK
+legs. [DiagramImageTheorem](Geometry/Geometry/DiagramImageTheorem.lean)
+also treats the restriction of an actual diagram of complete models
+by replacing it once for both arrows. Local witnesses alone do not
+supply the two arrows of the localized functor category.
+
 ### Parameter families of natural homotopies
 
 [NaturalChallenge](NaturalChallenge.lean) permits an arbitrary subobject
@@ -624,11 +653,11 @@ Omit `--cache` with an existing build. The
 geometry statements are checked in their own CI job and lie outside the
 Comparator selections.
 
-There are fifty-one independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 159 deliberate `sorry` markers are confined to
+There are fifty-two independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
+Each imports only Std. The 160 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all fifty-one statement files and prints the 159
+A default `lake build` includes all fifty-two statement files and prints the 160
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -661,6 +690,7 @@ expected warnings.
 | Rectangular density and left Kan extension | [DensityChallenge](DensityChallenge.lean) | [comparator/density.json](comparator/density.json) | 3 |
 | Occurrence naming and unary padding | [PaddingChallenge](PaddingChallenge.lean) | [comparator/padding.json](comparator/padding.json) | 3 |
 | Simultaneous substitution | [FlagChallenge](FlagChallenge.lean) | [comparator/flag.json](comparator/flag.json) | 2 |
+| Mapping classes on wide sites | [MappingChallenge](MappingChallenge.lean) | [comparator/mapping.json](comparator/mapping.json) | 1 |
 | Fixed boundaries and naturality | [FixedChallenge](FixedChallenge.lean) | [comparator/fixed.json](comparator/fixed.json) | 2 |
 | Recognition in all finite dimensions | [RecognitionChallenge](RecognitionChallenge.lean) | [comparator/recognition.json](comparator/recognition.json) | 7 |
 | Localization and translations | [LocalizationChallenge](LocalizationChallenge.lean) | [comparator/localization.json](comparator/localization.json) | 3 |
@@ -7380,7 +7410,7 @@ categorical localization is assumed in the proofs.
 ## Other checked results and limits
 
 The following results belong to the solution library. The full library
-audit covers them. They supplement the fifty-one Comparator selections.
+audit covers them. They supplement the fifty-two Comparator selections.
 
 * [Factorizations](WeakUnits/Factorizations.lean) completes the cut
   classification in the decorated history model of Theorem 3.2. Fix a

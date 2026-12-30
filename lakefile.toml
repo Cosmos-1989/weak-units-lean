@@ -1,9 +1,9 @@
 name = "weak-units"
-version = "1.883.0"
+version = "1.917.0"
 defaultTargets = ["WeakUnits", "Solution", "Challenge", "CellsChallenge", "OrdinaryChallenge",
   "PastingChallenge", "RelativeChallenge", "RezkChallenge", "TamsamaniChallenge", "SupportChallenge", "CollapseChallenge",
   "WiresChallenge", "ContextsChallenge", "ReplacementsChallenge", "StrictChallenge", "CutsChallenge", "ThetaChallenge",
-  "ComponentChallenge", "PositiveChallenge", "EndsChallenge", "NaturalChallenge", "LoopsChallenge", "JoinChallenge", "ProductsChallenge", "AntichainsChallenge", "RootsChallenge", "SeamsChallenge", "TablesChallenge", "SquareChallenge", "BinaryChallenge", "SegalChallenge", "DensityChallenge", "PaddingChallenge", "FlagChallenge", "RecognitionChallenge", "FixedChallenge", "KanChallenge", "FillingChallenge",
+  "ComponentChallenge", "PositiveChallenge", "EndsChallenge", "NaturalChallenge", "LoopsChallenge", "JoinChallenge", "ProductsChallenge", "AntichainsChallenge", "RootsChallenge", "SeamsChallenge", "TablesChallenge", "SquareChallenge", "BinaryChallenge", "SegalChallenge", "DensityChallenge", "PaddingChallenge", "FlagChallenge", "RecognitionChallenge", "FixedChallenge", "MappingChallenge", "KanChallenge", "FillingChallenge",
   "LocalizationChallenge", "SelectorChallenge", "TransportChallenge", "ClassifyingChallenge",
   "UniversalChallenge", "CorollaryChallenge", "FoldedChallenge", "PresentationChallenge",
   "ComputadChallenge", "PartitionChallenge", "ThetaGridChallenge", "StrictThetaChallenge",
@@ -116,6 +116,9 @@ name = "RecognitionChallenge"
 
 [[lean_lib]]
 name = "FixedChallenge"
+
+[[lean_lib]]
+name = "MappingChallenge"
 
 [[lean_lib]]
 name = "KanChallenge"
