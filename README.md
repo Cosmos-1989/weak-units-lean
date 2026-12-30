@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 100174)
-Total output lines: 6424
-
 # Strict composition and weak units in dimension four
 
 [![Lean and Comparator](https://github.com/Cosmos-1989/weak-units-lean/actions/workflows/check.yml/badge.svg)](https://github.com/Cosmos-1989/weak-units-lean/actions/workflows/check.yml)
@@ -3084,7 +3081,16 @@ cofibrant, and between fibrant objects weak equivalence is pointwise.
   solution squares by weak monomorphisms using a pushout followed by the
   first factorization. [LocalLiftingClass](Geometry/Geometry/LocalLiftingClass.lean)
   proves closure by lifting against cotensor maps.
-* [ModelPresen…174 tokens truncated…ted structure on Θ₄.
+* [ModelPresentations](Geometry/Geometry/ModelPresentations.lean)
+  specializes the construction to injective, Segal, complete and
+  top-truncated models. The [three attachment maps](Geometry/Geometry/PastingModelCategory.lean)
+  are trivial cofibrations in each of the last three structures, for
+  every choice of pushout. [FreeAttachmentModels](Geometry/Geometry/FreeAttachmentModels.lean)
+  gives the same test for any free solution with the prescribed faces.
+* [ModelRepresentation](Geometry/Geometry/ModelRepresentation.lean)
+  gives the comparison in both directions for a fibrant object.
+  Every presheaf admits a weak equivalence to the completed cylinder
+  of a strict representative in the top-truncated structure on Θ₄.
   [ModelLocalization](Geometry/Geometry/ModelLocalization.lean)
   proves Theorem 1.2 with this entire model category as target and
   identifies the marked arrows with its weak equivalences.
