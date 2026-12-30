@@ -4669,6 +4669,45 @@ all three localized models, and is unchanged for any choice of
 pushout. Mapping into an injectively fibrant target gives the
 fibrant pullback square in `Boundaries.homotopy`.
 
+#### The two indexing categories of §5
+
+For a positive-dimensional nongenerator, [StrictPairSquare](Geometry/Geometry/StrictPairSquare.lean) gives a single
+theorem, `StrictComputad.punctured_pair`, for the ordinary colimits
+and the homotopy pushout. The cases are paths, two-dimensional
+pasting diagrams and three-dimensional pasting diagrams. The hypotheses
+on the arrow are just positive dimension and exclusion of generators.
+[StrictCompositeStrata](WeakUnits/StrictCompositeStrata.lean) identifies its stratum. [StrictPairCharts](Geometry/Geometry/StrictPairCharts.lean) compares its strict presentations
+with the nondegenerate labels in that stratum, including the inclusions
+of the lower-dimensional sites.
+
+* **Ordinary colimits.** The index includes the principal globe.
+  Every section in a new chart has a split reduction. [CanonicalPresentation](WeakUnits/CanonicalPresentation.lean)
+  factors its arrows through this reduction, and [FinalPresentations](Geometry/Geometry/FinalPresentations.lean) proves finality
+  by constructing an initial object in each comma category. [WeightedOrdinaryColimits](Geometry/Geometry/WeightedOrdinaryColimits.lean)
+  identifies the two colimits with the proper part and the total
+  presheaf of the local pair. The map is monic and [WeightedComplement](Geometry/Geometry/WeightedComplement.lean) computes
+  the full complement, including the degenerate sections. [UnfoldColimit](WeakUnits/UnfoldColimit.lean)
+  gives the isomorphism with the separated attachment.
+* **Homotopy colimits.** The index omits the globe. [PuncturedIndex](Geometry/Geometry/PuncturedIndex.lean) identifies
+  its nerve, charts and refinements and compares both augmentations
+  to the ordinary cocones. In [PuncturedFrames](WeakUnits/PuncturedFrames.lean) a simplex is a chain of
+  refinements and a section of the first chart. Restriction to the
+  proper sieve gives [PuncturedBoundary](WeakUnits/PuncturedBoundary.lean). The mapping spaces out of these two bars
+  are the coherent cones of [PuncturedCoherentCones](WeakUnits/PuncturedCoherentCones.lean). The restriction map passes the
+  Segal lifting test by [PuncturedSegal](WeakUnits/PuncturedSegal.lean).
+* **The square.** After attaching the full bar along the proper bar,
+  [PuncturedPushout](WeakUnits/PuncturedPushout.lean) gives a pushout over the ordinary boundary. Each old fibre
+  is a point. Each new fibre is the nerve of its active
+  factorizations by [PuncturedFibres](WeakUnits/PuncturedFibres.lean), including the case where the reduction
+  is the globe and the whole punctured order occurs. [PuncturedHomotopyPushout](Geometry/Geometry/PuncturedHomotopyPushout.lean) proves
+  the derived pushout by comparison with that model. [PuncturedCofibrations](Geometry/Geometry/PuncturedCofibrations.lean) deduces
+  the lower Segal trivial cofibration. [PuncturedPairTheorem](Geometry/Geometry/PuncturedPairTheorem.lean) combines the two
+  computations using the same arrows in both rows.
+
+[StandardFamilySquare](Geometry/Geometry/StandardFamilySquare.lean) gives the standard coproduct square. [WeightedPushouts](Geometry/Geometry/WeightedPushouts.lean) applies it
+simultaneously at each weight, and [FreeWeightFiltrations](Geometry/Geometry/FreeWeightFiltrations.lean) supplies the three
+exhaustive filtrations for the free computad.
+
 [StrictNerveTheorem](Geometry/Geometry/StrictNerveTheorem.lean)
 gives Theorem 1.3 for the three strict attachments at once. A
 positive free two-skeleton and full parallel sides suffice. The
@@ -5113,6 +5152,65 @@ and composing these squares with [PushoutPasting](WeakUnits/PushoutPasting.lean)
 [PrincipalPushoutSquare](WeakUnits/PrincipalPushoutSquare.lean). Its augmentation to the original presheaf is an objectwise
 homotopy equivalence and restricts to the prescribed inclusion of
 the old part.
+
+**Why the square is a homotopy pushout.** The attaching map from
+the boundary to the old part can identify different faces. We replace
+that map by a monomorphism followed by a trivial fibration ([MonicSpanFactor](Geometry/Geometry/MonicSpanFactor.lean)).
+[MonicSpanTest](Geometry/Geometry/MonicSpanTest.lean) tests the comparison from every monic replacement of a leg
+and proves that a single replacement with the lifting property suffices.
+[CocartesianModels](Geometry/Geometry/CocartesianModels.lean) gives the resulting pullback of Kan complexes on fibrant tests.
+[WallReplacement](Geometry/Geometry/WallReplacement.lean) and [WallComparison](Geometry/Geometry/WallComparison.lean) compare the two pushouts over the same changed
+boundary. [PastedDerivedSquare](Geometry/Geometry/PastedDerivedSquare.lean) then factors the map to the intermediate object and
+applies objectwise gluing to the second pushout. This proves the
+relative homotopy pushout after augmentation ([PrincipalHomotopyPushout](Geometry/Geometry/PrincipalHomotopyPushout.lean)). [ProperStringCofibration](Geometry/Geometry/ProperStringCofibration.lean) and
+[PurePrincipalSquare](Geometry/Geometry/PurePrincipalSquare.lean) identify both Segal trivial cofibrations, the boundary and
+the category of active refinements in the pure case.
+
+**Reading the obstruction from the intermediate path.** With both
+the endpoints and the base path fixed, [IntermediateFillers](WeakUnits/IntermediateFillers.lean) gives an acyclic space
+of choices. [RelativeDisplay](WeakUnits/RelativeDisplay.lean), [ReadIntermediate](WeakUnits/ReadIntermediate.lean) and [IntermediateCone](WeakUnits/IntermediateCone.lean) evaluate such a choice on the
+universal string to obtain a coherent cone. Evaluation in the other
+direction ([IntermediateValues](WeakUnits/IntermediateValues.lean), [IntermediateEvaluation](WeakUnits/IntermediateEvaluation.lean), [IntermediateAssembly](WeakUnits/IntermediateAssembly.lean)) recovers all values by pulling back
+along the first leg. [PackIntermediate](WeakUnits/PackIntermediate.lean) and [IntermediateConeIsomorphism](WeakUnits/IntermediateConeIsomorphism.lean) show the operations are inverse.
+[PrincipalStringEvaluation](WeakUnits/PrincipalStringEvaluation.lean) and [IntermediateObservation](WeakUnits/IntermediateObservation.lean) compute the restriction to each principal globe and
+prove it is the prescribed obstruction. [IntermediatePullback](WeakUnits/IntermediatePullback.lean) and [IntermediateComparison](WeakUnits/IntermediateComparison.lean) identify
+the two projections of the strict pullback. [IntermediateFibreSpan](WeakUnits/IntermediateFibreSpan.lean) compares it with
+the homotopy fibre by two trivial fibrations. [PureIntermediatePaths](WeakUnits/PureIntermediatePaths.lean) and [IntermediateTransport](WeakUnits/IntermediateTransport.lean)
+transport the resulting test to paths in the starting fibre.
+
+For any restriction of the presentation diagram, [RestrictedFibreSpan](WeakUnits/RestrictedFibreSpan.lean) gives
+commuting maps on both sides of the span. [FibreSpanLaws](WeakUnits/FibreSpanLaws.lean) proves their identity
+and composition laws. [BasedRestrictionEquivalence](WeakUnits/BasedRestrictionEquivalence.lean) and [RestrictedIntermediate](WeakUnits/RestrictedIntermediate.lean) give invariance when the induced
+map of nerves is an equivalence. [IntermediateLiftTest](Geometry/Geometry/IntermediateLiftTest.lean), [IntermediateLiftCriterion](Geometry/Geometry/IntermediateLiftCriterion.lean) and [LiftObstruction](Geometry/Geometry/LiftObstruction.lean) express the
+realized criterion in terms of the actual intermediate paths.
+[FreeLiftObstruction](Geometry/Geometry/FreeLiftObstruction.lean) applies it to every eligible composite in dimensions one to three.
+
+**The ordinary pair and arbitrary local data.** The boundary of a
+presentation need not embed in the old stage. First take the colimit
+of the representables, then take the inverse image of the old stage
+under evaluation. This gives the two ordinary colimits, as proved by
+the universal properties in [LocalOrdinaryColimits](WeakUnits/LocalOrdinaryColimits.lean), [PresentationOrdinaryColimit](Geometry/Geometry/PresentationOrdinaryColimit.lean) and [PresentationPartColimit](Geometry/Geometry/PresentationPartColimit.lean). A section outside
+the old stage has a canonical name over itself. This accounts for the
+whole complement ([LocalPresentationComplement](WeakUnits/LocalPresentationComplement.lean)) and gives the pushout ([LocalPairAttachment](WeakUnits/LocalPairAttachment.lean)).
+
+For a pure term, [UnpuncturedPurePresentations](WeakUnits/UnpuncturedPurePresentations.lean) includes the principal globe. It is initial
+by [PurePresentationColimit](Geometry/Geometry/PurePresentationColimit.lean). The hypotheses of [ExactProperParts](Geometry/Geometry/ExactProperParts.lean) identify the cuts on representables
+with their proper subfunctors. In [PurePartColimit](Geometry/Geometry/PurePartColimit.lean) the map of colimits is induced
+by their usual inclusions. [OrdinaryColimitSquare](Geometry/Geometry/OrdinaryColimitSquare.lean) collects the universal properties,
+the ordinary attachment, and the homotopy pushout relative to the
+proper part.
+
+There are two ways to prescribe endpoints. When they come from the
+ambient stage, [PureLocalExcision](WeakUnits/PureLocalExcision.lean) and [PairLiftCriterion](Geometry/Geometry/PairLiftCriterion.lean) compare the solution spaces and the
+obstruction maps. One may instead specify arbitrary endpoints on
+the colimit and a compatible path on its proper part. [ColimitNerveMap](WeakUnits/ColimitNerveMap.lean) evaluates
+a lift on the strings in the punctured category. [ColimitPathObstruction](WeakUnits/ColimitPathObstruction.lean) compares all
+transports and identifies the homotopy fibre. [LocalDerivedFibre](Geometry/Geometry/LocalDerivedFibre.lean) gives the same
+description with any weakly equivalent fibrant replacement of the
+point over the function complex. [LocalContinuousCriterion](Geometry/Geometry/LocalContinuousCriterion.lean) tests the induced fundamental
+group map in dimension two. [FreeLocalExtension](Geometry/Geometry/FreeLocalExtension.lean) applies the local statement to all
+three free sources. See `LocalExtension.Test.explicit` in [LocalExtensionTheorem](Geometry/Geometry/LocalExtensionTheorem.lean) for
+the continuous criterion and the contractibility of the relative fibre.
 
 Here is the argument recovering simplicial extension from the loop test.
 

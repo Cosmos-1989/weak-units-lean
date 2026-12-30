@@ -608,6 +608,15 @@ fidelity:
     StrictNerveTheorem applies these comparisons to all three
     skeleta of any internal positive computad satisfying the wire
     test on its parallel two-dimensional sides.
+    StrictPairSquare proves the ordinary colimit comparisons over
+    all nondegenerate strict presentations and the homotopy pushout
+    over the punctured category for each positive-dimensional
+    nongenerator. PuncturedIndex identifies both augmentations.
+    PuncturedCoherentCones computes maps out of the two simplicial
+    replacements. PuncturedFibres computes the pushout fibres on all
+    test sections, including collapses. PuncturedCofibrations gives
+    the Segal test on both horizontal arrows. FreeWeightFiltrations
+    assembles the three filtrations by standard coproduct pushouts.
     BoundaryTestMaps identifies the enriched mapping pullback for
     arbitrary test presheaves and proves the Kan fibration property
     of the restriction morphism.
@@ -902,6 +911,16 @@ fidelity:
     prove the Segal trivial cofibration. PrincipalPushoutSquare gives
     the strict pushout with the resolved target, with its augmentation
     and the equalities under the old part.
+    PrincipalHomotopyPushout and PurePrincipalSquare prove the relative
+    homotopy pushout, allowing repeated boundary labels. IntermediateConeIsomorphism
+    and PrincipalStringEvaluation identify the actual choice space and the
+    induced map on the principal globe. RestrictedFibreSpan proves naturality
+    for restriction of presentations. FreeLiftObstruction gives the attaching
+    square and the realized criterion for the three free sources.
+    PurePartColimit and OrdinaryColimitSquare identify the ordinary
+    pair on the unpunctured pure category and its two attaching squares.
+    FreeLocalExtension treats arbitrary endpoints and compatible paths
+    on that pair. PairLiftCriterion relates this calculation to ambient data.
     We reduce the
     degree-two extension tests to horizontally indecomposable words
     with at least two branches and pairwise distinct occurrences.
