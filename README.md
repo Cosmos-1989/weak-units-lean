@@ -532,6 +532,16 @@ All declaration names below begin with `WeakUnits.`. The table above
 links to the exact hypotheses. Additional library theorems mentioned
 alongside the compared statements are included in the full audit.
 
+[CoherentMultiplication](WeakUnits/CoherentMultiplication.lean)
+realizes the strict product span by a single natural transformation
+on the two hom presheaves. Both translations use the same inverse
+of the product comparison. [NaturalUnitTest](WeakUnits/NaturalUnitTest.lean)
+tests the resulting translations by homotopy inverses in presheaf
+mapping spaces. [LocalizedWeakUnits](Geometry/Geometry/LocalizedWeakUnits.lean)
+tests idempotence by a path and both translations by equivalence edges
+in the localization of complete Θ-spaces. The unit criterion needs no
+prior choice of a weak unit.
+
 ### Representation and weak units (Theorem 1.1 and §§6–8, 14)
 
 [Cells.resolution_exists](WeakUnits/Resolution.lean) starts with a strict
@@ -5771,6 +5781,76 @@ identifies the zero row with a constant set diagram. The remaining
 condition is that the full Segal maps in [LayerSegalCriterion](Geometry/Geometry/LayerSegalCriterion.lean)
 be equivalences in degree n. [TamsamaniBaseCategory](Geometry/Geometry/TamsamaniBaseCategory.lean)
 starts the recursion with sets and bijections.
+
+[SimplicialSpineLimit](Geometry/Geometry/SimplicialSpineLimit.lean)
+uses a diagram with one vertex at each position, an edge for each
+consecutive pair and both endpoint restrictions. In
+[ModelSpineLimit](Geometry/Geometry/ModelSpineLimit.lean) the sum over
+all tuples of the products of their homs is a limit of this diagram
+in the preceding Tamsamani category. The comparison induced by the
+universal property agrees with restriction to edges.
+[NestedSegalPullbacks](Geometry/Geometry/NestedSegalPullbacks.lean)
+characterizes admissibility using just a discrete zero row and the
+Segal maps into these iterated pullbacks. The criterion works with
+any choice of limits and includes lengths zero and one.
+
+[RecursiveModelProducts](Geometry/Geometry/RecursiveModelProducts.lean)
+constructs small products and the terminal object in the lower category.
+[RecursiveHomPullback](Geometry/Geometry/RecursiveHomPullback.lean)
+identifies a fibre over any tuple as the pullback along its global
+element. In length one this gives the hom between two objects.
+[RecursivePieceMaps](Geometry/Geometry/RecursivePieceMaps.lean) identifies
+the induced map between these pullbacks with restriction to the tuple
+fibre. [RecursiveHomCriterion](Geometry/Geometry/RecursiveHomCriterion.lean)
+uses the lower equivalences of these maps together with essential
+surjectivity on the ordinary truncation.
+
+[RecursiveOrdinaryCategory](Geometry/Geometry/RecursiveOrdinaryCategory.lean)
+places the ordinary truncation and its induced functor in Mathlib.
+[RecursiveShadowHoms](Geometry/Geometry/RecursiveShadowHoms.lean)
+identifies its arrows with the object classes of the hom pullback.
+[RecursiveOrdinaryMaps](Geometry/Geometry/RecursiveOrdinaryMaps.lean)
+proves naturality of that identification and characterizes equivalences
+by essential surjectivity of the ordinary functor and lower equivalences
+on the hom pullbacks.
+
+[RecursiveProductPreservation](Geometry/Geometry/RecursiveProductPreservation.lean)
+proves preservation of arbitrary small products by the object-class functor,
+including the empty one. [RecursiveCoproducts](Geometry/Geometry/RecursiveCoproducts.lean)
+constructs arbitrary small coproducts. Object equivalence respects the
+summand label and restricts to the original relation in each summand.
+[RecursiveCoproductPreservation](Geometry/Geometry/RecursiveCoproductPreservation.lean)
+uses these facts to prove preservation of the coproduct cocones.
+
+The step from finite to arbitrary small products uses the Segal
+hypotheses on the factors. [TamObjectSteps](WeakUnits/TamObjectSteps.lean)
+represents each object equivalence by a single pair of inverse
+triangles in a recursive model. [TamProductClasses](WeakUnits/TamProductClasses.lean)
+assembles simultaneous witnesses by induction on the dimension.
+[TamSmallProducts](WeakUnits/TamSmallProducts.lean) proves closure of
+these models and their equivalences under small products.
+[RecursiveFamilyMaps](Geometry/Geometry/RecursiveFamilyMaps.lean)
+proves naturality of the product and coproduct comparisons on classes.
+
+[RecursiveSets](Geometry/Geometry/RecursiveSets.lean) takes sets and
+bijections at zero. [RecursiveRelativeCategory](Geometry/Geometry/RecursiveRelativeCategory.lean)
+uses simplicial objects of the preceding category, presented by its
+multisimplicial sets. It defines the weak maps by essential surjectivity
+and the induced maps on categorical hom pullbacks.
+[RecursiveCoordinates](Geometry/Geometry/RecursiveCoordinates.lean)
+gives strictly inverse relative functors between this description and
+the multisimplicial set category on the product of simplex categories.
+
+[RecursiveCompletion](Geometry/Geometry/RecursiveCompletion.lean)
+identifies the comparison from recursive objects with the discrete
+inclusion followed by unrestricted completion. Both functors detect
+equivalences. [RecursiveGridImage](Geometry/Geometry/RecursiveGridImage.lean)
+proves Proposition 15.1 for the recursive category and the full
+subquasicategory cut out by the top hom condition.
+[RecursiveCellComparison](Geometry/Geometry/RecursiveCellComparison.lean)
+uses the cylinder realization on the cell source for Corollary 15.2.
+The same relative functors give the comparison of universal
+localizations and of ordinary localizations.
 
 ### The Tamsamani comparison (Proposition 15.1)
 

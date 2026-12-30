@@ -155,3 +155,11 @@ public import Geometry.ComponentProductMaps
 public import Geometry.IntrinsicComponentOperations
 public import Geometry.StrictSelectionTheorem
 public import Geometry.TamsamaniBaseCategory
+public import Geometry.NestedSegalPullbacks
+public import Geometry.RecursiveHomCriterion
+public import Geometry.RecursiveOrdinaryMaps
+public import Geometry.RecursiveCoproductPreservation
+public import Geometry.RecursiveFamilyMaps
+public import Geometry.RecursiveCoordinates
+public import Geometry.RecursiveCellComparison
+public import Geometry.LocalizedWeakUnits

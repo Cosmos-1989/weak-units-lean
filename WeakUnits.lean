@@ -3774,3 +3774,11 @@ public import WeakUnits.SelectionClosed
 public import WeakUnits.SelectionInStrictFour
 public import WeakUnits.SelectionProducts
 public import WeakUnits.SelectionReading
+public import WeakUnits.TamFamilyRelation
+public import WeakUnits.TamObjectSteps
+public import WeakUnits.TamProductClasses
+public import WeakUnits.TamSmallProducts
+public import WeakUnits.CoherentMultiplication
+public import WeakUnits.NaturalProductInverse
+public import WeakUnits.NaturalTranslations
+public import WeakUnits.NaturalUnitTest

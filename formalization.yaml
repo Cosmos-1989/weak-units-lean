@@ -1096,6 +1096,32 @@ fidelity:
     simplicial objects satisfying the recursive tests. The zero
     row is isomorphic to a constant set diagram. LayerSegalCriterion
     tests the entire Segal map in the preceding dimension.
+    ModelSpineLimit constructs the iterated pullbacks in the
+    preceding category. NestedSegalPullbacks identifies the
+    recursive object test using the actual induced Segal maps.
+    RecursiveHomPullback realizes the hom as the pullback
+    at its two endpoints. RecursiveHomCriterion uses the
+    induced map between these pullbacks for the local test.
+    RecursiveOrdinaryMaps proves naturality of the identification
+    of ordinary arrows with classes of objects of the hom pullback
+    and tests essential surjectivity in the ordinary category.
+    RecursiveProductPreservation and RecursiveCoproductPreservation
+    verify preservation of small products and coproducts by
+    the object-class functor.
+    TamProductClasses obtains simultaneous inverse triangles for
+    arbitrary small families. TamSmallProducts proves closure of
+    the recursive models and equivalences under these products.
+    RecursiveRelativeCategory starts with sets and bijections.
+    RecursiveCoordinates gives strictly inverse relative functors
+    to and from the multisimplicial set presentation.
+    RecursiveGridImage identifies the full target by the top
+    hom condition. RecursiveCellComparison compares the recursive
+    category in dimension four with the cell source, including
+    ordinary localization.
+    CoherentMultiplication represents the realized strict product
+    span by a natural transformation. LocalizedWeakUnits gives
+    Definition 7.1 with translations tested as equivalence edges
+    in the localization of complete Theta spaces.
     The comparison with a separate implementation of categorical
     algebras remains outside this development. The spans on the
     strict side give the finite word tests and
