@@ -862,3 +862,132 @@ theorem projection_test :
 
 end
 end WeakUnits.Theta.GlobularTest
+
+namespace WeakUnits.Theta.GlobularTest
+open Site Collapse
+variable {C D : Cat} {S : Support C} {R : Support D}
+    {w : Coordinates S R} {x : C.Obj} {y u : D.Obj}
+/-- The three extensions use exactly the same admissibility conditions
+and the same universal properties as the pasting theorem. -/
+structure FreeComputad (r : ThreeColumns w x)
+    (d : GlobeFaces R D.pt y) (f : GlobeFaces R y (w.form (columnRow x 1)))
+    (g : GlobeFaces R (w.form (columnRow x 1)) u) where
+  O : Type
+  E : Type
+  I : Type
+  J : Type
+  a : E → Bool → O
+  L : SetPre D
+  l : NatMap (discrete D O) L
+  t : E → L.obj y
+  paths : Free d l t a
+  b : I → Bool → L.obj y
+  pos : Positive d l b
+  H : SetPre D
+  m : NatMap L H
+  s : I → H.obj (w.form (columnRow x 1))
+  plane : Free f m s b
+  c : J → Bool → H.obj (w.form (columnRow x 1))
+  adm : Admissible r f l m c
+  T : SetPre D
+  k : NatMap H T
+  v : J → T.obj u
+  space : Free g k v c
+
+variable {r : ThreeColumns w x} {d : GlobeFaces R D.pt y}
+    {f : GlobeFaces R y (w.form (columnRow x 1))} {g : GlobeFaces R (w.form (columnRow x 1)) u}
+
+/-- These tests refer to the final nerves. In particular no maps of
+the intermediate skeletons and no choices of lifts are supplied. -/
+def TakesNames (P Q : FreeComputad r d f g) (F : NatMap P.T Q.T) : Prop :=
+  (∀ i, ∃ j, F.app (x := D.pt) (P.k.app (P.m.app (P.l.app i))) =
+    Q.k.app (Q.m.app (Q.l.app j))) ∧
+  (∀ i, ∃ j, F.app (P.k.app (P.m.app (P.t i))) = Q.k.app (Q.m.app (Q.t j))) ∧
+  (∀ i, ∃ j, F.app (P.k.app (P.s i)) = Q.k.app (Q.s j)) ∧
+  ∀ i, ∃ j, F.app (P.v i) = Q.v j
+
+def UniqueLifts (r : ThreeColumns w x) (d : GlobeFaces R D.pt y)
+    (f : GlobeFaces R y (w.form (columnRow x 1))) (g : GlobeFaces R (w.form (columnRow x 1)) u) : Prop :=
+  ∀ (P Q : FreeComputad r d f g) (F : NatMap P.T Q.T), TakesNames P Q F →
+    (∀ {a b} (h : D.hom a b), R.active h →
+      ∀ (p : P.T.obj a) (q : Q.T.obj b), Q.T.res h q = F.app p →
+        ∃ z, (P.T.res h z = p ∧ F.app z = q) ∧
+          ∀ z', P.T.res h z' = p → F.app z' = q → z' = z) ∧
+    ∀ {a} (p : P.T.obj a), Nondegenerate R P.T p ↔ Nondegenerate R Q.T (F.app p)
+
+end WeakUnits.Theta.GlobularTest
+
+namespace WeakUnits.Theta.GlobularTest
+open Site
+variable {D : Cat} {B H B' H' K L : SetPre D} {I I' : Type} {z : D.Obj}
+    {l : NatMap B H} {l' : NatMap B' H'} {t : I → H.obj z} {t' : I' → H'.obj z}
+    {v : NatMap K L}
+/-- An extension operator for the union of a lower skeleton and
+the generating disks, with prescribed values after applying v. -/
+structure Rule (l : NatMap B H) (t : I → H.obj z) (v : NatMap K L) where
+  src : Part H
+  membership : ∀ {x} (s : H.obj x), src.has s ↔
+    (∃ a, l.app a = s) ∨ (∃ i, ∃ f : D.hom x z, H.res f (t i) = s)
+  fill : Label src K → NatMap H L → NatMap H K
+  boundary : ∀ a b {x} (s : H.obj x) h, (fill a b).app s = a.val s h
+  prescribed : ∀ (a : Label src K) (b : NatMap H L),
+    (∀ {x} (s : H.obj x) h, v.app (a.val s h) = b.app s) →
+      ∀ {x} (s : H.obj x), v.app ((fill a b).app s) = b.app s
+
+/-- Every commuting square of input data gives strictly commuting
+extensions. Both the boundary labels and the prescribed map may vary. -/
+def Rule.Natural (E : Rule l t v) (G : Rule l' t' v) (f : NatMap H H') : Prop :=
+  ∃ m : ∀ {x} (s : H.obj x), E.src.has s → G.src.has (f.app s),
+    ∀ (a : Label E.src K) (a' : Label G.src K) (b : NatMap H L) (b' : NatMap H' L),
+      (∀ {x} (s : H.obj x) h, a.val s h = a'.val (f.app s) (m s h)) →
+      (∀ {x} (s : H.obj x), b'.app (f.app s) = b.app s) →
+      ∀ {x} (s : H.obj x), (E.fill a b).app s = (G.fill a' b').app (f.app s)
+
+end WeakUnits.Theta.GlobularTest
+
+namespace WeakUnits.Theta.GlobularTest
+open Site Collapse
+variable {C D : Cat} {S : Support C} {R : Support D}
+    {w : Coordinates S R} {x : C.Obj} {y u : D.Obj}
+    {r : ThreeColumns w x} {d : GlobeFaces R D.pt y}
+    {f : GlobeFaces R y (w.form (columnRow x 1))} {g : GlobeFaces R (w.form (columnRow x 1)) u}
+    {K L : SetPre D}
+structure Rules (P : FreeComputad r d f g) (v : NatMap K L) where
+  first : Rule P.l P.t v
+  second : Rule P.m P.s v
+  third : Rule P.k P.v v
+
+def Compatible (P Q : FreeComputad r d f g) (F : NatMap P.T Q.T)
+    (p : NatMap P.L Q.L) (q : NatMap P.H Q.H) : Prop :=
+  (∀ {a} (t : P.L.obj a), q.app (P.m.app t) = Q.m.app (p.app t)) ∧
+  (∀ {a} (t : P.H.obj a), F.app (P.k.app t) = Q.k.app (q.app t))
+
+/-- Choose extensions simultaneously for every computad. Their
+naturality is required only from the test on the final generators.
+There is no prior choice of maps of the smaller free stages. -/
+def Simultaneous (r : ThreeColumns w x) (d : GlobeFaces R D.pt y)
+    (f : GlobeFaces R y (w.form (columnRow x 1))) (g : GlobeFaces R (w.form (columnRow x 1)) u) :
+    Prop :=
+  ∀ T, Local R T → ∀ {Y : Pasting.Simp} {U V : Pasting.Sub Y} (j : Pasting.Below U V),
+    ∃ E : ∀ P : FreeComputad r d f g, Rules P (test T j),
+    ∀ (P Q : FreeComputad r d f g) (F : NatMap P.T Q.T), TakesNames P Q F →
+      (E P).third.Natural (E Q).third F ∧
+      ∃ p q, Compatible P Q F p q ∧ (E P).first.Natural (E Q).first p ∧
+        (E P).second.Natural (E Q).second q ∧
+        ∀ p' q', Compatible P Q F p' q' → p' = p ∧ q' = q
+
+theorem natural_attachments :
+    ∃ (C : Nat → Cat) (S : ∀ n, Support (C n))
+      (w : ∀ n, Coordinates (S n) (S (n+1))),
+      (∀ x : (C 0).Obj, x = (C 0).pt) ∧ (S 0).globe (C 0).pt ∧
+      (∀ {x y} (f : (C 0).hom x y), (S 0).active f ∧ (S 0).inert f) ∧
+      (∀ n, (C (n+1)).pt = (w n).form (columnRow (C n).pt 0)) ∧
+      let susp := fun (n : Nat) (x : (C n).Obj) => (w n).form (columnRow x 1)
+      let y := susp 3 (C 3).pt
+      let x := susp 2 (C 2).pt
+      let u := susp 3 (susp 2 (susp 1 (C 1).pt))
+      ∃ (d : GlobeFaces (S 4) (C 4).pt y)
+        (f : GlobeFaces (S 4) y (susp 3 x)) (g : GlobeFaces (S 4) (susp 3 x) u)
+        (r : ThreeColumns (w 3) x), Tower r d f g ∧ UniqueLifts r d f g ∧ Simultaneous r d f g := by sorry
+
+end WeakUnits.Theta.GlobularTest

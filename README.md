@@ -329,7 +329,11 @@ free strict skeleton. [ComputadSpecification](WeakUnits/ComputadSpecification.le
 constructs the sites, globes and extensions. The same statement file
 includes Proposition 4.3 on all subdivisions of a fixed principal arrow
 and the dimension and unique collapse tests of Lemma 5.2. The fourth
-statement tests projection along each adjacent pair of sites. See
+statement tests projection along each adjacent pair of sites. The
+fifth uses the same three universal properties to test unique lifting
+of active maps and detection of nondegenerate labels.
+It also asks for simultaneous natural extensions with prescribed
+parameters in every local target. See
 [comparator/computad.json](comparator/computad.json) for the selection.
 
 **A comparison of both models.** [CorollaryChallenge](CorollaryChallenge.lean)
@@ -654,10 +658,10 @@ geometry statements are checked in their own CI job and lie outside the
 Comparator selections.
 
 There are fifty-two independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 160 deliberate `sorry` markers are confined to
+Each imports only Std. The 161 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all fifty-two statement files and prints the 160
+A default `lake build` includes all fifty-two statement files and prints the 161
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -700,7 +704,7 @@ expected warnings.
 | Products and strict translations | [ActionsChallenge](ActionsChallenge.lean) | [comparator/actions.json](comparator/actions.json) | 2 |
 | The walking point and the unit test | [WalkingPointChallenge](WalkingPointChallenge.lean) | [comparator/walking_point.json](comparator/walking_point.json) | 8 |
 | Three-dimensional selector on positive powers | [SelectorChallenge](SelectorChallenge.lean) | [comparator/selector.json](comparator/selector.json) | 1 |
-| Computad pasting on Θ₄ | [ComputadChallenge](ComputadChallenge.lean) | [comparator/computad.json](comparator/computad.json) | 4 |
+| Computad pasting on Θ₄ | [ComputadChallenge](ComputadChallenge.lean) | [comparator/computad.json](comparator/computad.json) | 5 |
 | One-dimensional pasting | [PastingChallenge](PastingChallenge.lean) | [comparator/pasting.json](comparator/pasting.json) | 1 |
 | Positive restriction, left Kan extension and markings | [PositiveChallenge](PositiveChallenge.lean) | [comparator/positive.json](comparator/positive.json) | 4 |
 | Planar histories and contraction | [WiresChallenge](WiresChallenge.lean) | [comparator/wires.json](comparator/wires.json) | 5 |
@@ -3788,6 +3792,66 @@ objectwise equivalence and the two labelling squares commute strictly.
 proves all three legs are pointwise equivalences and gives the pure
 and rectangular mapping tests for the strict label.
 
+### Kan extension on simplicial localizations (Lemmas 7.2 and 7.3)
+
+[QuasiRectangleTheorem](Geometry/Geometry/QuasiRectangleTheorem.lean)
+works in every dimension. The presheaf categories carry objectwise
+weak equivalences. Their localizations are quasicategories presented
+by marked nerves. The derived right extension is the ordinary right
+extension of a functorial injective resolution. The ordinary left
+extension along the positive inclusion already preserves weak
+equivalences and monomorphisms.
+
+Here is the universal property used in the proof. For a marked
+localization `i : X → Y` and a comparison `a → b i` with target
+quasicategory `Z`, postcompose with any map `t : Z → T` to another
+quasicategory. For every `c : Y → T`, restriction and composition
+induce a bijection from transformations `t b → c` to transformations
+`t a → c i`, taken in the homotopy categories of the respective
+functor quasicategories. The [comparison](Geometry/Geometry/DirectedComparison.lean)
+is the directed simplex of the resolution. [Full faithfulness](Geometry/Geometry/UniversalDiagramArrow.lean)
+of restriction and invertibility after resolving again prove the
+bijection. The [dual test](Geometry/Geometry/AbsoluteStrictComparison.lean)
+applies to the strict left extension.
+
+For the positive and pure sites a single [localized prism](Geometry/Geometry/QuasiDensity.lean)
+restricts exactly to the nerve of the ordinary density map. A component
+is invertible precisely when that map is an objectwise weak equivalence.
+[Recovery](Geometry/Geometry/QuasiDensityFamilies.lean) holds for every
+simplicial family whose vertices are equivalent to Segal presheaves,
+including the entire full subcategory they span. The hypotheses require
+no compatible choice of representatives.
+
+The [adjunction transfer](Geometry/Geometry/NerveDerivedAdjunction.lean)
+keeps the unit equal to the transpose of the resolution. The same
+counit works for every quasicategory target. Both [triangle identities](Geometry/Geometry/BothDirectedTriangles.lean)
+are witnessed by two-simplices of the respective functor
+quasicategories. They also act on [diagrams of arbitrary shape](Geometry/Geometry/AdjunctionOnAllDiagrams.lean).
+
+For either [Kan adjunction](Geometry/Geometry/KanMappingComparisons.lean),
+arbitrary objects on the two sides give a simplicial map between the
+corresponding mapping spaces. Its construction applies transposition
+to the [universal family of arrows](Geometry/Geometry/UniversalMappingMate.lean).
+Each [choice](Geometry/Geometry/MappingAdjunction.lean) has a homotopy
+inverse. Two choices are homotopic. After any parameter change,
+the induced class is characterized by a [two-simplex](Geometry/Geometry/MappingMateCondition.lean)
+whose other sides record the unit and the image of the given family.
+
+For a source diagram and a target diagram of the same shape,
+[rectangular restriction](Geometry/Geometry/RectangularFamilyComparison.lean)
+induces a simplicial homotopy equivalence of mapping spaces if each
+target vertex is equivalent to a Segal presheaf. The source diagram
+is arbitrary. The proof identifies [constant diagram maps](Geometry/Geometry/TupleFamilyIso.lean)
+with families of arrows and applies the bijection on transformation
+classes to [two parameter spaces](Geometry/Geometry/MappingSpaceParameterTest.lean).
+It gives a homotopy equivalence on realizations and isomorphisms of
+all positive homotopy groups at each base point.
+
+For ordinary localizations, [right](Geometry/Geometry/DerivedRectangleTheorem.lean)
+and [left](Geometry/Geometry/DerivedLeftTheorem.lean) extension also
+satisfy Mathlib's derived functor predicates. The proofs identify the
+units of the derived adjunctions with the original comparison maps.
+
 ### Homotopy ends and rectangular density (Lemma 7.2)
 
 [CoherentCone](WeakUnits/CoherentCone.lean) uses the Bousfield–Kan
@@ -4409,6 +4473,46 @@ uses the resulting unlabelled attaching shapes for every target.
 [GeneratorReplacement](WeakUnits/GeneratorReplacement.lean) supplies
 functorial choices of extensions. [AlgebraicTower](WeakUnits/AlgebraicTower.lean)
 constructs substitutions preserving those choices.
+
+### Maps between free computads (§5, remark after Theorem 1.3)
+
+[GeneratorLiftingTheorem](WeakUnits/GeneratorLiftingTheorem.lean)
+starts with a map of the final nerves. Its equations on generators
+supply the intermediate maps by freeness. A boundary in a source
+skeleton factors uniquely through the corresponding lower skeleton
+in the target. Induction then lifts all active operators. On strict
+functors the point condition is automatic.
+[StrictDecompositionLifting](WeakUnits/StrictDecompositionLifting.lean)
+requires only the tests on generating arrows, faces and three-cells.
+
+[ComputadGeneratorCategory](Geometry/Geometry/ComputadGeneratorCategory.lean)
+identifies the category of substitutions between partition models with
+that of generator-preserving strict functors between the associated
+free objects. [StrictGeneratorTransport](Geometry/Geometry/StrictGeneratorTransport.lean)
+keeps the same domains and the same refinement arrows on both the
+full and proper presentation categories of each fixed composite.
+[ThreeGeneratorPairs](Geometry/Geometry/ThreeGeneratorPairs.lean)
+identifies the induced inclusions of boundaries into the attaching
+presheaves at all three heights. The isomorphisms come from the
+maps on the colimit cocones.
+
+The unlabelled shape computad in [FullShapeErasure](WeakUnits/FullShapeErasure.lean)
+has one generating three-cell for every parallel pair of full diagrams.
+[SubstitutionFullness](WeakUnits/SubstitutionFullness.lean) lifts the
+three-column test and recovers the middle path. No decomposition into
+selected diagrams is required. [UnmarkedLayers](WeakUnits/UnmarkedLayers.lean)
+uses this terminal object to fix the three sets of shapes. Transport to
+any free tower recovers exactly the union of the lower nerve and the
+images of the generating disks.
+
+For a local target and a simplicial inclusion, one can prescribe labels
+on the smaller parameter space across the entire nerve.
+[NaturalAttachmentTheorem](WeakUnits/NaturalAttachmentTheorem.lean)
+extends the labels on the attaching source while retaining those values.
+The choices are made before the computad is specified. They commute
+strictly with generator-preserving maps, including maps identifying
+several generators. The last test in [ComputadChallenge](ComputadChallenge.lean)
+checks these quantifiers and uniqueness of both lower maps.
 
 ### Functorial resolution of strict structures (§§8, 12–14)
 
