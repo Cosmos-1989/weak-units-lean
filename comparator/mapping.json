@@ -2,7 +2,8 @@
   "challenge_module": "MappingChallenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "WeakUnits.Theta.Positive.Derived.localized_maps"
+    "WeakUnits.Theta.Positive.Derived.localized_maps",
+    "WeakUnits.Ordinary.Relative.Denominators.roof"
   ],
   "permitted_axioms": [
     "propext",

@@ -469,3 +469,38 @@ theorem localized_maps (W : Wide C) :
 
 end
 end WeakUnits.Theta.Positive.Derived
+
+namespace WeakUnits.Ordinary.Relative
+universe u v
+variable (C : Relative.{u,v})
+def invert {x y} (f : C.Hom x y) (w : C.weak f) : Iso C.loc x y where
+  to := C.embed.map f
+  inv := Quotient.mk (C.equations _ _) (.undo f w)
+  unit := Quotient.sound (Eqn.unit f w)
+  counit := Quotient.sound (Eqn.counit f w)
+end WeakUnits.Ordinary.Relative
+
+namespace WeakUnits.Ordinary.Relative
+universe u v
+variable {C : Relative.{u,v}} {A B D E : C.Obj}
+    {P : ∀ {a b : C.Obj}, C.Hom a b → Prop}
+
+/-- A single span representing a prescribed arrow of a localization. -/
+def Roof (C : Relative.{u,v}) (P : ∀ {a b : C.Obj}, C.Hom a b → Prop)
+    {a b : C.Obj} (z : C.loc.Hom a b) : Prop :=
+  ∃ d : C.Obj, ∃ (u : C.Hom d a) (v : C.Hom d b), P u ∧ C.loc.mul (C.embed.map u) z = C.embed.map v
+
+/-- The last field concerns only formal inverses, never arbitrary words. -/
+structure Denominators (C : Relative.{u,v}) (P : ∀ {a b : C.Obj}, C.Hom a b → Prop) : Prop where
+  ident : ∀ a, P (C.one a)
+  comp : ∀ {a b c} {u : C.Hom a b} {v : C.Hom b c}, P u → P v → P (C.mul u v)
+  square : ∀ {a b c} (u : C.Hom a c) (v : C.Hom b c), P v →
+    ∃ d, ∃ (s : C.Hom d a) (t : C.Hom d b), P s ∧ C.mul s u = C.mul t v
+  undo : ∀ {a b} (u : C.Hom a b) (w : C.weak u), Roof C P (C.invert u w).inv
+
+namespace Denominators
+variable (h : Denominators C P)
+include h
+theorem roof (z : C.loc.Hom A B) : Roof C P z := by sorry
+end Denominators
+end WeakUnits.Ordinary.Relative

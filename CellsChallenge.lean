@@ -285,3 +285,130 @@ theorem representation_on_classes (X : Four) (h : X.IdentityClasses) :
       P.r.Detects P.source.rel3 X.rel3 ∧ P.t.Detects P.source.equal4 X.equal4 := by sorry
 end Resolution
 end WeakUnits.Cells
+
+namespace WeakUnits.Cells
+universe u
+variable {B C : Type u} {d directions : Nat} {S : Signature B d directions} {T : Signature C d directions}
+variable {X : Layer S}
+def CompatibleUnits (Y : Layer X.next) (i : Fin directions) (h : i.val = d) (R : Parallel Y) : Prop :=
+  ∀ {j a b c} (p : S.P j a b c) (x : X.X a) (y : X.X b)
+    (e : Hom Y x x) (f : Hom Y y y), Acts Y i h R e → Acts Y i h R f →
+      Acts Y i h R (x := X.op p x y) (Y.op (.low p x x y y) e f)
+structure Coherent (A : Four) : Prop where
+  has : A.IdentityClasses
+  inTwo : CompatibleUnits A.two 1 rfl A.rel2
+  inThree : CompatibleUnits A.three 2 rfl A.rel3
+  inFour : CompatibleUnits A.four 3 rfl A.equal4
+
+structure Step (f : FaceMap S T) (X : Layer S) (Y : Layer T) where
+  val : ∀ a, X.X a → Y.X (f.map a)
+  mult : Preserves X (f.pull Y) val
+namespace Step
+variable {f : FaceMap S T} {X : Layer S} {Y : Layer T}
+def next (p : Step f X Y) : FaceMap X.next Y.next where
+  map a := ⟨f.map a.wall,p.val _ a.src,p.val _ a.tgt⟩
+  joint := by
+    intro i a b c h
+    cases h with
+    | low r x y z w =>
+      have e := p.mult r x z
+      have e' := p.mult r y w
+      dsimp only at e e' ⊢
+      rw [e,e']
+      exact .low (f.joint r) _ _ _ _
+    | top hi => exact .top hi _ _ _
+end Step
+def onObjects (f : B → C) : Step (FaceMap.ident initial) (objects B) (objects C) := ⟨fun _ => f,fun h => False.elim h⟩
+/-! ## Strict maps and the recursive tests for preserving units and detecting equivalences -/
+structure StrictMap (A B : Four) where
+  obj : A.O → B.O
+  one : Step (onObjects obj).next A.one B.one
+  two : Step one.next A.two B.two
+  three : Step two.next A.three B.three
+  four : Step three.next A.four B.four
+namespace StrictMap
+variable {A B C : Four.{u}}
+def Keeps {B C : Type u} {d directions : Nat} {S : Signature B d directions} {T : Signature C d directions}
+    {b : FaceMap S T} {X : Layer S} {Y : Layer T}
+    {U : Layer X.next} {V : Layer Y.next} (p : Step b X Y) (q : Step p.next U V)
+    (i : Fin directions) (h : i.val = d) (R : Parallel U) (R' : Parallel V) : Prop :=
+  ∀ a (x : X.X a) (e : Hom U x x), Acts U i h R e →
+    Acts V i h R' (x := p.val a x) (q.val _ e)
+structure Unital (f : StrictMap A B) : Prop where
+  one : Keeps (onObjects f.obj) f.one 0 rfl A.rel1 B.rel1
+  two : Keeps f.one f.two 1 rfl A.rel2 B.rel2
+  three : Keeps f.two f.three 2 rfl A.rel3 B.rel3
+  four : Keeps f.three f.four 3 rfl A.equal4 B.equal4
+
+/-- For each object in each hom, some endomorphism has an image
+acting as a two-sided unit. There is no condition on the chosen
+endomorphism in the source. -/
+def HasPreimage {B C : Type u} {d w : Nat} {S : Signature B d w} {T : Signature C d w}
+    {b : FaceMap S T} {X : Layer S} {Y : Layer T}
+    {U : Layer X.next} {V : Layer Y.next} (p : Step b X Y) (q : Step p.next U V)
+    (i : Fin w) (h : i.val = d) (R' : Parallel V) : Prop :=
+  ∀ a (x : X.X a), ∃ s : Hom U x x, Acts V i h R' (x := p.val a x) (q.val _ s)
+
+structure LocalUnits (f : StrictMap A B) : Prop where
+  one : HasPreimage (onObjects f.obj) f.one 0 rfl B.rel1
+  two : HasPreimage f.one f.two 1 rfl B.rel2
+  three : HasPreimage f.two f.three 2 rfl B.rel3
+  four : HasPreimage f.three f.four 3 rfl B.equal4
+
+/-- The target has compatible units, and the source only needs identity classes. -/
+theorem unit_preimages (f : StrictMap A B) (e : A.IdentityClasses) (c : Coherent B) :
+    Unital f ↔ LocalUnits f := by sorry
+
+end StrictMap
+end WeakUnits.Cells
+
+namespace WeakUnits.Cells
+universe u
+variable {B C E : Type u} {d directions : Nat} {S : Signature B d directions}
+    {T : Signature C d directions} {U : Signature E d directions}
+def FaceMap.seq (f : FaceMap S T) (g : FaceMap T U) : FaceMap S U :=
+  ⟨fun x => g.map (f.map x),fun h => g.joint (f.joint h)⟩
+
+namespace Step
+variable {f : FaceMap S T} {g : FaceMap T U} {X : Layer S} {Y : Layer T} {Z : Layer U}
+def seq (p : Step f X Y) (q : Step g Y Z) : Step (f.seq g) X Z where
+  val a x := q.val _ (p.val a x)
+  mult := by
+    intro i a b c r x y
+    exact (congrArg (q.val _) (p.mult r x y)).trans (q.mult (f.joint r) _ _)
+end Step
+namespace StrictMap
+variable {A B C : Four.{u}}
+def seq (p : StrictMap A B) (q : StrictMap B C) : StrictMap A C :=
+  ⟨fun x => q.obj (p.obj x),p.one.seq q.one,p.two.seq q.two,
+   p.three.seq q.three,p.four.seq q.four⟩
+end StrictMap
+end WeakUnits.Cells
+
+namespace WeakUnits.Theta.Indexed
+open Cells
+structure HitsLower {A K : Four.{0}} (f : StrictMap A K) : Prop where
+  obj : Function.Surjective f.obj
+  one : ∀ w, Function.Surjective (f.one.val w)
+  two : ∀ w, Function.Surjective (f.two.val w)
+  three : ∀ w, Function.Surjective (f.three.val w)
+
+structure CoversAll {A V : Four.{0}} (f : StrictMap A V) : Prop extends HitsLower f where
+  four : ∀ w, Function.Injective (f.four.val w) ∧ Function.Surjective (f.four.val w)
+end WeakUnits.Theta.Indexed
+
+namespace WeakUnits.Cells.StrictMap
+open Theta.Indexed (CoversAll)
+variable {A B C : Four.{0}}
+
+theorem pullback_cover (p : StrictMap A C) (q : StrictMap B C)
+    (k : Unital p) (h : CoversAll q) :
+    ∃ T : Four.{0}, ∃ (u : StrictMap T A) (v : StrictMap T B),
+      u.seq p = v.seq q ∧ CoversAll u ∧ Unital u ∧ Unital v ∧
+      (CoversAll p → CoversAll v) ∧
+      ∀ (D : Four.{0}) (a : StrictMap D A) (b : StrictMap D B),
+        a.seq p = b.seq q → ∃ f : StrictMap D T,
+          f.seq u = a ∧ f.seq v = b ∧ (Unital f ↔ Unital a) ∧
+          ∀ g : StrictMap D T, g.seq u = a → g.seq v = b → g = f := by sorry
+
+end WeakUnits.Cells.StrictMap

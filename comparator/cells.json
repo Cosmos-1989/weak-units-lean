@@ -3,7 +3,9 @@
   "solution_module": "Solution",
   "theorem_names": [
     "WeakUnits.Cells.resolution_exists",
-    "WeakUnits.Cells.Resolution.representation_on_classes"
+    "WeakUnits.Cells.Resolution.representation_on_classes",
+    "WeakUnits.Cells.StrictMap.unit_preimages",
+    "WeakUnits.Cells.StrictMap.pullback_cover"
   ],
   "permitted_axioms": [
     "propext",

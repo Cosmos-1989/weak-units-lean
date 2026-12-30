@@ -17,6 +17,57 @@ contractibility results of §4 on ordinary geometric realizations,
 detects infinite order in the fundamental group of Example 10.2 and
 computes the induced isomorphisms of homotopy groups in §§13 and 15.
 
+**The recursive source of Definition 7.1.** In [the relative category](WeakUnits/DefinitionSevenSource.lean)
+a strict functor sends each weak unit to a cell equivalent to a weak unit
+in the appropriate realized hom. Its DK test uses the
+[ordinary category of classes and the maps of realized homs](WeakUnits/RecursiveOrdinaryDK.lean).
+The [criterion on endomorphisms](WeakUnits/UnitPreimageCriterion.lean)
+only asks for some preimage acting as a unit at every image object.
+The [marked nerve](Geometry/Geometry/DefinitionSevenNerve.lean) is fully
+faithful and detects these DK arrows.
+
+One functor supplies the [strict representatives](Geometry/Geometry/DefinitionSevenRepresentatives.lean),
+the [full localization](Geometry/Geometry/DefinitionSevenFullImage.lean)
+and the [Tamsamani comparison](Geometry/Geometry/DefinitionSevenCorollary.lean).
+In any ambient localization, two such representatives are equivalent
+exactly when they admit a [single strict DK span](Geometry/Geometry/RecursiveVertexSpans.lean).
+The [natural isomorphism](Geometry/Geometry/DefinitionSevenCylinder.lean)
+with the cylinder construction extends the comparison of mapping spaces
+to a [five-simplex](Geometry/Geometry/RecursiveLocalizedChain.lean).
+All its edges are invertible after localizing both inputs.
+
+**A concrete description of the arrows.** In the homotopy category, write
+a map from `A` to `B` as a [strict roof](WeakUnits/StrictRoofTheorem.lean)
+`A ← C → B`. Its left leg is a cellular cover. It lifts objects and then
+cells with prescribed boundary, uniquely in degree four. For an
+isomorphism both legs can be taken to be covers. The
+[pullback](WeakUnits/DefinitionSevenPullback.lean) along such a map
+has recursive weak units and computes composition.
+
+To compare two roofs, take the strict pullback of their left legs and
+restrict the two right legs to it. Their classes agree exactly when
+[a single path](WeakUnits/StrictRoofPureComparison.lean) connects
+the two induced labels on the entire pure nerve. The quotient is a
+[localization in mathlib](Geometry/Geometry/RoofLocalization.lean).
+For the corresponding statement about actual edges, fix equivalent
+representatives of both endpoints in the full image once.
+[AllEdgesOfTheImage](Geometry/Geometry/AllEdgesOfTheImage.lean)
+gives a roof and three triangles for every edge between these endpoints.
+With endpoints already given by the realization, the
+[composition test](Geometry/Geometry/PureCompositionTriangles.lean)
+compares the product of two roofs to the third by the same path criterion.
+These statements calculate mapping classes. The comparison on higher
+simplices uses the separate mapping-space theorems.
+
+**A prescribed span of diagrams.** For Proposition 12.3,
+[PrescribedSpanClasses](Geometry/Geometry/PrescribedSpanClasses.lean)
+keeps the two given morphisms in the localization of the category of
+diagrams. The two composites agree there after restriction along a
+single strict natural span. The [top-cell extension](WeakUnits/NaturalTopComparison.lean)
+uses objectwise tests over a fixed natural lower path.
+The [comparison prism](Geometry/Geometry/StrictComparisonPrism.lean)
+witnesses the equality before passing to components.
+
 **Representation and localization.** [CellwiseSection](WeakUnits/CellwiseSection.lean)
 uses a single pair of relative functors between the intrinsic strict
 source and complete Θ₄-spaces. [CellwiseRepresentation](WeakUnits/CellwiseRepresentation.lean)
@@ -658,10 +709,10 @@ geometry statements are checked in their own CI job and lie outside the
 Comparator selections.
 
 There are fifty-two independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 161 deliberate `sorry` markers are confined to
+Each imports only Std. The 164 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all fifty-two statement files and prints the 161
+A default `lake build` includes all fifty-two statement files and prints the 164
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -672,7 +723,7 @@ expected warnings.
 | Tamsamani and complete n-fold models | [FoldedChallenge](FoldedChallenge.lean) | [comparator/folded.json](comparator/folded.json) | 3 |
 | Strict and Tamsamani models in dimension four | [CorollaryChallenge](CorollaryChallenge.lean) | [comparator/corollary.json](comparator/corollary.json) | 2 |
 | Orders, padding, components and units | [Challenge](Challenge.lean) | [comparator/core.json](comparator/core.json) | 10 |
-| Globular resolutions | [CellsChallenge](CellsChallenge.lean) | [comparator/cells.json](comparator/cells.json) | 2 |
+| Globular resolutions, units and pullbacks | [CellsChallenge](CellsChallenge.lean) | [comparator/cells.json](comparator/cells.json) | 4 |
 | Collapses | [CollapseChallenge](CollapseChallenge.lean) | [comparator/collapse.json](comparator/collapse.json) | 3 |
 | Strict Segal descent to components | [ComponentChallenge](ComponentChallenge.lean) | [comparator/component.json](comparator/component.json) | 1 |
 | Active maps and refinement orders | [CutsChallenge](CutsChallenge.lean) | [comparator/cuts.json](comparator/cuts.json) | 3 |
@@ -694,7 +745,7 @@ expected warnings.
 | Rectangular density and left Kan extension | [DensityChallenge](DensityChallenge.lean) | [comparator/density.json](comparator/density.json) | 3 |
 | Occurrence naming and unary padding | [PaddingChallenge](PaddingChallenge.lean) | [comparator/padding.json](comparator/padding.json) | 3 |
 | Simultaneous substitution | [FlagChallenge](FlagChallenge.lean) | [comparator/flag.json](comparator/flag.json) | 2 |
-| Mapping classes on wide sites | [MappingChallenge](MappingChallenge.lean) | [comparator/mapping.json](comparator/mapping.json) | 1 |
+| Mapping classes and roofs | [MappingChallenge](MappingChallenge.lean) | [comparator/mapping.json](comparator/mapping.json) | 2 |
 | Fixed boundaries and naturality | [FixedChallenge](FixedChallenge.lean) | [comparator/fixed.json](comparator/fixed.json) | 2 |
 | Recognition in all finite dimensions | [RecognitionChallenge](RecognitionChallenge.lean) | [comparator/recognition.json](comparator/recognition.json) | 7 |
 | Localization and translations | [LocalizationChallenge](LocalizationChallenge.lean) | [comparator/localization.json](comparator/localization.json) | 3 |

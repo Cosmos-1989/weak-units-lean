@@ -300,7 +300,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Fifty-two separate Comparator configurations select 161 statements. The root
+    Fifty-two separate Comparator configurations select 164 statements. The root
     comparator.json selects the joint result for Theorems 1.1 and 1.2
     with the original Θ₄ target and a separate version of Lemma 13.1.
     A common functor maps to the identity and to the realization of the
@@ -316,7 +316,7 @@ status:
     four-cell components and units. The remaining files in comparator/
     select five results on port histories, drawings and regions (wires.json), three
     on typed readings and simultaneous contexts (contexts.json), five on
-    cubes, occurrence orders and factorizations (replacements.json), two on strict resolutions (cells.json), three on ordinary
+    cubes, occurrence orders and factorizations (replacements.json), two on strict resolutions, one on unit preimages and one on pullback of covers (cells.json), three on ordinary
     localization and one on word selectors (ordinary.json), one on strict selectors in
     dimension three (selector.json), eight on the walking point and the recursive unit
     test (walking_point.json), two on strict product actions (actions.json),
@@ -336,7 +336,7 @@ status:
     two on coherent substitution (flag.json),
     seven on positive labellings and recognition (recognition.json),
     two on fixed boundaries and naturality (fixed.json),
-    one on mapping classes over a wide site (mapping.json),
+    one on mapping classes over a wide site and one on normalization of words (mapping.json),
     five
     on Kan fibrations (kan.json), three on attachment and diagonal lifting (filling.json), three
     on localization and translations (localization.json), one
@@ -1397,6 +1397,30 @@ fidelity:
     enrichments and the fourth stage of the simplicial recursion,
     with both factorizations through the complete grid and one strict
     span for arbitrary small marked indices.
+    DefinitionSevenSource uses the existential condition on the
+    image of each unit in the realized hom. The comparison with the
+    cellular presentation and with height-four towers preserves both
+    the underlying strict functors and the DK criterion.
+    DefinitionSevenFullImage and DefinitionSevenCorollary compare this
+    source with both full targets and the recursive Tamsamani model.
+    RecursiveVertexSpans identifies equivalence of any two realized
+    vertices with existence of a single strict DK span. The proof only
+    requires the universal property of the ambient localization.
+    RecursiveLocalizedChain extends the mapping comparisons by the
+    natural isomorphism between the prescribed completion and the
+    completed cylinders. Arbitrary localization units suffice for the
+    family up to natural equivalence in both inputs.
+    StrictRoofTheorem represents every localized word in Definition 7.1
+    by a strict roof. A left leg lifts every cell with specified
+    boundary, uniquely in degree four. StrictRoofPureComparison tests
+    equality by one path on the pure nerve of a prescribed pullback.
+    RoofLocalization proves the mathlib universal property. The quotient
+    computes the homotopy category. AllEdgesOfTheImage retains a given
+    edge and fixes the choices of endpoint representatives uniformly.
+    PureCompositionTriangles tests whether three given edges bound a
+    2-simplex. PrescribedSpanClasses retains two classes of morphisms
+    of entire diagrams in Proposition 12.3. It applies to two comparisons
+    with one common fibrant target and includes the vertexwise tests.
     EnrichedFullTarget proves the full image version of Theorem 1.2 for
     the specified realization of strict enrichments. RecursiveGridTargets
     and IteratedThetaTarget do this for all levels of the Tamsamani recursion.
@@ -1978,6 +2002,8 @@ fidelity:
     with at most four available directions. TablesChallenge exceeds
     300 lines to specify the free terms modulo equations, interval
     products, nested grouping maps and branch count directly.
+    CellsChallenge exceeds 300 lines to specify the face maps, four
+    layers, free resolutions, the endomorphism test and pullbacks together.
     SquareChallenge also exceeds 300 lines to include the types,
     quotient, rows, refinement relation and boundary test.
     PaddingChallenge exceeds 300 lines to define the quotient,
@@ -2780,6 +2806,17 @@ alignment:
       comparator_config: "comparator/cells.json"
       status: "adapted"
       note: "Under the identity-class hypothesis on the strict target, the source has identity classes and the map detects all four recursive relations."
+    - source: "Definition 7.1, the action on weak units"
+      lean: "WeakUnits.Cells.StrictMap.unit_preimages"
+      module: "WeakUnits.UnitPreimageCriterion"
+      comparator_config: "comparator/cells.json"
+      status: "adapted"
+      note: >-
+        The independent statement tests the recursion on endomorphisms
+        using only cells. Coherence is required in the target. In the
+        source only identity classes are needed. RecursiveUnitClasses
+        identifies the action criterion with preservation up to equivalence
+        in the four realized homs.
     - source: "Proposition 12.3 and Section 13, single spans over product indices"
       lean: "WeakUnits.Ordinary.Diagrams.refinement"
       module: "WeakUnits.DiagramProductSpans"
@@ -2971,6 +3008,25 @@ alignment:
       comparator_config: "comparator/transport.json"
       status: "adapted"
       note: "For successive Kan fibrations, a change of endpoints preserves existence of a lift when the two base paths agree on lower data, the initial endpoints are relatively connected and both endpoint changes realize paths over constant lower boundaries."
+    - source: "Theorem 1.2, strict pullback of cellular covers"
+      lean: "WeakUnits.Cells.StrictMap.pullback_cover"
+      module: "WeakUnits.StrictPullbackTheorem"
+      comparator_config: "comparator/cells.json"
+      status: "adapted"
+      note: >-
+        The test includes the strict universal property and the behavior
+        of all four unit actions. DefinitionSevenPullback also proves
+        that the product has recursive units if its left target does.
+    - source: "Theorem 1.2, representing mapping classes"
+      lean: "WeakUnits.Ordinary.Relative.Denominators.roof"
+      module: "WeakUnits.RoofNormalization"
+      comparator_config: "comparator/mapping.json"
+      status: "adapted"
+      note: >-
+        This general reduction uses base change and one representation
+        for each formal inverse. DefinitionSevenRoofs proves these
+        hypotheses for the source. StrictRoofTheorem also identifies
+        equality by a path on the full pure nerve.
     - source: "Theorem 11.2, labellings as localized arrows"
       lean: "WeakUnits.Theta.Positive.Derived.localized_maps"
       module: "WeakUnits.PositiveHomTheorem"
