@@ -43,6 +43,7 @@ jobs:
           - comparator/cuts.json
           - comparator/partitions.json
           - comparator/ends.json
+          - comparator/natural.json
           - comparator/filling.json
           - comparator/localization.json
           - comparator/kan.json

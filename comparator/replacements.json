@@ -5,7 +5,8 @@
     "WeakUnits.Rewriting.Syntax.signed_cube",
     "WeakUnits.Rewriting.Syntax.square_unique",
     "WeakUnits.Rewriting.Syntax.braid",
-    "WeakUnits.Rewriting.Syntax.event_order"
+    "WeakUnits.Rewriting.Syntax.event_order",
+    "WeakUnits.Rewriting.Syntax.factor_order"
   ],
   "permitted_axioms": [
     "propext",

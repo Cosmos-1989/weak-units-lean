@@ -8,8 +8,10 @@ units in dimension four*, v1](https://hexagonmath.org/2612.01452v1)
 The library develops the combinatorics of pasting, strict globular
 resolutions, path extension, ordinary localization, relative nerves and
 the multisimplicial construction in the final section. The
-[paper-to-code index](COVERAGE.md) follows all 37 numbered entries of v1.
-It records the principal hypotheses and identifies the modules to inspect.
+[short guide](RESULTS.md) points to one proof per numbered entry and
+specifies what the related independent statements test. The
+[full index](COVERAGE.md) records the hypotheses and supporting
+declarations for all 37 entries of v1.
 The [geometry package](Geometry/Geometry.lean) proves the join and
 contractibility results of §4 on ordinary geometric realizations,
 detects infinite order in the fundamental group of Example 10.2 and
@@ -454,11 +456,11 @@ Omit `--cache` with an existing build. The
 geometry statements are checked in their own CI job and lie outside the
 Comparator selections.
 
-There are thirty-four independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 102 deliberate `sorry` markers are confined to
+There are thirty-five independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
+Each imports only Std. The 104 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all thirty-four statement files and prints the 102
+A default `lake build` includes all thirty-five statement files and prints the 104
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -477,6 +479,7 @@ expected warnings.
 | Functorial attachment and diagonal lifting | [FillingChallenge](FillingChallenge.lean) | [comparator/filling.json](comparator/filling.json) | 3 |
 | Kan fibrations and simplicial homotopy | [KanChallenge](KanChallenge.lean) | [comparator/kan.json](comparator/kan.json) | 5 |
 | Homotopy ends and reflective restriction | [EndsChallenge](EndsChallenge.lean) | [comparator/ends.json](comparator/ends.json) | 4 |
+| Natural lifts with prescribed boundary and base | [NaturalChallenge](NaturalChallenge.lean) | [comparator/natural.json](comparator/natural.json) | 1 |
 | Localization and translations | [LocalizationChallenge](LocalizationChallenge.lean) | [comparator/localization.json](comparator/localization.json) | 3 |
 | Inverses and strict refinements on relative diagrams | [DiagramChallenge](DiagramChallenge.lean) | [comparator/diagrams.json](comparator/diagrams.json) | 2 |
 | Ordinary localization and the two-dimensional selector | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 4 |
@@ -488,7 +491,7 @@ expected warnings.
 | Positive restriction, left Kan extension and markings | [PositiveChallenge](PositiveChallenge.lean) | [comparator/positive.json](comparator/positive.json) | 4 |
 | Planar histories and contraction | [WiresChallenge](WiresChallenge.lean) | [comparator/wires.json](comparator/wires.json) | 5 |
 | Simultaneous substitution | [ContextsChallenge](ContextsChallenge.lean) | [comparator/contexts.json](comparator/contexts.json) | 3 |
-| Cubes and event orders | [ReplacementsChallenge](ReplacementsChallenge.lean) | [comparator/replacements.json](comparator/replacements.json) | 4 |
+| Cubes, event orders and factorizations | [ReplacementsChallenge](ReplacementsChallenge.lean) | [comparator/replacements.json](comparator/replacements.json) | 5 |
 | Relative extension | [RelativeChallenge](RelativeChallenge.lean) | [comparator/relative.json](comparator/relative.json) | 3 |
 | Large classifying diagrams and their reflections | [ClassifyingChallenge](ClassifyingChallenge.lean) | [comparator/classifying.json](comparator/classifying.json) | 3 |
 | Universal mapping property of the relative nerve | [UniversalChallenge](UniversalChallenge.lean) | [comparator/universal.json](comparator/universal.json) | 2 |
@@ -4398,6 +4401,22 @@ actual object endpoints, identifies refinement with common-history
 refinement and proves that the singleton decomposition maps to
 the empty chain.
 
+**Numbering from a given history.** The independent
+[statement](ReplacementsChallenge.lean) of `factor_order` takes the
+class of each nonempty consecutive block under square exchanges.
+[SquareFactorClasses](WeakUnits/SquareFactorClasses.lean) and [SquareOrbitModel](WeakUnits/SquareOrbitModel.lean) describe positive factorizations by these lists of
+classes. [OrbitOccurrenceOrder](WeakUnits/OrbitOccurrenceOrder.lean) and [OrbitFlags](WeakUnits/OrbitFlags.lean) show that the order used to read the
+histories gives precisely the proper nonempty ideals at the cuts.
+[SquareFactorOrder](WeakUnits/SquareFactorOrder.lean) proves both bijections together, including exchange at a
+specified position, the one-factor case and refinement.
+
+For any composable history, [ComposableOrbits](WeakUnits/ComposableOrbits.lean) and [RealizeOrbitLists](WeakUnits/RealizeOrbitLists.lean) recover the list of
+actual composable three-arrows uniquely. [IntrinsicSquareClasses](WeakUnits/IntrinsicSquareClasses.lean) and [SquareClassesInStrictTowers](WeakUnits/SquareClassesInStrictTowers.lean) do this
+inside the given free strict three-category. [DirectHistoryCuts](WeakUnits/DirectHistoryCuts.lean) computes the chain
+from one history by taking the event sets of successive prefixes.
+In [ChosenHistoryOrder](WeakUnits/ChosenHistoryOrder.lean) the initial numbering can come from any chosen history.
+The empty word represents precisely an identity.
+
 [StrictIdentityDetection](WeakUnits/StrictIdentityDetection.lean)
 identifies a zero event count with the actual enriched identity on
 the source two-cell. The type of nonidentity strings in
@@ -5497,6 +5516,25 @@ original pure nerve. The [change of source](Geometry/Geometry/VaryingChangeSourc
 identifies solution simplicial sets, including the version with a varying
 boundary path. The same replacement works for every strict source.
 
+**Free sources given by a universal property.** In [UniversalRelativeTheorem](Geometry/Geometry/UniversalRelativeTheorem.lean) a source
+can consist of any successive free extensions. At a step one specifies
+a set of generators, a parallel pair in the given lower skeleton for
+each generator, and their images in the next stage. The condition in
+[FreeAssignments](WeakUnits/FreeAssignments.lean) asks for a unique strict map extending any compatible assignment
+to another nonunital target. [UniversalEdges](WeakUnits/UniversalEdges.lean), [UniversalPlanes](WeakUnits/UniversalPlanes.lean) and [UniversalSolids](WeakUnits/UniversalSolids.lean) verify this
+property for the term constructions. [FreeIdentification](WeakUnits/FreeIdentification.lean) and [ReindexAssignments](WeakUnits/ReindexAssignments.lean) give the
+identifications used by [NonunitalTower](WeakUnits/NonunitalTower.lean), simultaneously respecting all lower
+inclusions and generators.
+
+[TransportPureFactors](WeakUnits/TransportPureFactors.lean) and [TransportGeneratingGlobes](WeakUnits/TransportGeneratingGlobes.lean) transport proper factors and the attaching globes.
+[TowerGeneratorImages](WeakUnits/TowerGeneratorImages.lean) identifies the given generating cells in both directions.
+[IntrinsicClosedFamilies](WeakUnits/IntrinsicClosedFamilies.lean) therefore allows the closed families to be specified in the
+given nerve. [FreeTowerEndpoints](WeakUnits/FreeTowerEndpoints.lean) keeps both strict projections fixed. [UniversalHeights](WeakUnits/UniversalHeights.lean) deduces
+the empty higher layers from the universal property. The three
+comparison proofs in [UniversalEdgeExtension](WeakUnits/UniversalEdgeExtension.lean) and [UniversalHigherExtensions](WeakUnits/UniversalHigherExtensions.lean) yield [UniversalSourceComparison](WeakUnits/UniversalSourceComparison.lean). Finally [IntrinsicPathSpaces](Geometry/Geometry/IntrinsicPathSpaces.lean) and
+[IntrinsicPairComparison](Geometry/Geometry/IntrinsicPairComparison.lean) realize the solution spaces on the original pair of maps, also
+for nested closed families.
+
 **Changing the two-cell images.** [The substitution](WeakUnits/ChangedStrictMaps.lean)
 is a strict map from the same free source, agrees with the prescribed
 values on every generator and recovers the original map when the original
@@ -5505,6 +5543,19 @@ uses an arbitrary ordinary subpresheaf containing the initial domain,
 with both paths in the given pure replacement. It suffices to assume
 equivalence of the replacements on the first side. The extension on
 the second side already supplies the needed compatibility.
+
+For a tower specified by its outgoing universal properties,
+[IntrinsicReplacements](WeakUnits/IntrinsicReplacements.lean) constructs the unique strict extension of the new values.
+It agrees on the previous skeleton and evaluates to the chosen cell
+at each original generator. [RebasedValues](WeakUnits/RebasedValues.lean) and [RebasedEquivalence](WeakUnits/RebasedEquivalence.lean) identify that map and
+the equivalences over each boundary in the free term model.
+[UniversalSubdomains](WeakUnits/UniversalSubdomains.lean) identifies the lower and generating domains and accounts
+for **every** subpresheaf at height four. [RebasedScenes](WeakUnits/RebasedScenes.lean) tracks both
+labellings. [RestorePaths](WeakUnits/RestorePaths.lean) transports the implication about the two paths.
+[UniversalChanges](WeakUnits/UniversalChanges.lean) applies the two-dimensional change argument directly,
+without using the relative comparison of Theorem 11.2.
+[RealizedRestoration](Geometry/Geometry/RealizedRestoration.lean) and [UniversalChangeTheorem](Geometry/Geometry/UniversalChangeTheorem.lean) give the result on the specified ordinary
+subfunctor, with exactly the original homotopy on the generators.
 
 ### Relative comparison (Theorem 11.2)
 
@@ -6038,6 +6089,16 @@ natural paths and for nested stable families.
 proves the deformation over the union of the core and the lower
 skeleton for binary products in arbitrary positive dimension.
 
+For diagrams of arbitrary free extensions, [UniversalNaturalTheorem](Geometry/Geometry/UniversalNaturalTheorem.lean) gives Lemma 12.1
+with natural homotopies in the ordinary functor category. [SubfamilyTests](WeakUnits/SubfamilyTests.lean) and
+[SubdiagramTests](WeakUnits/SubdiagramTests.lean) reduce extension on nested stable subdiagrams to the restrictions
+tested on each arrow of the index. [PreserveFreeBoundaries](WeakUnits/PreserveFreeBoundaries.lean) requires the transition maps
+to preserve the given generators. [FreeDiagramShapes](WeakUnits/FreeDiagramShapes.lean) extends each of the three
+diagrams to the four-dimensional site. [NaturalFreeTowers](WeakUnits/NaturalFreeTowers.lean) uses the strict
+projections at the target of each transition to check the arrow tests.
+[IntrinsicNaturalTheorem](WeakUnits/IntrinsicNaturalTheorem.lean) then supplies the natural lifting property. [IntrinsicDiagramPrisms](Geometry/Geometry/IntrinsicDiagramPrisms.lean) and [IntrinsicDiagramFamilies](Geometry/Geometry/IntrinsicDiagramFamilies.lean)
+identify the endpoints and the actual spaces of extensions.
+
 [Families.lemma_12_1](Geometry/Geometry/FullNaturalTheorem.lean)
 uses natural transformations on the original pure site in dimension
 four. The two endpoints are the [composites](Geometry/Geometry/DiagramStrictEndpoints.lean)
@@ -6065,6 +6126,19 @@ uses the same component tests for Proposition 12.3. Each target may be
 presented separately, with no choice of compatible presentations at the
 arrows. [RelativeCellSpan](WeakUnits/RelativeCellSpan.lean) also allows
 marked arrows in the indexing category.
+
+**Passing from individual arrows to a natural family.** The independent
+[NaturalChallenge](NaturalChallenge.lean) fixes two diagrams, a map
+of sources, a prescribed subfamily and its compatible base. For each
+arrow from `a` to `b` the test uses the source at `b` and the target at
+`a`. It asks that the space of solutions extend over every simplicial
+inclusion. The conclusion includes an actual natural lift and the same
+extension property for its space of choices. The target test in
+[RetractableTargets](WeakUnits/RetractableTargets.lean) follows from diagram injectivity. It suffices to retract the
+inclusion into the incoming-arrow resolution. In [NaturalExtension](WeakUnits/NaturalExtension.lean) the strict
+fibre in the challenge agrees by definition with the filler space in
+the library. The application to generator subdiagrams supplies the
+arrow tests separately.
 
 [NaturalPaths](WeakUnits/NaturalPaths.lean) proves the naturality step
 in Lemma 12.1 for any small indexing category. Given an injectively
@@ -6914,7 +6988,7 @@ categorical localization is assumed in the proofs.
 ## Other checked results and limits
 
 The following results belong to the solution library. The full library
-audit covers them. They supplement the thirty-four Comparator selections.
+audit covers them. They supplement the thirty-five Comparator selections.
 
 * [Factorizations](WeakUnits/Factorizations.lean) completes the cut
   classification in the decorated history model of Theorem 3.2. Fix a

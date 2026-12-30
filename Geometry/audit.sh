@@ -68,6 +68,7 @@ run_cmd do
   let mut labels : Array String := #[]
   let mut links : Nat := 0
   let mut references : Nat := 0
+  let mut indexed : Std.HashSet (String × String × String) := {}
   for row in index.splitOn "\n" do
     unless row.startsWith "| " do continue
     if row.startsWith "| Result " || row.startsWith "| --- " then continue
@@ -104,8 +105,31 @@ run_cmd do
           unless n.getString! == principal do throwError "Wrong first declaration for {label}"
           first := false
         references := references + 1
+        indexed := indexed.insert (label, path, n.getString!)
       links := links + 1
     if first then throwError "No declarations for {label}"
   unless labels == wanted do throwError "Wrong paper numbering or result kind {labels}"
   logInfo m!"Verified {references} declaration references in {links} links for {labels.size} numbered entries."
+  let guide ← IO.FS.readFile "../RESULTS.md"
+  let mut routed : Array String := #[]
+  for row in guide.splitOn "\n" do
+    unless row.startsWith "| " do continue
+    if row.startsWith "| Result " || row.startsWith "| --- " then continue
+    let [label, entry, _, check] := (row.drop 2).toString.splitOn " | "
+      | throwError "Malformed guide row {row}"
+    routed := routed.push label
+    let [short, file] := entry.splitOn "]("
+      | throwError "Malformed declaration link for {label}"
+    let name := ((short.drop 2).dropEnd 1).toString
+    let path := (file.dropEnd 1).toString
+    unless indexed.contains (label, path, name) do
+      throwError "Guide points outside the indexed proof of {label}: {path}, {name}"
+    if check != "— |" then
+      let [_, test] := check.splitOn "]("
+        | throwError "Malformed challenge link for {label}"
+      let filename := (test.dropEnd 3).toString
+      unless filename.endsWith "Challenge.lean" && (← System.FilePath.pathExists ("../" ++ filename)) do
+        throwError "Missing independent statement for {label}: {filename}"
+  unless routed == wanted do throwError "Guide and paper differ in order or numbering"
+  logInfo m!"Verified {routed.size} principal declarations in the reading guide."
 LEAN

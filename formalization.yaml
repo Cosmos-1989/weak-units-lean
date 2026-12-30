@@ -10,7 +10,11 @@ project:
     linear extensions, and positive factorizations with chains of cuts.
     The same event coordinates give order isomorphisms for disjoint
     products, for slot substitutions and for the refinement order on
-    factorizations. For the comparison on free towers we recover the
+    factorizations. The independent factor_order uses the same order to classify
+    histories and lists of nonempty square-exchange classes.
+    ChosenHistoryOrder identifies this calculation with strict
+    nonidentity factorizations at the original endpoints.
+    For the comparison on free towers we recover the
     top ordinal map by counting the finer blocks below each cut and
     prove the formula for iterated restriction.
     We realize chains of ideals, contract the poset
@@ -279,7 +283,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Thirty-four separate Comparator configurations select 102 statements. The root
+    Thirty-five separate Comparator configurations select 104 statements. The root
     comparator.json selects the joint result for Theorems 1.1 and 1.2
     with the original Θ₄ target. The comparison of complete Θₙ and
     n-fold models in all finite dimensions is in comparator/theta_grid.json.
@@ -290,14 +294,15 @@ status:
     The file comparator/core.json selects ten results on supports, histories, cuts, padding,
     four-cell components and units. The remaining files in comparator/
     select five results on port histories, drawings and regions (wires.json), three
-    on typed readings and simultaneous contexts (contexts.json), four on
-    cubes and occurrence orders (replacements.json), two on strict resolutions (cells.json), three on ordinary
+    on typed readings and simultaneous contexts (contexts.json), five on
+    cubes, occurrence orders and factorizations (replacements.json), two on strict resolutions (cells.json), three on ordinary
     localization and one on word selectors (ordinary.json), one on strict selectors in
     dimension three (selector.json), eight on the walking point and the recursive unit
     test (walking_point.json), four on path transport (transport.json),
     three on collapses (collapse.json), three on
     cuts and refinement orders (cuts.json), two on slot partitions
-    and their active maps (partitions.json), four on homotopy ends and limits (ends.json), five
+    and their active maps (partitions.json), four on homotopy ends and limits (ends.json),
+    one on natural extensions (natural.json), five
     on Kan fibrations (kan.json), three on attachment and diagonal lifting (filling.json), three
     on localization and translations (localization.json), one
     on proper subpastings (support.json), one on paths (pasting.json),
@@ -314,7 +319,7 @@ status:
     statement in the four-fold model and descent along strict covers
     (presentation.json), and two statements comparing the strict and
     Tamsamani models in dimension four (corollary.json). Each configuration checks only
-    its own selection against Solution. The deliberate holes in the thirty-four
+    its own selection against Solution. The deliberate holes in the thirty-five
     independent challenge modules are excluded from the proof counts.
     Library results outside these selections include refinement of history
     factorizations, contractions on flags, ordinary truncations, horizontal
@@ -945,6 +950,13 @@ fidelity:
     for every continuous family of lifts of the resulting restriction
     map, with the compact-open topology. This also applies to natural
     paths in Lemma 12.1 and to binary restriction in Lemma 12.2.
+    The independent natural_extension in natural.json checks the
+    passage from arrowwise solutions to a natural lift with all
+    parameter extensions. RetractableTargets shows why diagram
+    injectivity supplies the retraction condition. NaturalExtension
+    identifies its explicit strict fibres with the solution spaces
+    in NaturalFillers by definitional equality. The verification of
+    the arrow tests on generator subdiagrams belongs to the library.
     Inert.lemma_12_2 tests the inclusion of the union subfunctor
     of the ordinary pure representable using the derived globe
     criterion. Inert.binary_local gives the lifting equations for
@@ -964,6 +976,10 @@ fidelity:
     fibre with the simplicial set of natural homotopies on the
     unaugmented site. FullNaturalTheorem gives fillers against every
     monomorphism of parameters and contractibility after realization.
+    IntrinsicNaturalTheorem and UniversalNaturalTheorem give the
+    natural form on diagrams of arbitrary free towers. Transitions
+    preserve the original generators. The diagram tests include
+    extensions between any two nested stable closed subfamilies.
     For the strict planar
     inputs we use only the two middle surjectivity
     hypotheses of recognition, stated over the specified parallel
@@ -1467,9 +1483,21 @@ fidelity:
     PureRelativeTheorem keeps the two endpoint maps on the original
     nerve. Source transport identifies the spaces of extensions for
     fixed and varying paths, with the same target for every source.
+    UniversalSourceComparison and UniversalRelativeTheorem extend
+    Theorem 11.2 to towers specified by outgoing universal properties
+    at all three stages. They retain the given strict projections,
+    the actual generating globes and the proper factors of the given
+    source, including nested pairs of closed families.
     ChangedStrictMaps substitutes two-cell images as actual strict
     maps. PureChangeTheorem proves Lemma 11.1 on any subpresheaf
     containing the initial domain, for the original pure target.
+    UniversalChangeTheorem gives the same conclusion for an arbitrary
+    tower of two free extensions. IntrinsicReplacements determines
+    the changed strict maps by their universal property. RebasedValues
+    and RebasedEquivalence preserve the generators and fixed-boundary
+    equivalences. UniversalSubdomains accounts for every subfunctor.
+    UniversalChanges uses the planar change argument independently
+    of Theorem 11.2.
     LowerSetJoin realizes the punctured comparison with the chains
     of proper nonempty Mathlib lower sets. Its left factor for a
     three-cell can also be taken to be its nontrivial strings of
@@ -1823,7 +1851,9 @@ fidelity:
     on the same strict data through dimension four. IntrinsicLocalization
     proves invariance of localization under this change of source and
     applies it to all three universal comparisons in dimension four.
-    COVERAGE.md indexes the numbered results of the paper. The geometry
+    RESULTS.md pairs each numbered entry with a principal declaration
+    and indicates the scope of related independent statements.
+    COVERAGE.md indexes the supporting results. The geometry
     audit checks the result kinds and numbering and every linked
     declaration by full name, declaration kind and defining module.
     Both libraries check import coverage and audit theorems and
@@ -2064,6 +2094,12 @@ alignment:
       comparator_config: "comparator/ends.json"
       status: "adapted"
       note: "Two compatible natural transformations give a homotopy inverse to restriction of coherent diagrams. BlockCofinality applies this to theta shapes."
+    - source: "Lemma 12.1, from individual arrows to natural solutions"
+      lean: "WeakUnits.Theta.Indexed.natural_extension"
+      module: "WeakUnits.NaturalExtension"
+      comparator_config: "comparator/natural.json"
+      status: "adapted"
+      note: "For the specified compatible square and every arrow of a small indexing category, assume the strict space of solutions extends across all simplicial inclusions. The target retracts off any embedding that is pointwise a simplicial homotopy equivalence. We obtain a natural lift, relative extensions and the same property for the natural solution space. The proof applies to arbitrary parameter subobjects. Diagram injectivity implies the target test. The generator case supplies the individual arrow hypotheses in the library."
     - source: "Proposition 7.4, marked extension before fibrant replacement"
       lean: "WeakUnits.Theta.Positive.Marking.presentation"
       module: "WeakUnits.MarkedPresentation"
@@ -2160,6 +2196,12 @@ alignment:
       comparator_config: "comparator/replacements.json"
       status: "adapted"
       note: "Words equivalent by actual square swaps correspond bijectively to linear extensions. Swaps avoiding listed cuts correspond to equality of prefix ideals. ThreeOrder and TopOrder specialize to composable histories and actual factor lists."
+    - source: "Theorem 3.2, histories and positive factorizations with one order"
+      lean: "WeakUnits.Rewriting.Syntax.factor_order"
+      module: "WeakUnits.SquareFactorOrder"
+      comparator_config: "comparator/replacements.json"
+      status: "adapted"
+      note: "The event order on a word of replacements controls adjacent exchanges and bijects histories with linear extensions. Positive factors are consecutive nonempty blocks taken modulo square swaps. Their lists correspond to strict chains of proper nonempty ideals by taking prefix sets. The empty chain is a single factor, and refinement is sublist inclusion. The statement also applies to arbitrary action words. For composable histories the library recovers the actual strict factors and the comparison for every numbering in ChosenHistoryOrder."
     - source: "Lemma 3.4"
       lean: "WeakUnits.Rewriting.free_with_letters"
       module: "WeakUnits.UniversalThree"

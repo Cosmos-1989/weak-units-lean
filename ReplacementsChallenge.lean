@@ -231,4 +231,47 @@ theorem event_order (l : List (Action Z)) :
           ¬ R i j ∧ ¬ R j i)) ∧
       (∀ s t k m K, H s k → H t m →
         (Locked ExchangePair K k m ↔ prefixes s K = prefixes t K)) := by sorry
+/-- A factor is the class of a nonempty string under square exchanges.
+The cuts count the actions preceding each internal division. -/
+def orbit (l : List (Action Z)) := Locked ExchangePair [] l
+
+inductive SplitAt : List (Action Z) → List Nat → List (List (Action Z) → Prop) → Prop
+  | one {l : List (Action Z)} (h : l ≠ []) : SplitAt l [] [orbit l]
+  | more {l k : List (Action Z)} {K p} (h : l ≠ []) (t : SplitAt k K p) :
+      SplitAt (l ++ k) (l.length :: K.map (l.length + ·)) (orbit l :: p)
+
+def decomposes (l : List (Action Z)) (p : List (List (Action Z) → Prop)) :=
+  ∃ k K, orbit l k ∧ SplitAt k K p
+
+def refines (l : List (Action Z)) (p q : List (List (Action Z) → Prop)) :=
+  ∃ k K L, orbit l k ∧ SplitAt k K p ∧ SplitAt k L q ∧ K.Sublist L
+
+def flags {n : Nat} (R : Fin n → Fin n → Prop) (D : List (Fin n → Bool)) :=
+  D.Pairwise (fun p q => (∀ i, p i = true → q i = true) ∧ p ≠ q) ∧
+    ∀ p ∈ D, (∀ i j, R i j → p j = true → p i = true) ∧ (∃ i, p i = true) ∧ ∃ j, p j = false
+
+def reads {n : Nat} (H : List (Fin n) → List (Action Z) → Prop)
+    (p : List (List (Action Z) → Prop)) (D : List (Fin n → Bool)) :=
+  ∃ w k K, H w k ∧ SplitAt k K p ∧ prefixes w K = D
+
+/-- One order gives the histories, the adjacent exchanges and all
+factorizations with their refinement order. For a composable input
+word every nonempty block determines both endpoints. -/
+theorem factor_order (l : List (Action Z)) :
+    ∃ (R : Fin l.length → Fin l.length → Prop)
+      (H : List (Fin l.length) → List (Action Z) → Prop),
+      (∀ i, ¬ R i i) ∧ (∀ i j k, R i j → R j k → R i k) ∧
+      (l = [] ↔ ∀ _ : Fin l.length, False) ∧ H (List.finRange l.length) l ∧
+      (∀ w k, H w k → orbit l k ∧ (List.finRange l.length).Perm w ∧ Orders.Extends R w) ∧
+      (∀ k, orbit l k ↔ ∃ w, H w k ∧ ∀ v, H v k → v = w) ∧
+      (∀ w, (List.finRange l.length).Perm w ∧ Orders.Extends R w ↔
+        ∃ k, H w k ∧ ∀ m, H w m → m = k) ∧
+      (∀ s t i j k, H (s ++ i::j::t) k →
+        ((∃ m, H (s ++ j::i::t) m ∧ Adjacent ExchangePair (s.length+1) k m) ↔
+          ¬ R i j ∧ ¬ R j i)) ∧
+      (∀ p D, reads H p D → decomposes l p ∧ flags R D ∧ (p = [orbit l] ↔ D = [])) ∧
+      (∀ p, decomposes l p ↔ ∃ D, reads H p D ∧ ∀ F, reads H p F → F = D) ∧
+      (l ≠ [] → ∀ D, flags R D ↔ ∃ p, reads H p D ∧ ∀ q, reads H q D → q = p) ∧
+      (∀ p q D F, reads H p D → reads H q F → (refines l p q ↔ D.Sublist F)) := by sorry
+
 end WeakUnits.Rewriting.Syntax

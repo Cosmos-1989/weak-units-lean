@@ -389,3 +389,11 @@ public import Geometry.ConservativeOnStrictMaps
 public import Geometry.FourArrowTest
 public import Geometry.ConservativeMappingSpaces
 public import Geometry.MappingTestsInDimensionFour
+public import Geometry.IntrinsicPathSpaces
+public import Geometry.IntrinsicPairComparison
+public import Geometry.UniversalRelativeTheorem
+public import Geometry.IntrinsicDiagramPrisms
+public import Geometry.IntrinsicDiagramFamilies
+public import Geometry.UniversalNaturalTheorem
+public import Geometry.RealizedRestoration
+public import Geometry.UniversalChangeTheorem
