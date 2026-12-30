@@ -150,3 +150,8 @@ public import Geometry.StrictAntichainCells
 public import Geometry.StrictDiscretePlane
 public import Geometry.EnrichedAntichainPlane
 public import Geometry.StrictCollapseCategory
+public import Geometry.EnrichedBoundaryTheorem
+public import Geometry.ComponentProductMaps
+public import Geometry.IntrinsicComponentOperations
+public import Geometry.StrictSelectionTheorem
+public import Geometry.TamsamaniBaseCategory

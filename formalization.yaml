@@ -1075,6 +1075,27 @@ fidelity:
     StrictCollapseDescent proves the common collapse property of
     Lemma 5.2 for strict functors. StrictCollapseCategory identifies
     the initial factorizations by the splitting of the first map.
+    EnrichedBoundaryTheorem constructs a strict four-category with the
+    given lower nerve. EnrichedBoundaryFibres identifies its internal
+    four-cells with the components over each actual parallel pair.
+    EnrichedBoundaryMaps proves naturality on both legs and on the
+    prescribed pairs of faces.
+    GlobularProducts proves associativity and interchange in iterated
+    enrichments. ComponentProducts transports all four operations to
+    the path components over prescribed pairs. ComponentProductMaps
+    proves that the induced maps on components preserve them.
+    StrictProductNerve recovers each internal product from the nerve.
+    IntrinsicBoundaryMatching tests composability inside the lower
+    category. ComponentWitnesses characterizes each of the four
+    products by a vertex at the corresponding binary shape.
+    StrictSelectionTheorem gives a single representative for the
+    embedding of all five selected layers, the top component graph,
+    the recursive unit tests and the comparison of realizations.
+    SelectionClosed proves closure under every ambient product.
+    NestedTamsamani gives an isomorphism with the category of
+    simplicial objects satisfying the recursive tests. The zero
+    row is isomorphic to a constant set diagram. LayerSegalCriterion
+    tests the entire Segal map in the preceding dimension.
     The comparison with a separate implementation of categorical
     algebras remains outside this development. The spans on the
     strict side give the finite word tests and

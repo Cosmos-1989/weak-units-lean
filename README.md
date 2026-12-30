@@ -791,6 +791,52 @@ bypassing all boxes in any chosen representative history.
 choice of the free three-skeleton, the comparison is tested on the
 specified generating cells at each of the three stages.
 
+[EnrichedBoundaryTheorem](Geometry/Geometry/EnrichedBoundaryTheorem.lean)
+takes the lower category to be an actual strict three-category.
+It constructs a strict four-category by four iterations of cartesian
+enrichment. Its lower nerve is naturally isomorphic to the given
+one. For each pair of parallel internal three-cells,
+[EnrichedBoundaryFibres](Geometry/Geometry/EnrichedBoundaryFibres.lean)
+identifies the four-cells having those two faces with the Mathlib
+path components of the prescribed fibre. The comparison on vertices
+is the quotient map. [EnrichedBoundaryMaps](Geometry/Geometry/EnrichedBoundaryMaps.lean)
+gives the strict functor induced by a change of labelling, the two
+natural squares and the formula on the components.
+
+[GlobularProducts](WeakUnits/GlobularProducts.lean) proves the strict
+laws in all dimensions of an iterated cartesian enrichment.
+[GlobularDirections](WeakUnits/GlobularDirections.lean) gives the exact
+domain of each operation. [FixedBoundaryProducts](WeakUnits/FixedBoundaryProducts.lean)
+fixes the two input pairs and the output pair before multiplying.
+[ComponentProducts](Geometry/Geometry/ComponentProducts.lean) gives
+associativity and all six interchanges as equalities in the specified
+output component set. [ComponentProductMaps](Geometry/Geometry/ComponentProductMaps.lean)
+shows that the maps on components induced by the maps of fibres
+preserve these operations.
+
+[StrictProductNerve](WeakUnits/StrictProductNerve.lean) shows that
+binary diagrams in a strict nerve detect and reflect products in every
+direction. [IntrinsicBoundaryMatching](WeakUnits/IntrinsicBoundaryMatching.lean)
+decides which two pairs may be composed from the three-category alone.
+For these pairs, [IntrinsicComponentOperations](Geometry/Geometry/IntrinsicComponentOperations.lean)
+specifies the product by a vertex of the pullback at the binary shape.
+It proves uniqueness of the output pair and of the output component,
+compatibility with strictification and naturality under changes of
+the labelling and target.
+
+[StrictSelectionTheorem](Geometry/Geometry/StrictSelectionTheorem.lean)
+uses the specific representative obtained from the generators of §8.
+The selected layers inject into the iterated strict four-category,
+including when the boundary varies. Each matching pair admits the
+ambient product and [SelectionClosed](WeakUnits/SelectionClosed.lean)
+proves the converse and identifies the cell. In degree four
+[SelectionInStrictFour](WeakUnits/SelectionInStrictFour.lean)
+takes every cell with selected boundary.
+[SelectedComponentProducts](Geometry/Geometry/SelectedComponentProducts.lean)
+identifies each selected multiplication with the binary diagram on
+components of the fixed-boundary pullback. These are the same layers
+that enter recursive realization and the equivalence of Theorem 1.1.
+
 ### Strict nerve and construction from the target (§§6, 8)
 
 [StrictNerve](WeakUnits/StrictNerve.lean) proves a characterization in
@@ -5715,6 +5761,16 @@ places both finite words in a single small full subcategory, so their
 arrows are compared using the same natural isomorphisms.
 [CellwiseLocalization](WeakUnits/CellwiseLocalization.lean) applies
 both deductions to the first theorem.
+
+[NestedTamsamani](Geometry/Geometry/NestedTamsamani.lean) regroups the
+outer axis using Mathlib's currying functor. It identifies the category
+of admissible multisimplicial sets in degree n + 1 with a full
+subcategory of simplicial objects in the preceding category by an
+isomorphism of categories. [NestedDiscreteness](Geometry/Geometry/NestedDiscreteness.lean)
+identifies the zero row with a constant set diagram. The remaining
+condition is that the full Segal maps in [LayerSegalCriterion](Geometry/Geometry/LayerSegalCriterion.lean)
+be equivalences in degree n. [TamsamaniBaseCategory](Geometry/Geometry/TamsamaniBaseCategory.lean)
+starts the recursion with sets and bijections.
 
 ### The Tamsamani comparison (Proposition 15.1)
 
