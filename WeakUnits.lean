@@ -4052,3 +4052,5 @@ public import WeakUnits.SuccessiveUnitTest
 public import WeakUnits.ChangedStrictMaps
 public import WeakUnits.PreservesStrictGenerators
 public import WeakUnits.ReadStrictGenerators
+public import WeakUnits.EnrichedRefinement
+public import WeakUnits.WeakRetractionSpans

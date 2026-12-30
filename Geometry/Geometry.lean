@@ -219,3 +219,14 @@ public import Geometry.StrictSlotEvents
 public import Geometry.NaturalStrictSpan
 public import Geometry.EnrichedDiagramSpan
 public import Geometry.StandardComparisonSpan
+public import Geometry.CylinderDiagramCriterion
+public import Geometry.EnrichedCylinderSpan
+public import Geometry.EnrichedRepresentatives
+public import Geometry.EnrichedSectionLocalization
+public import Geometry.IteratedStageIsomorphism
+public import Geometry.IteratedTamsamaniStep
+public import Geometry.IteratedHomPullback
+public import Geometry.IteratedIsoClasses
+public import Geometry.IteratedObjectMap
+public import Geometry.IteratedTamsamaniTheorem
+public import Geometry.IteratedTamsamaniCorollary

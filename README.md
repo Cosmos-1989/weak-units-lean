@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 100174)
+Total output lines: 6424
+
 # Strict composition and weak units in dimension four
 
 [![Lean and Comparator](https://github.com/Cosmos-1989/weak-units-lean/actions/workflows/check.yml/badge.svg)](https://github.com/Cosmos-1989/weak-units-lean/actions/workflows/check.yml)
@@ -3081,16 +3084,7 @@ cofibrant, and between fibrant objects weak equivalence is pointwise.
   solution squares by weak monomorphisms using a pushout followed by the
   first factorization. [LocalLiftingClass](Geometry/Geometry/LocalLiftingClass.lean)
   proves closure by lifting against cotensor maps.
-* [ModelPresentations](Geometry/Geometry/ModelPresentations.lean)
-  specializes the construction to injective, Segal, complete and
-  top-truncated models. The [three attachment maps](Geometry/Geometry/PastingModelCategory.lean)
-  are trivial cofibrations in each of the last three structures, for
-  every choice of pushout. [FreeAttachmentModels](Geometry/Geometry/FreeAttachmentModels.lean)
-  gives the same test for any free solution with the prescribed faces.
-* [ModelRepresentation](Geometry/Geometry/ModelRepresentation.lean)
-  gives the comparison in both directions for a fibrant object.
-  Every presheaf admits a weak equivalence to the completed cylinder
-  of a strict representative in the top-truncated structure on Θ₄.
+* [ModelPresen…174 tokens truncated…ted structure on Θ₄.
   [ModelLocalization](Geometry/Geometry/ModelLocalization.lean)
   proves Theorem 1.2 with this entire model category as target and
   identifies the marked arrows with its weak equivalences.
@@ -5529,6 +5523,41 @@ For a cospan of objectwise weak equivalences, [the two comparisons](Geometry/Geo
 give the prescribed paths and a strict weak span. No separate choice
 of labels or proof of the tests is needed here.
 
+[StrictCylinderComparison](Geometry/Geometry/StrictCylinderComparison.lean)
+compares the completion of the actual pushout of cylinders on all marked
+units with the algebraic realization. Its natural isomorphism takes the
+specified label to the algebraic unit. The [criterion on diagrams](Geometry/Geometry/CylinderDiagramCriterion.lean)
+therefore tests the given comparison out of the cylinder completion.
+
+For strict enrichments the [tower square](Geometry/Geometry/TowerUnitSquare.lean)
+identifies the two restrictions before testing. The map from the
+original enriched nerve is the restriction of the cylinder label followed
+by the given map of complete models and then by the joint replacement.
+[EnrichedCylinderLabels](Geometry/Geometry/EnrichedCylinderLabels.lean)
+proves the criterion for this map, and
+[EnrichedCylinderSpan](Geometry/Geometry/EnrichedCylinderSpan.lean) gives
+paths and one strict DK span for the original diagrams.
+
+**Strict common refinements.** In the [marked-index theorem](WeakUnits/EnrichedRefinement.lean),
+the index may itself be a small relative category. The inverse to
+reconstruction has DK components. This permits [descent of one span](WeakUnits/WeakRetractionSpans.lean)
+along a natural weak retraction. For an ordinary index, the [span criterion](Geometry/Geometry/EnrichedPathsCriterion.lean)
+is equivalent to a zigzag after applying any of the indicated realizations.
+[Representatives](Geometry/Geometry/EnrichedRepresentatives.lean) of whole diagrams
+reflect every weak transition and are unique up to a single strict DK span.
+No shortening of a zigzag inside the target is assumed.
+
+**The section on complete models.** For the same pair of functors,
+[EnrichedSectionArrows](Geometry/Geometry/EnrichedSectionArrows.lean) gives
+the final comparison with the realization of a reconstructed strict
+enrichment. [Seven natural arrows](Geometry/Geometry/EnrichedSectionZigzag.lean)
+join the identity to realization after the section. They pass through the
+specified replacement, marking, bridge, selected realization, presentation
+on towers and actual completed pushout. All intermediate objects are complete
+with truncated top fibres. [Theorem 1.2](Geometry/Geometry/EnrichedSectionLocalization.lean)
+uses this zigzag and a single strict span for the round trip of every
+small relative diagram.
+
 ### The pure site and diagram comparisons (§12)
 
 [Geometry.lemma_12_1](Geometry/Geometry/NaturalExtensions.lean)
@@ -6173,6 +6202,61 @@ subquasicategory cut out by the top hom condition.
 uses the cylinder realization on the cell source for Corollary 15.2.
 The same relative functors give the comparison of universal
 localizations and of ordinary localizations.
+
+**The preceding category in Proposition 15.1.** [IteratedSpineMap](Geometry/Geometry/IteratedSpineMap.lean)
+transports the actual multifork of consecutive edges and vertices
+and computes its induced map. [IteratedSegalTest](Geometry/Geometry/IteratedSegalTest.lean)
+transports the Segal condition. Only the limits for the displayed
+strings are required. [Discrete objects](Geometry/Geometry/IteratedDiscreteObjects.lean)
+at a successor stage are constant simplicial objects on discrete objects
+of the preceding stage. This agrees with constancy on all axes after
+flattening. [IteratedStageIsomorphism](Geometry/Geometry/IteratedStageIsomorphism.lean)
+restricts an isomorphism to the full categories satisfying the tests.
+
+[The recursive category](Geometry/Geometry/IteratedTamsamaniData.lean)
+starts with sets and bijections. At a successor it takes simplicial
+objects in the previous category with discrete degree zero and Segal maps
+weak in that category. [The recursion](Geometry/Geometry/IteratedTamsamaniStep.lean)
+uses all natural transformations and checks essential surjectivity and
+weak equivalences on the hom objects at the preceding level.
+
+[Recovery of the rows](Geometry/Geometry/IteratedRowIsomorphism.lean)
+is natural in all simplicial operators and all transformations.
+In the previous category the [tuple object](Geometry/Geometry/IteratedEndpointProduct.lean)
+is a product of degree-zero rows. The [endpoint map](Geometry/Geometry/IteratedEndpointMaps.lean)
+is determined by the vertex operators. Every [tuple fibre](Geometry/Geometry/IteratedTuplePullback.lean)
+is a pullback, and the [hom map](Geometry/Geometry/IteratedHomPullback.lean)
+is the unique map between the fibres lying over the given degree-one map.
+
+[The object-class functor](Geometry/Geometry/IteratedClassFunctor.lean)
+preserves small products and coproducts at every step. [Arrows in
+the ordinary category](Geometry/Geometry/IteratedHomClasses.lean) are
+the object classes of the preceding hom pullback, naturally in the map
+of simplicial objects. The [next quotient](Geometry/Geometry/IteratedIsoClasses.lean)
+is by isomorphism in this ordinary category and satisfies the quotient
+universal property. At level zero it recovers the original set.
+
+[Global elements](Geometry/Geometry/IteratedPoints.lean) of the actual
+degree-zero object are in bijection with objects of the ordinary truncation.
+The [map on these objects](Geometry/Geometry/IteratedObjectMap.lean) is
+postcomposition by the degree-zero component.
+
+[IteratedRelativeCategory](Geometry/Geometry/IteratedRelativeCategory.lean)
+gives strictly inverse relative functors between these recursive objects
+and the multisimplicial sets. [The inclusion](Geometry/Geometry/IteratedGridInclusion.lean)
+flattens the given simplicial object one dimension at a time.
+[Proposition 15.1](Geometry/Geometry/IteratedTamsamaniTheorem.lean) applies
+to the recursion starting with sets. The forward functor is the discrete
+inclusion followed by completion, and the target full subquasicategory
+is specified by the iterated top hom condition.
+
+[The common target](Geometry/Geometry/IteratedStrictComparison.lean)
+is the complete four-fold model. [Corollary 15.2](Geometry/Geometry/IteratedTamsamaniCorollary.lean)
+uses strict weakly unital enrichments and the fourth stage of this
+recursion. The same pair of functors gives both equivalences of
+localizations and commutes with the two realizations up to natural weak
+zigzags. Over any small marked index a zigzag on the discrete side
+is equivalent to a single strict DK span on the enriched side.
 
 ### The Tamsamani comparison (Proposition 15.1)
 

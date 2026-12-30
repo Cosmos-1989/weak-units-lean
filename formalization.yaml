@@ -1112,6 +1112,32 @@ fidelity:
     arbitrary small families. TamSmallProducts proves closure of
     the recursive models and equivalences under these products.
     RecursiveRelativeCategory starts with sets and bijections.
+    IteratedSpineMap and IteratedSegalTest transport a limiting
+    multifork and its comparison under an isomorphism of relative
+    categories. IteratedDiscreteObjects identifies the recursive
+    constant-object condition with constancy on all axes.
+    IteratedTamsamaniData and IteratedTamsamaniStep take simplicial
+    objects directly in the preceding category. The weak arrow test
+    uses essential surjectivity of the ordinary functor and the
+    previous weak class on its hom maps.
+    IteratedRowIsomorphism recovers the actual simplicial rows.
+    IteratedEndpointMaps and IteratedTuplePullback construct tuple
+    fibres in the preceding category. IteratedHomPullback identifies
+    the hom map uniquely by its projection to degree one.
+    IteratedClassFunctor proves preservation of small products and
+    coproducts. IteratedHomClasses and IteratedIsoClasses identify
+    the ordinary arrows with classes in each hom and the next object
+    classes with the quotient by ordinary isomorphism.
+    IteratedPoints and IteratedObjectMap identify the object set
+    naturally with global elements of the discrete degree-zero object.
+    IteratedGridInclusion computes the multisimplicial inclusion on
+    the actual recursive categories. IteratedTamsamaniTheorem proves
+    Proposition 15.1 for these categories in every finite dimension,
+    including the full target and its top-hom test.
+    IteratedTamsamaniCorollary proves Corollary 15.2 using strict
+    enrichments and the fourth stage of the simplicial recursion,
+    with both factorizations through the complete grid and one strict
+    span for arbitrary small marked indices.
     RecursiveCoordinates gives strictly inverse relative functors
     to and from the multisimplicial set presentation.
     RecursiveGridImage identifies the full target by the top
@@ -1316,6 +1342,26 @@ fidelity:
     transformation on realizations and identifies the five tests with
     componentwise weak equivalence. StandardComparisonSpan applies
     both diagram conclusions to a cospan of these transformations.
+    StrictCylinderComparison identifies the specified labels under the
+    natural isomorphism of the cylinder and algebraic realizations.
+    CylinderDiagramCriterion transfers the equivalence of tests to a
+    transformation out of the diagram of completed cylinder pushouts.
+    CylinderNerveLabel and TowerUnitSquare transport the actual label
+    on a strict enrichment along reconstruction. EnrichedCylinderLabels
+    tests the resulting comparison. EnrichedCylinderSpan constructs the
+    paths and strict DK span directly from a weak cospan of the specified
+    fibrant realizations.
+    WeakRetractionSpans descends common refinements along a directed
+    natural weak retraction. EnrichedRefinement applies this to every
+    small marked index. EnrichedPathsCriterion tests a single strict
+    span on the cylinder, grid and two Tamsamani presentations.
+    EnrichedRepresentatives gives a strict representative of an entire
+    diagram and reflects the weak class of every transition.
+    EnrichedSectionZigzag assembles the seven natural weak arrows
+    from the identity to the specified realization of the strict
+    section. EnrichedSectionLocalization uses this very pair in
+    Theorem 1.2 and gives a single strict span for the other composite
+    on every small marked diagram.
     The comparison with a separate implementation of categorical
     algebras remains outside this development. The spans on the
     strict side give the finite word tests and
