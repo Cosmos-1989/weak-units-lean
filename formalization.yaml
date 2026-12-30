@@ -1225,6 +1225,35 @@ fidelity:
     ambient widths of the source and output towers differ. Mixed
     interchange follows from naturality along the long binary face.
     The assembly transfers coverage and detects all inner markings.
+    For any associative family of composition arrows on strict hom
+    models the inner tower exists. Its fibre isomorphisms recover
+    multiplication on all parameter objects once the outer layer
+    admits weak units.
+    For a family with associative strict composition, admissibility is
+    exactly existence of weak units for its own realized translations.
+    The comparison respects the three edges and idempotence on
+    components. The reconstructed model recovers the enrichment up
+    to object bijection and strictly multiplicative hom isomorphisms.
+    The reverse comparison identifies native units with units of the
+    extracted strict enrichment. Isomorphism in its truncation agrees
+    with the recursive equivalence relation on objects.
+    Extraction is a fully faithful relative functor to the category of
+    strict enrichments given by the recursion. Its inverse on arrows
+    respects the given units. Both directions preserve the DK test.
+    The fibre isomorphisms and their inverses are multiplicative and
+    preserve all weak units. Together they prove essential surjectivity
+    and hence an equivalence of categories in every positive dimension.
+    Assembly and extraction preserve and reflect the given weak
+    equivalences. The same inverse pair induces equivalences on all
+    small relative diagrams and on the localized categories.
+    Theorems 1.1 and 1.2 also hold with the relative source defined
+    from strict hom models, strict associative composition and weak
+    units, and with the same truncated presheaf model structure as
+    target. Realization uses the assembly functor followed by the
+    marked cylinder realization.
+    Corollary 15.2 also compares the strict enrichment source directly
+    with the recursively defined Tamsamani target. Each of the two
+    relative functors detects the specified weak equivalences.
     The comparison with a separate implementation of categorical
     algebras remains outside this development. The spans on the
     strict side give the finite word tests and

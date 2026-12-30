@@ -193,3 +193,11 @@ public import Geometry.StrictDiscreteRow
 public import Geometry.StrictRowFunctoriality
 public import Geometry.GlobularFunctorEquivalence
 public import Geometry.IndexedTowerAssembly
+public import Geometry.AssembledHomMultiplication
+public import Geometry.AdmissibleEnrichment
+public import Geometry.ExtractedAdmissibility
+public import Geometry.EnrichedEmbedding
+public import Geometry.EnrichedCategoryEquivalence
+public import Geometry.EnrichedLocalizations
+public import Geometry.EnrichedModelRepresentation
+public import Geometry.EnrichedTamsamaniEquivalence
