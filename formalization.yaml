@@ -1170,6 +1170,26 @@ fidelity:
     StrictSourceSums constructs coproducts of marked strict maps and
     proves stability under DK maps. StrictSumArrows identifies their
     images as coproducts on mapping spaces in dimension four.
+    The positive nerve is fully faithful before localization, both for
+    unmarked nonunital strict towers and for strict functors preserving
+    the recursive markings. The inverse reads vertices and columns and
+    uses the outside binary face to prove preservation of composition.
+    Restriction to a boundary gives an independent strict tower with
+    renumbered directions. The comparison of its positive nerve detects
+    every marking and yields an isomorphism on completed realizations.
+    For every model of dimension n+1, the lower source category contains
+    its hom objects and the strictly associative arrows from their
+    binary products. The maps of hom objects of a strict functor
+    preserve composition. The recursive DK criterion uses the weak
+    equivalences of that same lower source.
+    Finite tuples of presented marked diagrams are represented by
+    actual categorical products in the strict source. The empty tuple
+    is represented by the terminal tower and the comparison of marked
+    nerves commutes with the lifted arrows.
+    Summand inclusions reflect all unit marks, by restricting the
+    fixed-boundary paths to their original summands. The tagged sum of
+    represented marked nerves is the marked nerve of their strict
+    coproduct with the prescribed inclusions.
     The comparison with a separate implementation of categorical
     algebras remains outside this development. The spans on the
     strict side give the finite word tests and

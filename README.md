@@ -667,6 +667,16 @@ equivalences. [StrictSumArrows](Geometry/Geometry/StrictSumArrows.lean)
 proves their universal property in the localized arrow fibres in
 dimension four, with the actual restrictions to all summands.
 
+**Strict functors from the positive nerve (§7).** At each boundary, naturality on points and suspensions recovers the object function and the hom transformation. Column inclusions recover every entry of a string. The outside face of the two-column string forces compatibility with the new product, and multiplication of two suspensions forces all lower products. Induction gives mutually inverse maps between strict functors and positive transformations. The marked inverse restricts to maps preserving weak units, giving fully faithful functors into simplicial presheaves and into marked diagrams, respectively. This is a statement about ordinary categories before localization.
+
+**Hom objects with their own dimension (§7).** Reindex a finite interval of directions by its starting dimension and restrict to a fixed boundary. The resulting tower has the original cells in that fibre. The string comparison is invertible and natural, commutes with every retained product, and identifies all unit markings in both directions by the recursive coverage test. Thus a hom taken inside a larger tower is represented by a model of the required smaller dimension. Its realization is isomorphic to the original hom realization, with a homeomorphism on each topological section.
+
+**Recursive composition (Definition 7.1).** The hom objects of a model of dimension n+1 now lie in the dimension-n relative category itself. Their composition is a strict arrow out of its binary product. On generalized elements it is computed by the corresponding globular product on every positive shape. The associative diagram commutes on every generalized triple. Every strict source arrow acts by composition-preserving hom functors. The [recursive criterion](Geometry/Geometry/RecursiveHomEquivalences.lean) tests a weak equivalence by essential surjectivity and weak equivalences between the standalone hom objects.
+
+**Marked diagrams of finite products (§7.4).** `ModelFor` records a strict model and a two-sided isomorphism of its marked nerve with a specified diagram. Its arrow lifting respects identity and composition, and the isomorphism persists under realization. Finite products are constructed recursively, starting at the terminal model. Their projections have the categorical product property and correspond to evaluation at the factors.
+
+**Markings of disjoint unions (§7).** A fixed-boundary motion in a disjoint union with endpoints in a summand lies in the same summand. Together with the comparison of the two boundary faces, this proves that each inclusion reflects as well as preserves the weak-unit marks. The coproduct in the source therefore represents the tagged sum of marked nerves, with its specified inclusions.
+
 ### Representation and weak units (Theorem 1.1 and §§6–8, 14)
 
 [Cells.resolution_exists](WeakUnits/Resolution.lean) starts with a strict

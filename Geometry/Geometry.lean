@@ -178,3 +178,8 @@ public import Geometry.NerveOfDisjointUnion
 public import Geometry.PartitionRealization
 public import Geometry.RealizedStrictSums
 public import Geometry.StrictSumArrows
+public import Geometry.MarkedNerveEmbedding
+public import Geometry.RealizedGlobularHoms
+public import Geometry.RecursiveHomEquivalences
+public import Geometry.ModelForProducts
+public import Geometry.ModelForCoproducts

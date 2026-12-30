@@ -20,11 +20,11 @@ def exactFibre {B C : Type} {d n : Nat} {S : Signature B d w} {T : Signature C d
     equivalent Y (f.map a) ((head p).val a x) ((head p).val a y)) ∧
     ∀ v, ∃ u, equivalent Y (f.map a) ((head p).val a u) v
 
-def exactCells : {B C : Type} → {d n : Nat} → {S : Signature B d w} → {T : Signature C d w} →
-    {f : FaceMap S T} → {X : Tower w S n} → {Y : Tower w T n} → Strict f X Y → Prop
-  | _,_,_,_,_,_,_,_,_,.last b => exactFibre (.last b)
-  | _,_,_,_,_,_,_,_,_,@Strict.step _ _ _ _ _ _ _ _ h _ _ _ _ b q =>
-    exactFibre (.step (h := h) b q) ∧ exactCells q
+def exactCells {B C : Type} {d n : Nat} {S : Signature B d w} {T : Signature C d w}
+    {f : FaceMap S T} {X : Tower w S n} {Y : Tower w T n} (p : Strict f X Y) : Prop :=
+  Strict.rec (motive := fun _ _ _ _ => Prop)
+    (fun b => exactFibre (.last b))
+    (fun {_ _ _ _ _ _ _ h _ _ _ _} b q ih => exactFibre (.step (h := h) b q) ∧ ih) p
 
 include r s in
 theorem exact_of_dk (h : p.cellDK) : exactCells p := by
