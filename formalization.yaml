@@ -1190,6 +1190,23 @@ fidelity:
     fixed-boundary paths to their original summands. The tagged sum of
     represented marked nerves is the marked nerve of their strict
     coproduct with the prescribed inclusions.
+    The strict row models from Proposition 7.4 form a semisimplicial
+    object in the lower source. Its marked nerve is the actual
+    horizontal restriction, and its realization compares naturally
+    with the normalized Segal diagram after pointwise localization.
+    The row construction is functorial on the entire strict source.
+    Its positive nerve identifies with horizontal restriction naturally
+    both in the original strict functor and in the semisimplicial index.
+    The semisimplicial strict object satisfies the Segal condition in
+    the lower source before localization. The universal property is
+    proved for arbitrary test models and includes both incidences of
+    every edge as well as the empty string.
+    The lower hom object is identified by a pullback along a pair of
+    objects of the zeroth row. Reflection of inner marks ensures that
+    the unique lifted arrow is a morphism of strict models.
+    The diagonal of the length-two Segal filler is calculated at
+    every positive shape. Its strict arrow equals composition in the
+    recursive hom objects followed by the fibre inclusion.
     The comparison with a separate implementation of categorical
     algebras remains outside this development. The spans on the
     strict side give the finite word tests and

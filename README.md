@@ -677,6 +677,16 @@ dimension four, with the actual restrictions to all summands.
 
 **Markings of disjoint unions (§7).** A fixed-boundary motion in a disjoint union with endpoints in a summand lies in the same summand. Together with the comparison of the two boundary faces, this proves that each inclusion reflects as well as preserves the weak-unit marks. The coproduct in the source therefore represents the tagged sum of marked nerves, with its specified inclusions.
 
+**The actual outer levels of Proposition 7.4.** Each outer degree is a coproduct indexed by object strings of products of lower hom models. The maps for injections of ordinals are strict functors. The marked positive nerve of this semisimplicial diagram identifies naturally with the marked horizontal rows. The [rectangular formula](WeakUnits/RowModelHorizontal.lean) includes simultaneous restrictions on both indices. [OuterStrictRowsTheorem](Geometry/Geometry/OuterStrictRowsTheorem.lean) identifies its realized diagram with the normalized Segal diagram after any functor inverting pointwise equivalences, including degree zero.
+
+**Naturality in the original model (§7).** A strict functor acts on all the row models at once. Restriction to a horizontal slice retains the markings shifted down by one dimension. This action commutes with all face maps. The resulting functor into semisimplicial objects has the same faces as the coproduct-of-products description. Its comparison with horizontal restriction is natural in the original strict functor as well as in the outer index.
+
+**Segal limit before localization.** At each positive shape the vertices and adjacent columns, with their two incidences, determine one string. The filler is natural in the shape and in simplicial parameters. Consecutive edges detect the row marking. Full faithfulness of the marked nerve therefore lifts the unique filler to an actual strict source arrow. The resulting [multifork](Geometry/Geometry/StrictRowLimit.lean) is limiting in the dimension-n source for every row length, including zero.
+
+**The hom object as a fibre.** The one-column inclusion preserves and reflects each inner mark. For every strict test model the fixed-endpoint condition recovers a unique map to the recursive hom model, naturally by uniqueness. In [the pullback square](Geometry/Geometry/StrictRowFibre.lean) the endpoint map goes to the actual binary product of the zeroth row with itself. Its fibre over the pair of objects is the hom of the enriched source, with the same strict arrows.
+
+**The multiplication from the strict Segal limit.** The two edges of a composable pair determine a length-two row. Evaluating the filler at every shape identifies it with the binary pasting string. Its diagonal computes the original composition. The [categorical equality](Geometry/Geometry/StrictSegalMultiplication.lean) compares the actual limit lift with multiplication on the pullback hom objects for every test object.
+
 ### Representation and weak units (Theorem 1.1 and §§6–8, 14)
 
 [Cells.resolution_exists](WeakUnits/Resolution.lean) starts with a strict

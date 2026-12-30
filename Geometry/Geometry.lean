@@ -183,3 +183,8 @@ public import Geometry.RealizedGlobularHoms
 public import Geometry.RecursiveHomEquivalences
 public import Geometry.ModelForProducts
 public import Geometry.ModelForCoproducts
+public import Geometry.OuterStrictRowsTheorem
+public import Geometry.SemisimplicialNerves
+public import Geometry.StrictRowLimit
+public import Geometry.StrictRowFibre
+public import Geometry.StrictSegalMultiplication
