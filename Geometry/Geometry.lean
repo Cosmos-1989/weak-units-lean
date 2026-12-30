@@ -188,3 +188,8 @@ public import Geometry.SemisimplicialNerves
 public import Geometry.StrictRowLimit
 public import Geometry.StrictRowFibre
 public import Geometry.StrictSegalMultiplication
+public import Geometry.LocalizedProductRecognition
+public import Geometry.StrictDiscreteRow
+public import Geometry.StrictRowFunctoriality
+public import Geometry.GlobularFunctorEquivalence
+public import Geometry.IndexedTowerAssembly

@@ -1207,6 +1207,24 @@ fidelity:
     The diagonal of the length-two Segal filler is calculated at
     every positive shape. Its strict arrow equals composition in the
     recursive hom objects followed by the fibre inclusion.
+    The strict product of two hom objects compares by a pointwise
+    equivalence to the product of their realizations. The path in the
+    mapping space comparing the two composition operations yields a
+    commutative square in the homotopy category of the localization.
+    The same test detects the component of any coherent choice.
+    The zeroth row is the coproduct of terminal models along its
+    specified vertex maps, also for the empty object set.
+    On each strict map the induced arrow between the endpoint
+    pullbacks is the shifted strict functor on hom objects.
+    Conversely a function on objects and strict lower hom maps
+    preserving compositions and outer weak units reconstruct a
+    unique strict arrow. The resulting bijection uses the specified
+    hom objects of two towers.
+    The indexed assembly theorem adds strictly commuting operations
+    to selected fibres of a family of positive nerves, even when the
+    ambient widths of the source and output towers differ. Mixed
+    interchange follows from naturality along the long binary face.
+    The assembly transfers coverage and detects all inner markings.
     The comparison with a separate implementation of categorical
     algebras remains outside this development. The spans on the
     strict side give the finite word tests and

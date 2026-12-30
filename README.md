@@ -687,6 +687,16 @@ dimension four, with the actual restrictions to all summands.
 
 **The multiplication from the strict Segal limit.** The two edges of a composable pair determine a length-two row. Evaluating the filler at every shape identifies it with the binary pasting string. Its diagonal computes the original composition. The [categorical equality](Geometry/Geometry/StrictSegalMultiplication.lean) compares the actual limit lift with multiplication on the pullback hom objects for every test object.
 
+**Multiplication after realization.** The comparison from the realized strict product to the product of the original realized hom objects is a pointwise equivalence. With this comparison and the hom isomorphism, every coherent choice of multiplication gives a [path of natural maps](Geometry/Geometry/LocalizedFibreMultiplication.lean) to the strict composite. Conversely, agreement after precomposing with that comparison [detects the component](Geometry/Geometry/LocalizedProductRecognition.lean) of multiplication. The square commutes in the localized homotopy category.
+
+**The discrete object set.** At level zero the actual maps naming each vertex exhibit a [coproduct of terminal objects](Geometry/Geometry/StrictDiscreteRow.lean). The extension is defined on marked nerves at all shapes, including the empty family of vertices.
+
+**Functorial hom fibres.** For every strict arrow, the object map is recovered on named vertices and the lower functor on any pair of objects is the restriction of the first-row action. Its [universal characterization](Geometry/Geometry/StrictRowFunctoriality.lean) is tested on arbitrary strict families of arrows.
+
+**Recovering strict functors from their enriched data.** A function on objects, unit-preserving hom maps, the composition law on generalized elements and preservation of outer weak units suffice. Every pair of labels at a positive shape can be tested on one product. This yields a map of the inner systems, from which the strict tower map is reconstructed. The two constructions give a [bijection](Geometry/Geometry/GlobularFunctorEquivalence.lean) on arrows with the prescribed object and hom actions.
+
+**Assembly with additional directions.** Start with a family of given towers, one selected boundary in each, and strictly commuting products of the resulting nerves, natural on the positive site. The assembly theorem realizes this system by a single tower. Vertices give the next layer and one-column diagrams give the lower operations. The long binary face forces mixed interchange. The [coverage proof](WeakUnits/PackingCoverage.lean) transfers the top-degree bijection and all lower surjectivity tests, so admissibility and both directions of marking preservation follow. The individual hom models are [strictly isomorphic](Geometry/Geometry/IndexedTowerAssembly.lean) to the prescribed ones.
+
 ### Representation and weak units (Theorem 1.1 and §§6–8, 14)
 
 [Cells.resolution_exists](WeakUnits/Resolution.lean) starts with a strict
