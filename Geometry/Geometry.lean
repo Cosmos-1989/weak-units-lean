@@ -201,3 +201,11 @@ public import Geometry.EnrichedCategoryEquivalence
 public import Geometry.EnrichedLocalizations
 public import Geometry.EnrichedModelRepresentation
 public import Geometry.EnrichedTamsamaniEquivalence
+public import Geometry.LocalizedEnrichedSelector
+public import Geometry.CompletedEnrichedTheorem
+public import Geometry.CompletedEnrichedTruncation
+public import Geometry.EnrichedDKLifts
+public import Geometry.CompletedEnrichedHomotopies
+public import Geometry.SelectedRecursiveTheorem
+public import Geometry.SuccessiveExactEdges
+public import Geometry.SuccessiveTheorem

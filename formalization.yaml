@@ -1254,6 +1254,30 @@ fidelity:
     Corollary 15.2 also compares the strict enrichment source directly
     with the recursively defined Tamsamani target. Each of the two
     relative functors detects the specified weak equivalences.
+    On the input hom models, the two strict selector composites test
+    the two translations separately. The criterion uses neither an
+    outer unit nor an assembled admissible tower. It can equivalently
+    be tested on edges in any localization of the inner category.
+    Assembly acts by the given arrows on the strict hom nerves. In the prescribed realization every object is equivalent to a named one, and each mapping object between names is naturally compared to the realized input hom by a pointwise equivalence.
+    For an input enrichment the completed mapping cylinder realizes the marked positive nerve functorially. The hom formula compares two actual cylinder completions and is natural up to homotopy at each test object. The complete target has the required truncation. Its named objects are dense and its equivalence test is exactly the input DK test.
+    On the given input models a natural comparison gives one multiplication, independent of the inverse up to a single presheaf homotopy. It is associative on generalized points up to such homotopy. Weak units are exactly the loops whose two natural translations are homotopic to identities.
+    The ordinary truncation uses the path components of the object spaces of the realized input homs. Its identity classes are exactly those represented by weak units. The DK test uses Mathlib essential surjectivity of the induced ordinary functor and equivalences on the completed input homs.
+    A multiplicative map of enrichments is tested before requiring outer unit preservation. The image of each unit class is idempotent. It is invertible exactly when it is an identity. The object and completed hom tests together imply that the map extends uniquely to a functor inducing an equivalence on completed realizations.
+    Naturality in the completed hom formula holds by a homotopy fixed on the whole positive hom nerve. The simplicial set of such homotopies, with both endpoints prescribed, is acyclic and has contractible geometric realization.
+    The hom formula also holds with recursively produced complete targets on both sides. Transport across the projection of a mapping cylinder defines the action on the named mapping objects. This action is unique up to homotopy under its comparison condition and respects identities and composition up to homotopy.
+    The selected model supplies the input enrichment. Strict reassembly,
+    hom comparisons, units, boundary fibres and matching products refer to this
+    same model. Both completions map to the original presheaf, compatibly
+    with the original comparison. The recursive comparison admits an inverse
+    and is unique up to homotopy over the prescribed map.
+    The localized map from strict enrichments to the truncated theta
+    model realizes normalized assignments exactly when their positive labels
+    agree on components. Its value on the selected enrichment is the output
+    of the successive realization used in representation.
+    The completed comparison on mapping spaces recovers the prescribed
+    transformations on all constant simplices and respects products up to homotopy.
+    The resulting maps induce isomorphisms on all homotopy groups after
+    geometric realization. Discretization retains the same chosen values.
     The comparison with a separate implementation of categorical
     algebras remains outside this development. The spans on the
     strict side give the finite word tests and

@@ -713,6 +713,33 @@ dimension four, with the actual restrictions to all summands.
 
 **Two recursive endpoints (Corollary 15.2).** The [comparison with Tamsamani objects](Geometry/Geometry/EnrichedTamsamaniEquivalence.lean) begins with the category of strict enrichments in three-dimensional models and ends in the recursively defined category of Tamsamani four-categories. Both functors detect weak equivalences. The same pair induces the quasicategorical and ordinary equivalences.
 
+**Selector criterion before assembly (Proposition 14.2).** The [strict selector composites](WeakUnits/EnrichedTranslationDK.lean) use the products of the given hom models and the actual multiplication arrows. Each tests its own translation. The [existential and universal statements](Geometry/Geometry/EnrichedSelectorTest.lean) require only the inner assumptions in dimensions up to four. The criterion can also be tested on the [images of the arrows](Geometry/Geometry/LocalizedEnrichedSelector.lean) in any quasicategorical localization of the inner category.
+
+**Named homs before completion (Proposition 7.4).** For [assembly on enriched functors](WeakUnits/AssembledArrowComponents.lean) the restriction to a hom nerve is exactly the given hom arrow in the original coordinates. The [named objects](WeakUnits/AssembledLabels.lean) meet every component. For each pair, the realized input hom maps by a pointwise equivalence to the fibre between the two names. The comparison is [natural up to homotopy](WeakUnits/AssembledNaturality.lean) at every test object, and the induced map on that fibre is a pointwise equivalence precisely when the input hom arrow is DK.
+
+**Cylinder realization of an enrichment (Proposition 7.4).** The [strict functor](Geometry/Geometry/CompletedEnrichedFunctor.lean) applies the positive nerve with all the recursive markings, then completes the mapping-cylinder pushout. For the [hom formula](Geometry/Geometry/CompletedEnrichedHoms.lean) both sides now use these actual completions. The source is the completion of the input hom and the target is the mapping object between the named vertices of the outer completion. The comparison is a pointwise equivalence. Its [naturality square](Geometry/Geometry/CompletedEnrichedNaturality.lean) commutes up to simplicial homotopy at each test object. The [joint theorem](Geometry/Geometry/CompletedEnrichedTheorem.lean) includes the marked mapping comparisons on the positive, pure and rectangular sites, coverage of objects, the component calculation on named boundaries and detection of DK equivalences.
+
+**Quasi-units on the given homs (Definition 7.1).** Choose a natural homotopy inverse of the comparison of the strict binary product with the product of realizations. This gives a single [multiplication](WeakUnits/EnrichedRealComposition.lean). Agreement with the realized strict multiplication determines its homotopy class. [Independence and associativity](WeakUnits/EnrichedProductChoice.lean) hold by homotopies natural in all shapes. An arbitrary loop is a [weak unit exactly when](WeakUnits/EnrichedQuasiUnits.lean) both translations admit such a homotopy to the identity for every other object. This includes the reverse implication without a separate idempotence assumption.
+
+**Ordinary truncation on input homs (Definition 7.1).** The [arrows](WeakUnits/EnrichedClassOperations.lean) are the components of the object spaces of the realized input homs. Every arrow has a strict representative. Composition descends to the specified multiplication of vertices, and [precisely the weak units](WeakUnits/EnrichedOrdinaryCategory.lean) represent identities. The induced ordinary functor is [essentially surjective](Geometry/Geometry/CompletedEnrichedTruncation.lean) and all the completed hom maps are equivalences precisely for a DK equivalence. In that case the ordinary functor is itself an equivalence.
+
+**Outer marking (Proposition 7.4).** Retain only an object function and strict inner functors respecting products of composable arrows. These data already give a [natural homotopy](WeakUnits/EnrichedMultiplicationNaturality.lean) for multiplication. At each object, the image of any weak unit in the ordinary truncation is [one idempotent](WeakUnits/EnrichedIdempotentImage.lean). Its [invertibility](Geometry/Geometry/EnrichedMarkingCriterion.lean) at every object is equivalent to preservation of all outer units. In fact, it suffices that the image of each map on endomorphism classes contains the target identity. The [DK tests](Geometry/Geometry/EnrichedDKLifts.lean) therefore characterize exactly the multiplicative data lifting uniquely to a functor that induces an equivalence of completed realizations.
+
+**Relative homotopies in the hom formula (Proposition 7.4).** Both routes from the completed input hom to the new mapping object agree on the [entire positive hom nerve](Geometry/Geometry/CompletedEnrichedTracks.lean). This includes the specified labels in every dimension. The [space of homotopies](Geometry/Geometry/CompletedEnrichedHomotopies.lean) with these endpoints and stationary restriction is acyclic and has contractible geometric realization. The homotopies act simultaneously at all shapes and respect all operators.
+
+**Successive realizations (Proposition 7.4).** Both the [outer stage and each original hom](WeakUnits/EnrichedRecursiveStages.lean) may use the recursively produced complete targets. Each hom comparison is determined up to simultaneous homotopy by restriction from the marked realization. After mapping-cylinder replacement, every [lift of the strict map](WeakUnits/EnrichedRecursiveLifts.lean) induces the expected action on homs. Projection to the chosen stages [transports this action](WeakUnits/EnrichedStageTransport.lean). The result is [independent of the lift](WeakUnits/EnrichedStageUniqueness.lean), detects the local DK test and respects [identities and composition](WeakUnits/EnrichedStageLaws.lean) up to presheaf homotopy.
+
+**One representative for both realizations (Theorem 1.1).** The
+[representation theorem](Geometry/Geometry/SelectedRecursiveTheorem.lean)
+uses the prescribed frames, four-cell operations and weak units of one
+selected model. The [input enrichment](WeakUnits/EnrichedSelectedTheorem.lean)
+is read from it and reassembled by a strict isomorphism. Its successive
+completion realizes each enriched hom recursively. The maps from its
+cylinder completion and successive completion to the given presheaf agree
+over the original model up to homotopy. The comparison out of successive
+completion is unique in the mapping space's set of components under
+this condition.
+
 ### Representation and weak units (Theorem 1.1 and §§6–8, 14)
 
 [Cells.resolution_exists](WeakUnits/Resolution.lean) starts with a strict
@@ -1163,6 +1190,27 @@ the vertices here are the labelled cylinder replacements.
 [RecursiveRepresentatives](WeakUnits/RecursiveRepresentatives.lean)
 compares the selected representative after successive unitalizations
 and completions directly to the original four-dimensional target.
+
+**Localizing strict enrichments (Theorem 1.2).** The [source](WeakUnits/SuccessiveLocalization.lean)
+has enriched functors as arrows. Each object can use its own complete
+realization. A normalized prescription on all the arrows is realizable
+by one map of complete localizations [exactly when the positive labels
+agree in components](Geometry/Geometry/SuccessiveImageCriterion.lean).
+The [map with those prescribed values](Geometry/Geometry/SuccessiveExactEdges.lean)
+is an equivalence on all spaces of strings. For the successive completions
+its value on the selected input of Theorem 1.1 is the specific object
+used there. [Reindexing](WeakUnits/SuccessiveRestriction.lean) compares
+this action on mapping spaces with the one on the globular source.
+
+**Mapping complexes of the successive realization.** The comparison
+[relative to ordinary arrows](WeakUnits/RelativeHomComparison.lean)
+applies to any relative source with a transport to the presheaf models.
+It respects composition up to homotopy and all constant simplices
+strictly. For the enriched source in dimension four the [induced maps](Geometry/Geometry/SuccessiveTheorem.lean)
+on the spaces of strings and the actual simplicial mapping complexes
+are homotopy equivalences. Their geometric realizations induce isomorphisms
+at every base point in all degrees. [Discretization](Geometry/Geometry/SuccessiveDiscreteEquivalence.lean)
+retains the specified object and arrow values in Corollary 15.2.
 
 ### Specifying the recursive objects in the localization
 
