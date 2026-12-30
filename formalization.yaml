@@ -431,6 +431,10 @@ status:
     condition. We derive the recursive tests and a pointwise equivalence
     respecting the labels, unique up to homotopy. Homotopy commuting
     squares preserve weak units and induce natural comparisons.
+    CylinderExactComparison and ExactCylinderLifts give the recognition
+    criterion using strict extensions along the completed cylinders.
+    FamilyLabelFibres proves contractibility of the product of the realized
+    point fibres and of homotopies with both endpoints and labels fixed.
     Conversely, the canonical label of a recursive tower satisfies
     the tests. Unit-preserving maps induce compatible maps on complete
     targets, unique up to homotopy, detecting the Dwyer-Kan condition.
@@ -448,6 +452,11 @@ status:
     four-layer presentation. This relative isomorphism commutes with
     realization. Globular.theorem_1_2 and Globular.corollary_15_2
     therefore use the very same source as Globular.theorem_1_1.
+    PrescribedRepresentation and FibrantSelectedModel fix the native label
+    of the representative and identify the map on the successive stages.
+    CompleteLabelEdges tests these maps by coherent isomorphisms.
+    SelectedEssentialSurjectivity and SelectedGridObjects use the same
+    representatives inside the two full targets.
     For maps between complete Segal diagrams we prove the Dwyer-Kan
     criterion using strict hom fibres. On selected representatives a
     strict map compatible with all globe labels preserves weak units
@@ -888,6 +897,11 @@ fidelity:
     on the relative replacement. DerivedObstructionFibre also covers
     arbitrary fibrant replacements of the point in the Kan–Quillen
     model and realizes the equivalence for the based path model.
+    RelativeStrings through SegalStringAttachment construct the
+    intermediate presheaf from the two simplicial replacements and
+    prove the Segal trivial cofibration. PrincipalPushoutSquare gives
+    the strict pushout with the resolved target, with its augmentation
+    and the equalities under the old part.
     We reduce the
     degree-two extension tests to horizontally indecomposable words
     with at least two branches and pairwise distinct occurrences.
@@ -1236,6 +1250,15 @@ fidelity:
     enrichments and the fourth stage of the simplicial recursion,
     with both factorizations through the complete grid and one strict
     span for arbitrary small marked indices.
+    EnrichedFullTarget proves the full image version of Theorem 1.2 for
+    the specified realization of strict enrichments. RecursiveGridTargets
+    and IteratedThetaTarget do this for all levels of the Tamsamani recursion.
+    RecursiveTargetCompatibility compares the two full targets simultaneously
+    over both sources and proves uniqueness up to natural equivalence.
+    RectangularUnits realizes the comparison by the rectangular functors.
+    RectangularRestrictions gives exact identities on the original nerves.
+    RectangularCharacterization recovers the two localized comparison maps
+    from the corresponding commutation conditions.
     RecursiveCoordinates gives strictly inverse relative functors
     to and from the multisimplicial set presentation.
     RecursiveGridImage identifies the full target by the top

@@ -756,6 +756,21 @@ over the original model up to homotopy. The comparison out of successive
 completion is unique in the mapping space's set of components under
 this condition.
 
+**Fixing the original span.** [SelectedComparisonMap](Geometry/Geometry/SelectedComparisonMap.lean) and [PrescribedSelectedMap](Geometry/Geometry/PrescribedSelectedMap.lean) start with the native
+positive label of the chosen representative. After reassembly the
+comparison restricts to this label by equality. Its composite with
+the inclusion of the original realization is the specified map.
+[SelectedStageComparison](Geometry/Geometry/SelectedStageComparison.lean) compares it to the map obtained by successive completion.
+[PrescribedRepresentation](Geometry/Geometry/PrescribedRepresentation.lean) proves contractibility of the realized fibre and of the spaces
+of homotopies with both endpoints and all labels fixed. [FibrantSelectedModel](Geometry/Geometry/FibrantSelectedModel.lean) places
+these maps in the model structure on truncated complete Θ₄-spaces.
+
+[CompleteLabelEdges](Geometry/Geometry/CompleteLabelEdges.lean) identifies the boundary tests with the existence of a coherent
+isomorphism extending the corresponding edge in any ambient localization.
+[PrescribedImage](Geometry/Geometry/PrescribedImage.lean) and [SelectedEssentialSurjectivity](Geometry/Geometry/SelectedEssentialSurjectivity.lean) use these particular representatives to prove essential
+surjectivity *inside* the full subcategory. [SelectedGridObjects](Geometry/Geometry/SelectedGridObjects.lean) carries the same
+representatives through the Tamsamani comparison and the grid model.
+
 **Realized translations (Definition 7.1).** Choose the successive
 realization of each hom and of each strict product, or any other
 presentation with maps representing the prescribed labels. The two
@@ -2470,6 +2485,17 @@ objectwise weak equivalences to the recursive output.
 [GlobalComparison](Geometry/Geometry/GlobalComparison.lean) proves
 Proposition 15.1 and Corollary 15.2 for this unrestricted functor
 composed with `j`. The inverse is the same tuple construction `D`.
+
+**Strict positive labels.** [CylinderExactComparison](Geometry/Geometry/CylinderExactComparison.lean) treats maps from the actual
+marked cylinders. For every family, exact classification on the named
+hom fibres is equivalent to recursive admissibility together with
+pointwise equivalence of the maps. [EnrichedInputLabels](Geometry/Geometry/EnrichedInputLabels.lean) specializes the test to
+enrichments and their functors. [ExactCylinderLifts](Geometry/Geometry/ExactCylinderLifts.lean) constructs lifts whose restriction
+is equal to the given family and proves that every such lift is a
+pointwise equivalence. The point fibres on realized mapping spaces
+are contractible by [CylinderLabelFibres](Geometry/Geometry/CylinderLabelFibres.lean). Their product, and the product of the spaces
+of homotopies fixed on the entire positive label between two such lifts,
+are contractible by [FamilyLabelFibres](Geometry/Geometry/FamilyLabelFibres.lean).
 
 ### Recognition from a coherent rectangular labelling (Lemma 8.1)
 
@@ -5065,6 +5091,29 @@ by a Kan fibration. [OtherPointReplacement](Geometry/Geometry/OtherPointReplacem
 with the pullback for every fibrant replacement of that point and
 give the topological homotopy equivalence for the based path model.
 
+The intermediate presheaf in Lemma 9.2 has a direct construction.
+[RelativeStrings](WeakUnits/RelativeStrings.lean) retains the presentation string exactly when the section lies
+outside the old part. The full and proper simplicial replacements in
+[PresentationStrings](WeakUnits/PresentationStrings.lean) and [ProperPresentationStrings](WeakUnits/ProperPresentationStrings.lean) map to this presheaf and to the old part by [StringAssembly](WeakUnits/StringAssembly.lean).
+The resulting square is a pushout by [PresentationAmalgamation](WeakUnits/PresentationAmalgamation.lean). In [StringCoefficients](WeakUnits/StringCoefficients.lean) and [PresentationConeIso](WeakUnits/PresentationConeIso.lean),
+evaluation on each string and reconstruction from its first leg
+identify the enriched mapping space of a replacement with the space
+of coherent cones. Hence the proper-part restriction is a trivial
+fibration into each Segal fibrant target, both before and after
+attachment ([SegalStringAttachment](WeakUnits/SegalStringAttachment.lean)).
+
+Over the enlarged part, [PrincipalSubpresheaf](WeakUnits/PrincipalSubpresheaf.lean) selects a subpresheaf whose collapse
+gives the resolution by a second pushout ([RelativePrincipalPushout](WeakUnits/RelativePrincipalPushout.lean)). To express this
+using the globe, [BoundaryTensor](WeakUnits/BoundaryTensor.lean) and [BoundaryTensorPushout](WeakUnits/BoundaryTensorPushout.lean) form the tensor with the nerve
+relative to the boundary. The map of [PrincipalStringMap](WeakUnits/PrincipalStringMap.lean) into the principal
+subpresheaf is bijective on the active sections by [PrincipalStringFibre](WeakUnits/PrincipalStringFibre.lean).
+[GlobeAndBoundary](WeakUnits/GlobeAndBoundary.lean) and [PrincipalWallExtension](WeakUnits/PrincipalWallExtension.lean) identify the two changes of boundary, allowing
+distinct boundary sections to have equal old labels. Cancelling
+and composing these squares with [PushoutPasting](WeakUnits/PushoutPasting.lean) gives the strict pushout in
+[PrincipalPushoutSquare](WeakUnits/PrincipalPushoutSquare.lean). Its augmentation to the original presheaf is an objectwise
+homotopy equivalence and restricts to the prescribed inclusion of
+the old part.
+
 Here is the argument recovering simplicial extension from the loop test.
 
 * [RealizedComponents](Geometry/Geometry/RealizedComponents.lean) identifies
@@ -6519,6 +6568,24 @@ recursion. The same pair of functors gives both equivalences of
 localizations and commutes with the two realizations up to natural weak
 zigzags. Over any small marked index a zigzag on the discrete side
 is equivalent to a single strict DK span on the enriched side.
+
+**Full images for the two recursive sources.** [EnrichedFullTarget](Geometry/Geometry/EnrichedFullTarget.lean) proves Theorem 1.2
+for the chosen marked cylinder on strict enrichments. Its map from the
+ordinary nerve localizes into the full subcategory cut out by the top
+hom condition in any localization of the ambient complete models. It
+also reflects equivalences there. [RecursiveGridTargets](Geometry/Geometry/RecursiveGridTargets.lean) and [IteratedThetaTarget](Geometry/Geometry/IteratedThetaTarget.lean) give the corresponding
+statements for the iterated Tamsamani construction at every level.
+At level four [IteratedCommonTarget](Geometry/Geometry/IteratedCommonTarget.lean) and [RecursiveCommonTheta](Geometry/Geometry/RecursiveCommonTheta.lean) compare the two realizations over each
+target. By [CommonLocalizationMaps](Geometry/Geometry/CommonLocalizationMaps.lean) and [RecursiveTargetCompatibility](Geometry/Geometry/RecursiveTargetCompatibility.lean) a single equivalence of the two full images
+intertwines both realizations. Compatibility with either one determines
+its natural equivalence class.
+
+The equivalence here is induced by rectangular restriction and its
+inverse. In [RectangularUnits](Geometry/Geometry/RectangularUnits.lean) both functors act on the full subcategories of
+arbitrary ambient localizations. The four squares in [RectangularRestrictions](Geometry/Geometry/RectangularRestrictions.lean) commute
+by equality on the original nerves. [RectangularCharacterization](Geometry/Geometry/RectangularCharacterization.lean) shows that agreement with
+the recursive realizations characterizes the induced maps in either
+direction up to natural equivalence.
 
 ### The Tamsamani comparison (Proposition 15.1)
 
