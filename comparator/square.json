@@ -1,0 +1,15 @@
+{
+  "challenge_module": "SquareChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Cells.Plane.SquareExample.Check.unique_word",
+    "WeakUnits.Cells.Plane.SquareExample.Check.square",
+    "WeakUnits.Cells.Plane.SquareExample.Check.no_multiple",
+    "WeakUnits.Cells.Plane.SquareExample.Check.collapsed"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

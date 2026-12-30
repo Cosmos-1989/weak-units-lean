@@ -48,6 +48,11 @@ jobs:
           - comparator/join.json
           - comparator/products.json
           - comparator/antichains.json
+          - comparator/roots.json
+          - comparator/seams.json
+          - comparator/tables.json
+          - comparator/square.json
+          - comparator/binary.json
           - comparator/filling.json
           - comparator/localization.json
           - comparator/kan.json

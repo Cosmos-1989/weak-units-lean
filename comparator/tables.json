@@ -1,0 +1,15 @@
+{
+  "challenge_module": "TablesChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Cells.Plane.Tiling.order",
+    "WeakUnits.Cells.Plane.Tiling.horizontal",
+    "WeakUnits.Cells.Plane.Tiling.small_joins",
+    "WeakUnits.Cells.Plane.Tiling.strings_centred"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

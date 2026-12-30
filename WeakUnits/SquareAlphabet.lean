@@ -10,6 +10,11 @@ open Native Band
 noncomputable section
 
 abbrev Point := Fin 4
+
+/-- Use the same witness for the four vertices and all four-valued edge indices. -/
+theorem four_positive : NeZero 4 := ⟨by decide⟩
+
+attribute [local instance] four_positive
 abbrev ends (i j : Point) := bd (A := objects Point) (a := .unit) i j
 
 /-- Indices of a and b are shifted down by one. -/

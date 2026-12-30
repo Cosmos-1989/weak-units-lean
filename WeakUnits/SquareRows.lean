@@ -9,6 +9,8 @@ namespace WeakUnits.Cells.Plane.SquareExample
 open Native Band
 noncomputable section
 
+attribute [local instance] four_positive
+
 def cut : Bool → Point
   | false => 1
   | true => 2

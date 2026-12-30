@@ -52,7 +52,7 @@ theorem invariant {r s : Term U.next G w} (q : Eqn r s) : W.raw r = W.raw s := b
   | seq _ _ e f => exact e.trans f
   | cong _ _ _ e f => simp only [raw,e,f]
   | assoc => exact Nat.add_assoc _ _ _
-  | exchange => simp only [raw]; omega
+  | exchange => exact Nat.add_add_add_comm _ _ _ _
 
 def count (x : Tile G) : Nat := Quotient.lift W.raw (fun _ _ h => W.invariant h) x.val
 

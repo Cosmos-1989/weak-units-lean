@@ -1,0 +1,15 @@
+{
+  "challenge_module": "SeamsChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Cells.Plane.Ports.wire_graph",
+    "WeakUnits.Cells.Plane.Ports.no_seam",
+    "WeakUnits.Cells.Plane.Ports.input_paths",
+    "WeakUnits.Cells.Plane.Ports.one_cut"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

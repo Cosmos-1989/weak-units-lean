@@ -1,0 +1,14 @@
+{
+  "challenge_module": "RootsChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Cells.Native.RootGraph.detects",
+    "WeakUnits.Cells.Native.RootGraph.admits",
+    "WeakUnits.Cells.Native.RootGraph.presentations"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

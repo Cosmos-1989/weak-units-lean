@@ -1,0 +1,15 @@
+{
+  "challenge_module": "BinaryChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Theta.Positive.PureSite.Direct.pair_pure",
+    "WeakUnits.Theta.Positive.PureSite.Direct.On.sections",
+    "WeakUnits.Theta.Positive.PureSite.Direct.On.lemma_12_2",
+    "WeakUnits.Theta.Positive.PureSite.Direct.On.dimension_four"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

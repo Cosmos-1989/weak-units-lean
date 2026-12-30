@@ -415,3 +415,6 @@ public import Geometry.DirectJoinFunctor
 public import Geometry.FreeTowerJoin
 public import Geometry.JoinedPresentations
 public import Geometry.StrictJoinPresentations
+public import Geometry.RouteRecognition
+public import Geometry.TopologicalRootCriterion
+public import Geometry.TowerTableSpaces

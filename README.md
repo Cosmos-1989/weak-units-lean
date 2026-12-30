@@ -456,11 +456,11 @@ Omit `--cache` with an existing build. The
 geometry statements are checked in their own CI job and lie outside the
 Comparator selections.
 
-There are thirty-nine independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 113 deliberate `sorry` markers are confined to
+There are forty-four independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
+Each imports only Std. The 132 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all thirty-nine statement files and prints the 113
+A default `lake build` includes all forty-four statement files and prints the 132
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -484,6 +484,11 @@ expected warnings.
 | The punctured diagram and the join | [JoinChallenge](JoinChallenge.lean) | [comparator/join.json](comparator/join.json) | 1 |
 | Products and unique changes of occurrence names | [ProductsChallenge](ProductsChallenge.lean) | [comparator/products.json](comparator/products.json) | 2 |
 | Antichains on the enlarged alphabet | [AntichainsChallenge](AntichainsChallenge.lean) | [comparator/antichains.json](comparator/antichains.json) | 5 |
+| Binary coarsenings and connected nerves | [RootsChallenge](RootsChallenge.lean) | [comparator/roots.json](comparator/roots.json) | 3 |
+| Wire components and horizontal seams | [SeamsChallenge](SeamsChallenge.lean) | [comparator/seams.json](comparator/seams.json) | 4 |
+| Refinement of labelled interval tables | [TablesChallenge](TablesChallenge.lean) | [comparator/tables.json](comparator/tables.json) | 4 |
+| The loop in the free two-cell | [SquareChallenge](SquareChallenge.lean) | [comparator/square.json](comparator/square.json) | 4 |
+| The binary Segal inclusion | [BinaryChallenge](BinaryChallenge.lean) | [comparator/binary.json](comparator/binary.json) | 4 |
 | Localization and translations | [LocalizationChallenge](LocalizationChallenge.lean) | [comparator/localization.json](comparator/localization.json) | 3 |
 | Inverses and strict refinements on relative diagrams | [DiagramChallenge](DiagramChallenge.lean) | [comparator/diagrams.json](comparator/diagrams.json) | 2 |
 | Ordinary localization and the two-dimensional selector | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 4 |
@@ -510,7 +515,9 @@ would select **one** configuration, the repository root and the shared
 [metadata](formalization.yaml) at a fixed public commit. The default
 configuration selects the joint Θ₄ statement for Theorems 1.1 and 1.2.
 The two joint statements, the Θₙ comparison, both §15 comparisons,
-the walking point and the computad statement include their definitions and exceed the preferred
+the walking point, the interval tables, the square, the binary inclusion
+and the computad statement
+include their definitions and exceed the preferred
 300 lines. The two joint statements, the Θₙ comparison and Corollary 15.2
 also exceed 32 KiB. All files fit the hard limits of 1,000 lines and
 100 KiB. The other statement files fit the preferred limits.
@@ -5406,6 +5413,28 @@ Here is the argument recovering simplicial extension from the loop test.
 
 ### Pure presentations of a free extension (Lemma 9.1)
 
+[TypedRootMoves](WeakUnits/TypedRootMoves.lean) uses a graph whose vertices are binary cuts. Only the last
+multiplication changes, across a ternary string or a matching square.
+[BinaryRoots](WeakUnits/BinaryRoots.lean) shows that two cuts lie in one component exactly when their
+totals agree. [RootIncidence](WeakUnits/RootIncidence.lean) and [NontrivialDisplays](WeakUnits/NontrivialDisplays.lean) give the corresponding criterion on
+presentations if each admits a binary coarsening and each elementary
+move admits a common refinement.
+
+[DiagramFrames](WeakUnits/DiagramFrames.lean) and [PuncturedFrameOfTerms](WeakUnits/PuncturedFrameOfTerms.lean) begin with the actual active arrows.
+[InnerBinaryPositions](WeakUnits/InnerBinaryPositions.lean) and [BinaryPositionTotals](WeakUnits/BinaryPositionTotals.lean) place a binary cut inside the next layer.
+[LiftedRootStrings](WeakUnits/LiftedRootStrings.lean), [PositionedRootSquares](WeakUnits/PositionedRootSquares.lean) and [PositionedRootMoves](WeakUnits/PositionedRootMoves.lean) construct the common refinements and [CoverByActualCuts](WeakUnits/CoverByActualCuts.lean)
+accounts for every object, including a shape with one outer column.
+[ResolvePresentationRoots](WeakUnits/ResolvePresentationRoots.lean), [ActualRootDisplays](WeakUnits/ActualRootDisplays.lean) and [ActualRootRoutes](WeakUnits/ActualRootRoutes.lean) return the resulting routes to the original
+fibre. This construction only needs common refinements for elementary
+moves. It gives no contraction in the general case.
+
+[GlobularCutResolutions](WeakUnits/GlobularCutResolutions.lean) and [ExactRootRelabelling](WeakUnits/ExactRootRelabelling.lean) apply the criterion in dimensions one to four.
+[ActualRootCriteria](WeakUnits/ActualRootCriteria.lean) transports it to the first three stages specified by freeness.
+[RouteComponents](WeakUnits/RouteComponents.lean) and [RouteRecognition](Geometry/Geometry/RouteRecognition.lean) identify joins by continuous paths with finite
+zigzags for any small category. [TopologicalRootCriterion](Geometry/Geometry/TopologicalRootCriterion.lean) recognizes a generator by the
+emptiness of the realized punctured nerve. For a nongenerator the
+space is path connected, and in degree one it is contractible.
+
 [PresentationSpaces](Geometry/Geometry/PresentationSpaces.lean) proves
 path connectedness of the geometric realization in degrees one through
 three and contractibility in degree one. [SimplexCover](Geometry/Geometry/SimplexCover.lean)
@@ -5448,6 +5477,14 @@ give a homeomorphism with the vertical string model. Disconnected
 ports give a contraction, as does the bound of one branch for a
 nongenerator.
 
+[WireDiagrams](WeakUnits/WireDiagrams.lean) assigns a clique to the wires incident to a generator.
+Horizontal composition juxtaposes the drawings and vertical composition
+identifies the middle wires. [UniqueWireDiagrams](WeakUnits/UniqueWireDiagrams.lean) proves that the resulting relation
+and output list depend only on the cell. [NoRouteAcrossSeam](WeakUnits/NoRouteAcrossSeam.lean) and [InputWireSeams](WeakUnits/InputWireSeams.lean) characterize
+routes between any two input wires. A route exists precisely when no
+seam separates the inputs. At two adjacent inputs the absence of a
+route determines a unique pair of horizontal factors.
+
 [PositiveWidths](WeakUnits/PositiveWidths.lean) and
 [EdgeSpelling](WeakUnits/EdgeSpelling.lean) derive unique cutting of the
 lower arrows from the path model of the free graph. A horizontal product
@@ -5455,6 +5492,21 @@ of two nonempty words gives a seam. [ExpressionSeams](WeakUnits/ExpressionSeams.
 tracks these seams through the equations on terms, including interchange.
 [ActualSeams](WeakUnits/ActualSeams.lean) proves uniqueness at each input
 position and distributes a seam over a vertical product.
+
+[LabelledIntervals](WeakUnits/LabelledIntervals.lean) records one label for each nonempty horizontal interval
+and one for each nonempty vertical interval within a column. This retains
+composites even when their endpoints do not determine them.
+[TableReconstruction](WeakUnits/TableReconstruction.lean) reconstructs a presentation. [RefinementCoordinates](WeakUnits/RefinementCoordinates.lean) encodes a map by a grouping
+of columns together with a grouping of rows in each column it covers.
+[UniquePanelMaps](WeakUnits/UniquePanelMaps.lean) proves that there is at most one map between any two presentations.
+[TableEquivalence](WeakUnits/TableEquivalence.lean) proves the two inverse laws on the actual category.
+
+[TableDichotomy](WeakUnits/TableDichotomy.lean) identifies the single columns with vertical strings by an
+order embedding. It is onto exactly when there is no horizontal cut.
+With a seam, or for a composite with at most one branch, a fixed table
+has a least common refinement with each table. [TableContraction](WeakUnits/TableContraction.lean) uses this operation
+to contract the nerve. [TowerTables](WeakUnits/TowerTables.lean) and [TowerTableSpaces](Geometry/Geometry/TowerTableSpaces.lean) transport the isomorphisms,
+homeomorphisms and contractions to the original tower of free extensions.
 
 [PanelCategory](WeakUnits/PanelCategory.lean) uses the labelled pure
 presentations of the original nerve. [SeamLift](WeakUnits/SeamLift.lean)
@@ -5491,6 +5543,15 @@ rows, and every composable pair of refinements contains an identity.
 [SquareDivisions](WeakUnits/SquareDivisions.lean) constructs the eight
 arrows from the labelled two-row strings to the three-row strings and
 separates their eight endpoints by their lengths and box counts.
+
+[SquareStrings](WeakUnits/SquareStrings.lean) reads all eight vertices as interval-labelled strings in
+the free quotient. [SquareEvaluation](WeakUnits/SquareEvaluation.lean) evaluates the alternating loop on any
+assignment of integer edge weights. It gives zero on differences of
+vertex weights and one on a specific additive assignment.
+[SquareBoundaries](WeakUnits/SquareBoundaries.lean) tests boundaries against finite integer sums of triangles
+formed by *all* pairs of composable refinements. [SquareCertificate](WeakUnits/SquareCertificate.lean) combines the
+interchange equations, the bound on the number of rows, the eight
+distinct endpoints and the proof that only the zero multiple bounds.
 
 [FirstHomology](WeakUnits/FirstHomology.lean) takes integral one-cycles
 modulo boundaries of arbitrary finite integer sums of two-simplices.
@@ -6266,6 +6327,16 @@ fibrant. An objectwise equivalence from the positive restriction of an
 injectively fibrant Segal space to an injectively fibrant target thus
 makes the target Segal. [PureReplacement](WeakUnits/PureReplacement.lean)
 applies this to a constructed replacement of the restriction.
+
+[BinaryTrees](WeakUnits/BinaryTrees.lean) describes the positive arrows recursively on ordered trees.
+[GlobularRegions](WeakUnits/GlobularRegions.lean) takes the core to consist of maps factoring through inert
+globes. It identifies the additional sections with maps from lower
+trees. [PureBinarySections](WeakUnits/PureBinarySections.lean) shows that on a binary target this union consists
+exactly of the nonactive maps. [DirectBinaryInclusion](WeakUnits/DirectBinaryInclusion.lean) tests restriction against
+arbitrary simplicial inclusions, both in dimension four and for
+all finite dimensions. The independent [statement](BinaryChallenge.lean)
+includes the wreath category, the site, the lifting conditions and
+the region itself.
 
 [BinaryCore](WeakUnits/BinaryCore.lean) identifies the proper part of
 the two-globe shape with the union of its core and lower skeleton.
@@ -7073,7 +7144,7 @@ categorical localization is assumed in the proofs.
 ## Other checked results and limits
 
 The following results belong to the solution library. The full library
-audit covers them. They supplement the thirty-nine Comparator selections.
+audit covers them. They supplement the forty-four Comparator selections.
 
 * [Factorizations](WeakUnits/Factorizations.lean) completes the cut
   classification in the decorated history model of Theorem 3.2. Fix a
