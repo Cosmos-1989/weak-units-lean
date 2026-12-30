@@ -4169,3 +4169,5 @@ public import WeakUnits.UnfoldColimit
 public import WeakUnits.UnpuncturedPurePresentations
 public import WeakUnits.WeightedLocalPair
 public import WeakUnits.WeightedPresentations
+public import WeakUnits.BivariantRestrictions
+public import WeakUnits.MarkedBivariant

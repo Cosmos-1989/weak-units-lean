@@ -86,6 +86,17 @@ project:
     is an objectwise simplicial homotopy equivalence. We prove the
     enriched adjunction with the homotopy end of function complexes and
     both natural equivalences of marked mapping spaces in this model.
+    The mapping spaces also form bifunctors on localized inputs.
+    For arbitrary localization units we prove the product universal
+    property and uniqueness up to natural equivalence. For the canonical
+    units a single lifted diagram contains a four-simplex with the direct
+    rectangular comparison as its long edge. EnrichedSpaceComparisons
+    proves this together with the five DK tests for recursive enrichments.
+    Reversal identifies the first variable with the opposite of the
+    localized source. Testing all complete targets detects equivalence
+    of any edge of the localization in dimension four. The proof uses
+    the relative section of Theorem 1.2 and the representation of arrows
+    between complete models by actual maps modulo simplicial homotopy.
     We adjoin outer units and complete fibrant positive diagrams with
     the Segal, translation, marking and inner completeness hypotheses
     of AdjoiningUnits, proving the marked mapping property and the

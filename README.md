@@ -4013,6 +4013,68 @@ case where the two labels take values in one common diagram.
 
 ### Derived mapping spaces (Proposition 7.4)
 
+#### Naturality in both variables
+
+For a marked positive diagram and a fibrant complete target, the five
+complexes are maps out of the cylinder, strict valid labels, and the
+three derived complexes on the positive, pure and rectangular sites.
+[MarkedBivariant](WeakUnits/MarkedBivariant.lean) and [BivariantRestrictions](WeakUnits/BivariantRestrictions.lean) prove the interchange law and the restriction squares.
+[MarkedPairs](Geometry/Geometry/MarkedPairs.lean), [MarkedMappingFunctors](Geometry/Geometry/MarkedMappingFunctors.lean) and [MarkedNaturalComparisons](Geometry/Geometry/MarkedNaturalComparisons.lean) give the bifunctors and the natural triangle.
+[BivariantEquivalences](Geometry/Geometry/BivariantEquivalences.lean) identifies the composite with direct restriction after inverting
+weak equivalences. [MarkedPairChanges](Geometry/Geometry/MarkedPairChanges.lean), [MappingComparisonChain](Geometry/Geometry/MappingComparisonChain.lean) and [MarkedTestSources](Geometry/Geometry/MarkedTestSources.lean) prove invariance under joint
+changes of arguments and detection by all complete targets. [MappingOnLocalizations](Geometry/Geometry/MappingOnLocalizations.lean) and
+[DescendedComparisons](Geometry/Geometry/DescendedComparisons.lean) transport the triangle to the product of the ordinary localizations.
+
+For quasicategories, [ProductMarkings](Geometry/Geometry/ProductMarkings.lean), [CurriedMarkings](Geometry/Geometry/CurriedMarkings.lean) and [ProductDiagramEquivalences](Geometry/Geometry/ProductDiagramEquivalences.lean) identify inversion of the
+paired marking with inversion in each variable when identities are
+marked. [QuasiProductLocalization](Geometry/Geometry/QuasiProductLocalization.lean) gives strict extensions for products of units with the
+strict extension property. [WeakExtensionCriterion](Geometry/Geometry/WeakExtensionCriterion.lean) and [ArbitraryProductLocalization](Geometry/Geometry/ArbitraryProductLocalization.lean) prove the full universal
+property of the product for arbitrary localization units. [MarkedCategoryProduct](Geometry/Geometry/MarkedCategoryProduct.lean), [CanonicalMarkedNerve](Geometry/Geometry/CanonicalMarkedNerve.lean)
+and [MarkedNerveTransformations](Geometry/Geometry/MarkedNerveTransformations.lean) apply this to nerves and to objectwise weak transformations.
+[QuasiMarkedArguments](Geometry/Geometry/QuasiMarkedArguments.lean), [QuasiMarkedFactorization](Geometry/Geometry/QuasiMarkedFactorization.lean) and [SpaceValuedBifunctors](Geometry/Geometry/SpaceValuedBifunctors.lean) give a common factorization of the mapping spaces
+and uniqueness up to natural equivalence. The contravariant variable
+is presented by localizing the opposite category at the opposite marks.
+
+#### One coherent comparison
+
+[CurriedVertices](Geometry/Geometry/CurriedVertices.lean), [NerveFamilies](Geometry/Geometry/NerveFamilies.lean) and [MarkedFamilyDescent](Geometry/Geometry/MarkedFamilyDescent.lean) descend entire families, including their
+higher simplices. [AllMappingTests](Geometry/Geometry/AllMappingTests.lean) takes the family indexed by the full category
+of tests. [MarkedComparisonSimplex](Geometry/Geometry/MarkedComparisonSimplex.lean) and [MarkedComparisonEdges](Geometry/Geometry/MarkedComparisonEdges.lean) give a four-simplex whose consecutive edges
+are projection, the passage to derived labels and the two restrictions.
+Its long edge is direct rectangular comparison. [LocalMappingFamily](Geometry/Geometry/LocalMappingFamily.lean) recovers each
+original bifunctor on restriction. [CoherentMappingChain](Geometry/Geometry/CoherentMappingChain.lean) shows that the four consecutive
+edges and the long edge are equivalences after localization.
+
+For the recursively enriched source in dimension `n+1`, [EnrichedMarkedTests](Geometry/Geometry/EnrichedMarkedTests.lean) detects
+the DK condition by any of the five complexes as the target varies.
+[EnrichedSpaceComparisons](Geometry/Geometry/EnrichedSpaceComparisons.lean) supplies the coherent comparison on the localized inputs and
+combines it with all five detection statements in
+`proposition_7_4_coherent`.
+
+#### Detection on the localized source
+
+[ReversedHorns](Geometry/Geometry/ReversedHorns.lean) transports Mathlib's horn identity across the opposite involution.
+[ReversedEquivalences](Geometry/Geometry/ReversedEquivalences.lean) and [OppositeLocalization](Geometry/Geometry/OppositeLocalization.lean) prove that reversal preserves equivalences and the
+localization property. [OppositeNerve](Geometry/Geometry/OppositeNerve.lean) and [ContravariantLocalization](Geometry/Geometry/ContravariantLocalization.lean) identify the localization of
+the opposite category with the opposite of the localized category.
+[ContravariantMappingSpaces](Geometry/Geometry/ContravariantMappingSpaces.lean) constructs the comparison with the latter as its first input.
+
+[SaturationOfSpaces](Geometry/Geometry/SaturationOfSpaces.lean) detects weak equivalences in any localization of simplicial sets
+by taking homotopy classes after Kan replacement. [MappingEdgeTests](Geometry/Geometry/MappingEdgeTests.lean) and [LocalizedTargetDetection](Geometry/Geometry/LocalizedTargetDetection.lean) show
+that testing all complete targets amounts to asking whether a single
+natural transformation of space-valued functors is invertible.
+[LocalizedDKTest](Geometry/Geometry/LocalizedDKTest.lean) gives this criterion for strict arrows in every positive dimension.
+
+In dimension four we can test an arbitrary edge of the localization.
+[TestingAllArrows](Geometry/Geometry/TestingAllArrows.lean) represents homotopy classes of maps of complete fibrant models
+by actual arrows. [ConservativeOnStrictMaps](Geometry/Geometry/ConservativeOnStrictMaps.lean) transports the test along a relative functor
+inducing an equivalence of ordinary localizations. [FourArrowTest](Geometry/Geometry/FourArrowTest.lean) applies this
+to the section from Theorem 1.2. Consequently [ConservativeMappingSpaces](Geometry/Geometry/ConservativeMappingSpaces.lean) and [MappingTestsInDimensionFour](Geometry/Geometry/MappingTestsInDimensionFour.lean) show
+that each of the five contravariant functors reflects equivalences.
+The result holds for arbitrary choices of localization units.
+
+#### Site computations
+
 [MarkedRectangles](WeakUnits/MarkedRectangles.lean) proves
 `Disks.marked_chain` for **every** positive simplicial presheaf and
 every choice of marked vertices on its globes. Both comparisons and
