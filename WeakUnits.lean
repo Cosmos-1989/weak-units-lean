@@ -4054,3 +4054,11 @@ public import WeakUnits.PreservesStrictGenerators
 public import WeakUnits.ReadStrictGenerators
 public import WeakUnits.EnrichedRefinement
 public import WeakUnits.WeakRetractionSpans
+public import WeakUnits.LowRepresentable
+public import WeakUnits.RaisedDisks
+public import WeakUnits.RimSeparation
+public import WeakUnits.ShellEquations
+public import WeakUnits.ShellGluing
+public import WeakUnits.ShellMaps
+public import WeakUnits.StrictBoundaryObjects
+public import WeakUnits.LabelPathObject

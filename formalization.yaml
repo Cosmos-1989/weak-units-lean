@@ -579,7 +579,39 @@ fidelity:
     keeps all protected stacks. The labelled nullhomotopy uses displacements
     determined by strict predecessors of the first branch.
     Theorem 1.3 is implemented with
-    the explicit free word and history model. Injective fibrancy uses
+    the explicit free word and history model.
+    RimSeparation uses the two higher faces to recognize the proper
+    sieve as a strict Segal presheaf. RaisedDisks gives strict objects
+    for both sides of the boundary inclusion on the raised site.
+    ShellGluing proves that the boundary represents parallel pairs and
+    ShellEquations identifies parallelism with equality of the two
+    restrictions to the smaller strict boundary.
+    StrictBoundaryPushouts constructs the three pushouts of lower
+    globes over their common boundaries inside strict three-categories.
+    StrictBoundaryAssignment and StrictGlobeColimit give the unique
+    strict attaching functors and the colimit using one whole boundary
+    per generating cell.
+    BoundaryNerves and BoundaryNerveSquare compare the coproducts
+    of actual strict nerves with the representable attaching span.
+    NerveAmalgamation proves the monic Segal comparison for a
+    pushout formed directly with strict nerves and gives its values
+    on all generators.
+    StrictNerveTheorem applies these comparisons to all three
+    skeleta of any internal positive computad satisfying the wire
+    test on its parallel two-dimensional sides.
+    BoundaryTestMaps identifies the enriched mapping pullback for
+    arbitrary test presheaves and proves the Kan fibration property
+    of the restriction morphism.
+    BoundaryTestInvariance proves simultaneous homotopy invariance
+    under changes of the two injectively fibrant inputs.
+    RelatedBoundaryLabels uses the path cotensor to compare the
+    component presheaves over the full fixed lower nerve.
+    BoundaryStrictIso realizes the resulting isomorphism over the
+    original strict three-skeleton when the top fibres are 0-types.
+    BoundaryPathOperations proves that the same strict isomorphism
+    induces bijections of the component sets for all parallel pairs
+    and intertwines all four compositions.
+    Injective fibrancy uses
     objectwise monomorphisms with the parametric Kan test on their images.
     InertSegalCriterion identifies core locality on injectively
     fibrant objects with the derived unit for restriction to globes
@@ -745,6 +777,27 @@ fidelity:
     images with four generators. This gives a small presentation of
     complete fibrant replacement. The zigzag of marked realizations
     through the span of the selected model has strict label squares.
+    For full presheaves marking all equivalences gives a functorial
+    completed pushout. The canonical map into it is pointwise weak
+    at each complete Segal object.
+    The completed adjoint and the map from the target have identical
+    induced labels. Both are pointwise weak just when the original
+    labelling presents the realization. This comparison is natural
+    on commuting squares of marked labels.
+    DiagramLabels forms the two transformations for any indexing
+    category, without any natural choice of individual extensions.
+    A label extends exactly under the marking condition. The test
+    applies to every extension and descends to components. Any two
+    strict extensions are homotopic relative to their common label.
+    Objectwise representatives give a natural zigzag with no coherent
+    choices of lifts required. It identifies truncation on objects and
+    the pointwise equivalence tests on all diagram arrows.
+    The two legs lift to changes of relative diagrams in truncated
+    complete models. The marked functor on this target preserves and
+    reflects equivalences.
+    For enriched diagrams with independent universal labels the same
+    comparison detects DK arrows. A single common strict DK refinement
+    is equivalent to a zigzag of the labelled targets.
     All three legs are pointwise homotopy equivalences. We compute
     maps on rectangles by a homotopy end. We prove the comparison using
     the injective fibrancy of the homotopy right extension and restrict it
@@ -1496,6 +1549,13 @@ fidelity:
     table by two natural pointwise equivalences. CylinderRowsTheorem
     recovers every original string label and the natural isomorphism
     after inverting pointwise equivalences.
+    Normalized labels commute strictly with all outer faces on
+    every string. This identifies a diagram of universal labels.
+    Changing the source by a marked isomorphism preserves the
+    universal property and acts on the completed adjoint by composition.
+    This gives universal labels on the nerves of the actual strict
+    levels, a strict equality of labels and the DK test for the face
+    operators. The normalized rows are top-truncated complete models.
     CylinderRealization attaches an individual cylinder for each
     marked image and completes the resulting pushout. It gives a
     strict functor and a natural comparison to the prescribed marked

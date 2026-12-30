@@ -679,6 +679,22 @@ dimension four, with the actual restrictions to all summands.
 
 **The actual outer levels of Proposition 7.4.** Each outer degree is a coproduct indexed by object strings of products of lower hom models. The maps for injections of ordinals are strict functors. The marked positive nerve of this semisimplicial diagram identifies naturally with the marked horizontal rows. The [rectangular formula](WeakUnits/RowModelHorizontal.lean) includes simultaneous restrictions on both indices. [OuterStrictRowsTheorem](Geometry/Geometry/OuterStrictRowsTheorem.lean) identifies its realized diagram with the normalized Segal diagram after any functor inverting pointwise equivalences, including degree zero.
 
+[RowsAsLabels](Geometry/Geometry/RowsAsLabels.lean) proves the equality
+of the two labels for every outer restriction by evaluating at the
+underlying string. It packages the normalized table as an objectwise
+universal labelling of the semisimplicial family of marked sums.
+
+[PrecomposeLabels](Geometry/Geometry/PrecomposeLabels.lean) proves
+strict functoriality of the completed comparison in its marked source.
+Changing that source by a natural isomorphism preserves universality.
+
+[StrictRowLabels](Geometry/Geometry/StrictRowLabels.lean) transports
+these labels to the marked nerves of the strict levels. The resulting
+common target has strictly equal labels on the two legs before
+localization. Each normalized level is complete and top-truncated.
+Its face operator is pointwise weak exactly when the original strict
+face is a DK equivalence.
+
 **Naturality in the original model (§7).** A strict functor acts on all the row models at once. Restriction to a horizontal slice retains the markings shifted down by one dimension. This action commutes with all face maps. The resulting functor into semisimplicial objects has the same faces as the coproduct-of-products description. Its comparison with horizontal restriction is natural in the original strict functor as well as in the outer index.
 
 **Segal limit before localization.** At each positive shape the vertices and adjacent columns, with their two incidences, determine one string. The filler is natural in the shape and in simplicial parameters. Consecutive edges detect the row marking. Full faithfulness of the marked nerve therefore lifts the unique filler to an actual strict source arrow. The resulting [multifork](Geometry/Geometry/StrictRowLimit.lean) is limiting in the dimension-n source for every row length, including zero.
@@ -786,6 +802,36 @@ below. For a general strict input the algebraic test alone does not
 supply this identification.
 
 ### Fixed boundaries (Lemma 6.1)
+
+For any test presheaf `F`, [BoundaryTestMaps](Geometry/Geometry/BoundaryTestMaps.lean)
+identifies maps to the fixed-boundary object with the pullback
+of maps from `F` to the target and maps from the restriction of
+`F` to the prescribed lower diagram. The base is the mapping
+space into the restricted target. For injectively fibrant inputs
+this is a pullback of Kan complexes along a Kan fibration.
+
+This square is natural in the test object and in both inputs
+of the labelling. A simultaneous objectwise weak equivalence
+between such fibrant inputs induces a homotopy equivalence on
+each test space and a homotopy inverse of presheaves for the
+map between pullbacks.
+
+A path between two restricted labellings gives a common labelling
+in the cotensor of the target by the interval. The two endpoint
+maps are weak equivalences. The induced component isomorphism
+commutes with the chosen lower identification at every shape,
+before imposing any truncation condition on the target.
+
+[BoundaryStrictIso](Geometry/Geometry/BoundaryStrictIso.lean)
+lifts the isomorphism to strict four-categories for a Segal target
+with 0-truncated top fibres. Its restriction agrees with the
+specified identification of the entire three-skeleton.
+
+[BoundaryPathOperations](Geometry/Geometry/BoundaryPathOperations.lean)
+shows that one such strict isomorphism induces bijections on every
+fixed-boundary component set simultaneously and preserves all four
+directions of composition. This is an existence statement for
+labellings in the same component.
 
 [Theta.assigned_boundary and four_cells](WeakUnits/AssignedTheorem.lean)
 take a strict Segal set presheaf B on Θ₃ and a labelling into the
@@ -3876,6 +3922,52 @@ parameter, a family extends precisely when the marked images admit
 paths to degeneracies. [MarkingPushout](WeakUnits/MarkingPushout.lean)
 also proves uniqueness once all endpoints and paths are fixed.
 
+On the full site [CompleteFullMarks](Geometry/Geometry/CompleteFullMarks.lean)
+completes the pushout for any family of marked vertices. Its inclusion and
+action on marked maps agree with the explicit simplicial construction.
+[MarkAllEquivalences](Geometry/Geometry/MarkAllEquivalences.lean) marks all
+equivalences, defining a functor and a natural transformation into it.
+At complete objects its components are pointwise weak equivalences.
+
+For a marked label into a complete target,
+[LambdaComparison](Geometry/Geometry/LambdaComparison.lean) sends its
+adjoint to a map of completed pushouts. The two induced labels are equal
+as maps of positive presheaves. This leg is a weak equivalence exactly
+when the label has the marked universal property.
+[LambdaNaturality](Geometry/Geometry/LambdaNaturality.lean) proves
+naturality for commuting squares and invariance of top truncation.
+
+[DiagramLabels](Geometry/Geometry/DiagramLabels.lean) packages both
+legs as natural transformations on an arbitrary index category. The
+criterion is objectwise and the equality of labels holds on the nose.
+
+[CylinderExtension](Geometry/Geometry/CylinderExtension.lean) proves
+that a label extends to the realized source exactly when it is marked.
+Any map giving this label, even just on components, is pointwise weak
+exactly when the label presents the target. For strict extensions,
+[CylinderRelative](Geometry/Geometry/CylinderRelative.lean) constructs
+a single homotopy between any two, constant on the entire label.
+This applies to the comparison after composing with the target unit.
+
+[LabelsOfMaps](Geometry/Geometry/LabelsOfMaps.lean) recovers the criterion
+for actual natural transformations. Objectwise existence of weak
+representatives already suffices for the natural zigzag. Truncation
+passes across it, and [LabelSquares](Geometry/Geometry/LabelSquares.lean)
+proves that both diagrams detect exactly the same weak arrows.
+
+[LambdaOnModels](Geometry/Geometry/LambdaOnModels.lean) restricts the
+construction to top-truncated complete objects. The functor preserves
+and reflects weak equivalences. [LambdaOnDiagrams](Geometry/Geometry/LambdaOnDiagrams.lean)
+gives the two strict changes of relative diagrams over the same marked
+index for any family of compatible universal labels into such targets.
+
+[LabelledEnrichedDiagrams](Geometry/Geometry/LabelledEnrichedDiagrams.lean)
+applies this to strict four-dimensional enrichments over a small
+relative index. For two independently labelled diagrams a single
+strict DK span exists exactly when the target diagrams are joined by
+a zigzag of objectwise weak natural transformations. This includes the
+case where the two labels take values in one common diagram.
+
 * [FirstCollapse](WeakUnits/FirstCollapse.lean) supplies all the globe
   collapses and their two sections in each dimension.
   [RectangularDisks](WeakUnits/RectangularDisks.lean) represents each
@@ -4511,6 +4603,53 @@ to any other dimension-preserving presentation has the same
 projection.
 
 ### Pasting (Theorem 1.3 and §5)
+
+The boundary sieve of a lower globe has a strict nerve model.
+`GlobeFaces.equalizer` identifies its sections with those on which
+the next two faces agree. Separation in the restricted representable
+then gives `strict_rim`. The change from a lower site to the raised
+site transports the full disk and its boundary, including their
+action on every test shape.
+
+In `Tests.Shell`, strict functors out of a boundary correspond to pairs
+of strict functors agreeing on the common rim. The proof constructs a
+functor from any such pair, proves uniqueness, and identifies composition
+with the two face inclusions. The boundary of the point is initial.
+
+The four objects in `StrictBoundaryObjects` live in strict
+three-categories. Starting at the initial object, the squares
+`Boundaries.first`, `second`, and `third` present each successive
+boundary as two copies of a disk glued along their entire common
+boundary. These are pushouts in the category of strict
+three-categories.
+
+For a family of prescribed generator faces, `unique_assignment`
+constructs the unique family of strict functors on the whole
+boundaries. `StrictGlobeColimit` replaces the two relations per
+generator by one relation on its entire boundary and proves that
+the free skeleton is the colimit of this diagram.
+
+The functor `Boundaries.nerve` sends the strict boundary inclusion
+and the generator labels to the two maps in the presheaf span.
+The coordinate changes commute with all three arrows, including
+the map to the old skeleton. The coproduct of the inclusions is
+monic for any index set.
+
+The source of `Boundaries.comparison` is the pushout of strict
+nerves along the coproduct of strict boundary inclusions. The map
+restricts to the given lower nerve and every generator. The result
+includes the Segal equivalence, monomorphism, and lifting tests in
+all three localized models, and is unchanged for any choice of
+pushout. Mapping into an injectively fibrant target gives the
+fibrant pullback square in `Boundaries.homotopy`.
+
+[StrictNerveTheorem](Geometry/Geometry/StrictNerveTheorem.lean)
+gives Theorem 1.3 for the three strict attachments at once. A
+positive free two-skeleton and full parallel sides suffice. The
+theorem allows every solution of the free third-stage problem.
+[The comparison](Geometry/Geometry/NerveAmalgamation.lean) uses
+the coproducts of the nerves of the strict boundary categories
+and of the strict disks.
 
 [Geometry.theorem_1_3](Geometry/Geometry/GeometricPasting.lean)
 applies to every choice of the three pushouts on Θ₄. Realizing
