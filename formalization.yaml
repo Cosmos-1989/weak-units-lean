@@ -300,9 +300,13 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Forty-nine separate Comparator configurations select 149 statements. The root
+    Forty-nine separate Comparator configurations select 154 statements. The root
     comparator.json selects the joint result for Theorems 1.1 and 1.2
-    with the original Θ₄ target. The comparison of complete Θₙ and
+    with the original Θ₄ target and a separate version of Lemma 13.1.
+    A common functor maps to the identity and to the realization of the
+    section by two natural transformations. Both maps lift against all
+    inclusions of simplicial subobjects at each model and shape.
+    The comparison of complete Θₙ and
     n-fold models in all finite dimensions is in comparator/theta_grid.json.
     Two general results on the small diagram argument are checked in
     comparator/diagrams.json. They extend common refinements and inverse
@@ -319,7 +323,7 @@ status:
     three on collapses (collapse.json), three on
     cuts and refinement orders (cuts.json), two on slot partitions
     and their active maps (partitions.json), four on homotopy ends and limits (ends.json),
-    one on natural extensions (natural.json), one on the loop fibre
+    three on natural extensions (natural.json), one on the loop fibre
     inclusion (loops.json), one on the punctured diagram (join.json),
     two on products and occurrence maps (products.json), five on
     antichains (antichains.json), three on binary coarsenings
@@ -342,8 +346,8 @@ status:
     of the relative nerve (universal.json), one on free strict structures over words (strict.json),
     three on Θ categories, boundaries and repetitions (theta.json), one on descent to
     components (component.json), four on positive extension and markings (positive.json), four on globular
-    restriction and lifting (tamsamani.json), the two global comparisons in every finite
-    dimension (folded.json), the joint representation and localization
+    restriction and lifting (tamsamani.json), three on Tamsamani models and
+    resolutions in all finite dimensions (folded.json), the joint representation and localization
     statement in the four-fold model and descent along strict covers
     (presentation.json), and two statements comparing the strict and
     Tamsamani models in dimension four (corollary.json). Each configuration checks only
@@ -741,6 +745,13 @@ fidelity:
     tests. NaturalSectionLemma gives Lemma 13.1 on the full category
     of fibrant truncated objects. Its six natural comparisons include
     the change to the recursive nerve and to the completed cylinder.
+    PathSpanResolutions replaces a zigzag on any diagram of models by
+    a single span of objectwise trivial fibrations. SingleThetaSection
+    gives this span over the large category of complete Θ₄ models.
+    WreathResolutionTheorem extends this to each marked realization.
+    IteratedResolutionTheorem uses the same construction on n-fold
+    spaces. It tests arbitrary relative diagrams, with both projections
+    of the common resolution trivial fibrations at every tuple.
     The fixed-boundary construction takes a strict Segal set presheaf
     as the lower nerve. We prove the Segal property directly and use
     trivial fibrations to discrete components to express 0-truncation.
@@ -1013,6 +1024,12 @@ fidelity:
     for every continuous family of lifts of the resulting restriction
     map, with the compact-open topology. This also applies to natural
     paths in Lemma 12.1 and to binary restriction in Lemma 12.2.
+    The two moving-base statements of natural.json use arbitrary
+    subcomplexes as parameter boundaries. Uniform.iterate identifies
+    repetition with lifting over a larger parameter. NaturalUniformPaths
+    applies natural_uniform to two prescribed endpoints. In Geometry,
+    NaturalMovingExtension treats arbitrary monomorphisms of simplicial
+    parameters and both equalities of natural transformations.
     The independent natural_extension in natural.json checks the
     passage from arrowwise solutions to a natural lift with all
     parameter extensions. RetractableTargets shows why diagram
@@ -2006,6 +2023,12 @@ alignment:
       comparator_config: "comparator/partitions.json"
       status: "adapted"
       note: "The strictly increasing enumeration of surviving indices skips precisely the empty intersections. Refinement in the new slot is equivalent to existence of the unique active ordinal map counting completed blocks. ComputadPartitions applies the formula to actual Θ arrows."
+    - source: "Lemma 13.1, the section on complete truncated Θ₄-spaces"
+      lean: "WeakUnits.Theta.Direct.lemma_13_1"
+      module: "WeakUnits.SingleThetaSection"
+      comparator_config: "comparator.json"
+      status: "adapted"
+      note: "The labelled realization and its section detect weak equivalences. A single common functor maps naturally to their composite on the target and to the identity. At every shape both projections lift against all subcomplex inclusions. This implies the required zigzag."
     - source: "Theorems 1.1 and 1.2, representation and comparison for complete Θ₄-spaces"
       lean: "WeakUnits.Theta.Direct.strict_theta"
       module: "WeakUnits.ThetaPresentation"
@@ -2030,6 +2053,18 @@ alignment:
       comparator_config: "comparator/presentation.json"
       status: "adapted"
       note: "For a strict map surjective on objects and in every lower fibre and bijective in the top fibres, the intrinsic unit conditions are equivalent on source and target. The map preserves units and is a weak equivalence whenever the target satisfies the conditions. This extends the cover argument for the legs of the comparison span."
+    - source: "Proposition 15.1, resolution of diagrams in the full target"
+      lean: "WeakUnits.Theta.Positive.Rect.Direct.grid_spans"
+      module: "WeakUnits.FoldedPathSpans"
+      comparator_config: "comparator/folded.json"
+      status: "adapted"
+      note: "On the product of simplex categories, any zigzag of objectwise equivalences of complete truncated diagrams can be replaced by a common diagram with two natural maps lifting against all simplicial subobjects objectwise. Conversely such a span gives a zigzag."
+    - source: "Proposition 15.1, comparison of relative diagrams"
+      lean: "WeakUnits.Tamsamani.proposition_resolutions"
+      module: "WeakUnits.FoldedDiagramResolutions"
+      comparator_config: "comparator/folded.json"
+      status: "adapted"
+      note: "For every relative index the two functors detect comparisons of diagrams. On the complete side a single resolution by objectwise trivial fibrations suffices. On the set side the test is a zigzag of natural weak equivalences."
     - source: "Proposition 15.1, Tamsamani objects and complete n-fold Segal spaces"
       lean: "WeakUnits.Tamsamani.proposition_diagrams"
       module: "WeakUnits.DirectComparison"
@@ -2204,6 +2239,18 @@ alignment:
       comparator_config: "comparator/ends.json"
       status: "adapted"
       note: "Two compatible natural transformations give a homotopy inverse to restriction of coherent diagrams. BlockCofinality applies this to theta shapes."
+    - source: "Lemma 12.1, a second parameter boundary"
+      lean: "WeakUnits.Pasting.Fillers.Uniform.iterate"
+      module: "WeakUnits.RepeatedBoundaries"
+      comparator_config: "comparator/natural.json"
+      status: "adapted"
+      note: "A relative lifting condition stable under varying the entire base remains valid after one such boundary has been fixed. This permits simultaneous parameter extensions."
+    - source: "Lemma 12.1, natural families of extensions"
+      lean: "WeakUnits.Theta.Indexed.natural_uniform"
+      module: "WeakUnits.NaturalVariableBoundary"
+      comparator_config: "comparator/natural.json"
+      status: "adapted"
+      note: "For a fixed partial map, test the varying-base condition on all arrows of the indexing category. A retraction condition on the target yields the varying-base condition for natural families. The interval with both endpoints specified gives the path version."
     - source: "Lemma 12.1, from individual arrows to natural solutions"
       lean: "WeakUnits.Theta.Indexed.natural_extension"
       module: "WeakUnits.NaturalExtension"

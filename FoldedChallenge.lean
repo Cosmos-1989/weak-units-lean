@@ -66,6 +66,11 @@ structure Change (u v : RelFun I C) where
   val : ∀ x, C.Hom (u.obj x) (v.obj x)
   weak : ∀ x, C.weak (val x)
   natural : ∀ {x y} (f : I.Hom x y), C.mul (u.map f) (val y) = C.mul (val x) (v.map f)
+inductive Zigzag : RelFun I C → RelFun I C → Prop
+  | step {u v} : Change u v → Zigzag u v
+  | refl (u) : Zigzag u u
+  | rev {u v} : Zigzag u v → Zigzag v u
+  | join {u v w} : Zigzag u v → Zigzag v w → Zigzag u w
 end
 end WeakUnits.Ordinary
 /-! ## The recursive Tamsamani category
@@ -397,9 +402,17 @@ structure PartialMap (A : Sub X) (Z : Simp) where
   natural : ∀ {k m} (f : Arrow k m) (x : X.obj m) (h : A.has x),
     val (X.act f x) (A.stable f h) = Z.act f (val x h)
 variable {X Y K L P D : Simp} {A B C : Sub X} {U V : Sub Y}
+def PartialMap.post (f : PartialMap A K) (p : Map K L) : PartialMap A L where
+  val x h := p.app (f.val x h)
+  natural b x h := by rw [f.natural, p.natural]
 def PartialMap.restr (f : PartialMap B K) (h : Below A B) : PartialMap A K where
   val x a := f.val x (h x a)
   natural b x hx := f.natural b x (h x hx)
+def Lifts (p : Map K L) (h : Below A B) : Prop :=
+  ∀ (a : PartialMap A K) (b : PartialMap B L), a.post p = b.restr h →
+    ∃ s : PartialMap B K, s.restr h = a ∧ s.post p = b
+def TrivialFibration {X Y : Simp} (p : Map X Y) :=
+  ∀ {Z : Simp} {U V : Sub Z} (u : Below U V), Lifts p u
 def Map.thenMap (f : Map X Y) (g : Map Y K) : Map X K where
   app x := g.app (f.app x)
   natural b x := by rw [f.natural, g.natural]
@@ -752,6 +765,17 @@ def category (P : Pre C → Prop) : Relative.{1,0} where
 weak equivalences of simplicial sets. -/
 def models (n : Nat) :=
   category (C := product n) fun U => Iterated n U ∧ TopDiscrete n U
+
+open Ordinary (RelFun Change Zigzag)
+universe i j
+variable {n : Nat}
+def Resolves {I : Relative.{i,j}} (A B : RelFun I (models n)) :=
+  ∃ (H : RelFun I (models n)) (p : Change H A) (q : Change H B),
+    (∀ X t, Pasting.TrivialFibration ((p.val X).val t)) ∧
+      ∀ X t, Pasting.TrivialFibration ((q.val X).val t)
+
+theorem grid_spans {I : Relative.{i,j}} (A B : RelFun I (models n)) :
+    Zigzag A B ↔ Resolves A B := by sorry
 end
 end WeakUnits.Theta.Positive.Rect.Direct
 namespace WeakUnits.Tamsamani
@@ -770,5 +794,20 @@ theorem proposition_diagrams (n : Nat) :
       ∃ L H : RelFun (models n) (models n),
         Nonempty (Change (.identity _) L) ∧ Nonempty (Change H L) ∧
         Nonempty (Change H (G.follow F)) := by sorry
+
+open Ordinary (Zigzag)
+open Theta.Positive.Rect.Direct (Resolves)
+universe i j
+/-- One common resolution detects all three diagram comparisons.
+Each of its projections is a trivial fibration at every object and shape. -/
+theorem proposition_resolutions (n : Nat) :
+    ∃ (F : RelFun (tupleSets.{0} n) (models n)) (G : RelFun (models n) (tupleSets.{0} n)),
+      DetectsWeak F ∧ DetectsWeak G ∧ Nonempty (Change (.identity _) (F.follow G)) ∧
+      Resolves (G.follow F) (.identity _) ∧ ∀ I : Relative.{i,j},
+        (∀ A B : RelFun I (tupleSets.{0} n),
+          Zigzag A B ↔ Resolves (A.follow F) (B.follow F)) ∧
+        (∀ X Y : RelFun I (models n), Resolves X Y ↔ Zigzag (X.follow G) (Y.follow G)) ∧
+        ∀ (A : RelFun I (tupleSets.{0} n)) (X : RelFun I (models n)),
+          Resolves (A.follow F) X ↔ Zigzag A (X.follow G) := by sorry
 end
 end WeakUnits.Tamsamani

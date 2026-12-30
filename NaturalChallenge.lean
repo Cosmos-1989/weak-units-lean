@@ -186,6 +186,17 @@ def solutions (p : Map X Y) (l : PartialMap U X) (r : PartialMap (full K) Y) :
 def Acyclic (Z : Simp) : Prop :=
   ∀ {L : Simp} (W : Sub L) (a : PartialMap W Z), ∃ t : Map L Z,
     ∀ {m} (s : L.obj m) h, t.app s = a.val s h
+/-- The prescribed partial map stays fixed while the map downstairs varies. -/
+def Uniform (p : Map X Y) (l : PartialMap U X) : Prop :=
+  ∀ {L : Simp} (W : Sub L) (a : PartialMap (wall W U) X)
+    (b : PartialMap (full (times L K)) Y),
+    (∀ {m} (t : L.obj m) (s : K.obj m) h, a.val (t,s) (.inr h) = l.val s h) →
+    a.post p = b.restr (fun _ _ => trivial) →
+    ∃ q : PartialMap (full (times L K)) X, q.restr (fun _ _ => trivial) = a ∧ q.post p = b
+variable {p : Map X Y} {l : PartialMap U X}
+theorem Uniform.iterate (h : Uniform p l) (a : PartialMap (wall W U) X)
+    (v : ∀ {m} (t : L.obj m) (s : K.obj m) r, a.val (t,s) (.inr r) = l.val s r) :
+    Uniform p a := by sorry
 end Fillers
 end Pasting
 namespace Theta.Indexed
@@ -271,5 +282,10 @@ theorem natural_extension (i : SourceMap L M) (top : PartialMap U (maps M T))
     (∃ q : PartialMap (Pasting.full K) (maps M T),
       q.restr (inc U) = top ∧ q.post (project i T) = base) ∧
     Extensible (project i T) top base ∧ Acyclic (fibre (project i T) top base) := by sorry
+/-- Simultaneous lifting with the same boundary for every simplex of the parameter. -/
+theorem natural_uniform (i : SourceMap L M) (top : PartialMap U (maps M T))
+    (h : Retractable T) (g : ∀ {a b} (j : J.Hom a b),
+      Uniform (along (i.val b) (T.obj a)) (top.post (cross M T j))) :
+    Uniform (project i T) top := by sorry
 end Theta.Indexed
 end WeakUnits

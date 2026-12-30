@@ -2,7 +2,9 @@
   "challenge_module": "NaturalChallenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "WeakUnits.Theta.Indexed.natural_extension"
+    "WeakUnits.Theta.Indexed.natural_extension",
+    "WeakUnits.Pasting.Fillers.Uniform.iterate",
+    "WeakUnits.Theta.Indexed.natural_uniform"
   ],
   "permitted_axioms": [
     "propext",

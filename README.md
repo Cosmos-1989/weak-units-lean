@@ -122,6 +122,53 @@ by maps inverse up to a single natural homotopy in each direction.
 The [rectangular comparison](WeakUnits/VisibleCoherentLabels.lean)
 passes these results to arbitrary coherent labels using density.
 
+### Parameter families of natural homotopies
+
+[NaturalChallenge](NaturalChallenge.lean) permits an arbitrary subobject
+of the cylinder as the prescribed boundary. With this boundary held
+fixed, the problem downstairs may vary throughout a parameter space.
+The proof [combines two independent parameter inclusions](WeakUnits/RepeatedBoundaries.lean)
+and [passes from all arrows to natural data](WeakUnits/NaturalVariableBoundary.lean).
+The resulting test is [equivalent](WeakUnits/VariableMappingCriterion.lean)
+to a trivial fibration of mapping spaces with that fixed boundary.
+
+For two prescribed endpoints this gives [natural extensions](WeakUnits/NaturalUniformPaths.lean)
+from the corresponding path-extension tests for each arrow. The target
+diagram only needs the retraction property in the independent statement.
+[In the functor category](Geometry/Geometry/NaturalMovingExtension.lean)
+one may prescribe an entire family of paths on a smaller parameter
+space and vary the path downstairs on the larger space. The family
+extends to every arrow of the diagram with strict equality along the
+inclusion. [Stable families](Geometry/Geometry/IntrinsicDiagramPrisms.lean)
+include nested subdiagrams of a free tower in each of the three degrees.
+
+### A common resolution of the section
+
+[Lemma 13.1](WeakUnits/SingleThetaSection.lean) compares the composite
+of the section and realization with the identity functor on all
+complete Θ₄ models with truncated top fibres. A single natural span
+suffices. At each model and each shape **both projections lift against
+every subcomplex inclusion**. The span is natural in all maps of
+models. Its fillers need only exist separately at each shape.
+
+The [path construction](WeakUnits/PathSpanObject.lean) joins two
+objects over a third by retaining the path between their images.
+[Extension at both ends](WeakUnits/PathSpanFill.lean) keeps the result
+in the original category of models. [Two-ended lifting](WeakUnits/PathSpanLeftLifts.lean)
+and the [mapping path factorization](WeakUnits/MappingPathLifts.lean)
+give the required projections. The [resolution argument](WeakUnits/PathSpanResolutions.lean)
+works for arbitrary index categories, including the entire category of
+models, and applies in every finite dimension.
+
+In [Mathlib simplicial presheaves](Geometry/Geometry/WreathResolutionTheorem.lean)
+this holds for **every** realization with the marked mapping property.
+Both natural projections are objectwise Kan–Quillen trivial fibrations.
+After geometric realization, [each projection](Geometry/Geometry/WreathProjectionSpaces.lean)
+admits a section and a deformation over its base, stationary on that
+section. These persist after any continuous base change. In particular
+the spaces of continuous lifts of prescribed parameter families are
+contractible.
+
 The default [StrictThetaChallenge](StrictThetaChallenge.lean) states both
 results together on the iterated wreath category Θ₄. Its source uses the
 intrinsic tests of §14. Its target uses [inert globe inclusions](WeakUnits/ThetaTestShapes.lean),
@@ -282,7 +329,20 @@ simultaneously.
 
 **The comparison in every finite dimension.** [FoldedChallenge](FoldedChallenge.lean)
 states the four natural transformations of Proposition 15.1. Its target
-is defined directly on the product of simplex categories.
+is defined directly on the product of simplex categories. A
+[single resolution](WeakUnits/FoldedPathSpans.lean) by two natural
+objectwise trivial fibrations detects zigzags in this target.
+[The comparison on diagrams](WeakUnits/FoldedDiagramResolutions.lean)
+holds over any relative index. Two diagrams of Tamsamani sets admit
+a zigzag precisely when their completions admit a common resolution.
+This test also compares two diagrams of complete models, or a diagram
+of sets with a diagram of spaces.
+[IteratedResolutionTheorem](Geometry/Geometry/IteratedResolutionTheorem.lean)
+gives all three tests for the actual recursive set model and
+multisimplicial spaces in Mathlib. Both projections have a section
+and a deformation over their base after geometric realization at any
+tuple. The [parameter statement](Geometry/Geometry/MultisimplicialSpans.lean)
+includes pullback along arbitrary continuous maps.
 [DirectLocalization](WeakUnits/DirectLocalization.lean) deduces equivalences
 of both localizations, with the prescribed inverse, and equivalences on
 the relative nerves before completion. The configuration is
@@ -554,18 +614,18 @@ geometry statements are checked in their own CI job and lie outside the
 Comparator selections.
 
 There are forty-nine independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 149 deliberate `sorry` markers are confined to
+Each imports only Std. The 154 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all forty-nine statement files and prints the 149
+A default `lake build` includes all forty-nine statement files and prints the 154
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
 | --- | --- | --- | ---: |
-| Strict and complete Θ₄ models | [StrictThetaChallenge](StrictThetaChallenge.lean) | [comparator.json](comparator.json) | 1 |
+| Strict and complete Θ₄ models | [StrictThetaChallenge](StrictThetaChallenge.lean) | [comparator.json](comparator.json) | 2 |
 | Complete Θₙ and n-fold models | [ThetaGridChallenge](ThetaGridChallenge.lean) | [comparator/theta_grid.json](comparator/theta_grid.json) | 1 |
 | Strict and complete four-fold models | [PresentationChallenge](PresentationChallenge.lean) | [comparator/presentation.json](comparator/presentation.json) | 2 |
-| Tamsamani and complete n-fold models | [FoldedChallenge](FoldedChallenge.lean) | [comparator/folded.json](comparator/folded.json) | 1 |
+| Tamsamani and complete n-fold models | [FoldedChallenge](FoldedChallenge.lean) | [comparator/folded.json](comparator/folded.json) | 3 |
 | Strict and Tamsamani models in dimension four | [CorollaryChallenge](CorollaryChallenge.lean) | [comparator/corollary.json](comparator/corollary.json) | 2 |
 | Orders, padding, components and units | [Challenge](Challenge.lean) | [comparator/core.json](comparator/core.json) | 10 |
 | Globular resolutions | [CellsChallenge](CellsChallenge.lean) | [comparator/cells.json](comparator/cells.json) | 2 |
@@ -576,7 +636,7 @@ expected warnings.
 | Functorial attachment and diagonal lifting | [FillingChallenge](FillingChallenge.lean) | [comparator/filling.json](comparator/filling.json) | 3 |
 | Kan fibrations and simplicial homotopy | [KanChallenge](KanChallenge.lean) | [comparator/kan.json](comparator/kan.json) | 5 |
 | Homotopy ends and reflective restriction | [EndsChallenge](EndsChallenge.lean) | [comparator/ends.json](comparator/ends.json) | 4 |
-| Natural lifts with prescribed boundary and base | [NaturalChallenge](NaturalChallenge.lean) | [comparator/natural.json](comparator/natural.json) | 1 |
+| Natural lifts with prescribed boundary and varying base | [NaturalChallenge](NaturalChallenge.lean) | [comparator/natural.json](comparator/natural.json) | 3 |
 | Based nullhomotopy and the inclusion of the loop fibre | [LoopsChallenge](LoopsChallenge.lean) | [comparator/loops.json](comparator/loops.json) | 1 |
 | The punctured diagram and the join | [JoinChallenge](JoinChallenge.lean) | [comparator/join.json](comparator/join.json) | 1 |
 | Products and unique changes of occurrence names | [ProductsChallenge](ProductsChallenge.lean) | [comparator/products.json](comparator/products.json) | 2 |

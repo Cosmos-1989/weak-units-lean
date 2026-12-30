@@ -2,7 +2,9 @@
   "challenge_module": "FoldedChallenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "WeakUnits.Tamsamani.proposition_diagrams"
+    "WeakUnits.Tamsamani.proposition_diagrams",
+    "WeakUnits.Theta.Positive.Rect.Direct.grid_spans",
+    "WeakUnits.Tamsamani.proposition_resolutions"
   ],
   "permitted_axioms": [
     "propext",

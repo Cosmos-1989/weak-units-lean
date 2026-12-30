@@ -445,3 +445,11 @@ public import Geometry.CliqueSubstitution
 public import Geometry.CliqueEvents
 public import Geometry.CliqueBound
 public import Geometry.TypedObstructions
+public import Geometry.WreathResolutions
+public import Geometry.WreathProjectionSpaces
+public import Geometry.WreathResolutionTheorem
+public import Geometry.NaturalMovingPaths
+public import Geometry.NaturalMovingExtension
+public import Geometry.MultisimplicialProjection
+public import Geometry.MultisimplicialSpans
+public import Geometry.IteratedResolutionTheorem

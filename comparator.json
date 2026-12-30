@@ -2,7 +2,8 @@
   "challenge_module": "StrictThetaChallenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "WeakUnits.Theta.Direct.strict_theta"
+    "WeakUnits.Theta.Direct.strict_theta",
+    "WeakUnits.Theta.Direct.lemma_13_1"
   ],
   "permitted_axioms": [
     "propext",

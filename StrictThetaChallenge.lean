@@ -1,7 +1,6 @@
 module
 public import Std
 @[expose] public section
-
 /-! # Strict composition and weak units in dimension four
 Theorem `strict_theta` compares the cellwise source of §14 with complete Θ₄-spaces.
 The same functors select representatives and give the diagram comparison in §13.
@@ -132,8 +131,7 @@ inductive Eqn : ∀ {a}, Term S G a → Term S G a → Prop
       (s : S.P i a c g) (t : S.P i b d h) (u : S.P j g h k)
       (x : Term S G a) (y : Term S G b) (z : Term S G c) (w : Term S G d) :
     Eqn (.mul r (.mul p x y) (.mul q z w)) (.mul u (.mul s x z) (.mul t y w))
-def laws (S : Signature B d directions) (G : B → Type u) (a : B) : Setoid (Term S G a) :=
-  ⟨Eqn,⟨.same,.sym,.seq⟩⟩
+def laws (S : Signature B d directions) (G : B → Type u) (a : B) : Setoid (Term S G a) := ⟨Eqn,⟨.same,.sym,.seq⟩⟩
 def node {i a b c} (p : S.P i a b c) : Quotient (laws S G a) → Quotient (laws S G b) → Quotient (laws S G c) :=
   Quotient.lift₂ (fun x y => Quotient.mk _ (.mul p x y))
     (fun _ _ _ _ h k => Quotient.sound (Eqn.cong p h k))
@@ -196,8 +194,7 @@ def CompatibleUnits (Y : Layer X.next) (i : Fin directions) (h : i.val = d) (R :
   ∀ {j a b c} (p : S.P j a b c) (x : X.X a) (y : X.X b)
     (e : Hom Y x x) (f : Hom Y y y), Acts Y i h R e → Acts Y i h R f →
       Acts Y i h R (x := X.op p x y) (Y.op (.low p x x y y) e f)
-def FaceMap.seq (f : FaceMap S T) (g : FaceMap T U) : FaceMap S U :=
-  ⟨fun x => g.map (f.map x),fun h => g.joint (f.joint h)⟩
+def FaceMap.seq (f : FaceMap S T) (g : FaceMap T U) : FaceMap S U := ⟨fun x => g.map (f.map x),fun h => g.joint (f.joint h)⟩
 structure Step (f : FaceMap S T) (X : Layer S) (Y : Layer T) where
   val : ∀ a, X.X a → Y.X (f.map a)
   mult : Preserves X (f.pull Y) val
@@ -222,8 +219,7 @@ def seq (p : Step f X Y) (q : Step g Y Z) : Step (f.seq g) X Z where
     intro i a b c r x y
     exact (congrArg (q.val _) (p.mult r x y)).trans (q.mult (f.joint r) _ _)
 end Step
-def onObjects (f : B → C) : Step (FaceMap.ident initial) (objects B) (objects C) :=
-  ⟨fun _ => f,fun h => False.elim h⟩
+def onObjects (f : B → C) : Step (FaceMap.ident initial) (objects B) (objects C) := ⟨fun _ => f,fun h => False.elim h⟩
 /-! ## Strict maps and the recursive tests for preserving units and detecting equivalences -/
 structure StrictMap (A B : Four) where
   obj : A.O → B.O
@@ -451,8 +447,7 @@ structure RelFun (C : Relative.{u,v}) (D : Relative.{w,z})
   weak : ∀ {a b} (f : C.Hom a b), C.weak f → D.weak (map f)
 section
 variable {C : Relative.{u,v}} {D : Relative.{w,z}}
-def RelFun.identity (C : Relative) : RelFun C C :=
-  ⟨⟨id, fun f => f, fun _ => rfl, fun _ _ => rfl⟩, fun _ w => w⟩
+def RelFun.identity (C : Relative) : RelFun C C := ⟨⟨id, fun f => f, fun _ => rfl, fun _ _ => rfl⟩, fun _ w => w⟩
 def RelFun.follow {E : Relative} (F : RelFun C D) (G : RelFun D E) : RelFun C E :=
   ⟨⟨fun x => G.obj (F.obj x), fun f => G.map (F.map f),
     fun x => by rw [F.one,G.one], fun f g => by rw [F.mul,G.mul]⟩,
@@ -470,8 +465,7 @@ inductive Zigzag : RelFun I C → RelFun I C → Prop
   | rev {u v} : Zigzag u v → Zigzag v u
   | join {u v w} : Zigzag u v → Zigzag v w → Zigzag u w
 def OnDiagrams (F : RelFun C C) : Prop := ∀ (I : Relative.{0,0}) (u : RelFun I C), Zigzag u (u.follow F)
-def DiagramInverses (F : RelFun C D) (G : RelFun D C) : Prop :=
-  OnDiagrams (F.follow G) ∧ Zigzag (.identity D) (G.follow F)
+def DiagramInverses (F : RelFun C D) (G : RelFun D C) : Prop := OnDiagrams (F.follow G) ∧ Zigzag (.identity D) (G.follow F)
 end
 end WeakUnits.Ordinary
 namespace WeakUnits.Cells.Algebraic
@@ -529,6 +523,11 @@ def PartialMap.post (f : PartialMap A K) (p : Map K L) : PartialMap A L :=
   ⟨fun x h => p.app (f.val x h), fun b x h => by rw [f.natural, p.natural]⟩
 def PartialMap.restr (f : PartialMap B K) (h : Below A B) : PartialMap A K :=
   ⟨fun x a => f.val x (h x a), fun b x hx => f.natural b x (h x hx)⟩
+def Lifts (p : Map K L) (h : Below A B) : Prop :=
+  ∀ (a : PartialMap A K) (b : PartialMap B L), a.post p = b.restr h →
+    ∃ s : PartialMap B K, s.restr h = a ∧ s.post p = b
+def TrivialFibration {X Y : Simp} (p : Map X Y) :=
+  ∀ {Z : Simp} {U V : Sub Z} (u : Below U V), Lifts p u
 def Map.thenMap (f : Map X Y) (g : Map Y K) : Map X K :=
   ⟨fun x => g.app (f.app x), fun b x => by rw [f.natural, g.natural]⟩
 def identity (X : Simp) : Map X X := ⟨id,fun _ _ => rfl⟩
@@ -862,7 +861,6 @@ def Segal (T : Pre (theta n)) : Prop := InjectiveFor WeakMap T ∧ ∀ z A, Core
 open Strings Collapse.Wreath
 variable {X : Pre (wreath C)} {m : Nat}
 def axisLast (i j : Nat) (h : i ≤ j) : Arrow 1 j := endpoints i j h (Nat.le_refl j)
-
 def face (X : Pre (wreath C)) (f : Arrow m n) :
     Map (X.obj (horizontal C n)) (X.obj (horizontal C m)) := X.act (lift (horizontal C m) f)
 def Axis (X : Pre (wreath C)) : Prop :=
@@ -992,5 +990,10 @@ theorem strict_theta :
         ∀ {X Y} (f : (spaces 4).Hom X Y),
           Interval ((F.map (G.map f)).thenMap (p Y)) ((p X).thenMap f) ∧
           Interval (f.thenMap (q Y)) ((q X).thenMap (F.map (G.map f))) := by sorry
+theorem lemma_13_1 : ∃ (F : RelFun source (spaces 4)) (Q : RelFun (spaces 4) source),
+    Labelled F ∧ DetectsWeak F ∧ DetectsWeak Q ∧ ∃ (H : RelFun (spaces 4) (spaces 4))
+      (p : Ordinary.Change H (Q.follow F)) (q : Ordinary.Change H (.identity (spaces 4))),
+      (∀ X t, Pasting.TrivialFibration ((p.val X).val t)) ∧
+      ∀ X t, Pasting.TrivialFibration ((q.val X).val t) := by sorry
 end
 end WeakUnits.Theta.Direct
