@@ -300,7 +300,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Forty-four separate Comparator configurations select 132 statements. The root
+    Forty-six separate Comparator configurations select 137 statements. The root
     comparator.json selects the joint result for Theorems 1.1 and 1.2
     with the original Θ₄ target. The comparison of complete Θₙ and
     n-fold models in all finite dimensions is in comparator/theta_grid.json.
@@ -325,7 +325,9 @@ status:
     antichains (antichains.json), three on binary coarsenings
     (roots.json), four on wire diagrams (seams.json), four on
     interval tables (tables.json), four on the square (square.json),
-    four on binary inclusions (binary.json), five
+    four on binary inclusions (binary.json), two on complete Segal
+    localization (segal.json), three on both Kan extensions (density.json),
+    five
     on Kan fibrations (kan.json), three on attachment and diagonal lifting (filling.json), three
     on localization and translations (localization.json), one
     on proper subpastings (support.json), one on paths (pasting.json),
@@ -342,7 +344,7 @@ status:
     statement in the four-fold model and descent along strict covers
     (presentation.json), and two statements comparing the strict and
     Tamsamani models in dimension four (corollary.json). Each configuration checks only
-    its own selection against Solution. The deliberate holes in the forty-four
+    its own selection against Solution. The deliberate holes in the forty-six
     independent challenge modules are excluded from the proof counts.
     Library results outside these selections include refinement of history
     factorizations, contractions on flags, ordinary truncations, horizontal
@@ -1901,6 +1903,25 @@ fidelity:
     exhibit these functors directly in the new coordinates, with explicit
     identities on the realized objects and arrows. DirectThetaPresentation
     combines this with the universal functor quasicategory comparisons.
+    WreathInclusion identifies the realization in the independent
+    statement with the functor to Mathlib presheaves. WreathFullTarget
+    gives the square with the inclusion of the full subquasicategory.
+    WreathMarkedChoice constructs the standard realization from its
+    marked nerve and proves detection of DK in any ambient localization.
+    WreathRepresentationTest gives both directions of the object test
+    using the same section and the standard simplicial tensor.
+    WreathChoiceComparison compares all choices in the full image.
+    WreathTupleImage and WreathCommonTarget place the Tamsamani and
+    strict comparisons in the same full subcategory. SegalChallenge
+    asks for existence and invariance under diagram inverses using a
+    relative lifting test with arbitrary markings. TestedStrictTheta
+    applies it to the same pair supplied by StrictThetaChallenge.
+    TestedGridComparison treats the grid comparison in every dimension.
+    DensityChallenge gives the two rectangle tests by homotopy
+    limits over slices. It uses Kan complexes for spaces. On the
+    left the universal property determines all induced morphisms.
+    IntrinsicKanExtension proves the two preservation properties
+    for every choice of unit. Neither presheaf needs fibrant values.
     The comparison for Θₙ in arbitrary
     dimension uses three changes of diagrams. These three statement files
     and both §15 files exceed 300 lines. The two joint statements, the Θₙ
@@ -2339,6 +2360,36 @@ alignment:
       comparator_config: "comparator/binary.json"
       status: "adapted"
       note: "For each of the four directions we prove both the description of the region and the mapping space test."
+    - source: "Theorem 1.2, existence of a complete Segal localization"
+      lean: "WeakUnits.Rezk.Kan.MG.Universal.existence"
+      module: "WeakUnits.ArbitraryDiagramLocalization"
+      comparator_config: "comparator/segal.json"
+      status: "adapted"
+      note: "The marking can be any family of arrows. The test prescribes a lift on an arbitrary simplicial subset."
+    - source: "Theorem 1.2, passing from small diagrams to localization"
+      lean: "WeakUnits.Rezk.Kan.MG.Universal.comparison"
+      module: "WeakUnits.ArbitraryDiagramLocalization"
+      comparator_config: "comparator/segal.json"
+      status: "adapted"
+      note: "Any two tested complete Segal models admit inverse maps lifting the given functors. The hypotheses are the diagram inverse laws supplied by strict_theta."
+    - source: "Lemma 7.2"
+      lean: "WeakUnits.Theta.Positive.PureSite.Direct.Grid.lemma_7_2"
+      module: "WeakUnits.RectangularDensityTest"
+      comparator_config: "comparator/density.json"
+      status: "adapted"
+      note: "The positive and pure cases use objectwise Kan complexes. Both the Segal map and the rectangular restriction are tested by the canonical maps to coherent cones."
+    - source: "Lemma 7.3, existence"
+      lean: "WeakUnits.Theta.Positive.PureSite.Direct.Grid.lemma_7_3"
+      module: "WeakUnits.PositiveKanTests"
+      comparator_config: "comparator/density.json"
+      status: "adapted"
+      note: "The positive inclusion in each dimension admits an ordinary left Kan extension that preserves monomorphisms and objectwise weak equivalences."
+    - source: "Lemma 7.3, independence"
+      lean: "WeakUnits.Theta.Positive.PureSite.Direct.Grid.any_extension"
+      module: "WeakUnits.IntrinsicKanExtension"
+      comparator_config: "comparator/density.json"
+      status: "adapted"
+      note: "Any unit satisfying the universal property has both preservation properties. Testing against Kan complexes allows arbitrary input values."
     - source: "Proposition 7.4, marked extension before fibrant replacement"
       lean: "WeakUnits.Theta.Positive.Marking.presentation"
       module: "WeakUnits.MarkedPresentation"

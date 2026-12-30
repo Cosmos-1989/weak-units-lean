@@ -1,0 +1,14 @@
+{
+  "challenge_module": "DensityChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Theta.Positive.PureSite.Direct.Grid.lemma_7_2",
+    "WeakUnits.Theta.Positive.PureSite.Direct.Grid.lemma_7_3",
+    "WeakUnits.Theta.Positive.PureSite.Direct.Grid.any_extension"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

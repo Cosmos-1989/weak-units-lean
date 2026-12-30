@@ -1,0 +1,13 @@
+{
+  "challenge_module": "SegalChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Rezk.Kan.MG.Universal.existence",
+    "WeakUnits.Rezk.Kan.MG.Universal.comparison"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -53,6 +53,8 @@ jobs:
           - comparator/tables.json
           - comparator/square.json
           - comparator/binary.json
+          - comparator/segal.json
+          - comparator/density.json
           - comparator/filling.json
           - comparator/localization.json
           - comparator/kan.json

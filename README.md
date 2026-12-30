@@ -25,6 +25,49 @@ Both comparisons are homotopy natural and their composites are homotopic
 to the identities in the presheaf mapping spaces. Theorem 1.2 gives the
 two-sided equivalence of localizations for this same pair.
 
+**The full target in Theorems 1.1 and 1.2.** The
+[change of presentation](Geometry/Geometry/WreathInclusion.lean) from the
+independent problem to simplicial presheaves in Mathlib has a strict
+inverse. On the original nerve the
+[localization square](Geometry/Geometry/WreathFullTarget.lean) commutes
+on every string of strict functors. The
+[representatives](Geometry/Geometry/WreathRepresentations.lean) have
+inverse maps and naturality homotopies defined on the
+[standard tensor with Δ[1]](Geometry/Geometry/PresheafPaths.lean).
+The [converse](Geometry/Geometry/WreathRepresentationTest.lean) identifies
+existence of such a representative with zero truncation over prescribed
+boundaries. The [marked completion](Geometry/Geometry/WreathMarkedChoice.lean)
+detects DK by invertibility in any localization of all complete spaces.
+The [comparison](Geometry/Geometry/WreathChoiceComparison.lean) takes
+place inside the full subcategory. It allows both the localization model
+and the realization of the marked nerve to vary.
+
+**From diagrams to localizations.** [SegalChallenge](SegalChallenge.lean)
+uses the ordinary nerve, the walking isomorphism and an extension test
+relative to arbitrary simplicial subsets. For arbitrary markings, a
+[localization exists](WeakUnits/ArbitraryDiagramLocalization.lean).
+The same file proves that a diagram inverse pair gives an equivalence
+between any two models satisfying the test. The inverse on one side only
+has to work on each small diagram. The proof
+[adds the arrows inverted by every test](WeakUnits/SemanticMarks.lean)
+and [keeps the extension problem unchanged](WeakUnits/LocalizationClosure.lean).
+The [strict comparison](WeakUnits/TestedStrictTheta.lean) then works with
+four independently chosen models. The route through Θ₄ and complete grids
+agrees in both directions with the direct comparison to Tamsamani objects.
+The [quasicategory version](Geometry/Geometry/WreathCommonTarget.lean)
+takes both comparisons into the same full subcategory.
+
+**The two Kan extensions in §7.** [DensityChallenge](DensityChallenge.lean)
+constructs the wreath category and the rectangular inclusion in every
+dimension. On the positive and pure sites,
+[rectangular density](WeakUnits/RectangularDensityTest.lean) compares
+each value with the homotopy limit over the slice of all rectangles.
+The hypothesis uses inert globes instead of rectangles. For the inclusion
+of the positive maps in Θₙ, [left Kan extension](WeakUnits/PositiveKanTests.lean)
+exists and preserves monomorphisms and objectwise weak equivalences.
+The [proof for any choice of extension](WeakUnits/IntrinsicKanExtension.lean)
+uses inverse natural transformations over the given units.
+
 The default [StrictThetaChallenge](StrictThetaChallenge.lean) states both
 results together on the iterated wreath category Θ₄. Its source uses the
 intrinsic tests of §14. Its target uses [inert globe inclusions](WeakUnits/ThetaTestShapes.lean),
@@ -456,11 +499,11 @@ Omit `--cache` with an existing build. The
 geometry statements are checked in their own CI job and lie outside the
 Comparator selections.
 
-There are forty-four independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 132 deliberate `sorry` markers are confined to
+There are forty-six independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
+Each imports only Std. The 137 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all forty-four statement files and prints the 132
+A default `lake build` includes all forty-six statement files and prints the 137
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -489,6 +532,8 @@ expected warnings.
 | Refinement of labelled interval tables | [TablesChallenge](TablesChallenge.lean) | [comparator/tables.json](comparator/tables.json) | 4 |
 | The loop in the free two-cell | [SquareChallenge](SquareChallenge.lean) | [comparator/square.json](comparator/square.json) | 4 |
 | The binary Segal inclusion | [BinaryChallenge](BinaryChallenge.lean) | [comparator/binary.json](comparator/binary.json) | 4 |
+| Localization of diagram inverses | [SegalChallenge](SegalChallenge.lean) | [comparator/segal.json](comparator/segal.json) | 2 |
+| Rectangular density and left Kan extension | [DensityChallenge](DensityChallenge.lean) | [comparator/density.json](comparator/density.json) | 3 |
 | Localization and translations | [LocalizationChallenge](LocalizationChallenge.lean) | [comparator/localization.json](comparator/localization.json) | 3 |
 | Inverses and strict refinements on relative diagrams | [DiagramChallenge](DiagramChallenge.lean) | [comparator/diagrams.json](comparator/diagrams.json) | 2 |
 | Ordinary localization and the two-dimensional selector | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 4 |
@@ -515,8 +560,8 @@ would select **one** configuration, the repository root and the shared
 [metadata](formalization.yaml) at a fixed public commit. The default
 configuration selects the joint Θ₄ statement for Theorems 1.1 and 1.2.
 The two joint statements, the Θₙ comparison, both §15 comparisons,
-the walking point, the interval tables, the square, the binary inclusion
-and the computad statement
+the walking point, the interval tables, the square, the binary inclusion,
+the Kan extensions and the computad statement
 include their definitions and exceed the preferred
 300 lines. The two joint statements, the Θₙ comparison and Corollary 15.2
 also exceed 32 KiB. All files fit the hard limits of 1,000 lines and
@@ -7144,7 +7189,7 @@ categorical localization is assumed in the proofs.
 ## Other checked results and limits
 
 The following results belong to the solution library. The full library
-audit covers them. They supplement the forty-four Comparator selections.
+audit covers them. They supplement the forty-six Comparator selections.
 
 * [Factorizations](WeakUnits/Factorizations.lean) completes the cut
   classification in the decorated history model of Theorem 3.2. Fix a
