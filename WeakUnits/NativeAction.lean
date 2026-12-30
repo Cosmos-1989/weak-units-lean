@@ -23,15 +23,7 @@ variable {l m u : Nat}
 theorem pairEq {L R O : Type} (op : L → R → O) {a b : L} {u v : R} (e : a = b) (p : u = v) :
     op a u = op b v := by rw [e,p]
 
-def picked (g : Theta.Hom X Y) (p : W.step.has g) (j : Fin X.len) :
-    Pick W Y (X.slot j) (g.outer.atV j.val (Nat.le_of_lt j.isLt))
-      (g.outer.atV (j.val+1) j.isLt) :=
-  fun k e u => ⟨g.inner j k ⟨e,u⟩,p.2 _ _ _⟩
-
 variable (h : d < directions)
-def along (g : Theta.Hom X Y) (p : W.step.has g) (r : String N a Y) : String N a X where
-  node k hk := r.node _ (g.outer.bound k hk)
-  cell j := r.read h _ _ (p.1.step j) (g.outer.bound _ j.isLt) (picked g p j)
 
 theorem along_unit (r : String N a X) : r.along h _ (W.step.unit X) = r := by
   refine ext (fun _ _ => rfl) ?_

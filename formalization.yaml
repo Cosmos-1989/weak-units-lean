@@ -300,7 +300,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Forty-seven separate Comparator configurations select 140 statements. The root
+    Forty-nine separate Comparator configurations select 149 statements. The root
     comparator.json selects the joint result for Theorems 1.1 and 1.2
     with the original Θ₄ target. The comparison of complete Θₙ and
     n-fold models in all finite dimensions is in comparator/theta_grid.json.
@@ -328,6 +328,8 @@ status:
     four on binary inclusions (binary.json), two on complete Segal
     localization (segal.json), three on both Kan extensions (density.json),
     three on naming and unary padding (padding.json),
+    two on coherent substitution (flag.json),
+    seven on positive labellings and recognition (recognition.json),
     five
     on Kan fibrations (kan.json), three on attachment and diagonal lifting (filling.json), three
     on localization and translations (localization.json), one
@@ -345,7 +347,7 @@ status:
     statement in the four-fold model and descent along strict covers
     (presentation.json), and two statements comparing the strict and
     Tamsamani models in dimension four (corollary.json). Each configuration checks only
-    its own selection against Solution. The deliberate holes in the forty-seven
+    its own selection against Solution. The deliberate holes in the forty-nine
     independent challenge modules are excluded from the proof counts.
     Library results outside these selections include refinement of history
     factorizations, contractions on flags, ordinary truncations, horizontal
@@ -1918,6 +1920,12 @@ fidelity:
     relative lifting test with arbitrary markings. TestedStrictTheta
     applies it to the same pair supplied by StrictThetaChallenge.
     TestedGridComparison treats the grid comparison in every dimension.
+    Recognition descends into each prescribed hom and tests components at
+    every stage. VisibleRecursiveUnits identifies the identity actions
+    with weak units. VisibleUniversal tests mapping spaces against all
+    complete targets. VisibleFourRecognition treats coherent labels.
+    The compatibility graph of full occurrences tests every subfamily.
+    CliqueBound embeds the disjoint union of supports in the actual event order.
     IteratedWreathCorollary compares the independent source to the
     recursive Tamsamani category. The equivalence between the two full
     targets is compatible with both original nerves. IteratedWreathLabels
@@ -2418,6 +2426,60 @@ alignment:
       comparator_config: "comparator/padding.json"
       status: "adapted"
       note: "The source can have repeated labels. An explicit order inverse to erasure precedes the bounded contraction. The library also verifies the maps of actual nerves and their geometric realizations."
+    - source: "Lemma 2.3, interpretation"
+      lean: "WeakUnits.Rewriting.PortContexts.stable"
+      module: "WeakUnits.FreshFillings"
+      comparator_config: "comparator/flag.json"
+      status: "adapted"
+      note: "Exchange-equivalent representatives give the same typed expansion for pointwise equivalent fillings over any compatible signature."
+    - source: "Lemma 2.3, arbitrary subfamilies"
+      lean: "WeakUnits.Rewriting.PortContexts.typed_criterion"
+      module: "WeakUnits.TypedFlagCriterion"
+      comparator_config: "comparator/flag.json"
+      status: "adapted"
+      note: "Tests by pairs characterize unique typed contexts for every restriction of the numbered family, with stability under substitution."
+    - source: "Lemma 8.1, restriction to the identity"
+      lean: "WeakUnits.Cells.Native.String.along_unit"
+      module: "WeakUnits.NativeAction"
+      comparator_config: "comparator/recognition.json"
+      status: "adapted"
+      note: "The identity operator preserves a labelled string of columns."
+    - source: "Lemma 8.1, composition of restrictions"
+      lean: "WeakUnits.Cells.Native.String.along_comp"
+      module: "WeakUnits.NativeFunctoriality"
+      comparator_config: "comparator/recognition.json"
+      status: "adapted"
+      note: "Reading intervals in two stages agrees with reading the composite positive operator."
+    - source: "Lemma 8.1, compatibility with lower products"
+      lean: "WeakUnits.Cells.Native.String.read_mul"
+      module: "WeakUnits.NativeSystem"
+      comparator_config: "comparator/recognition.json"
+      status: "adapted"
+      note: "Products of labelled columns commute with restriction."
+    - source: "Lemma 8.1, mapping space"
+      lean: "WeakUnits.Cells.Native.Recognition.Visible.lemma_8_1"
+      module: "WeakUnits.VisibleRecognition"
+      comparator_config: "comparator/recognition.json"
+      status: "adapted"
+      note: "For any complete target the labelled realization represents exactly the components preserving the images of all shape operators."
+    - source: "Lemma 8.1, factorization"
+      lean: "WeakUnits.Cells.Native.Recognition.Visible.lifts"
+      module: "WeakUnits.VisibleRecognition"
+      comparator_config: "comparator/recognition.json"
+      status: "adapted"
+      note: "The image test is equivalent to factorization up to a single homotopy. Restriction detects homotopies of transformations."
+    - source: "Lemma 8.1, comparison"
+      lean: "WeakUnits.Cells.Native.Recognition.Visible.compare"
+      module: "WeakUnits.VisibleRecognition"
+      comparator_config: "comparator/recognition.json"
+      status: "adapted"
+      note: "Any two labellings passing the same fixed boundary tests for a tower are related by mutually inverse comparisons up to natural homotopy."
+    - source: "Lemma 8.1, weak units"
+      lean: "WeakUnits.Cells.Native.Recognition.Visible.units"
+      module: "WeakUnits.VisibleRecursiveUnits"
+      comparator_config: "comparator/recognition.json"
+      status: "adapted"
+      note: "In every dimension there are compatible identity actions. The identity class in each fixed hom detects them, and the library identifies them with the translation test."
     - source: "Proposition 7.4, marked extension before fibrant replacement"
       lean: "WeakUnits.Theta.Positive.Marking.presentation"
       module: "WeakUnits.MarkedPresentation"

@@ -1,0 +1,18 @@
+{
+  "challenge_module": "RecognitionChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Cells.Native.String.along_unit",
+    "WeakUnits.Cells.Native.String.along_comp",
+    "WeakUnits.Cells.Native.String.read_mul",
+    "WeakUnits.Cells.Native.Recognition.Visible.lemma_8_1",
+    "WeakUnits.Cells.Native.Recognition.Visible.lifts",
+    "WeakUnits.Cells.Native.Recognition.Visible.compare",
+    "WeakUnits.Cells.Native.Recognition.Visible.units"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -49,7 +49,7 @@ theorem right_two (j : S.P i a (f.map b) z) (m : Step q.next (indiscrete (level 
   have g := outerRight v (layer (A := A') (one_resolved l (fun b => ⟨gen A' b⟩)) h)
     (by omega) (Mixed.extend_ready u (Mixed.ground _)) (one_ready _ _) a b
   refine (r.step g e).trans ?_
-  rw [two_related u v]
+  erw [two_related u v]
   refine and_congr Iff.rfl (forall_congr' fun x => forall_congr' fun x' =>
     forall_congr' fun y => forall_congr' fun y' => ?_)
   exact right_last u (b := bd y y') (low j x x' (p.val b y) (p.val b y')) m
@@ -64,7 +64,7 @@ theorem left_two (j : S.P i (f.map b) a z) (m : Step q.next (indiscrete (level A
   have g := outerLeft v (layer (A := A') (one_resolved l (fun b => ⟨gen A' b⟩)) h)
     (by omega) (Mixed.extend_ready u (Mixed.ground _)) (one_ready _ _) a b
   refine (r.step g e).trans ?_
-  rw [two_related u v]
+  erw [two_related u v]
   refine and_congr Iff.rfl (forall_congr' fun y => forall_congr' fun y' =>
     forall_congr' fun x => forall_congr' fun x' => ?_)
   exact left_last u (b := bd y y') (low j (p.val b y) (p.val b y') x x') m

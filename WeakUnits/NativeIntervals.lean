@@ -20,30 +20,7 @@ variable {N : System A.next W} {M : System A'.next W} {h : d < directions}
 namespace String
 variable {l m u : Nat}
 
-def Pick (W : Wide J) (X : Shape J) (x : J.Obj) (l u : Nat) :=
-  ∀ k : Fin X.len, l ≤ k.val → k.val < u → {p : J.hom x (X.slot k) // W.has p}
-
-def Pick.clip (e : Pick W X x l u) {l' u' : Nat} (p : l ≤ l') (q : u' ≤ u) :
-    Pick W X x l' u' :=
-  fun k a b => e k (Nat.le_trans p a) (Nat.lt_of_lt_of_le b q)
-
 variable (r : String N a X) (h : d < directions)
-
-def entry (k : Fin X.len) (f : {p : J.hom x (X.slot k) // W.has p}) :=
-  (N.pull f.val f.property).val _ (r.cell k)
-
-def read (l : Nat) : ∀ (u : Nat) (v : l < u) (w : u ≤ X.len), Pick W X x l u →
-    (N.atShape x).X (bd (r.node l (Nat.le_trans (Nat.le_of_lt v) w)) (r.node u w))
-  | 0,v,_,_ => (Nat.not_lt_zero _ v).elim
-  | u+1,v,w,e =>
-    if t : l < u then
-      (N.atShape x).op (high h _ _ _)
-        (read l u t (Nat.le_of_lt w) (e.clip (Nat.le_refl _) (Nat.le_succ _)))
-        (r.entry ⟨u,w⟩ (e _ (Nat.le_of_lt t) (Nat.lt_succ_self _)))
-    else by
-      have z := Nat.le_antisymm (Nat.le_of_lt_succ v) (Nat.le_of_not_gt t)
-      subst u
-      exact r.entry ⟨l,w⟩ (e _ (Nat.le_refl _) (Nat.lt_succ_self _))
 
 theorem singleton (w : l+1 ≤ X.len) (e : Pick W X x l (l+1)) :
     r.read h l (l+1) (Nat.lt_succ_self _) w e =

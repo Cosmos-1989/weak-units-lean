@@ -77,6 +77,51 @@ in all five degrees are natural under strict maps. The two full targets
 can be chosen independently. A single equivalence between them
 respects the units from both the strict and the Tamsamani categories.
 
+### Simultaneous substitution
+
+The [independent tests](FlagChallenge.lean) use a typed initial path
+and an arbitrary numbering of its successive boxes. The criterion
+produces a context, unique up to exchange, for every subfamily.
+Changing the representative of the context and interpreting both the
+holes and the stationary boxes over another compatible signature
+preserve the boundary and the exchange class.
+
+For an actual two-arrow, the [compatibility graph](Geometry/Geometry/OccurrenceCliques.lean)
+has the available labels as vertices. A set of individually valid
+occurrences [has a simultaneous context](Geometry/Geometry/CliqueSubstitution.lean)
+exactly when it is a clique. Its supports embed disjointly into the
+finite event order, so this test also applies to an infinite supply of
+labels. Any failure is [witnessed by one or two labels](Geometry/Geometry/TypedObstructions.lean).
+
+### Recognition by the boundary tests
+
+[RecognitionChallenge](RecognitionChallenge.lean) starts with a finite
+tower of strict products. Each positive operator reads the nonempty
+intervals of columns that it crosses. For a labelling in a complete
+target with discrete top fibres up to homotopy, the [tests](WeakUnits/VisibleFibreTests.lean)
+descend along each single column with prescribed endpoints. They
+require surjectivity on components at each lower stage and bijectivity
+at the last one, including the case of an initial set.
+
+At every layer there are [identity actions](WeakUnits/VisibleRecursiveUnits.lean)
+compatible with lower products. An endomorphism acts as an identity on
+classes precisely when its label is in the identity component of the
+fixed hom fibre. The proof identifies this condition with the two
+translation tests and idempotence. [In dimension four](WeakUnits/VisibleFourRecognition.lean)
+it yields the cellwise criterion of §14.
+
+For any complete target, including targets without the truncation
+condition, the [universal property](WeakUnits/VisibleUniversal.lean)
+identifies the mapping space up to homotopy with a union of components
+of the labelling space. A vertex belongs to this union if it preserves
+membership in the component images of all shape operators. This
+includes every degeneracy of a marked globe. Conversely, any
+factorization up to homotopy preserves those images by naturality.
+The test also [compares two labellings](WeakUnits/VisibleRecognition.lean)
+by maps inverse up to a single natural homotopy in each direction.
+The [rectangular comparison](WeakUnits/VisibleCoherentLabels.lean)
+passes these results to arbitrary coherent labels using density.
+
 The default [StrictThetaChallenge](StrictThetaChallenge.lean) states both
 results together on the iterated wreath category Θ₄. Its source uses the
 intrinsic tests of §14. Its target uses [inert globe inclusions](WeakUnits/ThetaTestShapes.lean),
@@ -508,11 +553,11 @@ Omit `--cache` with an existing build. The
 geometry statements are checked in their own CI job and lie outside the
 Comparator selections.
 
-There are forty-seven independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 140 deliberate `sorry` markers are confined to
+There are forty-nine independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
+Each imports only Std. The 149 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all forty-seven statement files and prints the 140
+A default `lake build` includes all forty-nine statement files and prints the 149
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -544,6 +589,8 @@ expected warnings.
 | Localization of diagram inverses | [SegalChallenge](SegalChallenge.lean) | [comparator/segal.json](comparator/segal.json) | 2 |
 | Rectangular density and left Kan extension | [DensityChallenge](DensityChallenge.lean) | [comparator/density.json](comparator/density.json) | 3 |
 | Occurrence naming and unary padding | [PaddingChallenge](PaddingChallenge.lean) | [comparator/padding.json](comparator/padding.json) | 3 |
+| Simultaneous substitution | [FlagChallenge](FlagChallenge.lean) | [comparator/flag.json](comparator/flag.json) | 2 |
+| Recognition in all finite dimensions | [RecognitionChallenge](RecognitionChallenge.lean) | [comparator/recognition.json](comparator/recognition.json) | 7 |
 | Localization and translations | [LocalizationChallenge](LocalizationChallenge.lean) | [comparator/localization.json](comparator/localization.json) | 3 |
 | Inverses and strict refinements on relative diagrams | [DiagramChallenge](DiagramChallenge.lean) | [comparator/diagrams.json](comparator/diagrams.json) | 2 |
 | Ordinary localization and the two-dimensional selector | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 4 |
@@ -7223,7 +7270,7 @@ categorical localization is assumed in the proofs.
 ## Other checked results and limits
 
 The following results belong to the solution library. The full library
-audit covers them. They supplement the forty-seven Comparator selections.
+audit covers them. They supplement the forty-nine Comparator selections.
 
 * [Factorizations](WeakUnits/Factorizations.lean) completes the cut
   classification in the decorated history model of Theorem 3.2. Fix a

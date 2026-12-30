@@ -72,9 +72,8 @@ def Wide.step (W : Wide C) : Wide (wreath C) where
     erw [component f g i b j s t h]
     exact W.comp (u.2 _ _ _) (v.2 _ _ _)
 
-noncomputable def site : (n : Nat) → Wide (theta n)
-  | 0 => Wide.all _
-  | n+1 => (site n).step
+noncomputable def site : (n : Nat) → Wide (theta n) :=
+  Nat.rec (motive := fun j => Wide (theta j)) (Wide.all _) (fun _ W => W.step)
 
 theorem up_mem {W : Wide C} {f : C.hom x y} (h : W.has f) : W.step.has (up f) :=
   ⟨Increasing.ident _,fun _ _ _ => h⟩

@@ -440,3 +440,8 @@ public import Geometry.TwoCommonTargets
 public import Geometry.IteratedWreathCorollary
 public import Geometry.IteratedTupleEquations
 public import Geometry.IteratedWreathLabels
+public import Geometry.OccurrenceCliques
+public import Geometry.CliqueSubstitution
+public import Geometry.CliqueEvents
+public import Geometry.CliqueBound
+public import Geometry.TypedObstructions

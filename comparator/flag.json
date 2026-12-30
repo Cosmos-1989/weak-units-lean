@@ -1,0 +1,13 @@
+{
+  "challenge_module": "FlagChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Rewriting.PortContexts.stable",
+    "WeakUnits.Rewriting.PortContexts.typed_criterion"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
