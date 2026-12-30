@@ -1,0 +1,16 @@
+{
+  "challenge_module": "AntichainsChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Rewriting.Syntax.expands",
+    "WeakUnits.Rewriting.Syntax.Reads.valid",
+    "WeakUnits.Rewriting.Syntax.same_diagram",
+    "WeakUnits.Rewriting.Syntax.antichain",
+    "WeakUnits.Rewriting.Syntax.expanded_product"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

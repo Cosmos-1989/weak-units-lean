@@ -283,7 +283,7 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Thirty-five separate Comparator configurations select 104 statements. The root
+    Thirty-nine separate Comparator configurations select 113 statements. The root
     comparator.json selects the joint result for Theorems 1.1 and 1.2
     with the original Θ₄ target. The comparison of complete Θₙ and
     n-fold models in all finite dimensions is in comparator/theta_grid.json.
@@ -302,7 +302,10 @@ status:
     three on collapses (collapse.json), three on
     cuts and refinement orders (cuts.json), two on slot partitions
     and their active maps (partitions.json), four on homotopy ends and limits (ends.json),
-    one on natural extensions (natural.json), five
+    one on natural extensions (natural.json), one on the loop fibre
+    inclusion (loops.json), one on the punctured diagram (join.json),
+    two on products and occurrence maps (products.json), five on
+    antichains (antichains.json), five
     on Kan fibrations (kan.json), three on attachment and diagonal lifting (filling.json), three
     on localization and translations (localization.json), one
     on proper subpastings (support.json), one on paths (pasting.json),
@@ -319,7 +322,7 @@ status:
     statement in the four-fold model and descent along strict covers
     (presentation.json), and two statements comparing the strict and
     Tamsamani models in dimension four (corollary.json). Each configuration checks only
-    its own selection against Solution. The deliberate holes in the thirty-five
+    its own selection against Solution. The deliberate holes in the thirty-nine
     independent challenge modules are excluded from the proof counts.
     Library results outside these selections include refinement of history
     factorizations, contractions on flags, ordinary truncations, horizontal
@@ -566,12 +569,22 @@ fidelity:
     square and cube laws, classify readings and top strings at the given
     endpoints and identify antichain cells with the free two-category on
     the enlarged alphabet. Its universal property allows maps of the graph.
+    The independent statement for the enlarged plane uses composable
+    named scripts and cubes. Its five conclusions include existence,
+    the validity of each reading, uniqueness modulo exchange, the
+    order criterion and both products. TypedAntichainScripts also
+    identifies the unique globe over the chosen arrow.
     We also give the ordered partition description with explicit block
     counts for active maps. Geometry compares the actual categories of
     active maps with the Mathlib Grothendieck constructions by strict
     category isomorphisms. On the proper full subcategories the collapse
     to the categorical join induces a homotopy equivalence on classifying
     spaces, including when a factor is empty.
+    JoinChallenge tests the collapse on a finite ordinary base,
+    using simplicial function complexes. The exceptional fibre and
+    the ordinary base may be empty. DirectJoinComparisons identifies
+    the actual maps. StrictJoinPresentations expresses both functors
+    in terms of this diagram and isomorphisms on the two summands.
     FreeTower compares arbitrary skeletons given by the three successive
     universal properties with a single computad. FreeDimensions proves
     the equivalence of nondegeneracy with preserving the dimensions of
@@ -937,6 +950,23 @@ fidelity:
     pair on the unpunctured pure category and its two attaching squares.
     FreeLocalExtension treats arbitrary endpoints and compatible paths
     on that pair. PairLiftCriterion relates this calculation to ambient data.
+    For an arbitrary free tower, FreePresentationData and
+    TowerPresentationSpaces transport connectivity and contraction
+    to the actual terms in the given source. GradedObstruction
+    selects the least attaching stage, including all iterated proper
+    factors. FreeTowerHomotopies starts with two ordinary natural
+    transformations on the colimit and a homotopy on its proper part.
+    PrescribedObstructionMap tests their extension by a single map to
+    the space of paths in the initial fibre. ReadRelativeSpace
+    identifies every simplicial degree of the extension space and
+    PrescribedObstructionSpace compares it with the homotopy fibre
+    over evaluation on the principal globe.
+    A section through the stationary path fixes the base vertex.
+    The test is injectivity on components of the fibre inclusion
+    in the path pullback. For free two-cells that are not generators,
+    FaceExtensionTest identifies this test, based and ordinary
+    continuous nullity, and triviality on the fundamental group
+    for the very same obstruction and every choice of vertex.
     We reduce the
     degree-two extension tests to horizontally indecomposable words
     with at least two branches and pairwise distinct occurrences.
@@ -1212,6 +1242,11 @@ fidelity:
     InternalCompositionAxes and StrictAxisTranslation compute all three
     products in the based history model. StrictOrderSums proves the two
     disjoint sum formulas in Lemma 3.3 for the internal operations.
+    ProductsChallenge uses named composable histories, permitting
+    empty inputs, and computes the order from actual context squares.
+    The unique invertible renaming between two readings of one
+    history agrees with the intrinsic occurrence map by
+    IntrinsicProductScripts, even after reassembling both inputs.
     StrictTopComparison and InternalTopFactors identify the internal
     top factorizations with the based ones in both directions. In
     StrictFactorOrder their partially ordered set is order isomorphic
@@ -2100,6 +2135,60 @@ alignment:
       comparator_config: "comparator/natural.json"
       status: "adapted"
       note: "For the specified compatible square and every arrow of a small indexing category, assume the strict space of solutions extends across all simplicial inclusions. The target retracts off any embedding that is pointwise a simplicial homotopy equivalence. We obtain a natural lift, relative extensions and the same property for the natural solution space. The proof applies to arbitrary parameter subobjects. Diagram injectivity implies the target test. The generator case supplies the individual arrow hypotheses in the library."
+    - source: "Lemma 9.2, loop obstruction for maps into a one-type"
+      lean: "WeakUnits.Bar.Diagram.Base.based_criterion"
+      module: "WeakUnits.FibreInclusionTest"
+      comparator_config: "comparator/loops.json"
+      status: "adapted"
+      note: "On a connected simplicial source, the fibre inclusion into the pullback of based paths detects nullhomotopy by injectivity on components. The endpoint lifting tests mean the target is Kan. Only the loop space at the chosen image vertex needs contractible components. The resulting homotopy fixes the vertex. The application to arbitrary prescribed endpoints, the path on the proper part and the ordinary fundamental group is in Geometry.FaceExtensionTest."
+    - source: "Lemma 4.2, the comparison from a punctured diagram"
+      lean: "WeakUnits.Join.Diagram.join_test"
+      module: "WeakUnits.PuncturedJoin"
+      comparator_config: "comparator/join.json"
+      status: "adapted"
+      note: "The comparison fixes the exceptional fibre and collapses each ordinary fibre to its base object. The ordinary base is a finite poset. Each ordinary fibre has a least element, which the transition maps need not preserve. Precomposition on nerves gives a simplicial homotopy equivalence of function complexes into any Kan complex. The specialization to two- and three-arrows and the corresponding homotopy equivalences on geometric realizations are in the library."
+    - source: "Lemma 3.3, both lower products"
+      lean: "WeakUnits.Rewriting.Syntax.products"
+      module: "WeakUnits.ScriptProductOrder"
+      comparator_config: "comparator/products.json"
+      status: "adapted"
+      note: "Each input is a composable list of named actions on full positive generators. The one-hole contexts of the composite are determined by the idle cell at the relevant end. The resulting list is composable between the products. The forced order on its names is the disjoint sum. Renamings act by the sum of the two maps, even if one input is empty."
+    - source: "Lemma 3.3, identification by occurrences"
+      lean: "WeakUnits.Rewriting.Syntax.identification"
+      module: "WeakUnits.ScriptIdentification"
+      comparator_config: "comparator/products.json"
+      status: "adapted"
+      note: "After erasing names, suppose two readings of a composable history are related by square exchanges. With every name used exactly once in each reading, a unique change of names lifts these exchanges. It has an inverse and preserves and reflects the event order. The library compares the resulting occurrence maps with substitution in arbitrary strict computads."
+    - source: "Lemma 3.4, existence of readings"
+      lean: "WeakUnits.Rewriting.Syntax.expands"
+      module: "WeakUnits.ReadDiscreteArrows"
+      comparator_config: "comparator/antichains.json"
+      status: "adapted"
+      note: "Every diagram with the extra letters has a reading by a finite set of named acts."
+    - source: "Lemma 3.4, validity and discreteness"
+      lean: "WeakUnits.Rewriting.Syntax.Reads.valid"
+      module: "WeakUnits.ReadDiscreteArrows"
+      comparator_config: "comparator/antichains.json"
+      status: "adapted"
+      note: "Every reading composes and no occurrence must precede another."
+    - source: "Lemma 3.4, equality on the enlarged alphabet"
+      lean: "WeakUnits.Rewriting.Syntax.same_diagram"
+      module: "WeakUnits.AntichainBijection"
+      comparator_config: "comparator/antichains.json"
+      status: "adapted"
+      note: "Equality is equivalent to coincidence of the initial cell and square exchange after forgetting names."
+    - source: "Lemma 3.4, antichain criterion"
+      lean: "WeakUnits.Rewriting.Syntax.antichain"
+      module: "WeakUnits.AntichainBijection"
+      comparator_config: "comparator/antichains.json"
+      status: "adapted"
+      note: "A composable script using each name once has a unique diagram exactly when it has no forced precedence."
+    - source: "Lemma 3.4, products on the enlarged alphabet"
+      lean: "WeakUnits.Rewriting.Syntax.expanded_product"
+      module: "WeakUnits.AntichainComposition"
+      comparator_config: "comparator/antichains.json"
+      status: "adapted"
+      note: "For each lower axis the packed script reads the composite diagram."
     - source: "Proposition 7.4, marked extension before fibrant replacement"
       lean: "WeakUnits.Theta.Positive.Marking.presentation"
       module: "WeakUnits.MarkedPresentation"

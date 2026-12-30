@@ -44,6 +44,10 @@ jobs:
           - comparator/partitions.json
           - comparator/ends.json
           - comparator/natural.json
+          - comparator/loops.json
+          - comparator/join.json
+          - comparator/products.json
+          - comparator/antichains.json
           - comparator/filling.json
           - comparator/localization.json
           - comparator/kan.json

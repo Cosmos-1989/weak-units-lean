@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ProductsChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Rewriting.Syntax.products",
+    "WeakUnits.Rewriting.Syntax.identification"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

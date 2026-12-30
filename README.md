@@ -456,11 +456,11 @@ Omit `--cache` with an existing build. The
 geometry statements are checked in their own CI job and lie outside the
 Comparator selections.
 
-There are thirty-five independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 104 deliberate `sorry` markers are confined to
+There are thirty-nine independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
+Each imports only Std. The 113 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all thirty-five statement files and prints the 104
+A default `lake build` includes all thirty-nine statement files and prints the 113
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
@@ -480,6 +480,10 @@ expected warnings.
 | Kan fibrations and simplicial homotopy | [KanChallenge](KanChallenge.lean) | [comparator/kan.json](comparator/kan.json) | 5 |
 | Homotopy ends and reflective restriction | [EndsChallenge](EndsChallenge.lean) | [comparator/ends.json](comparator/ends.json) | 4 |
 | Natural lifts with prescribed boundary and base | [NaturalChallenge](NaturalChallenge.lean) | [comparator/natural.json](comparator/natural.json) | 1 |
+| Based nullhomotopy and the inclusion of the loop fibre | [LoopsChallenge](LoopsChallenge.lean) | [comparator/loops.json](comparator/loops.json) | 1 |
+| The punctured diagram and the join | [JoinChallenge](JoinChallenge.lean) | [comparator/join.json](comparator/join.json) | 1 |
+| Products and unique changes of occurrence names | [ProductsChallenge](ProductsChallenge.lean) | [comparator/products.json](comparator/products.json) | 2 |
+| Antichains on the enlarged alphabet | [AntichainsChallenge](AntichainsChallenge.lean) | [comparator/antichains.json](comparator/antichains.json) | 5 |
 | Localization and translations | [LocalizationChallenge](LocalizationChallenge.lean) | [comparator/localization.json](comparator/localization.json) | 3 |
 | Inverses and strict refinements on relative diagrams | [DiagramChallenge](DiagramChallenge.lean) | [comparator/diagrams.json](comparator/diagrams.json) | 2 |
 | Ordinary localization and the two-dimensional selector | [OrdinaryChallenge](OrdinaryChallenge.lean) | [comparator/ordinary.json](comparator/ordinary.json) | 4 |
@@ -4426,6 +4430,18 @@ three [IntrinsicTopDecomposition](Geometry/Geometry/IntrinsicTopDecomposition.le
 gives the bijection with chains of proper nonempty ideals, including
 the empty chain. Every string has at most as many factors as events.
 
+[WrittenAntichains](WeakUnits/WrittenAntichains.lean) reads a two-cell in that enlarged alphabet by a cube.
+The holes carry the extra letters. Setting their bits to zero gives
+the initial two-cell, and flipping them in the prescribed order
+gives the named steps. [ReadDiscreteArrows](WeakUnits/ReadDiscreteArrows.lean) identifies such a reading with a
+representative of the expanded arrow. [AntichainBijection](WeakUnits/AntichainBijection.lean) proves that two readings
+give the same diagram exactly when the starting cells coincide and
+the unnamed steps differ by square exchanges. A composable script
+using each name once has a unique diagram precisely when its order
+is discrete. [AntichainComposition](WeakUnits/AntichainComposition.lean) realizes both lower products by packing scripts,
+including empty scripts. [TypedAntichainScripts](WeakUnits/TypedAntichainScripts.lean) recovers the unique enlarged globe
+of a discrete history at the actual boundary in the free tower.
+
 [StrictAntichainCells](Geometry/Geometry/StrictAntichainCells.lean)
 gives a bijection from the two-cells of the enlarged plane to the
 internal three-cells whose occurrence order is an antichain. It
@@ -4453,6 +4469,21 @@ two-cells are in bijection with the actual three-cells with unordered
 events. [EnrichedAntichainPlane](Geometry/Geometry/EnrichedAntichainPlane.lean)
 proves that this bijection identifies the two pairs of composition
 graphs, as well as both sorts of generators.
+
+**Computing the occurrence map from a history (§3).** In
+[ProductsChallenge](ProductsChallenge.lean) the inputs use named
+occurrences in one-hole contexts. First run the left input beside the
+initial right cell. Then run the right input beside the final left cell.
+The forced order over all histories reached by square exchanges is the
+disjoint sum. An empty input contributes no events. An unmarked exchange
+between two readings determines a unique invertible change of names.
+
+[ProductBoundary](WeakUnits/ProductBoundary.lean) computes the two boundaries and [ProductContexts](WeakUnits/ProductContexts.lean) inserts an idle cell.
+[PackedProducts](WeakUnits/PackedProducts.lean) identifies the resulting script, [ProductNamesOrder](WeakUnits/ProductNamesOrder.lean) reads the allowed exchanges,
+and [ScriptProductOrder](WeakUnits/ScriptProductOrder.lean) proves the formula and its compatibility with renaming.
+[ScriptIdentification](WeakUnits/ScriptIdentification.lean) proves uniqueness. [ScriptChanges](WeakUnits/ScriptChanges.lean) and [IntrinsicProductScripts](WeakUnits/IntrinsicProductScripts.lean) show that for any two
+presentations of the inputs, the map read by the squares is exactly
+the composite of their two renamings with the intrinsic occurrence map.
 
 ### Active subdivisions and contraction of top strings (§4)
 
@@ -4522,6 +4553,21 @@ factor. On the exceptional fibre the comparison is the left inclusion.
 It sends each ordinary fibre to its base vertex. The comparison cylinder
 retracts by a simplicial homotopy onto the categorical join. The other
 leg induces an equivalence on spaces of maps into every Kan complex.
+
+[JoinChallenge](JoinChallenge.lean) gives the general comparison with
+no auxiliary objects. Over a finite poset take a diagram of preorders
+with least elements, together with compatible maps from a fixed
+preorder. In [PuncturedDiagram](WeakUnits/PuncturedDiagram.lean) the total category includes this exceptional
+fibre on the left. Forget each point in an ordinary fibre, retaining
+its base object. The resulting map to the join induces a homotopy
+equivalence of function complexes into every Kan complex ([PuncturedJoin](WeakUnits/PuncturedJoin.lean)).
+The transitions may move the least elements.
+
+[JoinFromSlots](WeakUnits/JoinFromSlots.lean) and [DirectJoinComparisons](WeakUnits/DirectJoinComparisons.lean) identify the comparison on slot partitions and on the
+proper subdivisions of two- and three-arrows. This is an equality of
+maps. [DirectJoinFunctor](Geometry/Geometry/DirectJoinFunctor.lean) and [FreeTowerJoin](Geometry/Geometry/FreeTowerJoin.lean) lift the calculation to the collapse functors.
+[JoinedPresentations](Geometry/Geometry/JoinedPresentations.lean) and [StrictJoinPresentations](Geometry/Geometry/StrictJoinPresentations.lean) retain the left summand while replacing the right
+one by the actual punctured base category.
 
 [SimplicialJoin](WeakUnits/SimplicialJoin.lean) defines the join using
 the initial and final segments of each finite ordinal. Either segment
@@ -5292,6 +5338,45 @@ point over the function complex. [LocalContinuousCriterion](Geometry/Geometry/Lo
 group map in dimension two. [FreeLocalExtension](Geometry/Geometry/FreeLocalExtension.lean) applies the local statement to all
 three free sources. See `LocalExtension.Test.explicit` in [LocalExtensionTheorem](Geometry/Geometry/LocalExtensionTheorem.lean) for
 the continuous criterion and the contractibility of the relative fibre.
+
+**The given endpoint maps.** Start with a tower specified by
+universal properties. [ConnectedPresentations](WeakUnits/ConnectedPresentations.lean) transports zigzags and reflects proper
+factors. [PresentationRank](WeakUnits/PresentationRank.lean) and [TransportPresentations](WeakUnits/TransportPresentations.lean) give the grading on the original terms.
+[FreePresentationData](WeakUnits/FreePresentationData.lean) and [TowerPresentationSpaces](Geometry/Geometry/TowerPresentationSpaces.lean) prove connectivity and the contraction in degree
+one on this tower. [GradedObstruction](WeakUnits/GradedObstruction.lean) identifies the least stage and gives
+the criterion both there and with any allowed additional old terms.
+[UniversalObstruction](WeakUnits/UniversalObstruction.lean) and [TowerLiftObstructions](Geometry/Geometry/TowerLiftObstructions.lean) apply it in all three degrees.
+
+For a prescribed path on the proper part, [ReadRelativeHomotopy](Geometry/Geometry/ReadRelativeHomotopy.lean) reads the two
+ordinary natural transformations and the homotopy without changing
+their boundary values. [ReadRelativeSpace](Geometry/Geometry/ReadRelativeSpace.lean) identifies the entire simplicial space
+of extensions, so [ReadHomotopyLifts](Geometry/Geometry/ReadHomotopyLifts.lean) also treats parameter families. [ReadColimitExtension](Geometry/Geometry/ReadColimitExtension.lean)
+compares this problem to continuous lifting. In [PrescribedObstructionSpace](Geometry/Geometry/PrescribedObstructionSpace.lean) the homotopy
+fibre comparison commutes with evaluation on the principal cell.
+[PrescribedObstruction](Geometry/Geometry/PrescribedObstruction.lean) and [PrescribedObstructionMap](Geometry/Geometry/PrescribedObstructionMap.lean) give one obstruction map. An extension exists
+precisely when the map is nullhomotopic, equivalently in dimension
+two when its map on the fundamental group is trivial. In dimensions
+one and three extension is automatic. Whenever an extension exists,
+the space of ordinary solutions admits all relative parameter
+extensions and has contractible realization. [FreeTowerHomotopies](Geometry/Geometry/FreeTowerHomotopies.lean) takes the
+specified replacement of the complete four-dimensional target.
+
+**A test on components.** Let `f : X → Z` be a simplicial map,
+with `X` connected and `Z` Kan. Pull the fibration of paths starting
+at `f(x)` back along `f`. The fibre at `x` is the loop space at
+`f(x)`. If its components are contractible, `f` admits a nullhomotopy
+fixed at `x` exactly when the inclusion of this fibre induces an
+injection on components. This is the statement of
+[LoopsChallenge](LoopsChallenge.lean). It only requires the truncation
+bound on this particular loop space.
+
+[OneFibreLoops](WeakUnits/OneFibreLoops.lean) detects the obstruction at one vertex. [PointedSections](WeakUnits/PointedSections.lean) constructs a
+section through the stationary path. [BasedLoopCriterion](WeakUnits/BasedLoopCriterion.lean) fixes every degeneracy of
+the vertex. [EndpointPullback](WeakUnits/EndpointPullback.lean) and [FibreInclusionTest](WeakUnits/FibreInclusionTest.lean) identify the test on components.
+[BasedRealization](Geometry/Geometry/BasedRealization.lean) and [BasedDetection](Geometry/Geometry/BasedDetection.lean) compare it with continuous nullhomotopy relative to
+the vertex and with the induced homomorphism on fundamental groups.
+For a nongenerating two-cell, [BasedObstruction](Geometry/Geometry/BasedObstruction.lean) and [FaceExtensionTest](Geometry/Geometry/FaceExtensionTest.lean) give all four tests on
+a single obstruction map for the prescribed endpoints and homotopy.
 
 Here is the argument recovering simplicial extension from the loop test.
 
@@ -6988,7 +7073,7 @@ categorical localization is assumed in the proofs.
 ## Other checked results and limits
 
 The following results belong to the solution library. The full library
-audit covers them. They supplement the thirty-five Comparator selections.
+audit covers them. They supplement the thirty-nine Comparator selections.
 
 * [Factorizations](WeakUnits/Factorizations.lean) completes the cut
   classification in the decorated history model of Theorem 3.2. Fix a

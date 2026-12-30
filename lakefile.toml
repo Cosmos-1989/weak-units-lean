@@ -1,9 +1,9 @@
 name = "weak-units"
-version = "1.623.0"
+version = "1.669.0"
 defaultTargets = ["WeakUnits", "Solution", "Challenge", "CellsChallenge", "OrdinaryChallenge",
   "PastingChallenge", "RelativeChallenge", "RezkChallenge", "TamsamaniChallenge", "SupportChallenge", "CollapseChallenge",
   "WiresChallenge", "ContextsChallenge", "ReplacementsChallenge", "StrictChallenge", "CutsChallenge", "ThetaChallenge",
-  "ComponentChallenge", "PositiveChallenge", "EndsChallenge", "NaturalChallenge", "KanChallenge", "FillingChallenge",
+  "ComponentChallenge", "PositiveChallenge", "EndsChallenge", "NaturalChallenge", "LoopsChallenge", "JoinChallenge", "ProductsChallenge", "AntichainsChallenge", "KanChallenge", "FillingChallenge",
   "LocalizationChallenge", "SelectorChallenge", "TransportChallenge", "ClassifyingChallenge",
   "UniversalChallenge", "CorollaryChallenge", "FoldedChallenge", "PresentationChallenge",
   "ComputadChallenge", "PartitionChallenge", "ThetaGridChallenge", "StrictThetaChallenge",
@@ -71,6 +71,18 @@ name = "EndsChallenge"
 
 [[lean_lib]]
 name = "NaturalChallenge"
+
+[[lean_lib]]
+name = "LoopsChallenge"
+
+[[lean_lib]]
+name = "JoinChallenge"
+
+[[lean_lib]]
+name = "ProductsChallenge"
+
+[[lean_lib]]
+name = "AntichainsChallenge"
 
 [[lean_lib]]
 name = "KanChallenge"

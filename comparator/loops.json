@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LoopsChallenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakUnits.Bar.Diagram.Base.based_criterion"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
