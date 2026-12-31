@@ -1,0 +1,101 @@
+version: "v0.4"
+project:
+  name: "From diagrams to quasicategorical localization"
+  description: >-
+    Consider a pair of relative functors between locally small categories.
+    On the source, assume that every small relative diagram is connected
+    to its image under the composite by a zigzag of pointwise weak
+    transformations. On the target, assume one such zigzag for the identity
+    functor itself. The two functors induce inverse equivalences after
+    quasicategorical localization and after ordinary localization.
+    The result requires the weak arrows to contain the identities and be
+    closed under composition. A separate lemma uses two out of three to
+    recover preservation of markings at the intermediate vertices of an
+    ordinary zigzag. The proof applies to the diagram comparisons in
+    Sections 13 and 15 of Strict composition and weak units in dimension four.
+  authors: ["Zhenyu Sun"]
+  responsible_maintainers: ["Zhenyu Sun"]
+  license: "MIT"
+classification:
+  arxiv: ["math.CT"]
+  msc2020: ["18N20", "18N30"]
+sources:
+  - title: "Strict composition and weak units in dimension four"
+    authors: ["Zhenyu Sun"]
+    id: "https://hexagonmath.org/2612.01452v1"
+    location: "Version 1, https://doi.org/10.5281/zenodo.25134091, Sections 12, 13 and 15"
+    type: "paper"
+    relationship: "adapts"
+    license: "CC-BY-4.0"
+    note: >-
+      The diagram argument in the localization proof is isolated from the
+      constructions of strict representatives and recursive weak units.
+related_formalizations: []
+status:
+  scope: >-
+    This selection proves a general implication used for Theorem 1.2,
+    Proposition 15.1 and Corollary 15.2. The applications to the specific
+    functors of the paper are checked in the same library in
+    Geometry.DiagramCriterionApplications and Geometry.SelectedDiagramConsequences.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Lean 4.37.0 and Mathlib v4.37.0, theorem and axiom inspection, independent
+        statement elaboration, Lean export comparison and kernel replay.
+      prompting_notes: >-
+        The author requested a Lean verification of the manuscript and reuse of
+        relevant existing mathematics. The general statement separates the
+        diagram hypothesis from the construction of the specific functors.
+  notes: >-
+    Zhenyu Sun supplied the mathematics and directed the formalization.
+    Codex developed the Lean proofs, statements, documentation and checks.
+fidelity:
+  divergences: >-
+    The two functors and diagram comparisons are hypotheses in this selection.
+    Objects lie in Type 1, morphisms in Type, and the test targets are
+    quasicategories in SSet.{1}. The walking isomorphism witnesses invertible
+    transformations. Each localization map induces an equivalence of functor
+    quasicategories onto the full simplicial subcategory of diagrams inverting
+    the marked edges. The proof uses a classifying diagram and its completion.
+    The separate Mathlib statement accepts LocalizerMorphism data directly.
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex (GPT-6)"]
+  notes: >-
+    The developing agent checked the directions of the comparison maps,
+    the two diagram hypotheses and the role of cancellation. Human review
+    of the translation has not been confirmed.
+alignment:
+  namespace: "WeakUnits.Geometry.DiagramCriterion"
+  statements:
+    - source: "Section 13, passage from diagram comparisons to localizations"
+      lean: "WeakUnits.Geometry.DiagramCriterion.from_diagrams"
+      module: "Geometry.DiagramLocalizationCriterion"
+      comparator_config: "Geometry/comparator.json"
+      status: "adapted"
+      note: >-
+        Both localization maps can be chosen to make the comparison squares
+        commute strictly. With arbitrary choices, the squares commute up to
+        invertible transformations.
+    - source: "Sections 12–13, the intermediate diagrams in relative zigzags"
+      lean: "WeakUnits.Geometry.DiagramCriterion.Native.linked_iff"
+      module: "Geometry.IntermediateDiagrams"
+      comparator_config: "Geometry/comparator.json"
+      status: "adapted"
+      note: >-
+        Two out of three lets one use ordinary diagrams between the two
+        prescribed relative functors. This assumption belongs to this lemma.
+    - source: "Sections 13 and 15, the ordinary and higher localization comparisons"
+      lean: "WeakUnits.Geometry.DiagramCriterion.Native.from_localizers"
+      module: "Geometry.LocalizerComparisonCriterion"
+      comparator_config: "Geometry/comparator.json"
+      status: "adapted"
+      note: >-
+        Both directions come from the given Mathlib localizer morphisms.
+        The proof only uses identity and composition closure for marked arrows.

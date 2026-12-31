@@ -2,7 +2,17 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-if [[ ${1:-} == --cache ]]; then
+cache=false
+replay=false
+for flag in "$@"; do
+  case "$flag" in
+    --cache) cache=true ;;
+    --results) replay=true ;;
+    *) echo "Usage: $0 [--cache] [--results]" >&2; exit 2 ;;
+  esac
+done
+
+if "$cache"; then
   # Only fetch the dependency closures of the modules used below.
   export MATHLIB_NO_CACHE_ON_UPDATE=1
   awk '$1 == "public" && $2 == "import" && $3 ~ /^Mathlib\./ {print $3}' Geometry/*.lean \
@@ -10,6 +20,8 @@ if [[ ${1:-} == --cache ]]; then
 fi
 lake build Geometry weak-units/WeakUnits
 lake env leanchecker Geometry
+
+audit_declarations() {
 lake env lean --stdin <<'LEAN'
 import Lean
 import WeakUnits
@@ -68,7 +80,7 @@ run_cmd do
   let mut labels : Array String := #[]
   let mut links : Nat := 0
   let mut references : Nat := 0
-  let mut indexed : Std.HashSet (String × String × String) := {}
+  let mut indexed : Std.HashMap (String × String × String) (Array String) := {}
   for row in index.splitOn "\n" do
     unless row.startsWith "| " do continue
     if row.startsWith "| Result " || row.startsWith "| --- " then continue
@@ -105,13 +117,17 @@ run_cmd do
           unless n.getString! == principal do throwError "Wrong first declaration for {label}"
           first := false
         references := references + 1
-        indexed := indexed.insert (label, path, n.getString!)
+        let key := (label, path, n.getString!)
+        let group := indexed.getD key #[]
+        unless group.contains fullName do
+          indexed := indexed.insert key (group.push fullName)
       links := links + 1
     if first then throwError "No declarations for {label}"
   unless labels == wanted do throwError "Wrong paper numbering or result kind {labels}"
   logInfo m!"Verified {references} declaration references in {links} links for {labels.size} numbered entries."
   let guide ← IO.FS.readFile "../RESULTS.md"
   let mut routed : Array String := #[]
+  let mut principals : Array String := #[]
   for row in guide.splitOn "\n" do
     unless row.startsWith "| " do continue
     if row.startsWith "| Result " || row.startsWith "| --- " then continue
@@ -122,8 +138,14 @@ run_cmd do
       | throwError "Malformed declaration link for {label}"
     let name := ((short.drop 2).dropEnd 1).toString
     let path := (file.dropEnd 1).toString
-    unless indexed.contains (label, path, name) do
-      throwError "Guide points outside the indexed proof of {label}: {path}, {name}"
+    let some names := indexed[(label, path, name)]?
+      | throwError "Guide points outside the indexed proof of {label}: {path}, {name}"
+    -- The two lemmas are stated separately for two-arrows and three-arrows.
+    let count := if label == "Lemma 4.1" || label == "Lemma 4.2" then 2 else 1
+    unless names.size == count do throwError "Unexpected number of declarations for {label}"
+    for n in names do
+      if principals.contains n then throwError "Repeated principal declaration {n}"
+      principals := principals.push n
     if check != "— |" then
       unless check.startsWith "[" && check.endsWith ") |" do
         throwError "Malformed challenge list for {label}"
@@ -135,5 +157,15 @@ run_cmd do
             (← System.FilePath.pathExists ("../" ++ filename)) do
           throwError "Missing independent statement for {label}: {filename}"
   unless routed == wanted do throwError "Guide and paper differ in order or numbering"
-  logInfo m!"Verified {routed.size} principal declarations in the reading guide."
+  logInfo m!"Verified {principals.size} principal declarations for {routed.size} numbered entries."
+  if (← IO.getEnv "WEAK_UNITS_REPLAY_RESULTS") == some "1" then
+    IO.println ("WEAK_UNITS_RESULTS " ++ (toJson principals).compress)
 LEAN
+}
+
+if "$replay"; then
+  export WEAK_UNITS_REPLAY_RESULTS=1
+  audit_declarations | python3 compare.py --results
+else
+  audit_declarations
+fi

@@ -61,16 +61,16 @@ def PartialMap.post (f : PartialMap A K) (p : Map K L) : PartialMap A L where
 def PartialMap.restr (f : PartialMap B K) (h : Below A B) : PartialMap A K where
   val x a := f.val x (h x a)
   natural b x hx := f.natural b x (h x hx)
-def Lifts (p : Map K L) (h : Below A B) : Prop :=
+/-- Every square against the given inclusion has a diagonal filler. -/ def Lifts (p : Map K L) (h : Below A B) : Prop :=
   ∀ (a : PartialMap A K) (b : PartialMap B L), a.post p = b.restr h →
     ∃ s : PartialMap B K, s.restr h = a ∧ s.post p = b
-def TrivialFibration {X Y : Simp} (p : Map X Y) :=
+/-- The right lifting property against all inclusions of simplicial subsets. -/ def TrivialFibration {X Y : Simp} (p : Map X Y) :=
   ∀ {Z : Simp} {U V : Sub Z} (u : Below U V), Lifts p u
-def Map.thenMap (f : Map X Y) (g : Map Y K) : Map X K where
+/-- Postcompose a simplicial map. -/ def Map.thenMap (f : Map X Y) (g : Map Y K) : Map X K where
   app x := g.app (f.app x)
   natural b x := by rw [f.natural, g.natural]
-def identity (X : Simp) : Map X X := ⟨id,fun _ _ => rfl⟩
-def simplex (n : Nat) : Simp where
+/-- The identity simplicial map. -/ def identity (X : Simp) : Map X X := ⟨id,fun _ _ => rfl⟩
+/-- The representable simplicial set Δ[n]. -/ def simplex (n : Nat) : Simp where
   obj m := Arrow m n
   act f g := f.comp g
   ident _ := rfl
@@ -78,7 +78,7 @@ def simplex (n : Nat) : Simp where
 end WeakUnits.Pasting
 namespace WeakUnits.Theta
 open WeakUnits.Pasting
-structure Cat where
+/-- A small category of shapes with a chosen terminal point. -/ structure Cat where
   Obj : Type
   hom : Obj → Obj → Type
   unit : ∀ x, hom x x
@@ -90,67 +90,73 @@ structure Cat where
   pt : Obj
   last : ∀ x, hom x pt
   unique : ∀ {x} (f : hom x pt), f = last x
-structure Pre (C : Cat) where
+/-- A contravariant diagram of simplicial sets on the category of shapes. -/ structure Pre (C : Cat) where
   obj : C.Obj → Simp
   act : ∀ {x y}, C.hom x y → Map (obj y) (obj x)
   ident : ∀ {x n} (t : (obj x).obj n), (act (C.unit x)).app t = t
   comp : ∀ {x y z n} (f : C.hom x y) (g : C.hom y z) (t : (obj z).obj n),
     (act f).app ((act g).app t) = (act (C.mul f g)).app t
 variable {C : Cat}
-structure Transform (F G : Pre C) where
+/-- A natural transformation of simplicial presheaves. -/ structure Transform (F G : Pre C) where
   val : ∀ x, Map (F.obj x) (G.obj x)
   natural : ∀ {x y n} (f : C.hom x y) (t : (F.obj y).obj n),
     (val x).app ((F.act f).app t) = (G.act f).app ((val y).app t)
 
-def times (K L : Simp) : Simp where
+/-- Cartesian product of simplicial sets. -/ def times (K L : Simp) : Simp where
   obj n := K.obj n × L.obj n
   act u t := (K.act u t.1,L.act u t.2)
   ident t := Prod.ext (K.ident t.1) (L.ident t.2)
   comp u v t := Prod.ext (K.comp u v t.1) (L.comp u v t.2)
-def Pre.tensor (X : Pre C) (K : Simp) : Pre C where
+/-- Pointwise product of a presheaf with the parameter K. -/ def Pre.tensor (X : Pre C) (K : Simp) : Pre C where
   obj x := times (X.obj x) K
   act f := ⟨fun t => ((X.act f).app t.1,t.2),fun u t => Prod.ext ((X.act f).natural u t.1) rfl⟩
   ident t := Prod.ext (X.ident t.1) rfl
   comp f g t := Prod.ext (X.comp f g t.1) rfl
 variable {X Y Z T : Pre C} {K L : Simp} {m n : Nat}
+/-- The identity transformation of a presheaf. -/
 def Transform.id (X : Pre C) : Transform X X := ⟨fun x => Pasting.identity (X.obj x),fun _ _ => rfl⟩
-def Transform.thenMap {F G K : Pre C} (a : Transform F G) (b : Transform G K) :
+/-- Composition of presheaf maps. -/ def Transform.thenMap {F G K : Pre C} (a : Transform F G) (b : Transform G K) :
     Transform F K where
   val x := (a.val x).thenMap (b.val x)
   natural := by
     intro x y n f t
     exact (congrArg (fun z => (b.val x).app z) (a.natural f t)).trans (b.natural f _)
 namespace Site
+/-- The simplicial map of standard simplices induced by an ordinal map. -/
 def simplexMap (f : Arrow m n) : Map (simplex m) (simplex n) :=
   ⟨fun g => g.comp f,fun _ _ => rfl⟩
 end Site
 open Site
+/-- Change the parameter in a tensored presheaf. -/
 def Pre.vary (X : Pre C) (a : Map K L) : Transform (X.tensor K) (X.tensor L) where
   val _ := ⟨fun t => (t.1,a.app t.2),fun u t => Prod.ext rfl (a.natural u t.2)⟩
   natural _ _ := rfl
 
+/-- Extend a transformation by the identity on the parameter. -/
 def Transform.tensor (a : Transform X Y) (K : Simp) : Transform (X.tensor K) (Y.tensor K) where
   val x := ⟨fun t => ((a.val x).app t.1,t.2),fun u t => Prod.ext ((a.val x).natural u t.1) rfl⟩
   natural f t := Prod.ext (a.natural f t.1) rfl
 
-def Pre.maps (X Y : Pre C) : Simp where
+/-- The simplicial mapping space of presheaves. -/ def Pre.maps (X Y : Pre C) : Simp where
   obj n := Transform (X.tensor (Pasting.simplex n)) Y
   act u t := (X.vary (simplexMap u)).thenMap t
   ident _ := rfl
   comp _ _ _ := rfl
 
+/-- Precompose a family of maps with the transformation. -/
 def Transform.into (a : Transform X Y) (T : Pre C) : Map (Y.maps T) (X.maps T) :=
   ⟨fun t => (a.tensor _).thenMap t,fun _ _ => rfl⟩
 namespace SmallObject
+/-- Injectivity in every simplicial degree at every shape. -/
 def Mono (a : Transform X Y) : Prop := ∀ x n, Function.Injective (@(a.val x).app n)
 
-structure Test (C : Cat) where
+/-- A specified monomorphism of simplicial presheaves. -/ structure Test (C : Cat) where
   src : Pre C
   dst : Pre C
   inc : Transform src dst
   mono : Mono inc
 
-def Lifts (i : Transform X Y) (p : Transform Z T) : Prop :=
+/-- Every commuting square against i admits a natural diagonal. -/ def Lifts (i : Transform X Y) (p : Transform Z T) : Prop :=
   ∀ (f : Transform X Z) (g : Transform Y T), f.thenMap p = i.thenMap g →
     ∃ w : Transform Y Z, i.thenMap w = f ∧ w.thenMap p = g
 variable {I : Type}
@@ -177,6 +183,7 @@ namespace WeakUnits.Pasting
 open Theta (times)
 variable {K L X Y Z A B : Simp} {n m k : Nat}
 namespace Arrow
+/-- The vertex function determines an ordinal map. -/
 theorem ext {m n : Nat} {f g : Arrow m n} (e : ∀ i h, f.atV i h = g.atV i h) : f = g := by
   cases f
   cases g
@@ -184,14 +191,14 @@ theorem ext {m n : Nat} {f g : Arrow m n} (e : ∀ i h, f.atV i h = g.atV i h) :
   cases funext fun i => funext (e i)
   rfl
 end Arrow
-def Arrow.pick {n} (i : Fin (n+1)) : Arrow 0 n :=
+/-- The map selecting one vertex of an ordinal. -/ def Arrow.pick {n} (i : Fin (n+1)) : Arrow 0 n :=
   ⟨fun _ _ => i.val,fun _ _ => Nat.le_of_lt_succ i.isLt,fun _ _ _ _ _ => Nat.le_refl _⟩
-def Arrow.drop (n) : Arrow n 0 :=
+/-- The unique ordinal map to [0]. -/ def Arrow.drop (n) : Arrow n 0 :=
   ⟨fun _ _ => 0,fun _ _ => Nat.le_refl 0,fun _ _ _ _ _ => Nat.le_refl _⟩
-def full (X : Simp) : Sub X where
+/-- All simplices of X. -/ def full (X : Simp) : Sub X where
   has _ := True
   stable _ _ _ := trivial
-def functions (X Y : Simp) : Simp where
+/-- The simplicial mapping space with n-simplices the maps out of X × Δ[n]. -/ def functions (X Y : Simp) : Simp where
   obj n := Map (times X (simplex n)) Y
   act u p :=
     { app := fun t => p.app (t.1,t.2.comp u)
@@ -199,6 +206,7 @@ def functions (X Y : Simp) : Simp where
   ident _ := rfl
   comp _ _ _ := rfl
 namespace Functions
+/-- Precompose by a and postcompose by b on mapping spaces. -/
 def change (a : Map X Y) (b : Map A B) : Map (functions Y A) (functions X B) where
   app t :=
     { app := fun x => b.app (t.app (a.app x.1,x.2))
@@ -206,15 +214,16 @@ def change (a : Map X Y) (b : Map A B) : Map (functions Y A) (functions X B) whe
         (congrArg (fun y => b.app (t.app (y,u.comp x.2))) (a.natural u x.1)).trans
           ((congrArg b.app (t.natural u (a.app x.1,x.2))).trans (b.natural u _)) }
   natural _ _ := rfl
-def pre (a : Map X Y) (A) := change a (identity A)
+/-- Restriction of a mapping space along the domain map. -/ def pre (a : Map X Y) (A) := change a (identity A)
 end Functions
 namespace Horn
-def misses (v : Arrow m n) (j : Nat) := ∀ a ha, v.atV a ha ≠ j
-def horn (n i : Nat) : Sub (simplex n) where
+/-- The ordinal map avoids vertex j. -/ def misses (v : Arrow m n) (j : Nat) := ∀ a ha, v.atV a ha ≠ j
+/-- The union of all faces except the face opposite vertex i. -/ def horn (n i : Nat) : Sub (simplex n) where
   has v := ∃ j, j ≤ n ∧ j ≠ i ∧ misses v j
   stable u _ h := by
     obtain ⟨j,g,l,f⟩ := h
     exact ⟨j,g,l,fun a ha => f _ (u.bound a ha)⟩
+/-- The horn inclusion into the standard simplex. -/
 theorem includeHorn (n i : Nat) : Below (horn n i) (full _) := fun _ _ => trivial
 end Horn
 end WeakUnits.Pasting
@@ -222,7 +231,7 @@ namespace WeakUnits.Theta
 open Pasting
 namespace Bisimplex
 variable {a b c k l m n : Nat}
-abbrev delta : Cat where
+/-- The category of nonempty finite ordinals. -/ abbrev delta : Cat where
   Obj := Nat
   hom := Arrow
   unit := Arrow.ident
@@ -234,39 +243,44 @@ abbrev delta : Cat where
   last := Arrow.drop
   unique f := Arrow.ext fun i h => Nat.eq_zero_of_le_zero (f.bound i h)
 variable {X Y Z : Pre delta}
-def row (X : Pre delta) (m : Nat) : Simp where
+/-- Hold the inner degree fixed and vary the outer one. -/ def row (X : Pre delta) (m : Nat) : Simp where
   obj n := (X.obj n).obj m
   act u t := (X.act u).app t
   ident t := X.ident t
   comp u v t := X.comp u v t
-def rowMap (f : Transform X Y) (m : Nat) : Map (row X m) (row Y m) where
+/-- The induced map at a fixed inner degree. -/ def rowMap (f : Transform X Y) (m : Nat) : Map (row X m) (row Y m) where
   app t := (f.val _).app t
   natural u t := f.natural u t
-def read (X : Pre delta) (u : Arrow a m) (v : Arrow b n) (t : (X.obj m).obj n) :
+/-- Restrict in both simplicial directions. -/ def read (X : Pre delta) (u : Arrow a m) (v : Arrow b n) (t : (X.obj m).obj n) :
     (X.obj a).obj b :=
   (X.obj a).act v ((X.act u).app t)
+/-- Simultaneous identity restriction fixes every simplex. -/
 theorem read_id (t : (X.obj m).obj n) :
     read X (Arrow.ident m) (Arrow.ident n) t = t :=
   ((X.obj m).ident _).trans (X.ident t)
+/-- Simultaneous restriction respects composition. -/
 theorem read_comp (X : Pre delta) (u : Arrow a k) (v : Arrow b l)
     (r : Arrow k m) (s : Arrow l n) (t : (X.obj m).obj n) :
     read X u v (read X r s t) = read X (u.comp r) (v.comp s) t := by
   unfold read
   rw [(X.act u).natural,(X.obj a).comp,X.comp u r t]
+/-- Restriction commutes with a natural map. -/
 theorem read_map (f : Transform X Y) (u : Arrow a m) (v : Arrow b n) (t : (X.obj m).obj n) :
     (f.val a).app (read X u v t) = read Y u v ((f.val m).app t) := by
   unfold read
   rw [(f.val a).natural,f.natural u t]
-def diag (X : Pre delta) : Simp where
+/-- The diagonal simplicial set of a bisimplicial set. -/ def diag (X : Pre delta) : Simp where
   obj n := (X.obj n).obj n
   act u t := read X u u t
   ident t := read_id t
   comp u v t := read_comp X u u v v t
-def diagMap (f : Transform X Y) : Map (diag X) (diag Y) where
+/-- The induced map of diagonal simplicial sets. -/ def diagMap (f : Transform X Y) : Map (diag X) (diag Y) where
   app t := (f.val _).app t
   natural u t := read_map f u u t
+/-- Every horn in positive degree has a filler. -/
 def Tests (Z : Simp) := ∀ n i, 0 < n → i ≤ n → ∀ a : PartialMap (Horn.horn n i) Z,
   ∃ b : PartialMap (Pasting.full (simplex n)) Z, b.restr (Horn.includeHorn n i) = a
+/-- The right lifting property against monomorphisms tested levelwise by maps into Kan complexes. -/
 def Vertical (f : Transform X Y) :=
   ∀ {U V : Pre delta} (i : Transform U V), SmallObject.Mono i →
     (∀ x Z, Tests Z → TrivialFibration (Functions.pre (i.val x) Z)) → SmallObject.Lifts i f

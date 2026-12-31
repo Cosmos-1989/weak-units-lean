@@ -50,6 +50,7 @@ structure PartialMap (A : Sub X) (Z : Simp) where
   val : ∀ {m} (x : X.obj m), A.has x → Z.obj m
   natural : ∀ {k m} (f : Arrow k m) (x : X.obj m) (h : A.has x),
     val (X.act f x) (A.stable f h) = Z.act f (val x h)
+/-- Partial maps agree if they agree simplex by simplex. -/
 theorem PartialMap.ext {f g : PartialMap A Z}
     (e : ∀ {m} (x : X.obj m) (h : A.has x), f.val x h = g.val x h) : f = g := by
   cases f; cases g; dsimp at e
@@ -64,27 +65,27 @@ def PartialMap.post (f : PartialMap A K) (p : Map K L) : PartialMap A L where
 def PartialMap.restr (f : PartialMap B K) (h : Below A B) : PartialMap A K where
   val x a := f.val x (h x a)
   natural b x hx := f.natural b x (h x hx)
-def Lifts (p : Map K L) (h : Below A B) : Prop :=
+/-- Every square against the given inclusion has a diagonal filler. -/ def Lifts (p : Map K L) (h : Below A B) : Prop :=
   ∀ (a : PartialMap A K) (b : PartialMap B L), a.post p = b.restr h →
     ∃ s : PartialMap B K, s.restr h = a ∧ s.post p = b
-def TrivialFibration {X Y : Simp} (p : Map X Y) :=
+/-- The right lifting property against all inclusions of simplicial subsets. -/ def TrivialFibration {X Y : Simp} (p : Map X Y) :=
   ∀ {Z : Simp} {U V : Sub Z} (u : Below U V), Lifts p u
-def discrete (D : Type) : Simp where
+/-- The constant simplicial set on D. -/ def discrete (D : Type) : Simp where
   obj _ := D
   act _ := id
   ident _ := rfl
   comp _ _ _ := rfl
-def Map.thenMap (f : Map X Y) (g : Map Y K) : Map X K where
+/-- Postcompose a simplicial map. -/ def Map.thenMap (f : Map X Y) (g : Map Y K) : Map X K where
   app x := g.app (f.app x)
   natural b x := by rw [f.natural, g.natural]
-def Arrow.drop (n) : Arrow n 0 :=
+/-- The unique ordinal map to [0]. -/ def Arrow.drop (n) : Arrow n 0 :=
   ⟨fun _ _ => 0,fun _ _ => Nat.le_refl 0,fun _ _ _ _ _ => Nat.le_refl _⟩
-def Simp.constant (X : Simp) (x : X.obj 0) (n : Nat) : X.obj n := X.act (Arrow.drop n) x
-def Cylinder.const (i : Fin 2) (n : Nat) : Arrow n 1 where
+/-- The constant n-simplex at a vertex. -/ def Simp.constant (X : Simp) (x : X.obj 0) (n : Nat) : X.obj n := X.act (Arrow.drop n) x
+/-- A constant simplex of the interval. -/ def Cylinder.const (i : Fin 2) (n : Nat) : Arrow n 1 where
   atV _ _ := i
   bound _ _ := Nat.le_of_lt_succ i.isLt
   mono _ _ _ _ _ := Nat.le_refl _
-def simplex (n : Nat) : Simp where
+/-- The representable simplicial set Δ[n]. -/ def simplex (n : Nat) : Simp where
   obj m := Arrow m n
   act f g := f.comp g
   ident _ := rfl
@@ -92,7 +93,7 @@ def simplex (n : Nat) : Simp where
 end WeakUnits.Pasting
 namespace WeakUnits.Theta
 open WeakUnits.Pasting
-structure Cat where
+/-- A small category of shapes with a chosen terminal point. -/ structure Cat where
   Obj : Type
   hom : Obj → Obj → Type
   unit : ∀ x, hom x x
@@ -104,36 +105,36 @@ structure Cat where
   pt : Obj
   last : ∀ x, hom x pt
   unique : ∀ {x} (f : hom x pt), f = last x
-structure Pre (C : Cat) where
+/-- A contravariant diagram of simplicial sets on the category of shapes. -/ structure Pre (C : Cat) where
   obj : C.Obj → Simp
   act : ∀ {x y}, C.hom x y → Map (obj y) (obj x)
   ident : ∀ {x n} (t : (obj x).obj n), (act (C.unit x)).app t = t
   comp : ∀ {x y z n} (f : C.hom x y) (g : C.hom y z) (t : (obj z).obj n),
     (act f).app ((act g).app t) = (act (C.mul f g)).app t
 variable {C : Cat}
-structure Transform (F G : Pre C) where
+/-- A natural transformation of simplicial presheaves. -/ structure Transform (F G : Pre C) where
   val : ∀ x, Map (F.obj x) (G.obj x)
   natural : ∀ {x y n} (f : C.hom x y) (t : (F.obj y).obj n),
     (val x).app ((F.act f).app t) = (G.act f).app ((val y).app t)
 
-def times (K L : Simp) : Simp where
+/-- Cartesian product of simplicial sets. -/ def times (K L : Simp) : Simp where
   obj n := K.obj n × L.obj n
   act u t := (K.act u t.1,L.act u t.2)
   ident t := Prod.ext (K.ident t.1) (L.ident t.2)
   comp u v t := Prod.ext (K.comp u v t.1) (L.comp u v t.2)
-def Pre.tensor (X : Pre C) (K : Simp) : Pre C where
+/-- Pointwise product of a presheaf with the parameter K. -/ def Pre.tensor (X : Pre C) (K : Simp) : Pre C where
   obj x := times (X.obj x) K
   act f := ⟨fun t => ((X.act f).app t.1,t.2),fun u t => Prod.ext ((X.act f).natural u t.1) rfl⟩
   ident t := Prod.ext (X.ident t.1) rfl
   comp f g t := Prod.ext (X.comp f g t.1) rfl
-structure Collapses (C : Cat) where
+/-- A specified collection of maps from higher to lower shapes. -/ structure Collapses (C : Cat) where
   kind : Type
   upper : kind → C.Obj
   lower : kind → C.Obj
   arrow : ∀ i, C.hom (upper i) (lower i)
 end WeakUnits.Theta
 namespace WeakUnits.Theta.Site
-structure SetPre (C : Cat) where
+/-- A contravariant diagram of sets. -/ structure SetPre (C : Cat) where
   obj : C.Obj → Type
   res : ∀ {x y}, C.hom x y → obj y → obj x
   ident : ∀ {x} (t : obj x), res (C.unit x) t = t
@@ -144,7 +145,7 @@ end WeakUnits.Theta.Site
 namespace WeakUnits.Theta
 open Site
 variable {C : Cat}
-def Site.SetPre.const (K : SetPre C) : Pre C where
+/-- A presheaf of sets as a diagram of discrete simplicial sets. -/ def Site.SetPre.const (K : SetPre C) : Pre C where
   obj x := ⟨fun _ => K.obj x,fun _ => id,fun _ => rfl,fun _ _ _ => rfl⟩
   act f := ⟨K.res f,fun _ _ => rfl⟩
   ident := K.ident
@@ -152,7 +153,7 @@ def Site.SetPre.const (K : SetPre C) : Pre C where
 
 namespace Positive
 open Pasting (Simp Map PartialMap TrivialFibration)
-structure Wide (C : Cat) where
+/-- A subcategory with the same objects, specified by its allowed arrows. -/ structure Wide (C : Cat) where
   has : ∀ {x y}, C.hom x y → Prop
   unit : ∀ x, has (C.unit x)
   comp : ∀ {x y z} {f : C.hom x y} {g : C.hom y z}, has f → has g → has (C.mul f g)
@@ -160,35 +161,36 @@ structure Wide (C : Cat) where
 variable {x y : C.Obj}
 variable {W : Wide C} {K : SetPre C} {T : Pre C}
 
-structure Space (W : Wide C) where
+/-- A simplicial presheaf on the indicated wide subcategory. -/ structure Space (W : Wide C) where
   obj : C.Obj → Simp
   act : ∀ {x y} (f : C.hom x y), W.has f → Map (obj y) (obj x)
   ident : ∀ {x n} (t : (obj x).obj n), (act (C.unit x) (W.unit x)).app t = t
   comp : ∀ {x y z n} (f : C.hom x y) (g : C.hom y z) (u : W.has f) (v : W.has g)
     (t : (obj z).obj n), (act f u).app ((act g v).app t) = (act (C.mul f g) (W.comp u v)).app t
 
-structure Mor (P Q : Space W) where
+/-- A natural transformation on the wide subcategory. -/ structure Mor (P Q : Space W) where
   val : ∀ x, Map (P.obj x) (Q.obj x)
   natural : ∀ {x y n} (f : C.hom x y) (h : W.has f) (t : (P.obj y).obj n),
     (val x).app ((P.act f h).app t) = (Q.act f h).app ((val y).app t)
 
 variable {P Q R : Space W}
 
-def Mor.seq (a : Mor P Q) (b : Mor Q R) : Mor P R where
+/-- Compose two natural transformations. -/ def Mor.seq (a : Mor P Q) (b : Mor Q R) : Mor P R where
   val x := (a.val x).thenMap (b.val x)
   natural f h t := by simp only [Pasting.Map.thenMap,a.natural,b.natural]
 
-def restrict (W : Wide C) (T : Pre C) : Space W where
+/-- Forget the action of arrows outside the wide subcategory. -/ def restrict (W : Wide C) (T : Pre C) : Space W where
   obj := T.obj
   act f _ := T.act f
   ident := T.ident
   comp f g _ _ := T.comp f g
 
-def arrow (W : Wide C) {T' : Pre C} (a : Transform T T') :
+/-- Restrict a transformation to the wide subcategory. -/ def arrow (W : Wide C) {T' : Pre C} (a : Transform T T') :
     Mor (restrict W T) (restrict W T') where
   val := a.val
   natural f _ t := a.natural f t
 
+/-- A choice of presheaf sections closed under the allowed restrictions. -/
 structure Selection (W : Wide C) (K : SetPre C) where
   has : ∀ {x}, K.obj x → Prop
   res : ∀ {x y} (f : C.hom x y), W.has f → ∀ (t : K.obj y), has t → has (K.res f t)
@@ -196,53 +198,55 @@ structure Selection (W : Wide C) (K : SetPre C) where
 namespace Selection
 variable (A : Selection W K)
 
-def Grid (x : C.Obj) := { t : K.obj x // A.has t }
+/-- The selected sections at x. -/ def Grid (x : C.Obj) := { t : K.obj x // A.has t }
 
-def along (f : C.hom x y) (u : W.has f) (t : A.Grid y) : A.Grid x :=
+/-- Restriction of a selected section. -/ def along (f : C.hom x y) (u : W.has f) (t : A.Grid y) : A.Grid x :=
   ⟨K.res f t.val,A.res f u _ t.property⟩
 
-def discrete : Space W where
+/-- The selected presheaf with discrete values. -/ def discrete : Space W where
   obj x := Pasting.discrete (A.Grid x)
   act f u := ⟨A.along f u, fun _ _ => rfl⟩
   ident t := Subtype.ext (K.ident t.val)
   comp f g _ _ t := Subtype.ext (K.comp f g t.val)
 
-def inclusion : Mor A.discrete (restrict W K.const) where
+/-- Include the selected sections among all sections. -/ def inclusion : Mor A.discrete (restrict W K.const) where
   val _ := ⟨fun t => t.val,fun _ _ => rfl⟩
   natural _ _ _ := rfl
 
 variable (A : Selection W K) (q : Transform T K.const)
 
-def above (x : C.Obj) : Simp where
+/-- The simplicial subset over the selected sections at x. -/ def above (x : C.Obj) : Simp where
   obj m := {t : (T.obj x).obj m // A.has ((q.val x).app t)}
   act b t := ⟨(T.obj x).act b t.val, by rw [(q.val x).natural]; exact t.property⟩
   ident t := Subtype.ext ((T.obj x).ident t.val)
   comp b c t := Subtype.ext ((T.obj x).comp b c t.val)
 
-def aboveMap (f : C.hom x y) (u : W.has f) : Map (A.above q y) (A.above q x) where
+/-- Restrict a simplex lying over a selected section. -/ def aboveMap (f : C.hom x y) (u : W.has f) : Map (A.above q y) (A.above q x) where
   app t := ⟨(T.act f).app t.val, by rw [q.natural]; exact A.res f u _ t.property⟩
   natural b t := Subtype.ext ((T.act f).natural b t.val)
 
-def preimage : Space W where
+/-- The inverse image of the selection on the wide subcategory. -/ def preimage : Space W where
   obj := A.above q
   act := A.aboveMap q
   ident t := Subtype.ext (T.ident t.val)
   comp f g _ _ t := Subtype.ext (T.comp f g t.val)
 
-def fst : Mor (A.preimage q) (restrict W T) where
+/-- Projection to the original simplicial presheaf on the selected arrows. -/ def fst : Mor (A.preimage q) (restrict W T) where
   val _ := ⟨fun t => t.val,fun _ _ => rfl⟩
   natural _ _ _ := rfl
 
-def snd : Mor (A.preimage q) A.discrete where
+/-- Projection to the discrete selection. -/ def snd : Mor (A.preimage q) A.discrete where
   val x := ⟨fun t => ⟨(q.val x).app t.val,t.property⟩,
     fun b t => Subtype.ext ((q.val x).natural b t.val)⟩
   natural f _ t := Subtype.ext (q.natural f t.val)
 
+/-- Compatible maps to the two factors give a unique map to the inverse image. -/
 theorem universal {P : Space W} (a : Mor P (restrict W T)) (b : Mor P A.discrete)
     (h : a.seq (arrow W q) = b.seq A.inclusion) :
     ∃ c : Mor P (A.preimage q), c.seq (A.fst q) = a ∧ c.seq (A.snd q) = b ∧
       ∀ d : Mor P (A.preimage q), d.seq (A.fst q) = a → d = c := by sorry
 
+/-- The projection to selected sections inherits the trivial fibration property. -/
 theorem trivial (x : C.Obj) (p : TrivialFibration (q.val x)) :
     TrivialFibration ((A.snd q).val x) := by sorry
 end Selection
@@ -257,6 +261,7 @@ structure Forms (W : Wide C) where
     C.mul u v = C.mul a r → y = b ∧ HEq u a ∧ HEq v r
 
 namespace Forms
+/-- Left Kan extension along the specified wide inclusion exists and preserves monomorphisms. -/
 theorem left_kan (H : Forms W) :
     ∃ (L : Space W → Pre C) (η : ∀ P, Mor P (restrict W (L P))),
       (∀ (P : Space W) (T : Pre C) (a : Mor P (restrict W T)),
@@ -268,16 +273,18 @@ theorem left_kan (H : Forms W) :
             ∀ x n, Function.Injective (@(b.val x).app n)) := by sorry
 end Forms
 
-def Space.tensor (P : Space W) (K : Simp) : Space W where
+/-- Pointwise product with K on the wide subcategory. -/ def Space.tensor (P : Space W) (K : Simp) : Space W where
   obj x := times (P.obj x) K
   act f h := ⟨fun t => ((P.act f h).app t.1,t.2),
     fun u t => Prod.ext ((P.act f h).natural u t.1) rfl⟩
   ident t := Prod.ext (P.ident t.1) rfl
   comp f g h l t := Prod.ext (P.comp f g h l t.1) rfl
+/-- Mark chosen vertices at the sources of the designated collapse arrows. -/
 structure Marking (B : Collapses C) (P : Space W) where
   has : ∀ i, (P.obj (B.upper i)).obj 0 → Prop
 namespace Marking
 variable {B : Collapses C}
+/-- The marked extension problem is equivalent to supplying homotopies into the images of the specified collapse maps. -/
 theorem presentation (H : Forms W) (A : Marking B P) :
     ∃ (L : Pre C) (η : Mor P (restrict W L)), ∀ (K : Simp) (T : Pre C)
       (p : Mor (P.tensor K) (restrict W T)),

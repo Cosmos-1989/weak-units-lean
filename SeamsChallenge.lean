@@ -52,19 +52,19 @@ structure Signature (B : Type u) (d : Nat) (directions : Nat := 4) where
 
 variable {B : Type u} {d directions : Nat} {S : Signature B d directions}
 
-structure Layer (S : Signature B d directions) where
+/-- Cells over each boundary with strictly associative, interchanging products. -/ structure Layer (S : Signature B d directions) where
   X : B → Type u
   op : Ops X S.P
   laws : Strict (P := S.P) (Y := X) op
 
-def initial (directions : Nat := 4) : Signature PUnit.{u+1} 0 directions where
+/-- The boundary signature of objects, with no compositions. -/ def initial (directions : Nat := 4) : Signature PUnit.{u+1} 0 directions where
   P _ _ _ _ := False
   below h := False.elim h
   unique h := False.elim h
   triple h := False.elim h
   rect _ h := False.elim h
 
-def objects (O : Type u) (directions : Nat := 4) : Layer (initial directions) where
+/-- A set viewed as a layer of objects. -/ def objects (O : Type u) (directions : Nat := 4) : Layer (initial directions) where
   X _ := O
   op h := False.elim h
   laws := ⟨fun h => False.elim h,fun _ h => False.elim h⟩
@@ -72,23 +72,23 @@ def objects (O : Type u) (directions : Nat := 4) : Layer (initial directions) wh
 namespace Layer
 variable (A : Layer S)
 
-structure Ends where
+/-- A pair of parallel cells, the boundary of a cell one dimension higher. -/ structure Ends where
   wall : B
   src : A.X wall
   tgt : A.X wall
 
-inductive Join : Fin directions → A.Ends → A.Ends → A.Ends → Prop
+/-- Multiply boundaries componentwise in a lower direction or concatenate across a common middle face. -/ inductive Join : Fin directions → A.Ends → A.Ends → A.Ends → Prop
   | low {i a b c} (p : S.P i a b c) (x x' : A.X a) (y y' : A.X b) :
     Join i ⟨a,x,x'⟩ ⟨b,y,y'⟩ ⟨c,A.op p x y,A.op p x' y'⟩
   | top {i : Fin directions} (hi : i.val = d) {a} (x y z : A.X a) :
     Join i ⟨a,x,y⟩ ⟨a,y,z⟩ ⟨a,x,z⟩
 
-theorem bound {i a b c} (p : A.Join i a b c) : i.val < d+1 := by
+/-- Every admissible direction lies below the next dimension. -/ theorem bound {i a b c} (p : A.Join i a b c) : i.val < d+1 := by
   cases p with
   | low p => exact Nat.lt_succ_of_lt (S.below p)
   | top h => exact Nat.lt_succ_of_le (Nat.le_of_eq h)
 
-theorem unique {i a b c f} (p : A.Join i a b c) (q : A.Join i a b f) : c = f := by
+/-- Two composable boundaries have a unique composite boundary. -/ theorem unique {i a b c f} (p : A.Join i a b c) (q : A.Join i a b f) : c = f := by
   cases p with
   | low p =>
     cases q with
@@ -99,6 +99,7 @@ theorem unique {i a b c f} (p : A.Join i a b c) (q : A.Join i a b f) : c = f := 
     | low q => exact (Nat.ne_of_lt (S.below q) h).elim
     | top => rfl
 
+/-- A composable triple of boundaries admits both bracketings with the same result. -/
 theorem triple {i a b c e f} (ab : A.Join i a b e) (bc : A.Join i b c f) :
     ∃ g, A.Join i e c g ∧ A.Join i a f g := by
   cases ab with
@@ -118,7 +119,7 @@ theorem triple {i a b c e f} (ab : A.Join i a b e) (bc : A.Join i b c f) :
     | low q => exact (Nat.ne_of_lt (S.below q) h).elim
     | top => exact ⟨_,.top h _ _ _,.top h _ _ _⟩
 
-theorem rect {i j a b c e f g h l} (ij : i < j) (ab : A.Join j a b f)
+/-- Both compositions of a matching rectangle produce the same boundary. -/ theorem rect {i j a b c e f g h l} (ij : i < j) (ab : A.Join j a b f)
     (ce : A.Join j c e g) (ac : A.Join i a c h) (be : A.Join i b e l) :
     ∃ k, A.Join i f g k ∧ A.Join j h l k := by
   have lt : i.val < d := Nat.lt_of_lt_of_le ij (Nat.le_of_lt_succ (A.bound ab))
@@ -153,7 +154,7 @@ theorem rect {i j a b c e f g h l} (ij : i < j) (ab : A.Join j a b f)
           cases S.unique r s
           exact ⟨_,.low r _ _ _ _,.top h _ _ _⟩
 
-def next : Signature A.Ends (d+1) directions :=
+/-- The signature on pairs of parallel cells. -/ def next : Signature A.Ends (d+1) directions :=
   ⟨A.Join,A.bound,A.unique,A.triple,A.rect⟩
 
 end Layer
@@ -181,10 +182,10 @@ inductive Eqn : ∀ {a}, Term S G a → Term S G a → Prop
       (x : Term S G a) (y : Term S G b) (z : Term S G c) (w : Term S G d) :
     Eqn (.mul r (.mul p x y) (.mul q z w)) (.mul u (.mul s x z) (.mul t y w))
 
-def laws (S : Signature B d directions) (G : B → Type u) (a : B) : Setoid (Term S G a) :=
+/-- Equality of formal composites modulo the strict laws. -/ def laws (S : Signature B d directions) (G : B → Type u) (a : B) : Setoid (Term S G a) :=
   ⟨Eqn,⟨.same,.sym,.seq⟩⟩
 
-def node {i a b c} (p : S.P i a b c) :
+/-- The product on equivalence classes of terms. -/ def node {i a b c} (p : S.P i a b c) :
     Quotient (laws S G a) → Quotient (laws S G b) → Quotient (laws S G c) :=
   Quotient.lift₂ (fun x y => Quotient.mk _ (.mul p x y))
     (fun _ _ _ _ h k => Quotient.sound (Eqn.cong p h k))
@@ -202,14 +203,14 @@ def free (S : Signature B d directions) (G : B → Type u) : Layer S where
       exact Quotient.inductionOn₃ x y z fun _ _ _ =>
         Quotient.sound (Eqn.exchange ij p q r s t u _ _ _ w)
 
-def includeGen (S : Signature B d directions) {a} (x : G a) : (free S G).X a :=
+/-- The class of an atomic term. -/ def includeGen (S : Signature B d directions) {a} (x : G a) : (free S G).X a :=
   Quotient.mk (laws S G a) (.gen x)
 end WeakUnits.Cells
 
 namespace WeakUnits.Cells.Plane
 variable {B O : Type} {d : Nat} {S : Signature B d} {A : Layer S}
     {U : Layer (objects O).next}
-structure Piece (A : Layer S) where
+/-- A cell together with the boundary over which it lies. -/ structure Piece (A : Layer S) where
   wall : B
   val : A.X wall
 
@@ -218,18 +219,18 @@ inductive Product (A : Layer S) (i : Fin 4) : Piece A → Piece A → Piece A �
   | join {a b c : B} (p : S.P i a b c) (x : A.X a) (y : A.X b) :
     Product A i ⟨a,x⟩ ⟨b,y⟩ ⟨c,A.op p x y⟩
 
-abbrev H (a b c : Piece A) := Product A 0 a b c
-abbrev Vt (a b c : Piece A) := Product A 1 a b c
+/-- Horizontal multiplication of pieces. -/ abbrev H (a b c : Piece A) := Product A 0 a b c
+/-- Vertical multiplication of pieces. -/ abbrev Vt (a b c : Piece A) := Product A 1 a b c
 
 namespace Piece
 variable {L : Layer A.next}
-abbrev src (x : Piece L) : Piece A := ⟨x.wall.wall,x.wall.src⟩
-abbrev tgt (x : Piece L) : Piece A := ⟨x.wall.wall,x.wall.tgt⟩
+/-- The source cell with its boundary. -/ abbrev src (x : Piece L) : Piece A := ⟨x.wall.wall,x.wall.src⟩
+/-- The target cell with its boundary. -/ abbrev tgt (x : Piece L) : Piece A := ⟨x.wall.wall,x.wall.tgt⟩
 end Piece
-abbrev Tile (G : U.Ends → Type) := Piece (free U.next G)
+/-- A two-dimensional term with its boundary. -/ abbrev Tile (G : U.Ends → Type) := Piece (free U.next G)
 variable {G : U.Ends → Type}
 namespace Tile
-abbrev symbol {w : U.Ends} (g : G w) : Tile G := ⟨w,includeGen U.next g⟩
+/-- A single generating box as a tile. -/ abbrev symbol {w : U.Ends} (g : G w) : Tile G := ⟨w,includeGen U.next g⟩
 end Tile
 
 /-- The facts about paths needed to compare vertical and horizontal splits. -/
@@ -240,11 +241,11 @@ structure Widths (U : Layer (objects O).next) where
   cut : ∀ {x y u v z}, H x y z → H u v z → len x = len u → x = u ∧ y = v
 
 namespace Wiring.Address
-abbrev Name := List Nat
-abbrev Forest := List Name
-def children (a : Name) (n : Nat) : Forest := (List.range n).map (fun j => a ++ [j])
-def first (l : Forest) : Name := l.headD []
-def roots (D : Widths U) (x : Tile G) : Forest := children [] (D.len x.src)
+/-- The address of a wire as a finite list of child indices. -/ abbrev Name := List Nat
+/-- The ordered list of wire addresses. -/ abbrev Forest := List Name
+/-- Append each new child index to a given address. -/ def children (a : Name) (n : Nat) : Forest := (List.range n).map (fun j => a ++ [j])
+/-- The first wire address, or the empty address for an empty list. -/ def first (l : Forest) : Name := l.headD []
+/-- One root address for each input wire. -/ def roots (D : Widths U) (x : Tile G) : Forest := children [] (D.len x.src)
 end Wiring.Address
 end WeakUnits.Cells.Plane
 
@@ -253,8 +254,8 @@ open Wiring.Address
 variable {O : Type} {U : Layer (objects O).next} {G : U.Ends → Type}
     {D : Widths U} {x y z : Tile G} {l m n : Forest}
     {P Q : Name → Name → Prop}
-def atWire (l : Forest) (i : Nat) : Name := l[i]?.getD []
-def clique (l m : Forest) (a b : Name) := (a ∈ l ∨ a ∈ m) ∧ (b ∈ l ∨ b ∈ m)
+/-- Read the ith wire address, defaulting to the empty address. -/ def atWire (l : Forest) (i : Nat) : Name := l[i]?.getD []
+/-- All input and output wires of a box are mutually incident. -/ def clique (l m : Forest) (a b : Name) := (a ∈ l ∨ a ∈ m) ∧ (b ∈ l ∨ b ∈ m)
 
 /-- At a box, give its output wires new addresses below the first
 input. Every pair of incident wires, including a repeated wire, is an edge. -/
@@ -268,27 +269,28 @@ inductive Draw (D : Widths U) : Tile G → Forest → Forest → (Name → Name 
   | down {x y z : Tile G} {l m n P Q} : Vt x y z →
     Draw D x l m P → Draw D y m n Q → Draw D z l n (fun a b => P a b ∨ Q a b)
 
-def Reachable (P : Name → Name → Prop) :=
+/-- Every two vertices of the wire graph are joined by a path. -/ def Reachable (P : Name → Name → Prop) :=
   ∀ ⦃a b⦄, P a a → P b b → Nonempty (Obstruction.Route P a b)
 
-theorem wire_graph (D : Widths U) (x : Tile G) :
+/-- The input addresses determine a unique output and incidence graph. -/ theorem wire_graph (D : Widths U) (x : Tile G) :
     ∃ m P, Draw D x (roots D x) m P ∧
       ∀ n Q, Draw D x (roots D x) n Q → n = m ∧ Q = P :=
   by sorry
 
-theorem no_seam (v : Draw D x (roots D x) m P) :
+/-- The graph is connected precisely when the term has no horizontal split. -/ theorem no_seam (v : Draw D x (roots D x) m P) :
     Reachable P ↔ ∀ a b, ¬ H a b x := by
   sorry
 
-def AtSeam (D : Widths U) (x : Tile G) (k : Nat) :=
+/-- A horizontal factorization with k wires in the first input. -/ def AtSeam (D : Widths U) (x : Tile G) (k : Nat) :=
   ∃ a b, H a b x ∧ D.len a.src = k
 
 variable {i j k : Nat}
-theorem input_paths (d : Draw D x (roots D x) m P) (p : i ≤ j) (q : j < D.len x.src) :
+/-- Two inputs are connected exactly when no seam separates them. -/ theorem input_paths (d : Draw D x (roots D x) m P) (p : i ≤ j) (q : j < D.len x.src) :
     Nonempty (Obstruction.Route P (atWire (roots D x) i) (atWire (roots D x) j)) ↔
       ∀ k, i < k → k ≤ j → ¬ AtSeam D x k := by
   sorry
 
+/-- Disconnected adjacent inputs determine a unique horizontal factorization at their common cut. -/
 theorem one_cut (d : Draw D x (roots D x) m P) (a : 0 < k) (b : k < D.len x.src) :
     (¬ Nonempty (Obstruction.Route P (atWire (roots D x) (k-1)) (atWire (roots D x) k))) ↔
     ∃ u v, H u v x ∧ D.len u.src = k ∧

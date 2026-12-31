@@ -2,262 +2,43 @@ version: "v0.4"
 project:
   name: "Strict composition and weak units in dimension four — selected results in Lean"
   description: >-
-    A partial formalization of Zhenyu Sun's Strict composition and weak units
-    in dimension four. Histories of positive rewrites admit rigid integral
-    drawings. Full regions give linear contexts and pairwise compatibility
-    produces a unique signed cube. Both braid words lift through actual
-    square swaps. The resulting unmarked histories are in bijection with
-    linear extensions, and positive factorizations with chains of cuts.
-    The same event coordinates give order isomorphisms for disjoint
-    products, for slot substitutions and for the refinement order on
-    factorizations. The independent factor_order uses the same order to classify
-    histories and lists of nonempty square-exchange classes.
-    ChosenHistoryOrder identifies this calculation with strict
-    nonidentity factorizations at the original endpoints.
-    For the comparison on free towers we recover the
-    top ordinal map by counting the finer blocks below each cut and
-    prove the formula for iterated restriction.
-    We realize chains of ideals, contract the poset
-    of proper nonempty ideals when there is a comparable pair, and prove
-    trivial monodromy after unary padding in a projected cut model.
-    For Example 10.2 we construct the actual typed free word and
-    all eight refinements. An integral cocycle of period one on the
-    full presentation nerve detects the eight-edge cycle. Naming
-    preserves this class and labelled padding kills its multiples.
-    The proof of Cells.Plane.SquareExample.summand uses the functorial
-    quotient of integral cycles by two-simplex boundaries.
-    HomologyClassNaturality and CocyclePairing carry the class into
-    Mathlib simplicial homology, naturally for simplicial maps.
-    IntegralSquareTheorem splits off the integers by the same
-    eight-edge cycle. PaddingHomology proves vanishing of the induced
-    maps on all positive simplicial and singular homology groups
-    with the same substitution as the factor estimate in Lemma 10.3.
-    CirclePullback extends any integral simplicial one-cocycle to
-    a singular cocycle on the realization with exact recovery on
-    edges. RealizedSquareClass uses the unit of the realization
-    adjunction to exhibit a split copy of the integers in the first
-    singular homology of the example.
-    Geometry.SquareLoop.example_10_2 computes the winding number via
-    the real covering of the circle. It proves that the loop has
-    infinite order in the topological fundamental group before and
-    after naming and that padding induces the trivial homomorphism
-    at every basepoint.
-    For a free path category we prove a pasting result by testing maps into
-    simplicial spaces satisfying spine and deformation retract lifting.
-    On every iterated wreath category we construct least supports and
-    prove unique decomposition by split epimorphisms. The homotopy colimit
-    proof of Lemma 5.1 identifies maps from the two replacements with
-    coherent cones. The category of factorizations of each section has
-    its principal image as initial object. The two augmentations admit
-    objectwise deformations, and the core tests on the faces give the
-    Segal equivalence of the actual Yoneda inclusion on each Θₙ. We construct the
-    nerves of the free computad on Θ₂ and Θ₃, identify nondegenerate
-    labels, and verify that they preserve collapses. We characterize
-    active maps by restriction of cuts and identify both subdivision
-    categories with their diagrams of flags. Finite orders and cone
-    extensions for the proper subdivisions give the generator attachment
-    lifting tests on both sites. On Θ₄ we identify the actual lower nerves
-    and attaching faces, prove the pushout and monicity, and obtain trivial
-    fibrations and contractions on mapping simplicial sets for all three
-    steps into injectively fibrant Segal targets in the Kan lifting
-    presentation. We construct the fixed-boundary pullback on Θ, verify
-    its Segal and fibration properties, and obtain a strict Segal set
-    presheaf on components with the specified lower restriction and top
-    cells under 0-truncation of the globe fibres. We recognize strict
-    nerves and strict functors recursively, and construct the labelled
-    free computad through degree three from every such target. Its
-    selected cells and the fixed top fibres give a nonunital globular
-    four-category. We prove all products, interchange, and coverage
-    on vertices through dimension three and on components in dimension four.
-    A single span on the positive site induces the prescribed labels
-    on all globes. We descend this span to a strict map relative to the
-    lower skeleton and identify the homotopy equivalences on the top
-    fibres. Under iterated completeness we obtain identity classes at
-    all four levels of the strict model and prove their compatibility with
-    every lower product. At each level the two translations on target
-    hom diagrams are objectwise homotopy equivalences. Hom diagrams of
-    complete Segal targets again satisfy both conditions in every dimension.
-    For the positive inclusion on every Θₙ we construct unique reduced
-    factorizations and prove the left Kan extension formula. The comparison
-    from the simplicial replacement has an objectwise contraction.
-    We attach mapping cylinders at marked vertices and prove the mapping
-    property before and after complete Segal replacement. For injectively fibrant targets
-    satisfying the completeness tests on globe degeneracies we obtain
-    trivial fibrations onto the marked mapping spaces.
-    We prove lifting and homotopy invariance for homotopy ends and a restriction theorem for
-    homotopy limits. For injectively fibrant Segal spaces on every Θₙ
-    the natural map to the homotopy right extension from rectangles
-    is an objectwise simplicial homotopy equivalence. We prove the
-    enriched adjunction with the homotopy end of function complexes and
-    both natural equivalences of marked mapping spaces in this model.
-    The mapping spaces also form bifunctors on localized inputs.
-    For arbitrary localization units we prove the product universal
-    property and uniqueness up to natural equivalence. For the canonical
-    units a single lifted diagram contains a four-simplex with the direct
-    rectangular comparison as its long edge. EnrichedSpaceComparisons
-    proves this together with the five DK tests for recursive enrichments.
-    Reversal identifies the first variable with the opposite of the
-    localized source. Testing all complete targets detects equivalence
-    of any edge of the localization in dimension four. The proof uses
-    the relative section of Theorem 1.2 and the representation of arrows
-    between complete models by actual maps modulo simplicial homotopy.
-    We adjoin outer units and complete fibrant positive diagrams with
-    the Segal, translation, marking and inner completeness hypotheses
-    of AdjoiningUnits, proving the marked mapping property and the
-    equivalences on fixed tuples of vertices. We derive those hypotheses
-    for rectangular Segal diagrams with Kan values, a discrete object row,
-    a complete Segal arrow row and idempotent units acting by equivalences
-    through families of triangles. We also prove that disjoint unions
-    of complete Segal diagrams are complete. Given product stability at
-    the preceding level, we build realized rows of strict nerves with
-    inner marks preserved under binary composition. From idempotent
-    classes and equivalences under both translations we construct an
-    essentially surjective label into the resulting complete target,
-    and compare every realized hom with the indicated mapping object.
-    Paths for the unit labels imply product stability at the new level.
-    We carry out the induction for all four layers from the discrete base.
-    The resulting tests impose no product or hom comparison hypothesis.
-    We construct the ordinary truncation and the functorial completion
-    of recursive Tamsamani diagrams. The comparison with complete
-    n-fold Segal spaces with 0-truncated top homs gives equivalences of
-    ordinary localizations and vertical homotopy inverses on relative
-    Rezk nerves in all dimensions.
-    For diagrams of contractible Kan complexes over a common Kan base
-    we prove the constant-cone obstruction and the loop criterion for
-    a 1-type. A nullhomotopic change of index kills the obstruction.
-    Geometry proves the converse from the topological fundamental
-    group at any one vertex of the realization of the connected source.
-    A permutation cocycle on fibre components is detected by continuous
-    path lifting in a covering constructed for arbitrary discrete groups.
-    On a pure presheaf we construct the single-term attaching pair,
-    identify the category of active refinements and prove that prescribed
-    paths extend exactly when the principal obstruction is nullhomotopic.
-    The construction respects substitution of labels and keeps all
-    specified endpoints and proper factors fixed. We identify the
-    obstruction target with a path space in the starting cell fibre.
-    Completeness and top hom truncation give the successive truncation
-    bounds. These transfer to all lower restrictions of a single
-    fibrant replacement on the pure site. For a well-founded family
-    of pure terms, we lift arbitrary parameter inclusions using the
-    single-term criteria. We construct the pure positive nerve of a
-    free extension and prove strict decrease in arity for every proper
-    factor and connectedness of the nontrivial presentations of each
-    nongenerator. The finest positive edge string is terminal in
-    degree one. We prove relative comparison in degrees one and three,
-    including all factor-closed families containing the generators.
-    For free graph paths in degree two we project each horizontal
-    seam through every equation of the free top layer. A word with
-    such a seam has contractible presentation nerve. The remaining
-    presentation categories are posets of labelled vertical strings.
-    We compute wire incidence by drawing the generators and gluing
-    along the two products. In the resulting graph, adjacent inputs
-    are in distinct components exactly at the unique horizontal
-    factorization of that width.
-    We prove contractibility of the nontrivial presentations of
-    every composite with at most one branch by locating a marked cut
-    and proving its universal refinement property. This gives relative
-    comparison on the subpresheaf of these words and the generators.
-    The interval tables record all proper presentations and active
-    maps. Their coordinate maps are mutually inverse, and any two
-    maps with the same ends agree. We identify the table category
-    and the punctured presentation category of an arbitrary tower
-    at degree two. We also prove the homeomorphism after realization
-    and transport both contractions to that tower.
-    The incidence graph on the named wires is connected exactly when
-    the word is horizontally indecomposable. We prove that no address
-    is used twice and construct the bijection of presentations for
-    occurrence separation, with its map on the pure nerve and comparison
-    endpoints. The rank in Sections 10 and 11 counts branches,
-    minimizes the sum over all exterior arms of comparable extreme
-    branches and counts all boxes. We prove that naming preserves
-    this rank, that padding preserves its first two coordinates and
-    that every proper factor of the padded word has strictly smaller
-    rank than the original. In Geometry we realize the paths of
-    Lemma 9.1, the vertical homeomorphism and contractions of
-    Lemmas 10.1 and 10.4, and the nullhomotopy of Lemma 10.3
-    with this same all-arms rank. An independent proof uses the two outer
-    runs of a single route of maximum branch depth. We
-    construct the labelled unary padding on the pure nerve and
-    prove descent for all factors of this specific substitution.
-    We identify the old generating globes by multiplicity and
-    extend their paths to the enlarged alphabet. Coverage of
-    components at loop boundaries supplies unit letters and we
-    prove compatibility over arbitrary paths on the wires. We
-    verify the horizontal closure and both vertical actions of
-    these letters on binary diagrams, then iterate the laws on
-    the padding sheets. For Example 10.2 the square is tested
-    in the typed free quotient against integer sums of arbitrary
-    triangles in the entire subdivision order. The alternating
-    chain has period one. We identify the fibre of equivalence
-    three-cells over a parallel pair with the space of relative
-    paths via any homotopy of the two faces over the base. We
-    construct the diagram of changes by inserting one interval
-    at every top position. We prove completeness on these shapes
-    by induction and test equivalence on the generating letters.
-    We derive the homotopy on all words from ordinary three-cell
-    labels with fixed faces. We construct those labels from the
-    strict maps into four-dimensional targets and prove both
-    coverage tests using the degree-two and degree-three
-    rectangular fibre conditions of recognition. We identify the
-    maps on all words with the directly induced strict maps.
-    We realize flags with labelled intervals as actual divisions.
-    The number of remaining predecessors of a distinguished branch
-    determines a displacement of cuts. We verify the product laws
-    for the actual labelled substitution and obtain a nullhomotopy
-    by a zigzag of natural transformations. Well-founded induction
-    then proves relative comparison in degree two. We construct
-    contractions in degrees one through three, including arbitrary
-    factor-closed families containing the generators.
-    For injectively fibrant diagrams we derive strict natural path
-    extensions from acyclic extension spaces for each indexing arrow.
-    The independent binary comparison uses the pure positive trees
-    augmented by an auxiliary terminal object. Its core is the
-    union of the inert globes. We test restriction into injectively
-    fibrant Segal presheaves against all simplicial inclusions.
-    On the pure positive site we prove the Segal equivalence for the
-    union of the core and the lower skeleton of a binary shape. Given
-    a comparison on the lower nerve we construct a strict Segal middle
-    presheaf and natural projections. Its top fibres are graphs of
-    bijections if the labels classify the respective fibre components.
-    We construct the free point resolutions and strict selectors through
-    dimension three with one direction per dimension. Maps out of the
-    walking point correspond to pairs of an object and a selector.
-    The walking point becomes terminal in every ordinary localization
-    at the DK equivalences in each finite dimension. Existence and universal quantification over strict
-    selectors give equivalent tests for weak units. We characterize the
-    recursive source in all four ambient dimensions using only cell data.
-    We characterize strict operations on four-cell components over fixed
-    boundaries and recognize weak units on hom classes. For an already strict
-    nonunital globular four-category we construct a resolution free through
-    dimension three, bijective on each prescribed top fibre, and show how it
-    detects recursive relations and lifts identity classes when present.
-    A relative endofunctor landing in a full subcategory and mapping
-    naturally to the identity by weak arrows gives a vertical homotopy
-    equivalence of relative nerves under composition and cancellation laws.
-    The library applies this criterion to strict structures with compatible
-    identity classes and the full subcategory of sources of resolutions.
-    We prove relative simplicial boundary lifting for well-founded systems
-    of attachments under local lifting and substitution hypotheses. For
-    multisimplicial spaces we construct a globular subspace, prove a universal
-    factorization and derive objectwise lifting to components from hypotheses
-    on iterated tuple fibres. Finally, weak zigzags on finite lists of source
-    arrows and a global target comparison suffice for an equivalence of
-    ordinary localizations. This also gives a criterion for two comparisons
-    to a common target. In the marked model of Section 7 we construct
-    the representation of each complete target with truncated top fibres,
-    including its recursive hom objects, composition, weak units and the
-    equivalence after completion. In each finite dimension we construct
-    a comparison of complete theta spaces with complete n-fold Segal
-    spaces by rectangular restriction and right Kan extension. The
-    comparison preserves and reflects top hom truncation. We construct
-    the diagram comparison of Section 13 for every small indexing
-    category. Realization induces an equivalence of ordinary localizations
-    and bijections on simplicial preorder test classes in every horizontal
-    degree of the Rezk nerve. This also holds for the functor into the
-    Tamsamani model. In every horizontal degree we prove bijectivity
-    on based homotopy sets in all dimensions via Kan replacement.
-    We prove homotopy equivalences between the complete Segal spaces
-    generated by the relative nerves.
+    This formalization studies how much composition can be made strict in a
+    weak four-category. In the source, cells of the same dimension compose
+    associatively and satisfy interchange on every matching rectangle. At
+    each object a weak unit is idempotent up to equivalence and acts by
+    equivalences on the realized homs on both sides. No choice of units
+    belongs to the structure.
+
+    The target consists of complete Segal Θ₄-spaces whose spaces of
+    four-cells over parallel three-cells are 0-truncated. The Lean library
+    constructs a strict representative of each such space. Realization
+    identifies the localization of the strict source at Dwyer–Kan equivalences
+    with the full subcategory on these spaces. The default independent
+    statement gives the relative functors, their action on globular labels,
+    inverse homotopies for representatives, and comparisons on small diagrams.
+    A second statement gives a natural span between realization of the section
+    and the identity. The library derives the localization result using the
+    universal property for functors that invert the marked arrows.
+
+    The proof uses a pasting theorem for free strict three-categories.
+    Two-generators have nonempty input and output paths. Both sides of a
+    three-generator contain boxes and every through wire meets a box. Orders
+    on occurrences classify histories and cuts. The resulting subdivision
+    categories control the attachments of generating globes. Components of
+    four-cell spaces over fixed boundaries then supply strict top composition.
+
+    A separate argument compares labellings relative to generating cells.
+    An explicit subdivision space has a loop of infinite order. Inserting
+    unary boxes removes the obstruction needed for the path extension
+    argument. This gives strict comparison spans over diagrams. Further
+    results characterize units using strict selectors and compare complete
+    iterated Segal spaces with Tamsamani objects. In dimension four this
+    also identifies the ordinary and ∞-categorical localizations of the two
+    algebraic models.
+
+    The development adapts Zhenyu Sun’s paper. Some independent statements
+    isolate steps of its arguments. The separate Mathlib package treats
+    geometric realization, presheaf models and quasicategorical localizations.
   authors: ["Zhenyu Sun"]
   responsible_maintainers: ["Zhenyu Sun"]
   license: "MIT"
@@ -300,14 +81,38 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Fifty-two separate Comparator configurations select 164 statements. The root
+    In this root package, 52 Comparator configurations select 167 statements. The root
     comparator.json selects the joint result for Theorems 1.1 and 1.2
     with the original Θ₄ target and a separate version of Lemma 13.1.
     A common functor maps to the identity and to the realization of the
     section by two natural transformations. Both maps lift against all
     inclusions of simplicial subobjects at each model and shape.
-    The comparison of complete Θₙ and
-    n-fold models in all finite dimensions is in comparator/theta_grid.json.
+    Three statements in comparator/theta_grid.json test recursive
+    completeness and the comparison of complete Θₙ and n-fold models.
+    For any Segal Θₙ presheaf one identifies completeness on
+    the suspended axes with the walking-isomorphism test on the outer
+    axis and recursively on each hom presheaf. Restriction to the
+    initial vertex must be a trivial fibration of mapping spaces.
+    In the geometry library this amounts to a weak equivalence, since
+    the restriction is already a Kan fibration. The comparison
+    with the full subcategory of the localization of all presheaves at
+    objectwise weak equivalences allows arbitrary inputs and
+    characterizes their membership using any fibrant replacement.
+    In each row of a multisimplicial space the analogous walking test
+    is equivalent to the degeneracy test under the Segal hypotheses.
+    The two choices give the same relative category of iterated models.
+    For the top hom condition one can test whether every map of a
+    positive-dimensional sphere into a top hom is freely nullhomotopic.
+    In dimension four the two full images inside the localizations of
+    the presheaf categories at objectwise weak equivalences are
+    identified compatibly with both original nerves.
+    The geometric proofs extend this statement to arbitrary diagrams.
+    On each eligible input the natural span over all presheaves has
+    two objectwise weak legs. For small diagrams any given strict
+    representative is compared with the chosen one by a single strict
+    span precisely when the realizations are linked by a zigzag.
+    The DK test on strict functors reduces to surjectivity and injectivity
+    of the maps on components with the two endpoint realizations as targets.
     Two general results on the small diagram argument are checked in
     comparator/diagrams.json. They extend common refinements and inverse
     comparisons to relative functor categories, with the full collection
@@ -315,8 +120,8 @@ status:
     The file comparator/core.json selects ten results on supports, histories, cuts, padding,
     four-cell components and units. The remaining files in comparator/
     select five results on port histories, drawings and regions (wires.json), three
-    on typed readings and simultaneous contexts (contexts.json), five on
-    cubes, occurrence orders and factorizations (replacements.json), two on strict resolutions, one on unit preimages and one on pullback of covers (cells.json), three on ordinary
+    on typed readings and simultaneous contexts (contexts.json), six on
+    cubes, occurrence orders, factorizations and change of history (replacements.json), two on strict resolutions, one on unit preimages and one on pullback of covers (cells.json), three on ordinary
     localization and one on word selectors (ordinary.json), one on strict selectors in
     dimension three (selector.json), eight on the walking point and the recursive unit
     test (walking_point.json), two on strict product actions (actions.json),
@@ -356,7 +161,8 @@ status:
     (presentation.json), and two statements comparing the strict and
     Tamsamani models in dimension four (corollary.json). Each configuration checks only
     its own selection against Solution. The deliberate holes in the fifty-two
-    independent challenge modules are excluded from the proof counts.
+    independent challenge modules here are excluded from the proof counts.
+    Geometry is a separate Lake project with separate metadata.
     Library results outside these selections include refinement of history
     factorizations, contractions on flags, ordinary truncations, horizontal
     pasting on wreath shapes, active subdivision isomorphisms, the
@@ -597,6 +403,22 @@ automation:
     written by AI agents. No human verification of the code is asserted.
 fidelity:
   divergences: >-
+    The independent files in the root project use the standard library. The default
+    comparison records globular labels, two relative functors, natural
+    weak comparisons on small diagrams and inverse homotopies for
+    representatives. It does not state a universal property for an
+    arbitrary quasicategory. The proof libraries derive this property
+    separately. Geometry uses Mathlib and has its own build and kernel
+    check. Its own Geometry/comparator.json selects three general results on
+    localization, including the passage from small relative diagrams to
+    comparisons in every quasicategorical model.
+    The recursive Definition 7.1 is compared with a test using strict
+    selectors. The source of the default statement uses the latter.
+    Weak units are not extra data. The proof uses specific models for
+    presheaves, localization and completion. It does not import or verify
+    every general theorem cited in the paper. The comparison of the model
+    definitions with the paper remains a question of mathematical review.
+
     We prove strict initiality over words and construct the successive
     free extensions over a directed graph. For many objects we prove the
     square and cube laws, classify readings and top strings at the given
@@ -1992,21 +1814,20 @@ fidelity:
     left the universal property determines all induced morphisms.
     IntrinsicKanExtension proves the two preservation properties
     for every choice of unit. Neither presheaf needs fibrant values.
-    The comparison for Θₙ in arbitrary
-    dimension uses three changes of diagrams. These three statement files
-    and both §15 files exceed 300 lines. The two joint statements, the Θₙ
-    comparison and Corollary 15.2 also exceed the preferred 32 KiB. The statement of Theorem 1.3
-    includes all the site, presheaf, lifting and universal property
-    definitions and exceeds 300 lines. WalkingPointChallenge also exceeds
-    300 lines. It includes all definitions of the recursive tests
-    with at most four available directions. TablesChallenge exceeds
-    300 lines to specify the free terms modulo equations, interval
-    products, nested grouping maps and branch count directly.
-    CellsChallenge exceeds 300 lines to specify the face maps, four
-    layers, free resolutions, the endomorphism test and pullbacks together.
-    SquareChallenge also exceeds 300 lines to include the types,
-    quotient, rows, refinement relation and boundary test.
-    PaddingChallenge exceeds 300 lines to define the quotient,
+    The comparison for Θₙ in arbitrary dimension uses three
+    changes of diagrams. The longer independent statements give the
+    definitions used in the conclusions. Seventeen files exceed the
+    recommended 300 lines. Twelve of these also exceed 32 KiB.
+    The submission checker prints each affected module and its size. All fit the hard limits for Lean source.
+    The statement of Theorem 1.3 includes the site, presheaf, lifting
+    and universal property definitions. WalkingPointChallenge defines
+    recursive tests with at most four available directions.
+    TablesChallenge specifies free terms modulo equations, interval
+    products, nested grouping maps and branch counts directly.
+    CellsChallenge specifies the face maps, four layers, free
+    resolutions, the endomorphism test and pullbacks together.
+    SquareChallenge includes the types, quotient, rows, refinement
+    relation and boundary test. PaddingChallenge defines the quotient,
     the interval order, the port paths and the actual unary insertions.
     The finite sequence of common refinements gives a simplicial
     homotopy in the library. RealizedPaddingTheorem transports it
@@ -2077,6 +1898,18 @@ alignment:
       comparator_config: "comparator.json"
       status: "adapted"
       note: "The source uses the intrinsic tests of §14. The target is defined by inert globes, completeness along the axes and iterated fibres. The functors detect weak equivalences and admit a global target zigzag. A zigzag between the realized diagrams is equivalent to the existence of one natural DK span over the same marked index. The same forward functor carries strictly natural labels inducing the intrinsic relations on all parallel cells and hitting all components of the corresponding iterated hom fibres. The representative maps are homotopy inverses via simultaneous cylinder homotopies and both are natural up to such homotopies. The proof uses the concrete realization functor. DirectThetaLocalization supplies the localization consequences."
+    - source: "Sections 1 and 7, completeness of the target of Theorems 1.1 and 1.2"
+      lean: "WeakUnits.Theta.Direct.recursive_models"
+      module: "WeakUnits.RecursiveWalkingTest"
+      comparator_config: "comparator/theta_grid.json"
+      status: "adapted"
+      note: "The two-object groupoid has exactly one arrow between any two objects. Its nerve in degree m consists of strings of m+1 binary labels. For a Segal presheaf the tests on the suspended axes agree with restriction to vertex zero in this nerve on the horizontal axis of every iterated hom. Adding the top-fibre test therefore gives exactly the same target. The theorem covers every finite dimension."
+    - source: "Proposition 15.1, the target of complete n-fold Segal spaces"
+      lean: "WeakUnits.Theta.Positive.Rect.Direct.grid_models"
+      module: "WeakUnits.GridWalkingModels"
+      comparator_config: "comparator/theta_grid.json"
+      status: "adapted"
+      note: "In every finite dimension, test completeness in the outer simplicial direction at inner degree zero and repeat in every row. The proof restricts the diagram to the ordinary ordinal category, proves injective and Segal fibrancy there and identifies the degeneracy criterion with restriction along the initial vertex of the walking isomorphism. The resulting relative category with 0-truncated top homs is unchanged."
     - source: "Sections 7, 13 and 15, comparison of the complete Θₙ and n-fold models"
       lean: "WeakUnits.Theta.Direct.theta_grid"
       module: "WeakUnits.ThetaToGrid"
@@ -2685,6 +2518,12 @@ alignment:
       comparator_config: "comparator/replacements.json"
       status: "adapted"
       note: "Words equivalent by actual square swaps correspond bijectively to linear extensions. Swaps avoiding listed cuts correspond to equality of prefix ideals. ThreeOrder and TopOrder specialize to composable histories and actual factor lists."
+    - source: "Theorem 3.2, changing the initial history"
+      lean: "WeakUnits.Rewriting.Syntax.change_history"
+      module: "WeakUnits.ChangeHistory"
+      comparator_config: "comparator/replacements.json"
+      status: "adapted"
+      note: "Label each action by its position and transpose the two labels in each square swap. For two words in the same square-exchange class a unique relabelling preserves every tracked history. It preserves and reflects the order and all cut flags and composes exactly. This test works on words. The strict three-cell formulation in StrictOccurrenceTheorem also fixes endpoints and the occurrence set of Lemma 3.3."
     - source: "Theorem 3.2, histories and positive factorizations with one order"
       lean: "WeakUnits.Rewriting.Syntax.factor_order"
       module: "WeakUnits.SquareFactorOrder"

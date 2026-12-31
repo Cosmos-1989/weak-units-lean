@@ -72,11 +72,11 @@ inductive Join : Fin directions → A.Ends → A.Ends → A.Ends → Prop
     Join i ⟨a,x,x'⟩ ⟨b,y,y'⟩ ⟨c,A.op p x y,A.op p x' y'⟩
   | top {i : Fin directions} (hi : i.val = d) {a} (x y z : A.X a) :
     Join i ⟨a,x,y⟩ ⟨a,y,z⟩ ⟨a,x,z⟩
-theorem bound {i a b c} (p : A.Join i a b c) : i.val < d+1 := by
+/-- Every admissible direction lies below the next dimension. -/ theorem bound {i a b c} (p : A.Join i a b c) : i.val < d+1 := by
   cases p with
   | low p => exact Nat.lt_succ_of_lt (S.below p)
   | top h => exact Nat.lt_succ_of_le (Nat.le_of_eq h)
-theorem unique {i a b c f} (p : A.Join i a b c) (q : A.Join i a b f) : c = f := by
+/-- Two composable boundaries have a unique composite boundary. -/ theorem unique {i a b c f} (p : A.Join i a b c) (q : A.Join i a b f) : c = f := by
   cases p with
   | low p =>
     cases q with
@@ -86,7 +86,7 @@ theorem unique {i a b c f} (p : A.Join i a b c) (q : A.Join i a b f) : c = f := 
     cases q with
     | low q => exact (Nat.ne_of_lt (S.below q) h).elim
     | top => rfl
-theorem triple {i a b c e f} (ab : A.Join i a b e) (bc : A.Join i b c f) :
+/-- A composable triple of boundaries admits both bracketings with the same result. -/ theorem triple {i a b c e f} (ab : A.Join i a b e) (bc : A.Join i b c f) :
     ∃ g, A.Join i e c g ∧ A.Join i a f g := by
   cases ab with
   | low p x x' y y' =>
@@ -104,7 +104,7 @@ theorem triple {i a b c e f} (ab : A.Join i a b e) (bc : A.Join i b c f) :
     cases bc with
     | low q => exact (Nat.ne_of_lt (S.below q) h).elim
     | top => exact ⟨_,.top h _ _ _,.top h _ _ _⟩
-theorem rect {i j a b c e f g h l} (ij : i < j) (ab : A.Join j a b f)
+/-- Both compositions of a matching rectangle produce the same boundary. -/ theorem rect {i j a b c e f g h l} (ij : i < j) (ab : A.Join j a b f)
     (ce : A.Join j c e g) (ac : A.Join i a c h) (be : A.Join i b e l) :
     ∃ k, A.Join i f g k ∧ A.Join j h l k := by
   have lt : i.val < d := Nat.lt_of_lt_of_le ij (Nat.le_of_lt_succ (A.bound ab))
@@ -163,9 +163,9 @@ inductive Eqn : ∀ {a}, Term S G a → Term S G a → Prop
       (s : S.P i a c g) (t : S.P i b d h) (u : S.P j g h k)
       (x : Term S G a) (y : Term S G b) (z : Term S G c) (w : Term S G d) :
     Eqn (.mul r (.mul p x y) (.mul q z w)) (.mul u (.mul s x z) (.mul t y w))
-def laws (S : Signature B d directions) (G : B → Type u) (a : B) : Setoid (Term S G a) :=
+/-- Equality of formal composites modulo the strict laws. -/ def laws (S : Signature B d directions) (G : B → Type u) (a : B) : Setoid (Term S G a) :=
   ⟨Eqn,⟨.same,.sym,.seq⟩⟩
-def node {i a b c} (p : S.P i a b c) :
+/-- The product on equivalence classes of terms. -/ def node {i a b c} (p : S.P i a b c) :
     Quotient (laws S G a) → Quotient (laws S G b) → Quotient (laws S G c) :=
   Quotient.lift₂ (fun x y => Quotient.mk _ (.mul p x y))
     (fun _ _ _ _ h k => Quotient.sound (Eqn.cong p h k))
@@ -263,7 +263,7 @@ namespace WeakUnits.Cells
 universe u
 variable {B C E : Type u} {d directions : Nat} {S : Signature B d directions}
     {T : Signature C d directions} {U : Signature E d directions}
-def FaceMap.seq (f : FaceMap S T) (g : FaceMap T U) : FaceMap S U :=
+/-- Composition of changes of boundary. -/ def FaceMap.seq (f : FaceMap S T) (g : FaceMap T U) : FaceMap S U :=
   ⟨fun x => g.map (f.map x),fun h => g.joint (f.joint h)⟩
 /-- Product preserving map in a single dimension. -/
 structure Step (f : FaceMap S T) (X : Layer S) (Y : Layer T) where
@@ -271,7 +271,7 @@ structure Step (f : FaceMap S T) (X : Layer S) (Y : Layer T) where
   mult : Preserves X (f.pull Y) val
 namespace Step
 variable {f : FaceMap S T} {g : FaceMap T U} {X : Layer S} {Y : Layer T} {Z : Layer U}
-def next (p : Step f X Y) : FaceMap X.next Y.next where
+/-- The induced map on parallel pairs. -/ def next (p : Step f X Y) : FaceMap X.next Y.next where
   map a := ⟨f.map a.wall,p.val _ a.src,p.val _ a.tgt⟩
   joint := by
     intro i a b c h
@@ -283,16 +283,16 @@ def next (p : Step f X Y) : FaceMap X.next Y.next where
       rw [e,e']
       exact .low (f.joint r) _ _ _ _
     | top hi => exact .top hi _ _ _
-def ident (X : Layer S) : Step (FaceMap.ident S) X X := ⟨fun _ => id,fun _ _ _ => rfl⟩
-def seq (p : Step f X Y) (q : Step g Y Z) : Step (f.seq g) X Z where
+/-- The identity map of a layer. -/ def ident (X : Layer S) : Step (FaceMap.ident S) X X := ⟨fun _ => id,fun _ _ _ => rfl⟩
+/-- Compose layer maps and their boundary maps in order. -/ def seq (p : Step f X Y) (q : Step g Y Z) : Step (f.seq g) X Z where
   val a x := q.val _ (p.val a x)
   mult := by
     intro i a b c r x y
     exact (congrArg (q.val _) (p.mult r x y)).trans (q.mult (f.joint r) _ _)
 end Step
-def onObjects (f : B → C) : Step (FaceMap.ident initial) (objects B) (objects C) :=
+/-- A function as a map in degree zero. -/ def onObjects (f : B → C) : Step (FaceMap.ident initial) (objects B) (objects C) :=
   ⟨fun _ => f,fun h => False.elim h⟩
-structure StrictMap (A B : Four) where
+/-- A map on objects and cells preserving every boundary and product. -/ structure StrictMap (A B : Four) where
   obj : A.O → B.O
   one : Step (onObjects obj).next A.one B.one
   two : Step one.next A.two B.two
@@ -300,9 +300,9 @@ structure StrictMap (A B : Four) where
   four : Step three.next A.four B.four
 namespace StrictMap
 variable {A B C : Four.{u}}
-def ident (A : Four) : StrictMap A A :=
+/-- The identity strict functor. -/ def ident (A : Four) : StrictMap A A :=
   ⟨id,Step.ident _,Step.ident _,Step.ident _,Step.ident _⟩
-def seq (p : StrictMap A B) (q : StrictMap B C) : StrictMap A C :=
+/-- Strict functor composition in execution order. -/ def seq (p : StrictMap A B) (q : StrictMap B C) : StrictMap A C :=
   ⟨fun x => q.obj (p.obj x),p.one.seq q.one,p.two.seq q.two,
    p.three.seq q.three,p.four.seq q.four⟩
 end StrictMap
@@ -325,9 +325,9 @@ structure Unital (f : StrictMap A B) : Prop where
   two : Keeps f.one f.two 1 rfl A.rel2 B.rel2
   three : Keeps f.two f.three 2 rfl A.rel3 B.rel3
   four : Keeps f.three f.four 3 rfl A.equal4 B.equal4
-theorem unital_id (A : Four) : Unital (ident A) :=
+/-- The identity functor passes each unit test. -/ theorem unital_id (A : Four) : Unital (ident A) :=
   ⟨fun _ _ _ h => h, fun _ _ _ h => h, fun _ _ _ h => h, fun _ _ _ h => h⟩
-theorem unital_seq (hf : Unital f) (hg : Unital g) : Unital (f.seq g) :=
+/-- Unit preservation is closed under composition. -/ theorem unital_seq (hf : Unital f) (hg : Unital g) : Unital (f.seq g) :=
   ⟨fun a x e h => hg.one _ _ _ (hf.one a x e h),
    fun a x e h => hg.two _ _ _ (hf.two a x e h),
    fun a x e h => hg.three _ _ _ (hf.three a x e h),
@@ -352,21 +352,21 @@ end WeakUnits.Cells.StrictMap
 namespace WeakUnits.Cells.Native
 variable {B C : Type} {d directions : Nat} {S : Signature B d directions}
     {i : Fin directions} {a b c : B} {A : Layer S}
-abbrev bd (u v : A.X a) : A.Ends := ⟨a,u,v⟩
-abbrev low (p : S.P i a b c) (r s : A.X a) (t u : A.X b) :
+/-- The boundary with the stated source and target. -/ abbrev bd (u v : A.X a) : A.Ends := ⟨a,u,v⟩
+/-- A pair of boundary products in a lower direction. -/ abbrev low (p : S.P i a b c) (r s : A.X a) (t u : A.X b) :
     A.next.P i (bd r s) (bd t u) (bd (A.op p r t) (A.op p s u)) :=
   Layer.Join.low p r s t u
-abbrev high (h : d < directions) (p q r : A.X a) :
+/-- Concatenation at the top available direction. -/ abbrev high (h : d < directions) (p q r : A.X a) :
     A.next.P ⟨d,h⟩ (bd p q) (bd q r) (bd p r) :=
   Layer.Join.top (A := A) (i := ⟨d,h⟩) rfl p q r
 namespace Slice
-def signature (d : Nat) : Signature Unit d directions where
+/-- A fixed boundary with no lower products. -/ def signature (d : Nat) : Signature Unit d directions where
   P _ _ _ _ := False
   below h := False.elim h
   unique h := False.elim h
   triple h := False.elim h
   rect _ h := False.elim h
-def atWall (S : Signature B d directions) (a : B) : FaceMap (signature (directions := directions) d) S :=
+/-- Select one fibre by its boundary. -/ def atWall (S : Signature B d directions) (a : B) : FaceMap (signature (directions := directions) d) S :=
   ⟨fun _ => a,fun h => False.elim h⟩
 end Slice
 end WeakUnits.Cells.Native
@@ -376,7 +376,7 @@ variable {B C : Type} {d : Nat} {S : Signature B d width} {T : Signature C d wid
     {a : B} {b : C} {A : Layer S} {A' : Layer T}
 namespace OneMap
 variable {L : Layer A.next} {K : Layer A'.next}
-def DK (h : d < width) (u : A.X a → A'.X b)
+/-- Essential surjectivity and a bijection on each hom set. -/ def DK (h : d < width) (u : A.X a → A'.X b)
     (v : ∀ x y, Cells.Hom L x y → Cells.Hom K (u x) (u y)) : Prop :=
   (∀ y, ∃ x, Adjacent K ⟨d,h⟩ rfl (fun _ => Eq) b (u x) y) ∧
   ∀ x y, Function.Injective (v x y) ∧ Function.Surjective (v x y)
@@ -384,17 +384,17 @@ end OneMap
 namespace Arrays.PointModel
 /- J has one object. Its intermediate layers are freely generated by
 one cell per boundary. At the top there is a single cell over each pair. -/
-def indiscrete (S : Signature B d width) : Layer S where
+/-- A single cell over each possible boundary. -/ def indiscrete (S : Signature B d width) : Layer S where
   X _ := Unit
   op _ _ _ := ()
   laws := ⟨fun _ _ _ _ _ _ _ => rfl,fun _ _ _ _ _ _ _ _ _ _ _ => rfl⟩
-abbrev vertex (d : Nat) (width : Nat := 4) := indiscrete (Slice.signature (directions := width) d)
-abbrev level (A : Layer S) := free A.next (fun _ => Unit)
-def selectObj (x : A.X a) : Step (Slice.atWall S a) (vertex d width) A where
+/-- The one-object layer at depth d. -/ abbrev vertex (d : Nat) (width : Nat := 4) := indiscrete (Slice.signature (directions := width) d)
+/-- Freely add one generator over each pair of parallel cells. -/ abbrev level (A : Layer S) := free A.next (fun _ => Unit)
+/-- The point at a specified cell. -/ def selectObj (x : A.X a) : Step (Slice.atWall S a) (vertex d width) A where
   val _ _ := x
   mult p := False.elim p
-abbrev Words (d : Nat) (width : Nat := 4) := level (vertex d width)
-abbrev Faces (d : Nat) (width : Nat := 4) := level (Words d width)
+/-- The free arrows at the sole object of the walking point. -/ abbrev Words (d : Nat) (width : Nat := 4) := level (vertex d width)
+/-- Freely generated faces between the arrows of the walking point. -/ abbrev Faces (d : Nat) (width : Nat := 4) := level (Words d width)
 end Arrays.PointModel
 
 /-! ## Translation by a point resolution in one to three dimensions -/
@@ -405,38 +405,38 @@ variable {f : FaceMap T S} {i : Fin width} {z : B} {p : Step f A' A}
     {q : Step p.next (Arrays.PointModel.level A') K}
     {Z : Layer Y.next} {o : d+2 < width}
     {s : Step q.next (Arrays.PointModel.level (Arrays.PointModel.level A')) Y}
-def Bij {X Y : Type} (f : X → Y) := Function.Injective f ∧ Function.Surjective f
-def right1 (h : d < width) (j : S.P i a (f.map b) z)
+/-- A bijection of sets. -/ def Bij {X Y : Type} (f : X → Y) := Function.Injective f ∧ Function.Surjective f
+/-- The one-dimensional DK test for multiplication by a selector on the right. -/ def right1 (h : d < width) (j : S.P i a (f.map b) z)
     (m : Step p.next (indiscrete A'.next) K) : Prop :=
   (∀ t, ∃ x y, Adjacent K ⟨d,h⟩ rfl (fun _ => Eq) z (A.op j x (p.val b y)) t) ∧
   ∀ (x x' : A.X a) (y y' : A'.X b), Bij (fun u : Cells.Hom K x x' =>
     K.op (low j x x' (p.val b y) (p.val b y')) u (m.val (bd y y') ()))
-def left1 (h : d < width) (j : S.P i (f.map b) a z)
+/-- The one-dimensional DK test for multiplication by a selector on the left. -/ def left1 (h : d < width) (j : S.P i (f.map b) a z)
     (m : Step p.next (indiscrete A'.next) K) : Prop :=
   (∀ t, ∃ y x, Adjacent K ⟨d,h⟩ rfl (fun _ => Eq) z (A.op j (p.val b y) x) t) ∧
   ∀ (y y' : A'.X b) (x x' : A.X a), Bij (fun u : Cells.Hom K x x' =>
     K.op (low j (p.val b y) (p.val b y') x x') (m.val (bd y y') ()) u)
-def adjacent2 (K : Layer A.next) (Y : Layer K.next) (h : d < width) (l : d+1 < width) :=
+/-- Equivalence by inverse arrows up to invertible two-cells. -/ def adjacent2 (K : Layer A.next) (Y : Layer K.next) (h : d < width) (l : d+1 < width) :=
   Adjacent K ⟨d,h⟩ rfl (Adjacent Y ⟨d+1,l⟩ rfl (fun _ => Eq))
-def right2 (h : d < width) (l : d+1 < width) (j : S.P i a (f.map b) z)
+/-- Essential surjectivity and the one-dimensional hom test for the right action. -/ def right2 (h : d < width) (l : d+1 < width) (j : S.P i a (f.map b) z)
     (m : Step q.next (indiscrete (level A').next) Y) : Prop :=
   (∀ t, ∃ x y, adjacent2 K Y h l z (A.op j x (p.val b y)) t) ∧
   ∀ (x x' : A.X a) (y y' : A'.X b),
     right1 l (b := bd y y') (low j x x' (p.val b y) (p.val b y')) m
-def left2 (h : d < width) (l : d+1 < width) (j : S.P i (f.map b) a z)
+/-- Essential surjectivity and the one-dimensional hom test for the left action. -/ def left2 (h : d < width) (l : d+1 < width) (j : S.P i (f.map b) a z)
     (m : Step q.next (indiscrete (level A').next) Y) : Prop :=
   (∀ t, ∃ y x, adjacent2 K Y h l z (A.op j (p.val b y) x) t) ∧
   ∀ (y y' : A'.X b) (x x' : A.X a),
     left1 l (b := bd y y') (low j (p.val b y) (p.val b y') x x') m
-def adjacent3 (K : Layer A.next) (Y : Layer K.next) (Z : Layer Y.next)
+/-- Equivalence by inverse arrows up to equivalence in two-dimensional homs. -/ def adjacent3 (K : Layer A.next) (Y : Layer K.next) (Z : Layer Y.next)
     (h : d < width) (l : d+1 < width) (o : d+2 < width) :=
   Adjacent K ⟨d,h⟩ rfl (adjacent2 Y Z l o)
-def right3 (h : d < width) (l : d+1 < width) (o : d+2 < width) (j : S.P i a (f.map b) z)
+/-- Essential surjectivity and the two-dimensional hom test for the right action. -/ def right3 (h : d < width) (l : d+1 < width) (o : d+2 < width) (j : S.P i a (f.map b) z)
     (m : Step s.next (indiscrete (level (level A')).next) Z) : Prop :=
   (∀ t, ∃ x y, adjacent3 K Y Z h l o z (A.op j x (p.val b y)) t) ∧
   ∀ (x x' : A.X a) (y y' : A'.X b),
     right2 l o (b := bd y y') (low j x x' (p.val b y) (p.val b y')) m
-def left3 (h : d < width) (l : d+1 < width) (o : d+2 < width) (j : S.P i (f.map b) a z)
+/-- Essential surjectivity and the two-dimensional hom test for the left action. -/ def left3 (h : d < width) (l : d+1 < width) (o : d+2 < width) (j : S.P i (f.map b) a z)
     (m : Step s.next (indiscrete (level (level A')).next) Z) : Prop :=
   (∀ t, ∃ y x, adjacent3 K Y Z h l o z (A.op j (p.val b y) x) t) ∧
   ∀ (y y' : A'.X b) (x x' : A.X a),
@@ -446,14 +446,14 @@ end WeakUnits.Cells.Native.Labels
 namespace WeakUnits.Cells.Native.Labels.Arrays.PointModel
 variable {B : Type} {d : Nat} {S : Signature B d width} {A : Layer S} {a : B}
     {L : Layer A.next} {K : Layer L.next}
-structure Choice2 (h : d < width) (j : d+1 < width) (x : A.X a) (K : Layer L.next) where
+/-- A strict selector from the walking two-dimensional point, preserving weak units. -/ structure Choice2 (h : d < width) (j : d+1 < width) (x : A.X a) (K : Layer L.next) where
   arrows : Step (selectObj x).next (Words d width) L
   cells : Step arrows.next (indiscrete (Words d width).next) K
   units : ∀ b (t : (Words d width).X b), Acts L ⟨d,h⟩ rfl
     (Adjacent K ⟨d+1,j⟩ rfl (fun _ => Eq)) (a := a) (x := x) (arrows.val b t)
   loops : ∀ b (t : (Words d width).X b), Acts K ⟨d+1,j⟩ rfl (fun _ => Eq)
     (a := bd x x) (x := arrows.val b t) (cells.val (bd t t) ())
-structure Choice3 (h : d < width) (j : d+1 < width) (l : d+2 < width) (x : A.X a) (Y : Layer K.next) where
+/-- A strict selector from the walking three-dimensional point, preserving weak units. -/ structure Choice3 (h : d < width) (j : d+1 < width) (l : d+2 < width) (x : A.X a) (Y : Layer K.next) where
   arrows : Step (selectObj x).next (Words d width) L
   faces : Step arrows.next (Faces d width) K
   cells : Step faces.next (indiscrete (Faces d width).next) Y
@@ -472,38 +472,38 @@ variable {h : d < width} {x y : A.X a} {L : Layer A.next} {K : Layer L.next}
 open PointModel
 namespace AtOne
 open OneMap
-def leftObj {h : d < width} (p : Cells.Hom L x x) (q : Cells.Hom L x y) := Cells.times L ⟨d,h⟩ rfl p q
-def rightObj {h : d < width} (p : Cells.Hom L x x) (q : Cells.Hom L y x) := Cells.times L ⟨d,h⟩ rfl q p
-def leftArr {p : Cells.Hom L x x} (r : Cells.Hom K p p) (q t : Cells.Hom L x y)
+/-- Compose an outgoing arrow after the candidate unit. -/ def leftObj {h : d < width} (p : Cells.Hom L x x) (q : Cells.Hom L x y) := Cells.times L ⟨d,h⟩ rfl p q
+/-- Compose the candidate unit after an incoming arrow. -/ def rightObj {h : d < width} (p : Cells.Hom L x x) (q : Cells.Hom L y x) := Cells.times L ⟨d,h⟩ rfl q p
+/-- Left multiplication on hom arrows using the chosen endomorphism. -/ def leftArr {p : Cells.Hom L x x} (r : Cells.Hom K p p) (q t : Cells.Hom L x y)
     (v : Cells.Hom K q t) : Cells.Hom K (leftObj (h := h) p q) (leftObj (h := h) p t) :=
   K.op (low (high h x x y) p p q t) r v
-def rightArr {p : Cells.Hom L x x} (r : Cells.Hom K p p) (q t : Cells.Hom L y x)
+/-- Right multiplication on hom arrows using the chosen endomorphism. -/ def rightArr {p : Cells.Hom L x x} (r : Cells.Hom K p p) (q t : Cells.Hom L y x)
     (v : Cells.Hom K q t) : Cells.Hom K (rightObj (h := h) p q) (rightObj (h := h) p t) :=
   K.op (low (high h y x x) q t p p) v r
-def Algebraic (h : d < width) (j : d+1 < width) (p : Cells.Hom L x x) (e : Cells.Hom K p p) : Prop :=
+/-- Idempotence up to isomorphism and both translation equivalences on one-dimensional homs. -/ def Algebraic (h : d < width) (j : d+1 < width) (p : Cells.Hom L x x) (e : Cells.Hom K p p) : Prop :=
   Adjacent K ⟨d+1,j⟩ rfl (fun _ => Eq) (bd x x) (Cells.times L ⟨d,h⟩ rfl p p) p ∧
   (∀ y : A.X a, DK (L := K) (K := K) j (leftObj (h := h) (y := y) p) (leftArr (h := h) e)) ∧
   ∀ y : A.X a, DK (L := K) (K := K) j (rightObj (h := h) (y := y) p) (rightArr (h := h) e)
-def Test (h : d < width) (j : d+1 < width) (K : Layer L.next) : Prop :=
+/-- Each object has a candidate with a strict unit on it passing both translation tests. -/ def Test (h : d < width) (j : d+1 < width) (K : Layer L.next) : Prop :=
   ∀ a (x : A.X a), ∃ p : Cells.Hom L x x, ∃ e : Cells.Hom K p p,
     Acts K ⟨d+1,j⟩ rfl (fun _ => Eq) e ∧ Algebraic h j p e
 end AtOne
 namespace AtTwo
-def Algebraic (h : d < width) (j : d+1 < width) (l : d+2 < width) (p : Cells.Hom L x x)
+/-- Idempotence up to equivalence and both actions of a two-dimensional selector are DK. -/ def Algebraic (h : d < width) (j : d+1 < width) (l : d+2 < width) (p : Cells.Hom L x x)
     (r : Choice2 j l p Y) : Prop :=
   Binary.adjacent2 K Y j l (bd x x) (L.op (high h x x x) p p) p ∧
     (∀ y : A.X a, Binary.left2 j l (b := ()) (high h x x y) r.cells) ∧
     ∀ y : A.X a, Binary.right2 j l (b := ()) (high h y x x) r.cells
-def Test (h : d < width) (j : d+1 < width) (l : d+2 < width) (Y : Layer K.next) : Prop :=
+/-- Existence at each object of a candidate unit with a passing two-dimensional selector. -/ def Test (h : d < width) (j : d+1 < width) (l : d+2 < width) (Y : Layer K.next) : Prop :=
   ∀ a (x : A.X a), ∃ p : Cells.Hom L x x, ∃ t : Choice2 j l p Y, Algebraic h j l p t
 end AtTwo
 namespace AtThree
-def Algebraic (h : d < width) (j : d+1 < width) (l : d+2 < width) (o : d+3 < width) (p : Cells.Hom L x x)
+/-- Idempotence up to equivalence and both actions of a three-dimensional selector are DK. -/ def Algebraic (h : d < width) (j : d+1 < width) (l : d+2 < width) (o : d+3 < width) (p : Cells.Hom L x x)
     (r : Choice3 j l o p Z) : Prop :=
   Binary.adjacent3 K Y Z j l o (bd x x) (L.op (high h x x x) p p) p ∧
     (∀ y : A.X a, Binary.left3 j l o (b := ()) (high h x x y) r.cells) ∧
     ∀ y : A.X a, Binary.right3 j l o (b := ()) (high h y x x) r.cells
-def Test (h : d < width) (j : d+1 < width) (l : d+2 < width) (o : d+3 < width) (Z : Layer Y.next) : Prop :=
+/-- Existence at each object of a candidate unit with a passing three-dimensional selector. -/ def Test (h : d < width) (j : d+1 < width) (l : d+2 < width) (o : d+3 < width) (Z : Layer Y.next) : Prop :=
   ∀ a (x : A.X a), ∃ p : Cells.Hom L x x, ∃ t : Choice3 j l o p Z, Algebraic h j l o p t
 end AtThree
 end Arrays
@@ -531,7 +531,7 @@ end WeakUnits.Cells.Native.FourNerve
 /-! ## Relative categories and zigzags over a fixed index -/
 namespace WeakUnits.Ordinary
 universe u v w z
-structure Category where
+/-- An ordinary category with products of arrows written in execution order. -/ structure Category where
   Obj : Type u
   Hom : Obj → Obj → Type v
   one : ∀ a, Hom a a
@@ -540,7 +540,7 @@ structure Category where
   right : ∀ {a b} (f : Hom a b), mul f (one b) = f
   assoc : ∀ {a b c d} (f : Hom a b) (g : Hom b c) (h : Hom c d),
     mul (mul f g) h = mul f (mul g h)
-structure Fun (C : Category.{u,v}) (D : Category.{w,z}) where
+/-- An ordinary functor preserving identities and composition. -/ structure Fun (C : Category.{u,v}) (D : Category.{w,z}) where
   obj : C.Obj → D.Obj
   map : ∀ {a b}, C.Hom a b → D.Hom (obj a) (obj b)
   one : ∀ a, map (C.one a) = D.one (obj a)
@@ -549,20 +549,20 @@ structure Fun (C : Category.{u,v}) (D : Category.{w,z}) where
 /-- A category with marked arrows. Saturation is unnecessary here. -/
 structure Relative extends Category.{u,v} where
   weak : ∀ {a b}, Hom a b → Prop
-structure RelFun (C : Relative.{u,v}) (D : Relative.{w,z})
+/-- A functor preserving the arrows to invert. -/ structure RelFun (C : Relative.{u,v}) (D : Relative.{w,z})
     extends Fun C.toCategory D.toCategory where
   weak : ∀ {a b} (f : C.Hom a b), C.weak f → D.weak (map f)
 end WeakUnits.Ordinary
 namespace WeakUnits.Ordinary
 universe u v w z
 variable {C : Relative.{u,v}} {D : Relative.{w,z}}
-def RelFun.identity (C : Relative) : RelFun C C where
+/-- The identity relative functor. -/ def RelFun.identity (C : Relative) : RelFun C C where
   obj := id
   map f := f
   one _ := rfl
   mul _ _ := rfl
   weak _ w := w
-def RelFun.follow {E : Relative} (F : RelFun C D) (G : RelFun D E) : RelFun C E where
+/-- Composition of relative functors in execution order. -/ def RelFun.follow {E : Relative} (F : RelFun C D) (G : RelFun D E) : RelFun C E where
   obj x := G.obj (F.obj x)
   map f := G.map (F.map f)
   one x := by rw [F.one,G.one]
@@ -584,7 +584,7 @@ inductive Zigzag : RelFun I C → RelFun I C → Prop
   | refl (u) : Zigzag u u
   | rev {u v} : Zigzag u v → Zigzag v u
   | join {u v w} : Zigzag u v → Zigzag v w → Zigzag u w
-def OnDiagrams (F : RelFun C C) : Prop :=
+/-- Every small relative diagram is joined to its image by a zigzag. -/ def OnDiagrams (F : RelFun C C) : Prop :=
   ∀ (I : Relative.{0,0}) (u : RelFun I C), Zigzag u (u.follow F)
 /-- The right zigzag is global. On the left each small diagram
 has its own zigzag. Neither side requires a chosen system of units. -/
@@ -596,7 +596,7 @@ namespace WeakUnits.Cells.Algebraic
 open Ordinary (Relative)
 open Native.FourNerve
 open StrictMap
-def source : Relative.{1,0} where
+/-- The relative category of strict four-categories passing the intrinsic unit tests, with unit-preserving functors and DK equivalences. -/ def source : Relative.{1,0} where
   Obj := {A : Four.{0} // Intrinsic A}
   Hom A B := {f : StrictMap A.val B.val // Unital f}
   one A := ⟨ident A.val,unital_id _⟩
@@ -608,78 +608,78 @@ def source : Relative.{1,0} where
 end WeakUnits.Cells.Algebraic
 /-! ## Simplicial sets and the cylinder test -/
 namespace WeakUnits.Pasting
-structure Arrow (m n : Nat) where
+/-- An order-preserving map of finite nonempty ordinals [m] → [n]. -/ structure Arrow (m n : Nat) where
   atV : ∀ i : Nat, i ≤ m → Nat
   bound : ∀ i h, atV i h ≤ n
   mono : ∀ i j hi hj, i ≤ j → atV i hi ≤ atV j hj
 namespace Arrow
 variable {m n k l : Nat}
-def ident (m : Nat) : Arrow m m where
+/-- The identity on a finite ordinal. -/ def ident (m : Nat) : Arrow m m where
   atV i _ := i
   bound _ hi := hi
   mono _ _ _ _ h := h
-def comp (f : Arrow m n) (g : Arrow n k) : Arrow m k where
+/-- The composite of two ordinal maps. -/ def comp (f : Arrow m n) (g : Arrow n k) : Arrow m k where
   atV i h := g.atV _ (f.bound i h)
   bound i h := g.bound _ (f.bound i h)
   mono i j hi hj h := g.mono _ _ _ _ (f.mono i j hi hj h)
 end Arrow
-structure Simp where
+/-- A simplicial set in ordinal coordinates. -/ structure Simp where
   obj : Nat → Type
   act : ∀ {k m}, Arrow k m → obj m → obj k
   ident : ∀ {m} (x : obj m), act (Arrow.ident m) x = x
   comp : ∀ {k m n} (f : Arrow k m) (g : Arrow m n) (x : obj n),
     act f (act g x) = act (f.comp g) x
-structure Map (X Y : Simp) where
+/-- A simplicial map. -/ structure Map (X Y : Simp) where
   app : ∀ {m}, X.obj m → Y.obj m
   natural : ∀ {k m} (f : Arrow k m) (x : X.obj m), app (X.act f x) = Y.act f (app x)
-structure Sub (X : Simp) where
+/-- A collection of simplices closed under all simplicial operators. -/ structure Sub (X : Simp) where
   has : ∀ {m}, X.obj m → Prop
   stable : ∀ {k m} (f : Arrow k m) {x : X.obj m}, has x → has (X.act f x)
 variable {X Y : Simp} {A B C : Sub X}
-def Below (A B : Sub X) : Prop := ∀ {m} (x : X.obj m), A.has x → B.has x
-structure PartialMap (A : Sub X) (Z : Simp) where
+/-- Inclusion of simplicial subsets. -/ def Below (A B : Sub X) : Prop := ∀ {m} (x : X.obj m), A.has x → B.has x
+/-- A simplicial map defined on a specified subset. -/ structure PartialMap (A : Sub X) (Z : Simp) where
   val : ∀ {m} (x : X.obj m), A.has x → Z.obj m
   natural : ∀ {k m} (f : Arrow k m) (x : X.obj m) (h : A.has x),
     val (X.act f x) (A.stable f h) = Z.act f (val x h)
 variable {X Y K L P D : Simp} {A B C : Sub X} {U V : Sub Y}
-def PartialMap.restr (f : PartialMap B K) (h : Below A B) : PartialMap A K where
+/-- Restrict to the smaller simplicial subset. -/ def PartialMap.restr (f : PartialMap B K) (h : Below A B) : PartialMap A K where
   val x a := f.val x (h x a)
   natural b x hx := f.natural b x (h x hx)
-def Map.thenMap (f : Map X Y) (g : Map Y K) : Map X K where
+/-- Postcompose a simplicial map. -/ def Map.thenMap (f : Map X Y) (g : Map Y K) : Map X K where
   app x := g.app (f.app x)
   natural b x := by rw [f.natural, g.natural]
-def identity (X : Simp) : Map X X := ⟨id,fun _ _ => rfl⟩
-def Cylinder.const (i : Fin 2) (n : Nat) : Arrow n 1 where
+/-- The identity simplicial map. -/ def identity (X : Simp) : Map X X := ⟨id,fun _ _ => rfl⟩
+/-- A constant simplex of the interval. -/ def Cylinder.const (i : Fin 2) (n : Nat) : Arrow n 1 where
   atV _ _ := i
   bound _ _ := Nat.le_of_lt_succ i.isLt
   mono _ _ _ _ _ := Nat.le_refl _
 open Cylinder (const)
-structure Homotopy (a b : Map X Y) where
+/-- A simplicial homotopy from a to b parametrized by Δ[1]. -/ structure Homotopy (a b : Map X Y) where
   run : ∀ {n}, X.obj n → Arrow n 1 → Y.obj n
   natural : ∀ {m n} (u : Arrow m n) (x : X.obj n) t,
     run (X.act u x) (u.comp t) = Y.act u (run x t)
   start : ∀ {n} (x : X.obj n), run x (const 0 n) = a.app x
   finish : ∀ {n} (x : X.obj n), run x (const 1 n) = b.app x
-inductive Homotopic : Map X Y → Map X Y → Prop where
+/-- The equivalence relation generated by simplicial homotopies. -/ inductive Homotopic : Map X Y → Map X Y → Prop where
   | step {a b : Map X Y} : Homotopy a b → Homotopic a b
   | symm {a b : Map X Y} : Homotopic a b → Homotopic b a
   | trans {a b c : Map X Y} : Homotopic a b → Homotopic b c → Homotopic a c
-def HEquiv (a : Map X Y) := ∃ g : Map Y X,
+/-- Existence of a two-sided inverse up to chains of homotopies. -/ def HEquiv (a : Map X Y) := ∃ g : Map Y X,
   Homotopic (a.thenMap g) (identity X) ∧ Homotopic (g.thenMap a) (identity Y)
-theorem Arrow.ext {m n} {f g : Arrow m n} (e : ∀ i h, f.atV i h = g.atV i h) : f = g := by
+/-- Equality of ordinal maps is determined by their vertex values. -/ theorem Arrow.ext {m n} {f g : Arrow m n} (e : ∀ i h, f.atV i h = g.atV i h) : f = g := by
   cases f
   cases g
   dsimp at e
   cases funext fun i => funext (e i)
   rfl
-def Arrow.pick {n} (i : Fin (n+1)) : Arrow 0 n :=
+/-- The map selecting one vertex of an ordinal. -/ def Arrow.pick {n} (i : Fin (n+1)) : Arrow 0 n :=
   ⟨fun _ _ => i.val,fun _ _ => Nat.le_of_lt_succ i.isLt,fun _ _ _ _ _ => Nat.le_refl _⟩
-def discrete (D : Type) : Simp where
+/-- The constant simplicial set on D. -/ def discrete (D : Type) : Simp where
   obj _ := D
   act _ := id
   ident _ := rfl
   comp _ _ _ := rfl
-def simplex (n : Nat) : Simp where
+/-- The representable simplicial set Δ[n]. -/ def simplex (n : Nat) : Simp where
   obj m := Arrow m n
   act f g := f.comp g
   ident _ := rfl
@@ -687,7 +687,7 @@ def simplex (n : Nat) : Simp where
 end WeakUnits.Pasting
 namespace WeakUnits.Theta
 open WeakUnits.Pasting
-structure Cat where
+/-- A small category of shapes with a chosen terminal point. -/ structure Cat where
   Obj : Type
   hom : Obj → Obj → Type
   unit : ∀ x, hom x x
@@ -699,24 +699,24 @@ structure Cat where
   pt : Obj
   last : ∀ x, hom x pt
   unique : ∀ {x} (f : hom x pt), f = last x
-structure Pre (C : Cat) where
+/-- A contravariant diagram of simplicial sets on the category of shapes. -/ structure Pre (C : Cat) where
   obj : C.Obj → Simp
   act : ∀ {x y}, C.hom x y → Map (obj y) (obj x)
   ident : ∀ {x n} (t : (obj x).obj n), (act (C.unit x)).app t = t
   comp : ∀ {x y z n} (f : C.hom x y) (g : C.hom y z) (t : (obj z).obj n),
     (act f).app ((act g).app t) = (act (C.mul f g)).app t
 variable {C : Cat}
-structure Transform (F G : Pre C) where
+/-- A natural transformation of simplicial presheaves. -/ structure Transform (F G : Pre C) where
   val : ∀ x, Map (F.obj x) (G.obj x)
   natural : ∀ {x y n} (f : C.hom x y) (t : (F.obj y).obj n),
     (val x).app ((F.act f).app t) = (G.act f).app ((val y).app t)
-def times (K L : Simp) : Simp where
+/-- Cartesian product of simplicial sets. -/ def times (K L : Simp) : Simp where
   obj n := K.obj n × L.obj n
   act u t := (K.act u t.1,L.act u t.2)
   ident t := Prod.ext (K.ident t.1) (L.ident t.2)
   comp u v t := Prod.ext (K.comp u v t.1) (L.comp u v t.2)
-def Transform.id (X : Pre C) : Transform X X := ⟨fun x => Pasting.identity (X.obj x),fun _ _ => rfl⟩
-def Transform.thenMap {F G K : Pre C} (a : Transform F G) (b : Transform G K) :
+/-- The identity transformation of a presheaf. -/ def Transform.id (X : Pre C) : Transform X X := ⟨fun x => Pasting.identity (X.obj x),fun _ _ => rfl⟩
+/-- Composition of presheaf maps. -/ def Transform.thenMap {F G K : Pre C} (a : Transform F G) (b : Transform G K) :
     Transform F K where
   val x := (a.val x).thenMap (b.val x)
   natural := by
@@ -734,22 +734,22 @@ open Theta (times)
 open Cylinder (const)
 variable {K L X Y Z A B : Simp} {U V : Sub K} {n : Nat}
 namespace Track
-abbrev slab (K : Simp) := times K (simplex 1)
-def line (U : Sub K) : Sub (slab K) where
+/-- The simplicial cylinder on K. -/ abbrev slab (K : Simp) := times K (simplex 1)
+/-- The cylinder on the subobject inside the whole cylinder. -/ def line (U : Sub K) : Sub (slab K) where
   has t := U.has t.1
   stable u _ h := U.stable u h
-def along (p : PartialMap (line U) X) (i : Fin 2) : PartialMap U X :=
+/-- Restrict a homotopy to one end of the cylinder. -/ def along (p : PartialMap (line U) X) (i : Fin 2) : PartialMap U X :=
   ⟨fun x h => p.val (x,const i _) h,fun u x h => p.natural u (x,const i _) h⟩
-theorem mono (u : Below U V) : Below (line U) (line V) := fun t h => u t.1 h
+/-- Taking cylinders preserves inclusions. -/ theorem mono (u : Below U V) : Below (line U) (line V) := fun t h => u t.1 h
 end Track
 open Track
 namespace PathObject
-def ExtendAt (X : Simp) (i : Fin 2) (u : Below U V) :=
+/-- Extend a homotopy from U to V while fixing a specified end on V. -/ def ExtendAt (X : Simp) (i : Fin 2) (u : Below U V) :=
   ∀ (a : PartialMap (line U) X) (b : PartialMap V X), along a i = b.restr u →
     ∃ d : PartialMap (line V) X, d.restr (mono u) = a ∧ along d i = b
 end PathObject
 open PathObject
-def functions (X Y : Simp) : Simp where
+/-- The simplicial mapping space with n-simplices the maps out of X × Δ[n]. -/ def functions (X Y : Simp) : Simp where
   obj n := Map (times X (simplex n)) Y
   act u p :=
     { app := fun t => p.app (t.1,t.2.comp u)
@@ -757,14 +757,14 @@ def functions (X Y : Simp) : Simp where
   ident _ := rfl
   comp _ _ _ := rfl
 namespace Functions
-def change (a : Map X Y) (b : Map A B) : Map (functions Y A) (functions X B) where
+/-- Precompose by a and postcompose by b on mapping spaces. -/ def change (a : Map X Y) (b : Map A B) : Map (functions Y A) (functions X B) where
   app t :=
     { app := fun x => b.app (t.app (a.app x.1,x.2))
       natural := fun u x =>
         (congrArg (fun y => b.app (t.app (y,u.comp x.2))) (a.natural u x.1)).trans
           ((congrArg b.app (t.natural u (a.app x.1,x.2))).trans (b.natural u _)) }
   natural _ _ := rfl
-def pre (a : Map X Y) (A) := change a (identity A)
+/-- Restriction of a mapping space along the domain map. -/ def pre (a : Map X Y) (A) := change a (identity A)
 end Functions
 /-- Homotopy extension from either end of a cylinder, for all inclusions. -/
 def CylinderKan (X : Simp) : Prop :=
@@ -777,7 +777,7 @@ inductive ConnectedBy (X : Simp) : X.obj 0 → X.obj 0 → Prop
   | edge (z : X.obj 1) : ConnectedBy X (X.act (Cylinder.const 0 0) z) (X.act (Cylinder.const 1 0) z)
   | rev {x y} : ConnectedBy X x y → ConnectedBy X y x
   | join {x y z} : ConnectedBy X x y → ConnectedBy X y z → ConnectedBy X x z
-def Meets (d : Map X Y) (y : Y.obj 0) : Prop := ∃ x, ConnectedBy Y (d.app x) y
+/-- The image meets the component of the given vertex. -/ def Meets (d : Map X Y) (y : Y.obj 0) : Prop := ∃ x, ConnectedBy Y (d.app x) y
 /-- Every family whose vertices lie in identity components is homotopic
 to the family of identities at its sources. -/
 def IdentityFamilies (d : Map X Y) (r : Map Y X) : Prop :=
@@ -785,26 +785,26 @@ def IdentityFamilies (d : Map X Y) (r : Map Y X) : Prop :=
     Homotopic ((g.thenMap r).thenMap d) g
 /-! ## Strings, indexing categories and rectangular presheaves -/
 variable {r : Nat}
-structure StringDiagram (r : Nat) where
+/-- Vertex and edge spaces of a string with the two incidence maps for each edge. -/ structure StringDiagram (r : Nat) where
   points : Simp
   edge : Fin r → Simp
   src : ∀ i, Map (edge i) points
   dst : ∀ i, Map (edge i) points
 namespace StringDiagram
 variable {P Q R : StringDiagram r}
-structure Entry (P : StringDiagram r) (n : Nat) where
+/-- An n-simplex in the space of composable strings, including its vertices. -/ structure Entry (P : StringDiagram r) (n : Nat) where
   vertex : Fin (r+1) → P.points.obj n
   column : ∀ i, (P.edge i).obj n
   left : ∀ i, (P.src i).app (column i) = vertex i.castSucc
   right : ∀ i, (P.dst i).app (column i) = vertex i.succ
-theorem Entry.ext {a b : Entry P n} (h : ∀ i, a.vertex i = b.vertex i)
+/-- A compatible string is determined by its vertices and edges. -/ theorem Entry.ext {a b : Entry P n} (h : ∀ i, a.vertex i = b.vertex i)
     (k : ∀ i, a.column i = b.column i) : a = b := by
   cases a
   cases b
   cases funext h
   cases funext k
   rfl
-def strings (P : StringDiagram r) : Simp where
+/-- The simplicial limit of the incidence diagram. -/ def strings (P : StringDiagram r) : Simp where
   obj := P.Entry
   act u t :=
     { vertex i := P.points.act u (t.vertex i)
@@ -817,7 +817,7 @@ end StringDiagram
 end WeakUnits.Pasting
 namespace WeakUnits.Pasting.Graph
 variable {m : Nat}
-def collapse (m : Nat) : Arrow m 0 where
+/-- The unique map to the ordinal [0]. -/ def collapse (m : Nat) : Arrow m 0 where
   atV _ _ := 0
   bound _ _ := Nat.le_refl _
   mono _ _ _ _ _ := Nat.le_refl _
@@ -826,7 +826,7 @@ namespace WeakUnits.Theta
 open Pasting (Arrow)
 variable {n : Nat}
 namespace Strings
-def endpoints (i j : Nat) (h : i ≤ j) (k : j ≤ n) : Arrow 1 n where
+/-- The ordinal map with prescribed initial and final vertices. -/ def endpoints (i j : Nat) (h : i ≤ j) (k : j ≤ n) : Arrow 1 n where
   atV a _ := if a = 0 then i else j
   bound _ _ := by split; exact Nat.le_trans h k; exact k
   mono a b _ _ e := by
@@ -837,7 +837,7 @@ def endpoints (i j : Nat) (h : i ≤ j) (k : j ≤ n) : Arrow 1 n where
       exact False.elim (ha (Nat.eq_zero_of_le_zero (Nat.le_trans e (Nat.le_of_eq hb))))
     · exact Nat.le_refl _
 end Strings
-def base : Cat where
+/-- The terminal category Θ₀. -/ def base : Cat where
   Obj := Unit
   hom _ _ := Unit
   unit _ := ()
@@ -849,7 +849,7 @@ def base : Cat where
   last _ := ()
   unique _ := rfl
 namespace Positive.Rect
-def delta (C : Cat) : Cat where
+/-- The product of the simplex category and C. -/ def delta (C : Cat) : Cat where
   Obj := Nat × C.Obj
   hom x y := Arrow x.1 y.1 × C.hom x.2 y.2
   unit _ := (Arrow.ident _,C.unit _)
@@ -872,15 +872,15 @@ open Pasting (Arrow Simp Map HEquiv WeakMap StringDiagram)
 variable {C : Cat} {x y : C.Obj} {a m n : Nat} {Y : Pre (delta C)}
 noncomputable section
 open Strings (endpoints)
-def row (Y : Pre (delta C)) (a : Nat) : Pre C where
+/-- Fix the outer simplicial degree and vary the inner shape. -/ def row (Y : Pre (delta C)) (a : Nat) : Pre C where
   obj t := Y.obj (a,t)
   act {s t} f := Y.act (x := (a,s)) (y := (a,t)) (Arrow.ident a,f)
   ident {t _} z := Y.ident (x := (a,t)) z
   comp {s t r _} f g z :=
     Y.comp (x := (a,s)) (y := (a,t)) (z := (a,r)) (Arrow.ident a,f) (Arrow.ident a,g) z
-def along (Y : Pre (delta C)) (t : C.Obj) (u : Arrow m n) :
+/-- Apply an outer simplicial operator with the inner shape fixed. -/ def along (Y : Pre (delta C)) (t : C.Obj) (u : Arrow m n) :
     Map (Y.obj (n,t)) (Y.obj (m,t)) := Y.act (u,C.unit t)
-def string (Y : Pre (delta C)) (a : Nat) (t : C.Obj) : StringDiagram a where
+/-- The incidence diagram of the outer spine at an inner shape. -/ def string (Y : Pre (delta C)) (a : Nat) (t : C.Obj) : StringDiagram a where
   points := Y.obj (0,t)
   edge _ := Y.obj (1,t)
   src _ := along Y t (Arrow.pick (⟨0,Nat.zero_lt_succ 1⟩ : Fin 2))
@@ -894,8 +894,8 @@ def Spines (Y : Pre (delta C)) : Prop :=
     (∀ j, (f.app z).column j =
       (along Y t (endpoints j.val (j.val+1) (Nat.le.step Nat.le.refl) j.isLt)).app z)
 open Pasting (Meets IdentityFamilies)
-def unit (Y : Pre (delta C)) := along Y C.pt (Pasting.Graph.collapse 1)
-def src (Y : Pre (delta C)) := (string Y 1 C.pt).src (Fin.last 0)
+/-- The outer degeneracy from objects to identity arrows at the inner point. -/ def unit (Y : Pre (delta C)) := along Y C.pt (Pasting.Graph.collapse 1)
+/-- The source of an outer arrow at the inner point. -/ def src (Y : Pre (delta C)) := (string Y 1 C.pt).src (Fin.last 0)
 /-- The outer identity degeneracy covers a union of components up to
 homotopy. The middle edge of a two-out-of-six diagram lies in it. -/
 def Complete (Y : Pre (delta C)) : Prop :=
@@ -904,19 +904,19 @@ def Complete (Y : Pre (delta C)) : Prop :=
     Meets (unit Y) ((along Y C.pt (endpoints 0 2 (by decide) (by decide))).app t) →
     Meets (unit Y) ((along Y C.pt (endpoints 1 3 (by decide) (by decide))).app t) →
     Meets (unit Y) ((along Y C.pt (endpoints 1 2 (by decide) (by decide))).app t)
-def Iterated : (n : Nat) → Pre (product n) → Prop
+/-- Injective fibrancy, globularity, the Segal and completeness tests, and their recursive versions on every row. -/ def Iterated : (n : Nat) → Pre (product n) → Prop
   | 0, U => InjectiveFor WeakMap U
   | n+1, U => InjectiveFor WeakMap U ∧
       (∀ t, HEquiv (U.act (x := (0,t)) (y := (0,(product n).pt))
         (Arrow.ident 0,(product n).last t))) ∧
       Spines U ∧ Complete U ∧ ∀ a, Iterated n (row (C := product n) U a)
-abbrev Pair (Y : Pre (delta C)) := Fin 2 → (Y.obj (0,C.pt)).obj 0
-def objAt (Y : Pre (delta C)) (x : C.Obj) (v : (Y.obj (0,C.pt)).obj 0) :=
+/-- A pair of vertices of the object space. -/ abbrev Pair (Y : Pre (delta C)) := Fin 2 → (Y.obj (0,C.pt)).obj 0
+/-- Extend an object to the specified inner shape by degeneracy. -/ def objAt (Y : Pre (delta C)) (x : C.Obj) (v : (Y.obj (0,C.pt)).obj 0) :=
   ((row Y 0).act (C.last x)).app v
-def Endpoints (Y : Pre (delta C)) (z : Pair Y) (x : C.Obj) (v : (Y.obj (1,x)).obj n) :=
+/-- Both faces are the constant simplices at the prescribed pair. -/ def Endpoints (Y : Pre (delta C)) (z : Pair Y) (x : C.Obj) (v : (Y.obj (1,x)).obj n) :=
   (fun i : Fin 2 => (along Y x (Arrow.pick i)).app v) =
   fun i => (Y.obj (0,x)).act (Pasting.Graph.collapse n) (objAt Y x (z i))
-def fixed (Y : Pre (delta C)) (z : Pair Y) (x : C.Obj) : Simp where
+/-- The fibre of the arrow space over the two chosen objects. -/ def fixed (Y : Pre (delta C)) (z : Pair Y) (x : C.Obj) : Simp where
   obj n := {v : (Y.obj (1,x)).obj n // Endpoints Y z x v}
   act u v := ⟨(Y.obj (1,x)).act u v.val,funext fun i =>
     ((along Y x (Arrow.pick i)).natural u v.val).trans
@@ -924,11 +924,11 @@ def fixed (Y : Pre (delta C)) (z : Pair Y) (x : C.Obj) : Simp where
         ((Y.obj (0,x)).comp u (Pasting.Graph.collapse _) _))⟩
   ident v := Subtype.ext ((Y.obj (1,x)).ident v.val)
   comp u w v := Subtype.ext ((Y.obj (1,x)).comp u w v.val)
-theorem objAt_nat (f : C.hom x y) (v : (Y.obj (0,C.pt)).obj 0) :
+/-- Extending constant objects commutes with inner restriction. -/ theorem objAt_nat (f : C.hom x y) (v : (Y.obj (0,C.pt)).obj 0) :
     ((row Y 0).act f).app (objAt Y y v) = objAt Y x v :=
   ((row Y 0).comp f (C.last y) v).trans
     (congrArg (fun g => ((row Y 0).act (x := x) (y := C.pt) g).app v) (C.unique _))
-theorem along_nat (f : C.hom x y) (i : Fin 2) (v : (Y.obj (1,y)).obj n) :
+/-- Taking an endpoint commutes with inner restriction. -/ theorem along_nat (f : C.hom x y) (i : Fin 2) (v : (Y.obj (1,y)).obj n) :
     (along Y x (Arrow.pick i)).app (((row Y 1).act f).app v) =
       ((row Y 0).act f).app ((along Y y (Arrow.pick i)).app v) := by
   refine (Y.comp (x := (0,x)) (y := (1,x)) (z := (1,y))
@@ -937,7 +937,7 @@ theorem along_nat (f : C.hom x y) (i : Fin 2) (v : (Y.obj (1,y)).obj n) :
     (Arrow.ident 0,f) (Arrow.pick i,C.unit y) v).symm
   exact congrArg (fun u => (Y.act (x := (0,x)) (y := (1,y)) u).app v)
     (Prod.ext rfl ((C.left f).trans (C.right f).symm))
-def hom (Y : Pre (delta C)) (z : Pair Y) : Pre C where
+/-- The inner diagram of arrows with both endpoints fixed. -/ def hom (Y : Pre (delta C)) (z : Pair Y) : Pre C where
   obj x := fixed Y z x
   act {x _} f :=
     { app := fun v => ⟨((row Y 1).act f).app v.val,funext fun i =>
@@ -948,12 +948,12 @@ def hom (Y : Pre (delta C)) (z : Pair Y) : Pre C where
       natural := fun u v => Subtype.ext (((row Y 1).act f).natural u v.val) }
   ident v := Subtype.ext ((row Y 1).ident v.val)
   comp f g v := Subtype.ext ((row Y 1).comp f g v.val)
-def TopDiscrete : (n : Nat) → Pre (product n) → Prop :=
+/-- All top homs obtained by iterating fixed endpoints are homotopy discrete. -/ def TopDiscrete : (n : Nat) → Pre (product n) → Prop :=
   Nat.rec (motive := fun n => Pre (product n) → Prop)
     (fun U => ∃ (D : Type) (p : Map (U.obj ()) (Pasting.discrete D)), HEquiv p)
     (fun n P U => ∀ z : Pair (C := product n) U, P (hom U z))
 open Ordinary (Relative)
-def category (P : Pre C → Prop) : Relative.{1,0} where
+/-- The full relative category of presheaves satisfying P, with objectwise weak equivalences. -/ def category (P : Pre C → Prop) : Relative.{1,0} where
   Obj := {X : Pre C // P X}
   Hom X Y := Transform X.val Y.val
   one _ := Transform.id _
@@ -970,7 +970,7 @@ end
 end WeakUnits.Theta.Positive.Rect.Direct
 namespace WeakUnits.Tamsamani
 open Ordinary (Relative RelFun)
-def DetectsWeak {C D : Relative.{1,0}} (F : RelFun C D) : Prop :=
+/-- A functor preserves and reflects weak equivalences. -/ def DetectsWeak {C D : Relative.{1,0}} (F : RelFun C D) : Prop :=
   ∀ {X Y} (f : C.Hom X Y), D.weak (F.map f) ↔ C.weak f
 end WeakUnits.Tamsamani
 namespace WeakUnits.Cells.Algebraic

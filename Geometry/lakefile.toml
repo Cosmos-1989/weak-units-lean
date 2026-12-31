@@ -12,3 +12,9 @@ rev = "v4.37.0"
 
 [[lean_lib]]
 name = "Geometry"
+
+[[lean_lib]]
+name = "QuasicategoryChallenge"
+
+[[lean_lib]]
+name = "QuasicategorySolution"

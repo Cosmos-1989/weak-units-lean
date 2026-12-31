@@ -68,6 +68,54 @@ uses objectwise tests over a fixed natural lower path.
 The [comparison prism](Geometry/Geometry/StrictComparisonPrism.lean)
 witnesses the equality before passing to components.
 
+**Testing completeness.** In the nerve of the walking isomorphism
+an `m`-simplex is a string of `m+1` zeros and ones. Restrict to the
+all-zero string. [RecursiveWalkingTest](WeakUnits/RecursiveWalkingTest.lean)
+proves that testing this inclusion on the horizontal axis and recursively
+on every hom presheaf is equivalent to the completeness condition in the
+main theorem, in any finite dimension. The proof passes through
+[fixed boundary fibres](WeakUnits/CompleteByBoundary.lean).
+[WalkingCompleteSpaces](Geometry/Geometry/WalkingCompleteSpaces.lean)
+gives the criterion in terms of weak equivalences of simplicial mapping
+spaces for the cores and the walking isomorphism.
+For a multisimplicial diagram, fix the inner indices at zero and test
+its outer axis. Repeat in every row. [GridWalkingModels](WeakUnits/GridWalkingModels.lean)
+shows that these tests give the same category and the same weak
+equivalences in Proposition 15.1.
+In [the localization of all multisimplicial spaces](Geometry/Geometry/UnrestrictedGridImage.lean),
+a fibrant replacement must pass these tests, including the Segal and
+globularity conditions. Every positive-dimensional sphere in every top
+hom must be freely nullhomotopic. [CommonRawTargets](Geometry/Geometry/CommonRawTargets.lean)
+identifies this full image with the corresponding full image of Θ₄
+presheaves and compares both realization functors at once.
+
+**Allowing arbitrary presheaves.** Before imposing any fibrancy condition,
+localize all simplicial presheaves on Θ₄ at objectwise weak equivalences.
+[PresheafRealizationImage](Geometry/Geometry/PresheafRealizationImage.lean)
+identifies the full image of the same recursive realization there.
+Take any objectwise equivalent injectively fibrant replacement and check
+the cores, completeness and the top fibres over parallel pairs.
+[RawStrictRepresentatives](Geometry/Geometry/RawStrictRepresentatives.lean)
+proves that these conditions are equivalent to the existence of one
+objectwise weak equivalence from the original input to a strict realization.
+The [comparison arrows](Geometry/Geometry/RawRepresentativeNaturality.lean)
+can be chosen at once, with a homotopy for each natural transformation.
+
+For a strict functor from `U` to `V`, precompose by its realization.
+The [two endpoint tests](Geometry/Geometry/RealizationEndpointTest.lean)
+characterize DK. On components this map must be surjective for target
+`|U|` and injective for target `|V|`. The
+[diagonal criterion](Geometry/Geometry/StrictTwoEndpointTest.lean)
+also applies to maps of arbitrary presheaves after choosing representatives.
+
+For a diagram of such inputs the [comparison span](Geometry/Geometry/StrictNaturalRepresentatives.lean)
+is strictly natural. The left leg lifts against every monomorphism of
+simplicial sets at each shape. The right leg is an objectwise weak
+equivalence exactly at the eligible inputs. For a small diagram
+[all possible representatives](Geometry/Geometry/AllDiagramRepresentatives.lean)
+are determined up to a single span of strict, objectwise DK maps.
+Intermediate diagrams in the comparison can be arbitrary presheaves.
+
 **Representation and localization.** [CellwiseSection](WeakUnits/CellwiseSection.lean)
 uses a single pair of relative functors between the intrinsic strict
 source and complete Θ₄-spaces. [CellwiseRepresentation](WeakUnits/CellwiseRepresentation.lean)
@@ -127,6 +175,25 @@ on tuples of ordinals. Its [labels](Geometry/Geometry/IteratedWreathLabels.lean)
 in all five degrees are natural under strict maps. The two full targets
 can be chosen independently. A single equivalence between them
 respects the units from both the strict and the Tamsamani categories.
+
+### Occurrences in a strict three-cell
+
+[Theorem 3.2](WeakUnits/StrictOccurrenceTheorem.lean) fixes an occurrence
+set for the given three-cell, including the empty set for an identity.
+Every sequential history numbers that set. Its [linear extension](Geometry/Geometry/PositionRank.lean)
+assigns each occurrence its position in the word. Changing the word
+by squares gives a [unique renumbering](WeakUnits/ChangeHistory.lean)
+that transports all the words and their cuts at once.
+
+For a nonidentity three-cell, positive strings of factors correspond to
+[flags of proper nonempty lower sets](Geometry/Geometry/StrictFactorOrder.lean).
+Using any history to read the cuts gives
+[the same flag](Geometry/Geometry/RecoveredIdealFlags.lean), in the same order.
+The single-factor string gives the empty flag.
+For both lower products in Lemma 3.3, the
+[disjoint sum](Geometry/Geometry/NumberedSums.lean) and
+[restriction to either input](Geometry/Geometry/NumberedSubstitution.lean)
+allow the three histories to vary independently.
 
 ### Simultaneous substitution
 
@@ -681,6 +748,12 @@ lake build Solution
 ./scripts/audit.sh
 ```
 
+The [submission checks](scripts/check-submission.rb) use Ruby's standard
+library. Run `ruby scripts/check-submission.rb` for a quick check of the
+metadata, the source sizes and headers, and the list of selected theorems.
+CI runs this check before building the geometry package. It does not run
+the registry's own rendering or editorial checks.
+
 The audit runs leanchecker and inspects the dependencies of theorems
 and definitions by their defining modules, including private auxiliaries
 and generated equations in other namespaces. It checks that Solution
@@ -704,21 +777,80 @@ reaches every source module. For every link in the 37 numbered rows of
 [COVERAGE.md](COVERAGE.md), Lean verifies the declaration kind, full name
 and defining module. For example, it checks the two separate isomorphisms
 in Lemma 4.1 and all three cases of Proposition 4.3.
-Omit `--cache` with an existing build. The
-geometry statements are checked in their own CI job and lie outside the
-Comparator selections.
+Omit `--cache` with an existing build. Geometry has its own CI job.
 
-There are fifty-two independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
-Each imports only Std. The 164 deliberate `sorry` markers are confined to
+To replay the principal results of the paper, run
+
+```sh
+./Geometry/audit.sh --results
+```
+
+The geometry job combines `--cache` with `--results`. Lean resolves the 37
+entries in [the guide](RESULTS.md) to 39 declarations. Lemmas 4.1 and 4.2
+each have separate declarations for two-arrows and three-arrows. The
+[replay script](Geometry/compare.py) exports all 39 together with their
+dependencies, reads back the selected names and checks the axiom list.
+It then passes the same temporary export to con-ron in verified mode,
+Nanoda and leanchecker. This checks the actual library declarations.
+The independent statement comparisons below check the selected types as well.
+
+### From small diagrams to localization
+
+The [independent statement](Geometry/QuasicategoryChallenge.lean) works
+with Mathlib simplicial sets. For each quasicategory T, restriction
+identifies the functor quasicategory into T with the full simplicial
+subcategory of diagrams inverting the weak arrows. The comparison uses
+the same two functors for ordinary localization.
+
+* [The diagram criterion](Geometry/Geometry/DiagramLocalizationCriterion.lean)
+  assumes a zigzag for each small relative diagram on the source and
+  one global zigzag on the target. It constructs localization squares
+  commuting strictly in one model and compares all pairs of extensions
+  in arbitrary models. The [prism proof](WeakUnits/MultiplicativeDiagrams.lean)
+  uses only composition of weak arrows. Identities are needed for the
+  localization maps.
+* For Mathlib localizer morphisms start with
+  [from_localizers](Geometry/Geometry/LocalizerComparisonCriterion.lean).
+  The [change of conventions](Geometry/Geometry/LocalizerDiagramEquivalence.lean)
+  preserves and reflects the hypotheses.
+  [Intermediate diagrams](Geometry/Geometry/IntermediateDiagrams.lean)
+  automatically preserve the markings under two out of three. Once a
+  zigzag of relative diagrams is given, this extra condition drops out.
+  [Arbitrary models](Geometry/Geometry/LocalizerModelIndependence.lean)
+  admit lifts unique up to invertible natural transformation.
+* The [four diagram tests](Geometry/Geometry/SelectedDiagramConsequences.lean)
+  supply the particular functors for the cellwise, wreath, grid and
+  Tamsamani models. The [recursive applications](Geometry/Geometry/DiagramCriterionApplications.lean)
+  use Definition 7.1 and the iterated category of sets. In Corollary 15.2
+  the forward composite begins with the realization of Theorem 1.2.
+
+The [Geometry configuration](Geometry/comparator.json) selects three
+statements. Use project path `Geometry`, repository-relative configuration
+path `Geometry/comparator.json` and metadata path
+`Geometry/formalization.yaml`. The [alignment notes](Geometry/formalization.yaml)
+record their hypotheses. The three statement holes are confined to
+`Geometry/QuasicategoryChallenge.lean`. The [solution](Geometry/QuasicategorySolution.lean) imports the comparison proof
+and its dependencies.
+
+On Linux with bubblewrap, after the geometry audit in a clean checkout,
+run `python3 Geometry/compare.py`. This builds the statements and solution,
+exports their dependencies separately and passes both exports to Lake
+Comparator, including con-ron and NanoDa. CI uses the same Mathlib
+cache for both builds. Palomar performs its own canonical build.
+
+### Root selections
+
+The root project has fifty-two independent statement files for [Palomar](https://palomar-registry.org/how-to-submit).
+Each imports only Std. The root project’s 167 deliberate `sorry` markers are confined to
 the statements of record. [Solution](Solution.lean) exports the proof
 library and imports none of these files. The library has no proof holes.
-A default `lake build` includes all fifty-two statement files and prints the 164
+At the repository root, `lake build` includes all fifty-two statement files and prints the 167
 expected warnings.
 
 | Subject | Statement file | Comparator path | Count |
 | --- | --- | --- | ---: |
 | Strict and complete Θ₄ models | [StrictThetaChallenge](StrictThetaChallenge.lean) | [comparator.json](comparator.json) | 2 |
-| Complete Θₙ and n-fold models | [ThetaGridChallenge](ThetaGridChallenge.lean) | [comparator/theta_grid.json](comparator/theta_grid.json) | 1 |
+| Complete Θₙ and n-fold models | [ThetaGridChallenge](ThetaGridChallenge.lean) | [comparator/theta_grid.json](comparator/theta_grid.json) | 3 |
 | Strict and complete four-fold models | [PresentationChallenge](PresentationChallenge.lean) | [comparator/presentation.json](comparator/presentation.json) | 2 |
 | Tamsamani and complete n-fold models | [FoldedChallenge](FoldedChallenge.lean) | [comparator/folded.json](comparator/folded.json) | 3 |
 | Strict and Tamsamani models in dimension four | [CorollaryChallenge](CorollaryChallenge.lean) | [comparator/corollary.json](comparator/corollary.json) | 2 |
@@ -760,7 +892,7 @@ expected warnings.
 | Positive restriction, left Kan extension and markings | [PositiveChallenge](PositiveChallenge.lean) | [comparator/positive.json](comparator/positive.json) | 4 |
 | Planar histories and contraction | [WiresChallenge](WiresChallenge.lean) | [comparator/wires.json](comparator/wires.json) | 5 |
 | Simultaneous substitution | [ContextsChallenge](ContextsChallenge.lean) | [comparator/contexts.json](comparator/contexts.json) | 3 |
-| Cubes, event orders and factorizations | [ReplacementsChallenge](ReplacementsChallenge.lean) | [comparator/replacements.json](comparator/replacements.json) | 5 |
+| Cubes, event orders and factorizations | [ReplacementsChallenge](ReplacementsChallenge.lean) | [comparator/replacements.json](comparator/replacements.json) | 6 |
 | Relative extension | [RelativeChallenge](RelativeChallenge.lean) | [comparator/relative.json](comparator/relative.json) | 3 |
 | Large classifying diagrams and their reflections | [ClassifyingChallenge](ClassifyingChallenge.lean) | [comparator/classifying.json](comparator/classifying.json) | 3 |
 | Universal mapping property of the relative nerve | [UniversalChallenge](UniversalChallenge.lean) | [comparator/universal.json](comparator/universal.json) | 2 |
@@ -774,13 +906,13 @@ Each configuration selects its own declarations. A Palomar submission
 would select **one** configuration, the repository root and the shared
 [metadata](formalization.yaml) at a fixed public commit. The default
 configuration selects the joint Θ₄ statement for Theorems 1.1 and 1.2.
-The two joint statements, the Θₙ comparison, both §15 comparisons,
-the walking point, the interval tables, the square, the binary inclusion,
-the Kan extensions, the padding lemma and the computad statement
-include their definitions and exceed the preferred
-300 lines. The two joint statements, the Θₙ comparison and Corollary 15.2
-also exceed 32 KiB. All files fit the hard limits of 1,000 lines and
-100 KiB. The other statement files fit the preferred limits.
+Each statement file meets Palomar's hard source limits of 1,000 lines
+and 100 KiB. Seventeen files exceed the suggested 300 lines. Twelve of
+those also exceed 32 KiB. In particular the default statement includes
+the definitions of both relative categories so that it can be read
+independently of the proof. The [submission checks](scripts/check-submission.rb)
+list the larger files with their exact line and byte counts. Palomar
+checks the size of the rendered page separately.
 
 On Linux with bubblewrap, Python 3 and user namespaces, run each comparison
 in a fresh checkout without a .lake directory. This loop uses clean archives

@@ -18,6 +18,7 @@ structure Arrow (m n : Nat) where
   mono : ∀ i j hi hj, i ≤ j → atV i hi ≤ atV j hj
 namespace Arrow
 variable {m n k l : Nat}
+/-- Equality of ordinal maps follows from equality of all vertex values. -/
 theorem ext {f g : Arrow m n} (e : ∀ i h, f.atV i h = g.atV i h) : f = g := by
   cases f; cases g; dsimp at e
   cases funext fun i => funext (e i)
@@ -38,19 +39,24 @@ def first (f : Arrow m n) := f.atV 0 (Nat.zero_le _)
 def last (f : Arrow m n) := f.atV m (Nat.le_refl _)
 /-- Length of the smallest consecutive interval containing the image. -/
 def span (f : Arrow m n) := f.last - f.first
+/-- The first value is a lower bound for the entire image. -/
 theorem low (f : Arrow m n) (i) (h : i ≤ m) : f.first ≤ f.atV i h :=
   f.mono _ _ _ _ (Nat.zero_le _)
+/-- The final value is an upper bound for the entire image. -/
 theorem high (f : Arrow m n) (i) (h : i ≤ m) : f.atV i h ≤ f.last :=
   f.mono _ _ _ _ h
-theorem first_le (f : Arrow m n) : f.first ≤ f.last := f.low _ _
-theorem last_le (f : Arrow m n) : f.last ≤ n := f.bound _ _
+/-- Monotonicity orders the two endpoint values. -/ theorem first_le (f : Arrow m n) : f.first ≤ f.last := f.low _ _
+/-- The final value lies in the target ordinal. -/ theorem last_le (f : Arrow m n) : f.last ≤ n := f.bound _ _
+/-- Adding the span to the first value gives the last. -/
 theorem endpoint (f : Arrow m n) : f.first + f.span = f.last :=
   Nat.add_sub_of_le f.first_le
-theorem span_le (f : Arrow m n) : f.span ≤ n :=
+/-- The span is bounded by the target length. -/ theorem span_le (f : Arrow m n) : f.span ≤ n :=
   Nat.le_trans (Nat.sub_le _ _) f.last_le
+/-- Precomposing cannot enlarge the span. -/
 theorem span_comp (f : Arrow m n) (g : Arrow n k) : (f.comp g).span ≤ g.span :=
   Nat.le_trans (Nat.sub_le_sub_right (g.high _ f.last_le) _)
     (Nat.sub_le_sub_left (g.low _ (f.bound _ (Nat.zero_le _))) _)
+/-- The image spans the full target interval exactly when both endpoints are preserved. -/
 theorem covers (f : Arrow m n) : f.span = n ↔ f.first = 0 ∧ f.last = n := by
   constructor
   · intro h
@@ -65,8 +71,8 @@ def norm (f : Arrow m n) : Arrow m f.span where
   atV i h := f.atV i h - f.first
   bound i h := Nat.sub_le_sub_right (f.high i h) _
   mono i j hi hj h := Nat.sub_le_sub_right (f.mono i j hi hj h) _
-theorem norm_first (f : Arrow m n) : f.norm.first = 0 := Nat.sub_self _
-theorem norm_last (f : Arrow m n) : f.norm.last = f.span := rfl
+/-- The normalized map starts at zero. -/ theorem norm_first (f : Arrow m n) : f.norm.first = 0 := Nat.sub_self _
+/-- The normalized map ends at the span. -/ theorem norm_last (f : Arrow m n) : f.norm.last = f.span := rfl
 end Arrow
 /-- A simplicial set with all its operators. -/
 structure Simp where
@@ -107,7 +113,7 @@ structure PartialMap (A : Sub X) (Z : Simp) where
   val : ∀ {m} (x : X.obj m), A.has x → Z.obj m
   natural : ∀ {k m} (f : Arrow k m) (x : X.obj m) (h : A.has x),
     val (X.act f x) (A.stable f h) = Z.act f (val x h)
-theorem PartialMap.ext {f g : PartialMap A Z}
+/-- Partial maps agree if they agree simplex by simplex. -/ theorem PartialMap.ext {f g : PartialMap A Z}
     (e : ∀ {m} (x : X.obj m) (h : A.has x), f.val x h = g.val x h) : f = g := by
   cases f; cases g; dsimp at e
   cases funext fun m => funext fun x => funext (@e m x)
@@ -206,7 +212,7 @@ structure Walk (G : Graph) (k : Nat) where
   source : ∀ i h, G.src (edge i h) = vertex i (Nat.le_of_lt h)
   target : ∀ i h, G.tgt (edge i h) = vertex (i+1) h
 variable {G : Graph} {m n k l : Nat}
-theorem Walk.ext {p q : Walk G k}
+/-- A walk is determined by its vertices and edges. -/ theorem Walk.ext {p q : Walk G k}
     (v : ∀ i h, p.vertex i h = q.vertex i h)
     (e : ∀ i h, p.edge i h = q.edge i h) : p = q := by
   cases p; cases q; dsimp at v e
@@ -227,6 +233,7 @@ structure Chain (G : Graph) (m : Nat) where
   cuts : Arrow m len
   start : cuts.first = 0
   finish : cuts.last = len
+/-- A chain is determined by its length, underlying walk and cuts. -/
 theorem Chain.ext {x y : Chain G m} (size : x.len = y.len)
     (v : ∀ i h h', x.walk.vertex i h = y.walk.vertex i h')
     (e : ∀ i h h', x.walk.edge i h = y.walk.edge i h')
@@ -242,10 +249,11 @@ def sectionOf (p : Walk G k) (f : Arrow m k) : Chain G m where
   cuts := f.norm
   start := f.norm_first
   finish := f.norm_last
-theorem Walk.vertex_congr (p : Walk G k) {i j hi hj} (h : i = j) :
+/-- The vertex depends only on its position. -/ theorem Walk.vertex_congr (p : Walk G k) {i j hi hj} (h : i = j) :
     p.vertex i hi = p.vertex j hj := by subst j; rfl
-theorem Walk.edge_congr (p : Walk G k) {i j hi hj} (h : i = j) :
+/-- The edge depends only on its position. -/ theorem Walk.edge_congr (p : Walk G k) {i j hi hj} (h : i = j) :
     p.edge i hi = p.edge j hj := by subst j; rfl
+/-- An active cut map retains the whole underlying walk. -/
 theorem section_active (p : Walk G k) (f : Arrow m k) (h : f.span = k) :
     sectionOf p f = (⟨k,p,f,(f.covers.mp h).1,(f.covers.mp h).2⟩ : Chain G m) := by
   obtain ⟨e,_⟩ := f.covers.mp h
@@ -254,12 +262,14 @@ theorem section_active (p : Walk G k) (f : Arrow m k) (h : f.span = k) :
   · intro i hi hj; exact p.edge_congr ((congrArg (· + i) e).trans (Nat.zero_add i))
   · intro i hi
     exact (congrArg (Nat.sub (f.atV i hi)) e).trans (Nat.sub_zero _)
+/-- Reading the walk with its own cuts recovers the original chain. -/
 theorem recover (x : Chain G m) : sectionOf x.walk x.cuts = x :=
   section_active _ _ (x.cuts.covers.mpr ⟨x.start,x.finish⟩)
 /-- Pull back along a simplicial operator, retaining exactly the part
 traversed by the operator. -/
 def restrict (f : Arrow m n) (x : Chain G n) : Chain G m :=
   sectionOf x.walk (f.comp x.cuts)
+/-- Restricting a section is the same as taking a section with the composite cut map. -/
 theorem restrict_section (p : Walk G k) (g : Arrow n k) (f : Arrow m n) :
     restrict f (sectionOf p g) = sectionOf p (f.comp g) := by
   have h : g.first ≤ (f.comp g).first := g.low _ (f.bound _ (Nat.zero_le _))

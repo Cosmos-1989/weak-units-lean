@@ -59,10 +59,15 @@ structure Grid where
 namespace Grid
 variable {G : Grid}
 
+/-- The outer product of three-cells. -/
 abbrev horizontal (f g : G.Cell) := G.h f g
+/-- The middle product of three-cells. -/
 abbrev vertical (f g : G.Cell) := G.v f g
+/-- Composition of arrows in the groupoid. -/
 abbrev seq (f g : G.Cell) := G.comp f g
+/-- The tensor product of underlying one-cells. -/
 abbrev prod (x y : G.Obj) := G.tensor x y
+/-- The groupoid inverse. -/
 abbrev rev (f : G.Cell) := G.inv f
 end Grid
 
@@ -73,24 +78,30 @@ scoped infixr:80 " ⊛ " => Grid.prod
 scoped postfix:max "⁻" => Grid.rev
 
 variable {G : Grid} {a b c f g : G.Cell}
+/-- An identity three-cell representing a two-dimensional face. -/
 def Face (f : G.Cell) := G.d f = f
 
+/-- The arrow f has source face a and target face b. -/
 structure Link (f a b : G.Cell) : Prop where
   d : G.d f = a
   c : G.c f = b
 
 scoped notation:50 f:51 " ∶ " a:51 " ⟹ " b:51 => Link f a b
 
+/-- Every arrow between the images comes from an arrow between the given faces. -/
 def Full (e : G.Cell → G.Cell) (a b : G.Cell) : Prop :=
   ∀ {f}, f ∶ e a ⟹ e b → ∃ g, (g ∶ a ⟹ b) ∧ e g = f
 
+/-- Arrows between the given faces are determined by their images. -/
 def Faithful (e : G.Cell → G.Cell) (a b : G.Cell) : Prop :=
   ∀ {f g}, f ∶ a ⟹ b → g ∶ a ⟹ b → e f = e g → f = g
 
+/-- The induced map between these two hom sets is bijective. -/
 structure Fully (e : G.Cell → G.Cell) (a b : G.Cell) : Prop where
   onto : Full e a b
   cancel : Faithful e a b
 
+/-- An endomorphism face with fully faithful left and right middle translations. -/
 structure Regular (p : G.Cell) : Prop where
   face : Face p
   loop : G.tgt p = G.src p
@@ -99,9 +110,11 @@ structure Regular (p : G.Cell) : Prop where
   right : ∀ {a b}, Face a → Face b → G.tgt a = G.src p → G.tgt b = G.src p → G.src a = G.src b →
     Fully (fun f => f ◇ p) a b
 
+/-- A regular face with a reduction from its square. -/
 structure UnitData (p m : G.Cell)  : Prop extends Regular p where
   reduce : m ∶ p ◇ p ⟹ p
 
+/-- Marked regular faces closed under tensor, with a marked reducible loop at each object. -/
 structure Domain (G : Grid) where
   marked : G.Cell → Prop
   regular : ∀ {p}, marked p → Regular p
@@ -114,6 +127,7 @@ structure Marked (D : Domain G) : Prop where
   change : ∀ {p q f}, f ∶ p ⟹ q → D.marked p → D.marked q
   mul : ∀ {p}, D.marked p → ∃ m, UnitData p m
 
+/-- Opposite faces with both composites marked. -/
 structure Inverse (D : Domain G) (a b : G.Cell) : Prop where
   fwd : Face a
   bwd : Face b
@@ -122,8 +136,10 @@ structure Inverse (D : Domain G) (a b : G.Cell) : Prop where
   unit : D.marked (a ◇ b)
   counit : D.marked (b ◇ a)
 
+/-- Existence of a two-sided inverse modulo marked faces. -/
 def Equiv (D : Domain G) (a : G.Cell) : Prop := ∃ b, Inverse D a b
 
+/-- A marked reducible face and a multiplication at its source. -/
 structure Seed (D : Domain G) where
   p : G.Cell
   m : G.Cell
@@ -134,6 +150,7 @@ structure Seed (D : Domain G) where
   source : G.src op = G.src p ⊛ G.src p
   target : G.tgt op = G.src p
 
+/-- A seed with the stated marking, equivalence and cancellation hypotheses for right tensoring. -/
 structure Free (D : Domain G) extends Seed D where
   marks : Marked D
   equiv : Equiv D op

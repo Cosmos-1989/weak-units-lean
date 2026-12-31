@@ -23,6 +23,7 @@ namespace Arrow
 
 variable {m n k l : Nat}
 
+/-- Simplicial operators are determined by their vertex maps. -/
 theorem ext {f g : Arrow m n} (e : ∀ i h, f.atV i h = g.atV i h) : f = g := by
   cases f
   cases g
@@ -30,17 +31,21 @@ theorem ext {f g : Arrow m n} (e : ∀ i h, f.atV i h = g.atV i h) : f = g := by
   cases funext fun i => funext (e i)
   rfl
 
+/-- The identity on a finite ordinal. -/
 def ident (m : Nat) : Arrow m m where
   atV i _ := i
   bound _ hi := hi
   mono _ _ _ _ h := h
 
+/-- The composite of two ordinal maps. -/
 def comp (f : Arrow m n) (g : Arrow n k) : Arrow m k where
   atV i h := g.atV _ (f.bound i h)
   bound i h := g.bound _ (f.bound i h)
   mono i j hi hj h := g.mono _ _ _ _ (f.mono i j hi hj h)
 
+/-- Image of the initial vertex. -/
 def first (f : Arrow m n) := f.atV 0 (Nat.zero_le _)
+/-- The image of the final vertex. -/
 def last (f : Arrow m n) := f.atV m (Nat.le_refl _)
 
 end Arrow
@@ -49,6 +54,7 @@ end WeakUnits.Pasting
 namespace WeakUnits.Theta
 open WeakUnits.Pasting
 
+/-- A small category of shapes with a chosen terminal point. -/
 structure Cat where
   Obj : Type
   hom : Obj → Obj → Type
@@ -62,15 +68,18 @@ structure Cat where
   last : ∀ x, hom x pt
   unique : ∀ {x} (f : hom x pt), f = last x
 
+/-- A string of suspensions labelled by objects of the inner category. -/
 structure Shape (C : Cat) where
   len : Nat
   slot : Fin len → C.Obj
 
 variable {C : Cat} {m n k : Nat}
 
+/-- The image of the source interval i traverses the target interval j. -/
 def Cross (f : Arrow m n) (i : Fin m) (j : Fin n) : Prop :=
   f.atV i.val (Nat.le_of_lt i.isLt) ≤ j.val ∧ j.val < f.atV (i.val + 1) i.isLt
 
+/-- A wreath morphism is an ordinal map with one inner map per crossing. -/
 structure Hom (X Y : Shape C) where
   outer : Arrow X.len Y.len
   inner : ∀ i j, Cross outer i j → C.hom (X.slot i) (Y.slot j)
@@ -104,8 +113,10 @@ structure Support (C : Cat) where
 namespace Support.Ordinal
 variable {m n : Nat}
 
+/-- An ordinal map is active when it preserves both endpoints. -/
 def Active (f : Arrow m n) : Prop := f.first = 0 ∧ f.last = n
 
+/-- An inert ordinal map includes a consecutive interval. -/
 def Inert (f : Arrow m n) : Prop := ∀ i h, f.atV i h = f.first + i
 
 end Support.Ordinal
@@ -113,20 +124,25 @@ end Support.Ordinal
 namespace Support.Wreath
 variable {C : Cat} (S : Support C) {X Y Z T : Shape C}
 
+/-- Activity on the outer ordinal and every crossed slot. -/
 def Active (f : Hom X Y) : Prop :=
   Ordinal.Active f.outer ∧ ∀ i j h, S.active (f.inner i j h)
 
+/-- Inertness on the outer ordinal and every crossed slot. -/
 def Inert (f : Hom X Y) : Prop :=
   Ordinal.Inert f.outer ∧ ∀ i j h, S.inert (f.inner i j h)
 
+/-- A point or a suspension of a globe. -/
 def Globe (X : Shape C) : Prop :=
   X.len ≤ 1 ∧ ∀ i, S.globe (X.slot i)
 
 end Support.Wreath
 
+/-- A split epimorphism, given by the existence of a section. -/
 def Split {C : Cat} {x y} (p : C.hom x y) : Prop :=
   ∃ s, C.mul s p = C.unit y
 
+/-- Shapes have arrows between them, nontrivial collapses decrease size, and sections determine split maps. -/
 structure Collapse (C : Cat) (S : Support C) : Prop where
   connected : ∀ x y, Nonempty (C.hom x y)
   lower : ∀ {x y} {f : C.hom x y}, Split f → S.size y ≤ S.size x
@@ -136,9 +152,11 @@ structure Collapse (C : Cat) (S : Support C) : Prop where
   sections : ∀ {x y} {f g : C.hom x y}, Split f → Split g →
     (∀ s, C.mul s f = C.unit y ↔ C.mul s g = C.unit y) → f = g
 
+/-- Every active map to a globe has a section. -/
 def GlobeSplit {C : Cat} (S : Support C) : Prop :=
   ∀ {x z} (f : C.hom x z), S.globe z → S.active f → Split f
 
+/-- The two inert faces cover nonactive maps and coincide exactly over their common boundary. -/
 structure GlobeFaces {C : Cat} (S : Support C) (z w : C.Obj) where
   face : Bool → C.hom z w
   embedded : ∀ e, S.inert (face e)
@@ -181,6 +199,7 @@ theorem theta_coordinates :
 end WeakUnits.Theta
 
 namespace WeakUnits.Theta.Site
+/-- A contravariant diagram of sets. -/
 structure SetPre (C : Cat) where
   obj : C.Obj → Type
   res : ∀ {x y}, C.hom x y → obj y → obj x
@@ -200,9 +219,11 @@ structure BoundaryValues (S : Support C) (w : C.Obj) (K : SetPre C) where
   natural : ∀ {x y} (f : C.hom y w) (g : C.hom x y) h k,
     val (C.mul g f) k = K.res g (val f h)
 
+/-- The labelling takes the prescribed values on the two faces. -/
 def Matches (d : GlobeFaces S z w) {K : SetPre C} (p : Bool → K.obj z)
     (l : BoundaryValues S w K) := ∀ e, l.val (d.face e) (d.misses e) = p e
 
+/-- Compatible face values give a unique labelling of the boundary. -/
 theorem values (d : GlobeFaces S z w) (K : SetPre C) (p : Bool → K.obj z)
     (h : ∀ {x} (f : C.hom x z), ¬ S.active f → K.res f (p false) = K.res f (p true)) :
     ∃ l : BoundaryValues S w K, d.Matches p l ∧ ∀ l', d.Matches p l' → l' = l := by sorry
@@ -211,6 +232,7 @@ end WeakUnits.Theta.GlobeFaces
 
 namespace WeakUnits.Theta.Positive.Unital
 namespace Ordinal
+/-- The vertices of the ordinal [n]. -/
 abbrev Vtx (n : Nat) := Fin (n+1)
 end Ordinal
 
@@ -218,12 +240,15 @@ namespace Blocks
 open Ordinal (Vtx)
 variable {d : Nat} (x : Vtx d → Nat)
 
+/-- The accumulated block lengths with one separator after each block. -/
 def offset (x : Vtx d → Nat) : Nat → Nat
   | 0 => 0
   | i+1 => offset x i + (if h : i < d+1 then x ⟨i,h⟩ else 0) + 1
 
+/-- The total expanded length after removing the last separator. -/
 def length (x : Vtx d → Nat) := offset x (d+1) - 1
 
+/-- An index lies in a vertex block or at an intervening separator. -/
 abbrev IndexAt := (Σ i, Fin (x i)) ⊕ Fin d
 
 /-- The initial vertex of each elementary edge of the expanded ordinal. -/

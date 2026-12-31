@@ -1,0 +1,14 @@
+{
+  "challenge_module": "QuasicategoryChallenge",
+  "solution_module": "QuasicategorySolution",
+  "theorem_names": [
+    "WeakUnits.Geometry.DiagramCriterion.from_diagrams",
+    "WeakUnits.Geometry.DiagramCriterion.Native.linked_iff",
+    "WeakUnits.Geometry.DiagramCriterion.Native.from_localizers"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

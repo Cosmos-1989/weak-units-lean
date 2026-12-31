@@ -35,6 +35,7 @@ def sliceWire (slices : Nat → List A) (x y : A) : Prop :=
 end WeakUnits.Planar
 namespace WeakUnits.Rewriting
 
+/-- Generating boxes with nonempty input and output words over an edge alphabet. -/
 structure Rules where
   Edge : Type
   Box : Type
@@ -43,22 +44,25 @@ structure Rules where
   positive : ∀ a, input a ≠ []
   coPositive : ∀ a, output a ≠ []
 variable {P : Rules}
-abbrev Word (P : Rules) := List P.Edge
+/-- A finite list of edge labels. -/ abbrev Word (P : Rules) := List P.Edge
 
-structure Step (P : Rules) where
+/-- A box applied between two unchanged words. -/ structure Step (P : Rules) where
   left : Word P
   rule : P.Box
   right : Word P
 namespace Step
 
-def src (a : Step P) : Word P := a.left ++ P.input a.rule ++ a.right
-def dst (a : Step P) : Word P := a.left ++ P.output a.rule ++ a.right
+/-- The word before the step. -/ def src (a : Step P) : Word P := a.left ++ P.input a.rule ++ a.right
+/-- The word after the step. -/ def dst (a : Step P) : Word P := a.left ++ P.output a.rule ++ a.right
 
+/-- Extend a step by unchanged words on both sides. -/
 def pad (u v : Word P) (a : Step P) : Step P := ⟨u ++ a.left,a.rule,a.right ++ v⟩
 end Step
-abbrev History (P : Rules) := List (Step P)
+/-- A list of individual box applications. -/ abbrev History (P : Rules) := List (Step P)
 
+/-- Put the same outside words around each step. -/
 def frame (u v : Word P) (l : History P) : History P := l.map (Step.pad u v)
+/-- The steps compose from the first word to the last. -/
 inductive Run : Word P → History P → Word P → Prop where
   | nil (x : Word P) : Run x [] x
   | cons {x y : Word P} {a : Step P} {l : History P} :
@@ -67,8 +71,11 @@ inductive Run : Word P → History P → Word P → Prop where
 The gap may be empty. We distinguish the left box from the right
 box here. Reversibility is provided by Exchange.symm. -/
 def NW (u v w : Word P) (a b : P.Box) : Step P := ⟨u,a,v ++ P.input b ++ w⟩
+/-- Apply the right box after the left box. -/
 def SE (u v w : Word P) (a b : P.Box) : Step P := ⟨u ++ P.output a ++ v,b,w⟩
+/-- Apply the right box before the left box. -/
 def NE (u v w : Word P) (a b : P.Box) : Step P := ⟨u ++ P.input a ++ v,b,w⟩
+/-- Apply the left box after the right box. -/
 def SW (u v w : Word P) (a b : P.Box) : Step P := ⟨u,a,v ++ P.output b ++ w⟩
 
 /-- Exchange equivalence on words. We restrict this relation to actual
@@ -80,18 +87,19 @@ inductive Exchange : History P → History P → Prop where
         (p ++ NE u v w a b :: SW u v w a b :: q)
   | symm {l k : History P} : Exchange l k → Exchange k l
   | trans {l k m : History P} : Exchange l k → Exchange k m → Exchange l m
-structure Wire (E : Type) where
+/-- A labelled wire occupying a positive integral width. -/ structure Wire (E : Type) where
   label : E
   width : Nat
   pos : 0 < width
-abbrev Line (E : Type) := List (Wire E)
+/-- An ordered line of wires. -/ abbrev Line (E : Type) := List (Wire E)
 namespace Line
 variable {E : Type} {a b c d : Line E} {n : Nat}
 
-def read (x : Line E) := x.map Wire.label
-def mass (x : Line E) := (x.map Wire.width).sum
+/-- Forget widths and retain labels in order. -/ def read (x : Line E) := x.map Wire.label
+/-- The total width of a line of wires. -/ def mass (x : Line E) := (x.map Wire.width).sum
 end Line
 open Orders Line
+/-- A box at a horizontal offset with equal total widths at input and output. -/
 structure Tile (P : Rules) where
   left : Nat
   rule : P.Box
@@ -102,35 +110,39 @@ structure Tile (P : Rules) where
   balance : mass lower = mass upper
 namespace Tile
 
-def right (a : Tile P) := a.left + mass a.lower
-def covers (a : Tile P) (i : Nat) : Prop := a.left ≤ i ∧ i < a.right
-def meets (a b : Tile P) : Prop := ∃ i, a.covers i ∧ b.covers i
+/-- The exclusive right coordinate of the tile. -/ def right (a : Tile P) := a.left + mass a.lower
+/-- The tile contains unit interval i. -/ def covers (a : Tile P) (i : Nat) : Prop := a.left ≤ i ∧ i < a.right
+/-- Two tiles overlap on at least one unit interval. -/ def meets (a b : Tile P) : Prop := ∃ i, a.covers i ∧ b.covers i
 end Tile
 /-- Live wires below and above an individual step. -/
 inductive Draw (a : Tile P) : Line P.Edge → Step P → Line P.Edge → Prop where
   | place (l r : Line P.Edge) (pos : mass l = a.left) :
       Draw a (l ++ a.lower ++ r) ⟨read l,a.rule,read r⟩ (l ++ a.upper ++ r)
 variable {E B : Type} {d : E → Tile P} {p q : List E} {l k : History P}
+/-- The drawing realizes the given history with the listed event names and boundary lines. -/
 inductive Plot (d : E → Tile P) : Line P.Edge → List E → History P → Line P.Edge → Prop where
   | nil (x : Line P.Edge) : Plot d x [] [] x
   | cons {x y z : Line P.Edge} {i : E} {s : Step P} {l : History P} {p : List E} :
       Draw (d i) x s y → Plot d y p l z → Plot d x (i::p) (s::l) z
-def overlap (d : E → Tile P) (a b : E) : Prop := (d a).meets (d b)
-def onGap (d : E → Tile P) (i : Nat) (a : E) : Bool :=
+/-- Two named events overlap horizontally. -/ def overlap (d : E → Tile P) (a b : E) : Prop := (d a).meets (d b)
+/-- Decide whether the chosen event crosses interval i. -/ def onGap (d : E → Tile P) (i : Nat) (a : E) : Bool :=
   decide ((d a).left ≤ i ∧ i < (d a).right)
+/-- The event subsequence seen along one unit interval. -/
 def slice (d : E → Tile P) (p : List E) (i : Nat) : List E := p.filter (onGap d i)
+/-- An integral drawing with one event name per step of the specified history. -/
 structure Coordinates (l : History P) where
   input : Line P.Edge
   output : Line P.Edge
   tile : Fin l.length → Tile P
   plotted : Plot tile input (List.finRange l.length) l output
+/-- The transitive closure of successive events along unit intervals. -/
 def flow (d : E → Tile P) (p : List E) := Relation.TransGen (Planar.sliceWire (slice d p))
 namespace Coordinates
 variable {l k : History P} (C : Coordinates l)
 
-def order := flow C.tile (List.finRange l.length)
+/-- The flow order on the original event indices. -/ def order := flow C.tile (List.finRange l.length)
 
-def linear (q : List (Fin l.length)) : Prop :=
+/-- A permutation of the event indices respecting the flow order. -/ def linear (q : List (Fin l.length)) : Prop :=
   (List.finRange l.length).Perm q ∧ Orders.Extends C.order q
 end Coordinates
 /-- Linear extension and rigidity statements in Lemma 2.1, starting
@@ -142,23 +154,28 @@ theorem planar_order {x y : Word P} {l : History P} (h : Run x l y) :
         ∀ k', Plot C.tile C.input q k' C.output → k' = k) ∧
       (∀ k, Exchange l k → ∃ q, C.linear q ∧ Plot C.tile C.input q k C.output ∧
         ∀ r, C.linear r → Plot C.tile C.input r k C.output → r = q) := by sorry
-def Step.bypass (s : Step P) (i j : Nat) : Prop :=
+/-- A wire passes the step untouched from position i to j. -/ def Step.bypass (s : Step P) (i j : Nat) : Prop :=
   (i < s.left.length ∧ j = i) ∨
   ∃ k, i = s.left.length + (P.input s.rule).length + k ∧
        j = s.left.length + (P.output s.rule).length + k
 
+/-- A wire survives the entire history without meeting any box. -/
 inductive Unused : History P → Nat → Nat → Prop where
   | nil (n : Nat) : Unused ([] : History P) n n
   | cons {l : History P} {s : Step P} {i j k : Nat} :
       s.bypass i j → Unused l j k → Unused (s::l) i k
 
+/-- There is at least one box and no input wire passes through untouched. -/
 def Full (x : Word P) (l : History P) : Prop :=
   l ≠ [] ∧ ∀ i, i < x.length → ∀ j, ¬ Unused l i j
+/-- Translate the tile to coordinates relative to i. -/
 def Tile.relative (i : Nat) (a : Tile P) : Tile P := {a with left := a.left - i}
+/-- The named events realize the indicated region relative to its left edge. -/
 structure Interior (d : E → Tile P) (i : Nat) (x : Line P.Edge) (p : List E)
     (l : History P) (y : Line P.Edge) : Prop where
   offset : ∀ a ∈ p, i ≤ (d a).left
   plot : Plot (Tile.relative i ∘ d) x p l y
+/-- A full region with specified endpoints, event list and internal history. -/
 structure Block (d : E → Tile P) where
   left : Nat
   lower : Line P.Edge
@@ -169,8 +186,10 @@ structure Block (d : E → Tile P) where
   full : Full (read lower) body
 namespace Block
 variable (B : Block d)
+/-- Disjoint exchanges put the block in one contiguous segment. -/
 def occurs (p : List E) : Prop := ∃ a b, Route (overlap d) p (a ++ B.code ++ b)
 variable {a b : Block d}
+/-- The event set of a full occurrence determines its position, boundary and internal exchange class. -/
 theorem determined (nd : p.Nodup) (h : a.occurs p) (k : b.occurs p)
     (same : ∀ e, e ∈ a.code ↔ e ∈ b.code) :
     a.left = b.left ∧ a.lower = b.lower ∧ a.upper = b.upper ∧
@@ -181,6 +200,7 @@ No restriction is placed on the unselected boxes between them. -/
 def Earlier (p : List E) (a b : Block d) : Prop :=
   ∃ u v w, Route (overlap d) p (u ++ a.code ++ v ++ b.code ++ w)
 
+/-- Both blocks can be read together in one order or the other. -/
 def Together (p : List E) (a b : Block d) : Prop := Earlier p a b ∨ Earlier p b a
 /-- The partition contains a singleton for every untouched box. -/
 structure Partition (d : E → Tile P) (p : List E) (B : Type) where
@@ -192,12 +212,13 @@ structure Partition (d : E → Tile P) (p : List E) (B : Type) where
   occurs : ∀ b, (part b).occurs p
 namespace Partition
 
-def arrow (U : Partition d p B) (b c : B) : Prop :=
+/-- A direct wire between events owned by distinct blocks. -/ def arrow (U : Partition d p B) (b c : B) : Prop :=
   b ≠ c ∧ ∃ x y, U.owner x = b ∧ U.owner y = c ∧ Planar.sliceWire (slice d p) x y
 
-def consecutive (U : Partition d p B) : Prop :=
+/-- A reordering into consecutive blocks, each appearing exactly once. -/ def consecutive (U : Partition d p B) : Prop :=
   ∃ q : List B, q.Nodup ∧ (∀ b, b ∈ q) ∧
     Route (overlap d) p (q.flatMap (fun b => (U.part b).code))
+/-- Simultaneous scheduling is equivalent both to acyclicity after contraction and to pairwise compatibility. -/
 theorem schedules (U : Partition d p B) {x y : Line P.Edge} {l : History P}
     (h : Plot d x p l y) :
     (U.consecutive ↔ ∀ b, ¬ Relation.TransGen U.arrow b b) ∧
@@ -211,6 +232,7 @@ inductive Built : Word P → History P → Word P → Prop where
       Built (x ++ z) (frame [] z l ++ frame y [] k) (y ++ w)
   | exchange {x y : Word P} {l k : History P} : Built x l y → Exchange l k → Built x k y
 
+/-- A built history is a full run with nonempty endpoints. -/
 theorem Built.full {l : History P} {x y : Word P} (h : Built x l y) :
     Run x l y ∧ Full x l ∧ x ≠ [] ∧ y ≠ [] := by sorry
 

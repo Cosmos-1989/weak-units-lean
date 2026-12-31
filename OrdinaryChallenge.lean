@@ -118,6 +118,7 @@ def eval : ∀ {a b}, C.Word a b → D.Hom (F.obj a) (F.obj b)
   | _, _, .undo f w => H.undo f w
   | _, _, .join p q => D.mul (eval p) (eval q)
 
+/-- Evaluation with chosen inverses respects the defining equations of localization. -/
 theorem respects {p q : C.Word a b} (e : C.Eqn p q) : eval F H p = eval F H q := by
   induction e with
   | same => rfl
@@ -276,6 +277,7 @@ structure Tensor (C : Category.{u,v}) where
 
 namespace Tensor
 variable {C : Category.{u,v}}
+/-- Tensoring on the right by e induces bijections of hom sets. -/
 def Cancellable (T : Tensor C) (e : C.Obj) : Prop :=
   ∀ a b, Function.Injective (fun f : C.Hom a b => T.map f (C.one e)) ∧
     Function.Surjective (fun f : C.Hom a b => T.map f (C.one e))

@@ -88,9 +88,11 @@ inductive Eqn : ∀ {a}, Term S G a → Term S G a → Prop
       (x : Term S G a) (y : Term S G b) (z : Term S G c) (w : Term S G d) :
     Eqn (.mul r (.mul p x y) (.mul q z w)) (.mul u (.mul s x z) (.mul t y w))
 
+/-- Equality of formal composites modulo the strict laws. -/
 def laws (S : Signature B d directions) (G : B → Type u) (a : B) : Setoid (Term S G a) :=
   ⟨Eqn,⟨.same,.sym,.seq⟩⟩
 
+/-- The product on equivalence classes of terms. -/
 def node {i a b c} (p : S.P i a b c) :
     Quotient (laws S G a) → Quotient (laws S G b) → Quotient (laws S G c) :=
   Quotient.lift₂ (fun x y => Quotient.mk _ (.mul p x y))
@@ -109,6 +111,7 @@ def free (S : Signature B d directions) (G : B → Type u) : Layer S where
       exact Quotient.inductionOn₃ x y z fun _ _ _ =>
         Quotient.sound (Eqn.exchange ij p q r s t u _ _ _ w)
 
+/-- The class of an atomic term. -/
 def includeGen (S : Signature B d directions) {a} (x : G a) : (free S G).X a :=
   Quotient.mk (laws S G a) (.gen x)
 end WeakUnits.Cells
@@ -127,9 +130,11 @@ structure Cut (A : Layer S) where
   left : A.X l
   right : A.X r
 
+/-- The binary cut at the root of a product. -/
 def root {i a b c} (p : S.P i a b c) (x : A.X a) (y : A.X b) : Cut A :=
   ⟨i,a,b,c,p,x,y⟩
 
+/-- The composite represented by a binary cut. -/
 def Cut.total (v : Cut A) : Sigma A.X := ⟨v.out,A.op v.side v.left v.right⟩
 
 /-- The two binary coarsenings of a three-term string or a matching square.
@@ -144,10 +149,12 @@ inductive Move : Cut A → Cut A → Prop
       (x : A.X a) (y : A.X b) (z : A.X c) (w : A.X e) :
     Move (root r (A.op p x y) (A.op q z w)) (root u (A.op s x z) (A.op t y w))
 
+/-- Two cuts have equal composites exactly when connected by the elementary moves. -/
 theorem detects (v w : Cut (free S G)) :
     v.total = w.total ↔ Nonempty (Route Move v w) := by
   sorry
 
+/-- A free term admits a binary cut exactly when it is not a generator. -/
 theorem admits {a} (x : (free S G).X a) :
     (¬ ∃ g : G a, includeGen S g = x) ↔
       ∃ v : Cut (free S G), v.total = ⟨a,x⟩ := by
@@ -168,7 +175,9 @@ structure Display (A : Layer S) where
 namespace Display
 variable (D : Display A)
 
+/-- Presentations with the prescribed total composite. -/
 def Over (x : Sigma A.X) := {p : D.Obj // D.total p = x}
+/-- Arrows between presentations over the same composite. -/
 def edge {x} (p q : D.Over x) := D.arrow p.val q.val
 end Display
 

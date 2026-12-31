@@ -13,6 +13,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Check metadata and independent statement sizes
+        run: ruby scripts/check-submission.rb
       - name: Retry transient HTTP failures during toolchain installation
         run: |
           mkdir -p "$RUNNER_TEMP/lean-curl"
@@ -25,8 +27,12 @@ jobs:
           build: false
           use-mathlib-cache: false
           use-github-cache: false
-      - name: Check the geometric realization and the subdivision spaces
-        run: ./Geometry/audit.sh --cache
+      - name: Audit geometry and replay the numbered results with three kernels
+        run: ./Geometry/audit.sh --cache --results
+      - name: Check localization statements with Mathlib and Comparator
+        run: |
+          bash scripts/prepare-comparator.sh
+          python3 Geometry/compare.py
   verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 100
@@ -106,18 +112,7 @@ jobs:
         env:
           CONFIG: ${{ matrix.config }}
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq bubblewrap
-          if ! bwrap --unshare-user --ro-bind / / -- true; then
-            # Allow just bubblewrap to create its sandbox on the ephemeral runner.
-            sudo apparmor_parser -r <<'PROFILE'
-          abi <abi/4.0>,
-          include <tunables/global>
-          profile weak-units-bwrap /usr/bin/bwrap flags=(unconfined) {
-            userns,
-          }
-          PROFILE
-          fi
+          bash scripts/prepare-comparator.sh
           work=$(mktemp -d)
           git archive HEAD | tar -x -C "$work"
           "$work/scripts/compare.sh" "$CONFIG"

@@ -12,6 +12,7 @@ and can be read off through any presentation preserving nondegeneracy.
 -/
 namespace WeakUnits.Theta
 
+/-- A small category of shapes with a chosen terminal point. -/
 structure Cat where
   Obj : Type
   hom : Obj → Obj → Type
@@ -55,6 +56,7 @@ end WeakUnits.Theta
 
 namespace WeakUnits.Theta.Site
 
+/-- A contravariant diagram of sets. -/
 structure SetPre (C : Cat) where
   obj : C.Obj → Type
   res : ∀ {x y}, C.hom x y → obj y → obj x
@@ -76,9 +78,11 @@ end WeakUnits.Theta.Site
 namespace WeakUnits.Theta
 open Site
 
+/-- A split epimorphism, given by the existence of a section. -/
 def Split {C : Cat} {x y} (p : C.hom x y) : Prop :=
   ∃ s, C.mul s p = C.unit y
 
+/-- Shapes have arrows between them, nontrivial collapses decrease size, and sections determine split maps. -/
 structure Collapse (C : Cat) (S : Support C) : Prop where
   connected : ∀ x y, Nonempty (C.hom x y)
   lower : ∀ {x y} {f : C.hom x y}, Split f → S.size y ≤ S.size x
@@ -95,10 +99,12 @@ variable {C : Cat} {S : Support C} (H : Collapse C S) {x y z : C.Obj} {X : SetPr
 def Nondegenerate (S : Support C) (X : SetPre C) {x : C.Obj} (a : X.obj x) : Prop :=
   ∀ {y} (p : C.hom x y), Split p → ∀ b, X.res p b = a → S.size x ≤ S.size y
 
+/-- Every section is obtained by a split collapse from a nondegenerate section. -/
 theorem decompose (a : X.obj x) :
     ∃ (y : C.Obj) (p : C.hom x y) (b : X.obj y), Split p ∧ Nondegenerate S X b ∧ X.res p b = a := by sorry
 
 include H in
+/-- The reduced shape, collapse and nondegenerate section are unique. -/
 theorem unique {p : C.hom x y} {q : C.hom x z} {a : X.obj y} {b : X.obj z}
     (hp : Split p) (hq : Split q) (ha : Nondegenerate S X a) (hb : Nondegenerate S X b)
     (e : X.res p a = X.res q b) : y = z ∧ HEq p q ∧ HEq a b := by sorry
@@ -116,6 +122,7 @@ the same collapse as the underlying map to its source. -/
 def Preserves (S : Support C) {z} (a : X.obj z) : Prop :=
   ∀ {x} (f : C.hom x z), Nondegenerate S (yo z) f → Nondegenerate S X (X.res f a)
 
+/-- A presentation through a dimension-preserving section factors through the same collapse. -/
 theorem same_collapse (H : Collapse C S) {x y z} {a : X.obj z}
     (P : Preserves (X := X) S a) {p : C.hom x y} {b : X.obj y}
     (hp : Split p) (hb : Nondegenerate S X b) (f : C.hom x z)

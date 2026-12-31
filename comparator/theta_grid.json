@@ -2,7 +2,9 @@
   "challenge_module": "ThetaGridChallenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "WeakUnits.Theta.Direct.theta_grid"
+    "WeakUnits.Theta.Direct.theta_grid",
+    "WeakUnits.Theta.Direct.recursive_models",
+    "WeakUnits.Theta.Positive.Rect.Direct.grid_models"
   ],
   "permitted_axioms": [
     "propext",

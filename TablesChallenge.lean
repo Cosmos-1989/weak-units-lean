@@ -13,7 +13,9 @@ structure Arrow (m n : Nat) where
   mono : ∀ i j hi hj, i ≤ j → atV i hi ≤ atV j hj
 namespace Arrow
 variable {m n : Nat}
+/-- Image of the initial vertex. -/
 def first (f : Arrow m n) := f.atV 0 (Nat.zero_le _)
+/-- The image of the final vertex. -/
 def last (f : Arrow m n) := f.atV m (Nat.le_refl _)
 end Arrow
 end WeakUnits.Pasting
@@ -21,15 +23,19 @@ end WeakUnits.Pasting
 namespace WeakUnits.Theta
 open Pasting (Arrow)
 variable {m n : Nat}
+/-- The image of the source interval i traverses the target interval j. -/
 def Cross (f : Arrow m n) (i : Fin m) (j : Fin n) : Prop :=
   f.atV i.val (Nat.le_of_lt i.isLt) ≤ j.val ∧ j.val < f.atV (i.val + 1) i.isLt
 namespace Support.Ordinal
+/-- An ordinal map is active when it preserves both endpoints. -/
 def Active (f : Arrow m n) : Prop := f.first = 0 ∧ f.last = n
 end Support.Ordinal
 namespace Positive
+/-- A strictly increasing ordinal map. -/
 def Increasing (f : Arrow m n) :=
   ∀ i j hi hj, i < j → f.atV i hi < f.atV j hj
 namespace Increasing
+/-- A strictly increasing map crosses a nonempty interval at each step. -/
 theorem step {f : Arrow m n} (h : Increasing f) (i : Fin m) :
     f.atV i.val (Nat.le_of_lt i.isLt) < f.atV (i.val+1) i.isLt :=
   h _ _ _ _ (Nat.lt_succ_self _)
@@ -86,6 +92,7 @@ def initial (directions : Nat := 4) : Signature PUnit.{u+1} 0 directions where
   triple h := False.elim h
   rect _ h := False.elim h
 
+/-- A set viewed as a layer of objects. -/
 def objects (O : Type u) (directions : Nat := 4) : Layer (initial directions) where
   X _ := O
   op h := False.elim h
@@ -107,11 +114,13 @@ inductive Join : Fin directions → A.Ends → A.Ends → A.Ends → Prop
   | top {i : Fin directions} (hi : i.val = d) {a} (x y z : A.X a) :
     Join i ⟨a,x,y⟩ ⟨a,y,z⟩ ⟨a,x,z⟩
 
+/-- Every admissible direction lies below the next dimension. -/
 theorem bound {i a b c} (p : A.Join i a b c) : i.val < d+1 := by
   cases p with
   | low p => exact Nat.lt_succ_of_lt (S.below p)
   | top h => exact Nat.lt_succ_of_le (Nat.le_of_eq h)
 
+/-- Two composable boundaries have a unique composite boundary. -/
 theorem unique {i a b c f} (p : A.Join i a b c) (q : A.Join i a b f) : c = f := by
   cases p with
   | low p =>
@@ -123,6 +132,7 @@ theorem unique {i a b c f} (p : A.Join i a b c) (q : A.Join i a b f) : c = f := 
     | low q => exact (Nat.ne_of_lt (S.below q) h).elim
     | top => rfl
 
+/-- A composable triple of boundaries admits both bracketings with the same result. -/
 theorem triple {i a b c e f} (ab : A.Join i a b e) (bc : A.Join i b c f) :
     ∃ g, A.Join i e c g ∧ A.Join i a f g := by
   cases ab with
@@ -142,6 +152,7 @@ theorem triple {i a b c e f} (ab : A.Join i a b e) (bc : A.Join i b c f) :
     | low q => exact (Nat.ne_of_lt (S.below q) h).elim
     | top => exact ⟨_,.top h _ _ _,.top h _ _ _⟩
 
+/-- Both compositions of a matching rectangle produce the same boundary. -/
 theorem rect {i j a b c e f g h l} (ij : i < j) (ab : A.Join j a b f)
     (ce : A.Join j c e g) (ac : A.Join i a c h) (be : A.Join i b e l) :
     ∃ k, A.Join i f g k ∧ A.Join j h l k := by
@@ -177,6 +188,7 @@ theorem rect {i j a b c e f g h l} (ij : i < j) (ab : A.Join j a b f)
           cases S.unique r s
           exact ⟨_,.low r _ _ _ _,.top h _ _ _⟩
 
+/-- The signature on pairs of parallel cells. -/
 def next : Signature A.Ends (d+1) directions :=
   ⟨A.Join,A.bound,A.unique,A.triple,A.rect⟩
 
@@ -205,9 +217,11 @@ inductive Eqn : ∀ {a}, Term S G a → Term S G a → Prop
       (x : Term S G a) (y : Term S G b) (z : Term S G c) (w : Term S G d) :
     Eqn (.mul r (.mul p x y) (.mul q z w)) (.mul u (.mul s x z) (.mul t y w))
 
+/-- Equality of formal composites modulo the strict laws. -/
 def laws (S : Signature B d directions) (G : B → Type u) (a : B) : Setoid (Term S G a) :=
   ⟨Eqn,⟨.same,.sym,.seq⟩⟩
 
+/-- The product on equivalence classes of terms. -/
 def node {i a b c} (p : S.P i a b c) :
     Quotient (laws S G a) → Quotient (laws S G b) → Quotient (laws S G c) :=
   Quotient.lift₂ (fun x y => Quotient.mk _ (.mul p x y))
@@ -226,6 +240,7 @@ def free (S : Signature B d directions) (G : B → Type u) : Layer S where
       exact Quotient.inductionOn₃ x y z fun _ _ _ =>
         Quotient.sound (Eqn.exchange ij p q r s t u _ _ _ w)
 
+/-- The class of an atomic term. -/
 def includeGen (S : Signature B d directions) {a} (x : G a) : (free S G).X a :=
   Quotient.mk (laws S G a) (.gen x)
 end WeakUnits.Cells
@@ -244,17 +259,23 @@ inductive Product (A : Layer S) (i : Fin 4) : Piece A → Piece A → Piece A �
   | join {a b c : B} (p : S.P i a b c) (x : A.X a) (y : A.X b) :
     Product A i ⟨a,x⟩ ⟨b,y⟩ ⟨c,A.op p x y⟩
 
+/-- Horizontal multiplication of pieces. -/
 abbrev H (a b c : Piece A) := Product A 0 a b c
+/-- Vertical multiplication of pieces. -/
 abbrev Vt (a b c : Piece A) := Product A 1 a b c
 
 namespace Piece
 variable {L : Layer A.next}
+/-- The source cell with its boundary. -/
 abbrev src (x : Piece L) : Piece A := ⟨x.wall.wall,x.wall.src⟩
+/-- The target cell with its boundary. -/
 abbrev tgt (x : Piece L) : Piece A := ⟨x.wall.wall,x.wall.tgt⟩
 end Piece
+/-- A two-dimensional term with its boundary. -/
 abbrev Tile (G : U.Ends → Type) := Piece (free U.next G)
 variable {G : U.Ends → Type}
 namespace Tile
+/-- A single generating box as a tile. -/
 abbrev symbol {w : U.Ends} (g : G w) : Tile G := ⟨w,includeGen U.next g⟩
 end Tile
 
@@ -266,16 +287,19 @@ structure Widths (U : Layer (objects O).next) where
   cut : ∀ {x y u v z}, H x y z → H u v z → len x = len u → x = u ∧ y = v
 
 variable (D : Widths U)
+/-- An assignment of a natural number to each generator. -/
 structure Weight (G : U.Ends → Type) where
   onGen : ∀ {w}, G w → Nat
 
 namespace Weight
 variable (W : Weight G) {w : U.Ends}
 
+/-- Add the generator weights over a formal expression. -/
 def raw : ∀ {a}, Term U.next G a → Nat
   | _,.gen g => W.onGen g
   | _,.mul _ x y => raw x + raw y
 
+/-- The weight is invariant under the defining equations. -/
 theorem invariant {r s : Term U.next G w} (q : Eqn r s) : W.raw r = W.raw s := by
   induction q with
   | same => rfl
@@ -285,12 +309,15 @@ theorem invariant {r s : Term U.next G w} (q : Eqn r s) : W.raw r = W.raw s := b
   | assoc => exact Nat.add_assoc _ _ _
   | exchange => exact Nat.add_add_add_comm _ _ _ _
 
+/-- The total weight of a tile, independent of its presentation. -/
 def count (x : Tile G) : Nat := Quotient.lift W.raw (fun _ _ h => W.invariant h) x.val
 end Weight
 
+/-- Assign weight zero to unary boxes and one to all other boxes. -/
 def branches (G : U.Ends → Type) : Weight G where
   onGen g := if D.len (Tile.symbol g).src = 1 ∧ D.len (Tile.symbol g).tgt = 1 then 0 else 1
 
+/-- The number of branching boxes. -/
 abbrev number (x : Tile G) := (branches D G).count x
 
 namespace Tiling
@@ -307,19 +334,24 @@ structure Blocks (R : Tile G → Tile G → Tile G → Prop) (n : Nat) where
 namespace Blocks
 variable {R : Tile G → Tile G → Tile G → Prop}
 
+/-- The piece in the ith elementary interval. -/
 def single (s : Blocks R n) (i : Fin n) := s.get (Nat.lt_succ_self i.val) i.isLt
 
+/-- The composite over the whole nonempty string. -/
 def all (s : Blocks R n) (w : 0 < n) := s.get w (Nat.le_refl _)
 end Blocks
 
+/-- A positive number of columns with a positive height in each. -/
 structure Layout where
   width : Nat
   positive : 0 < width
   height : Fin width → Nat
   tall : ∀ i, 0 < height i
 
+/-- The layout has more than one slot. -/
 def Layout.proper (s : Layout) := 1 < s.width ∨ ∃ i, 1 < s.height i
 
+/-- A proper presentation by columns and rows with the given total composite. -/
 structure Table (x : Tile G) where
   layout : Layout
   proper : layout.proper
@@ -333,6 +365,7 @@ inductive SumTo (l u : Nat) (f : ∀ j, l ≤ j → j < u → Tile G) : Nat → 
   | first (h : l < u) : SumTo l u f (l+1) (f l (Nat.le_refl _) h)
   | extend {i x y} (p : l < i) (q : i < u) :
     SumTo l u f i x → H x (f i (Nat.le_of_lt p) q) y → SumTo l u f (i+1) y
+/-- A strictly increasing map of cuts preserving both endpoints. -/
 structure Select (m n : Nat) where
   map : Pasting.Arrow m n
   strict : Increasing map
@@ -347,6 +380,7 @@ structure Grouping (A B : Layout) where
 namespace Grouping
 variable {a b : Table x} (f : Grouping a.layout b.layout)
 
+/-- The vertical composite in a fine column that contributes to a given coarse row. -/
 def block (b : Table x) {L : Layout} (f : Grouping L b.layout)
     (i : Fin L.width) (k : Fin (L.height i)) (j : Nat)
     (p : f.outer.map.atV i.val (Nat.le_of_lt i.isLt) ≤ j)
@@ -355,6 +389,7 @@ def block (b : Table x) {L : Layout} (f : Grouping L b.layout)
   let g := f.inner i t ⟨p,q⟩
   (b.rows t).get (g.strict.step k) (g.map.bound _ k.isLt)
 
+/-- Each coarse tile equals the horizontal sum of its fine blocks. -/
 def Matches (a b : Table x) (f : Grouping a.layout b.layout) :=
   ∀ i k, SumTo (f.outer.map.atV i.val (Nat.le_of_lt i.isLt))
     (f.outer.map.atV (i.val+1) i.isLt) (block b f i k)
@@ -362,21 +397,26 @@ def Matches (a b : Table x) (f : Grouping a.layout b.layout) :=
 
 end Grouping
 
+/-- Existence of a grouping of the finer presentation giving the coarser one. -/
 def Refines (a b : Table x) := ∃ f, Grouping.Matches a b f
 
+/-- Some element has a least common upper bound with each element. -/
 def Centred {A : Type} (R : A → A → Prop) :=
   ∃ b, ∀ a, ∃ u, R a u ∧ R b u ∧ ∀ z, R a z → R b z → R u z
 
+/-- A proper vertical presentation of the tile into at least two rows. -/
 structure StringOf (x : Tile G) where
   len : Nat
   long : 1 < len
   rows : Blocks Vt len
   total : rows.all (Nat.lt_trans Nat.zero_lt_one long) = x
 
+/-- A subdivision of the rows preserving each coarse row composite. -/
 def ColumnRefines (a b : StringOf x) : Prop :=
   ∃ f : Select a.len b.len, ∀ i : Fin a.len,
     a.rows.single i = b.rows.get (f.strict.step i) (f.map.bound _ i.isLt)
 
+/-- View a vertical string as a single-column table. -/
 def asTable (a : StringOf x) : Table x where
   layout := ⟨1,Nat.zero_lt_one,fun _ => a.len,fun _ => Nat.lt_trans Nat.zero_lt_one a.long⟩
   proper := Or.inr ⟨0,a.long⟩
@@ -387,12 +427,14 @@ def asTable (a : StringOf x) : Table x where
   whole := rfl
   column _ := a.total.symm
 
+/-- Table refinement is a partial order. -/
 theorem order (D : Widths U) (x : Tile G) :
     (∀ a : Table x, Tiling.Refines a a) ∧
     (∀ a b c : Table x, Tiling.Refines a b → Tiling.Refines b c → Tiling.Refines a c) ∧
     (∀ a b : Table x, Tiling.Refines a b → Tiling.Refines b a → a = b) :=
   by sorry
 
+/-- The vertical strings embed with their order and exhaust the tables exactly when no horizontal split exists. -/
 theorem horizontal (D : Widths U) (x : Tile G) :
     Function.Injective (asTable (x := x)) ∧
     (∀ a b : StringOf x, Tiling.Refines (asTable a) (asTable b) ↔ ColumnRefines a b) ∧
@@ -400,11 +442,13 @@ theorem horizontal (D : Widths U) (x : Tile G) :
     (∀ a b, H a b x → Centred (Tiling.Refines (x := x))) := by
   sorry
 
+/-- A composite with at most one branch admits a table with a least common refinement with every table. -/
 theorem small_joins (D : Widths U) (x : Tile G)
     (a : ¬ ∃ g : G x.wall, includeGen U.next g = x.val) (v : number D x ≤ 1) :
     Centred (Tiling.Refines (x := x)) := by
   sorry
 
+/-- For an unsplittable composite with at most one branch the same holds for vertical strings. -/
 theorem strings_centred (D : Widths U) (x : Tile G) (h : ∀ a b, ¬ H a b x)
     (a : ¬ ∃ g : G x.wall, includeGen U.next g = x.val) (v : number D x ≤ 1) :
     Centred (ColumnRefines (x := x)) := by

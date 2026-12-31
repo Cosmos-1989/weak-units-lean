@@ -17,9 +17,10 @@ inductive Path (G : Graph A) : A → A → Prop
   | step {a b} : G.edge a b → Path G a b
   | rev {a b} : Path G a b → Path G b a
   | concat {a b c} : Path G a b → Path G b c → Path G a c
-def classes (G : Graph A) : Setoid A :=
+/-- The equivalence relation of connection by edge paths. -/ def classes (G : Graph A) : Setoid A :=
   ⟨Path G,fun a => .step (G.deg a),.rev,.concat⟩
-abbrev Pi (G : Graph A) := Quotient (classes G)
+/-- Connected components of a graph. -/ abbrev Pi (G : Graph A) := Quotient (classes G)
+/-- An edge-preserving map carries paths to paths. -/
 theorem Path.map {G : Graph A} {H : Graph D} {a b}
     (f : A → D) (h : ∀ a b, G.edge a b → H.edge (f a) (f b))
     (p : Path G a b) : Path H (f a) (f b) := by
@@ -71,6 +72,7 @@ structure PartialMap (A : Sub X) (Z : Simp) where
   val : ∀ {m} (x : X.obj m), A.has x → Z.obj m
   natural : ∀ {k m} (f : Arrow k m) (x : X.obj m) (h : A.has x),
     val (X.act f x) (A.stable f h) = Z.act f (val x h)
+/-- Partial maps agree if they agree simplex by simplex. -/
 theorem PartialMap.ext {f g : PartialMap A Z}
     (e : ∀ {m} (x : X.obj m) (h : A.has x), f.val x h = g.val x h) : f = g := by
   cases f; cases g; dsimp at e
@@ -92,28 +94,32 @@ def const (i : Fin 2) (n : Nat) : Arrow n 1 where
   bound _ _ := Nat.le_of_lt_succ i.isLt
   mono _ _ _ _ _ := Nat.le_refl _
 end Cylinder
+/-- Every square against the given inclusion has a diagonal filler. -/
 def Lifts (p : Map K L) (h : Below A B) : Prop :=
   ∀ (a : PartialMap A K) (b : PartialMap B L), a.post p = b.restr h →
     ∃ s : PartialMap B K, s.restr h = a ∧ s.post p = b
+/-- The right lifting property against all inclusions of simplicial subsets. -/
 def TrivialFibration {X Y : Simp} (p : Map X Y) :=
   ∀ {Z : Simp} {U V : Sub Z} (u : Below U V), Lifts p u
-def discrete (D : Type) : Simp where
+/-- The constant simplicial set on D. -/ def discrete (D : Type) : Simp where
   obj _ := D
   act _ := id
   ident _ := rfl
   comp _ _ _ := rfl
 open Components
+/-- Equality of ordinal maps is determined by their vertex values. -/
 theorem Arrow.ext {m n} {f g : Arrow m n} (e : ∀ i h, f.atV i h = g.atV i h) : f = g := by
   cases f
   cases g
   dsimp at e
   cases funext fun i => funext (e i)
   rfl
-def Arrow.first {m n} (f : Arrow m n) := f.atV 0 (Nat.zero_le _)
-def Arrow.pick {n} (i : Fin (n+1)) : Arrow 0 n :=
+/-- The image of the initial vertex. -/ def Arrow.first {m n} (f : Arrow m n) := f.atV 0 (Nat.zero_le _)
+/-- The map selecting one vertex of an ordinal. -/ def Arrow.pick {n} (i : Fin (n+1)) : Arrow 0 n :=
   ⟨fun _ _ => i.val,fun _ _ => Nat.le_of_lt_succ i.isLt,fun _ _ _ _ _ => Nat.le_refl _⟩
-def Arrow.drop (n) : Arrow n 0 :=
+/-- The unique ordinal map to [0]. -/ def Arrow.drop (n) : Arrow n 0 :=
   ⟨fun _ _ => 0,fun _ _ => Nat.le_refl 0,fun _ _ _ _ _ => Nat.le_refl _⟩
+/-- The edge from the initial vertex to the chosen vertex. -/
 def Arrow.fromZero {n} (i : Fin (n+1)) : Arrow 1 n where
   atV j _ := if j = 0 then 0 else i.val
   bound _ _ := by split; exact Nat.zero_le _; exact Nat.le_of_lt_succ i.isLt
@@ -124,24 +130,30 @@ def Arrow.fromZero {n} (i : Fin (n+1)) : Arrow 1 n where
       cases k with
       | zero => exact (Nat.not_succ_le_zero _ h).elim
       | succ k => exact Nat.le_refl _
+/-- Selecting the sole vertex of [0] is the identity. -/
 theorem Arrow.zero : pick (0 : Fin 1) = ident 0 :=
   Arrow.ext fun _ h => (Nat.eq_zero_of_le_zero h).symm
+/-- The reflexive graph on vertices given by one-simplices. -/
 def Simp.edges (X : Simp) : Components.Graph (X.obj 0) where
   edge a b := ∃ z : X.obj 1, X.act (Cylinder.const 0 0) z = a ∧ X.act (Cylinder.const 1 0) z = b
   deg a := ⟨X.act (Arrow.drop 1) a, by
     rw [X.comp]; exact (congrArg (fun u => X.act u a) Arrow.zero).trans (X.ident a), by
     rw [X.comp]; exact (congrArg (fun u => X.act u a) Arrow.zero).trans (X.ident a)⟩
-abbrev Simp.components (X : Simp) := Components.Pi X.edges
+/-- Components of the graph of vertices and edges. -/ abbrev Simp.components (X : Simp) := Components.Pi X.edges
+/-- The component containing a vertex. -/
 def Simp.cls (X : Simp) (x : X.obj 0) : X.components := Quotient.mk (classes X.edges) x
+/-- Every vertex of a simplex lies in the component of the initial vertex. -/
 theorem Simp.same (X : Simp) (x : X.obj n) (i : Fin (n+1)) :
     X.cls (X.act (Arrow.pick i) x) = X.cls (X.act (Arrow.pick 0) x) := by
   symm
   exact Quotient.sound (Path.step (G := X.edges)
     ⟨X.act (Arrow.fromZero i) x,X.comp _ _ _,X.comp _ _ _⟩)
+/-- Send a simplex to its component in a discrete simplicial set. -/
 def Simp.quotient (X : Simp) : Map X (discrete X.components) where
   app x := X.cls (X.act (Arrow.pick 0) x)
   natural f x := (congrArg X.cls (X.comp (Arrow.pick 0) f x)).trans
     (X.same x ⟨f.first,Nat.lt_succ_of_le (f.bound _ _)⟩)
+/-- The induced function on connected components. -/
 def Map.components (p : Map X Y) : X.components → Y.components :=
   Quotient.lift (fun x => Y.cls (p.app x)) fun _ _ g => Quotient.sound (Path.map
     (G := X.edges) (H := Y.edges) p.app (by
@@ -151,7 +163,7 @@ end WeakUnits.Pasting
 
 namespace WeakUnits.Theta
 open WeakUnits.Pasting
-structure Cat where
+/-- A small category of shapes with a chosen terminal point. -/ structure Cat where
   Obj : Type
   hom : Obj → Obj → Type
   unit : ∀ x, hom x x
@@ -198,7 +210,7 @@ structure Pre (C : Cat) where
 end WeakUnits.Theta
 
 namespace WeakUnits.Theta.Site
-structure SetPre (C : Cat) where
+/-- A contravariant diagram of sets. -/ structure SetPre (C : Cat) where
   obj : C.Obj → Type
   res : ∀ {x y}, C.hom x y → obj y → obj x
   ident : ∀ {x} (t : obj x), res (C.unit x) t = t
@@ -211,24 +223,26 @@ def yo {C : Cat} (x : C.Obj) : SetPre C where
   res := C.mul
   ident := C.left
   comp f g t := (C.assoc f g t).symm
-structure NatMap (X Y : SetPre C) where
+/-- A map of set-valued presheaves. -/ structure NatMap (X Y : SetPre C) where
   app : ∀ {x}, X.obj x → Y.obj x
   natural : ∀ {x y} (f : C.hom x y) (s : X.obj y), app (X.res f s) = Y.res f (app s)
-structure Part (X : SetPre C) where
+/-- A family of sections closed under restriction. -/ structure Part (X : SetPre C) where
   has : ∀ {x}, X.obj x → Prop
   stable : ∀ {x y} (f : C.hom x y) {s : X.obj y}, has s → has (X.res f s)
+/-- The entire presheaf as a subpresheaf. -/
 def full (X : SetPre C) : Part X := ⟨fun _ => True, fun _ _ _ => trivial⟩
-def Below (A B : Part X) : Prop := ∀ {x} (s : X.obj x), A.has s → B.has s
+/-- Inclusion of subpresheaves. -/ def Below (A B : Part X) : Prop := ∀ {x} (s : X.obj x), A.has s → B.has s
 variable {A B D : Part X}
+/-- A natural labelling on a specified subpresheaf. -/
 structure Label (A : Part X) (K : SetPre C) where
   val : ∀ {x} (s : X.obj x), A.has s → K.obj x
   natural : ∀ {x y} (f : C.hom x y) (s : X.obj y) (h : A.has s),
     val (X.res f s) (A.stable f h) = K.res f (val s h)
 namespace Label
-def post (a : Label A K) (p : NatMap K L) : Label A L where
+/-- Apply a natural map to each label. -/ def post (a : Label A K) (p : NatMap K L) : Label A L where
   val x h := p.app (a.val x h)
   natural f x h := by rw [a.natural,p.natural]
-def restr (b : Label B K) (h : Below A B) : Label A K where
+/-- Restrict a labelling to a smaller domain. -/ def restr (b : Label B K) (h : Below A B) : Label A K where
   val x e := b.val x (h x e)
   natural f x e := b.natural f _ (h x e)
 end Label
@@ -237,17 +251,20 @@ def Lifts (p : NatMap K L) (h : Below A B) : Prop :=
   ∀ (a : Label A K) (b : Label B L), a.post p = b.restr h →
     ∃ s : Label B K, s.restr h = a ∧ s.post p = b
 variable {Y₀ : Pasting.Simp} {U V : Pasting.Sub Y₀}
+/-- Maps from a fixed simplicial subset into each value of T. -/
 def power (T : Pre C) (V : Pasting.Sub Y₀) : SetPre C where
   obj x := Pasting.PartialMap V (T.obj x)
   res f s := s.post (T.act f)
   ident _ := Pasting.PartialMap.ext fun _ _ => T.ident _
   comp f g _ := Pasting.PartialMap.ext fun _ _ => T.comp f g _
+/-- Restrict the simplicial parameter of a family. -/
 def test (T : Pre C) (u : Pasting.Below U V) : NatMap (power T V) (power T U) where
   app s := Pasting.PartialMap.restr s u
   natural _ _ := rfl
-def Exact (T : Pre C) (A B : Part X) : Prop :=
+/-- The inclusion A ⊆ B induces a trivial fibration on maps into T. -/ def Exact (T : Pre C) (A B : Part X) : Prop :=
   ∃ h : Below A B, ∀ {Y : Pasting.Simp} {U V : Pasting.Sub Y} (u : Pasting.Below U V),
     Lifts (test T u) h
+/-- Existence and uniqueness of extensions to the larger subpresheaf. -/
 structure UniqueOn (K : SetPre C) (A B : Part X) : Prop where
   inc : Below A B
   onto : ∀ p : Label A K, ∃ q : Label B K, q.restr inc = p
@@ -257,7 +274,7 @@ end WeakUnits.Theta.Site
 namespace WeakUnits.Theta
 open Site
 variable {C : Cat}
-def Pre.pi (X : Pre C) : SetPre C where
+/-- The presheaf of connected components. -/ def Pre.pi (X : Pre C) : SetPre C where
   obj x := (X.obj x).components
   res f := (X.act f).components
   ident c := Quotient.inductionOn c fun _ => congrArg (X.obj _).cls (X.ident _)

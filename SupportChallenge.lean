@@ -53,6 +53,7 @@ structure PartialMap (A : Sub X) (Z : Simp) where
   val : ∀ {m} (x : X.obj m), A.has x → Z.obj m
   natural : ∀ {k m} (f : Arrow k m) (x : X.obj m) (h : A.has x),
     val (X.act f x) (A.stable f h) = Z.act f (val x h)
+/-- Partial maps agree if they agree simplex by simplex. -/
 theorem PartialMap.ext {f g : PartialMap A Z}
     (e : ∀ {m} (x : X.obj m) (h : A.has x), f.val x h = g.val x h) : f = g := by
   cases f; cases g; dsimp at e
@@ -104,6 +105,7 @@ end WeakUnits.Pasting
 namespace WeakUnits.Theta
 open WeakUnits.Pasting
 
+/-- A small category of shapes with a chosen terminal point. -/
 structure Cat where
   Obj : Type
   hom : Obj → Obj → Type
@@ -155,6 +157,7 @@ end WeakUnits.Theta
 
 namespace WeakUnits.Theta.Site
 
+/-- A contravariant diagram of sets. -/
 structure SetPre (C : Cat) where
   obj : C.Obj → Type
   res : ∀ {x y}, C.hom x y → obj y → obj x
@@ -171,20 +174,25 @@ def yo {C : Cat} (x : C.Obj) : SetPre C where
   ident := C.left
   comp f g t := (C.assoc f g t).symm
 
+/-- A map of set-valued presheaves. -/
 structure NatMap (X Y : SetPre C) where
   app : ∀ {x}, X.obj x → Y.obj x
   natural : ∀ {x y} (f : C.hom x y) (s : X.obj y), app (X.res f s) = Y.res f (app s)
 
+/-- A family of sections closed under restriction. -/
 structure Part (X : SetPre C) where
   has : ∀ {x}, X.obj x → Prop
   stable : ∀ {x y} (f : C.hom x y) {s : X.obj y}, has s → has (X.res f s)
 
+/-- The entire presheaf as a subpresheaf. -/
 def full (X : SetPre C) : Part X := ⟨fun _ => True, fun _ _ _ => trivial⟩
 
+/-- Inclusion of subpresheaves. -/
 def Below (A B : Part X) : Prop := ∀ {x} (s : X.obj x), A.has s → B.has s
 
 variable {A B D : Part X}
 
+/-- A natural labelling on a specified subpresheaf. -/
 structure Label (A : Part X) (K : SetPre C) where
   val : ∀ {x} (s : X.obj x), A.has s → K.obj x
   natural : ∀ {x y} (f : C.hom x y) (s : X.obj y) (h : A.has s),
@@ -192,10 +200,12 @@ structure Label (A : Part X) (K : SetPre C) where
 
 namespace Label
 
+/-- Apply a natural map to each label. -/
 def post (a : Label A K) (p : NatMap K L) : Label A L where
   val x h := p.app (a.val x h)
   natural f x h := by rw [a.natural,p.natural]
 
+/-- Restrict a labelling to a smaller domain. -/
 def restr (b : Label B K) (h : Below A B) : Label A K where
   val x e := b.val x (h x e)
   natural f x e := b.natural f _ (h x e)
@@ -209,16 +219,19 @@ def Lifts (p : NatMap K L) (h : Below A B) : Prop :=
 
 variable {Y₀ : Pasting.Simp} {U V : Pasting.Sub Y₀}
 
+/-- Maps from a fixed simplicial subset into each value of T. -/
 def power (T : Pre C) (V : Pasting.Sub Y₀) : SetPre C where
   obj x := Pasting.PartialMap V (T.obj x)
   res f s := s.post (T.act f)
   ident _ := Pasting.PartialMap.ext fun _ _ => T.ident _
   comp f g _ := Pasting.PartialMap.ext fun _ _ => T.comp f g _
 
+/-- Restrict the simplicial parameter of a family. -/
 def test (T : Pre C) (u : Pasting.Below U V) : NatMap (power T V) (power T U) where
   app s := Pasting.PartialMap.restr s u
   natural _ _ := rfl
 
+/-- The inclusion A ⊆ B induces a trivial fibration on maps into T. -/
 def Exact (T : Pre C) (A B : Part X) : Prop :=
   ∃ h : Below A B, ∀ {Y : Pasting.Simp} {U V : Pasting.Sub Y} (u : Pasting.Below U V),
     Lifts (test T u) h

@@ -71,11 +71,13 @@ inductive Join : Fin directions → A.Ends → A.Ends → A.Ends → Prop
   | top {i : Fin directions} (hi : i.val = d) {a} (x y z : A.X a) :
     Join i ⟨a,x,y⟩ ⟨a,y,z⟩ ⟨a,x,z⟩
 
+/-- Every admissible direction lies below the next dimension. -/
 theorem bound {i a b c} (p : A.Join i a b c) : i.val < d+1 := by
   cases p with
   | low p => exact Nat.lt_succ_of_lt (S.below p)
   | top h => exact Nat.lt_succ_of_le (Nat.le_of_eq h)
 
+/-- Two composable boundaries have a unique composite boundary. -/
 theorem unique {i a b c f} (p : A.Join i a b c) (q : A.Join i a b f) : c = f := by
   cases p with
   | low p =>
@@ -87,6 +89,7 @@ theorem unique {i a b c f} (p : A.Join i a b c) (q : A.Join i a b f) : c = f := 
     | low q => exact (Nat.ne_of_lt (S.below q) h).elim
     | top => rfl
 
+/-- A composable triple of boundaries admits both bracketings with the same result. -/
 theorem triple {i a b c e f} (ab : A.Join i a b e) (bc : A.Join i b c f) :
     ∃ g, A.Join i e c g ∧ A.Join i a f g := by
   cases ab with
@@ -106,6 +109,7 @@ theorem triple {i a b c e f} (ab : A.Join i a b e) (bc : A.Join i b c f) :
     | low q => exact (Nat.ne_of_lt (S.below q) h).elim
     | top => exact ⟨_,.top h _ _ _,.top h _ _ _⟩
 
+/-- Both compositions of a matching rectangle produce the same boundary. -/
 theorem rect {i j a b c e f g h l} (ij : i < j) (ab : A.Join j a b f)
     (ce : A.Join j c e g) (ac : A.Join i a c h) (be : A.Join i b e l) :
     ∃ k, A.Join i f g k ∧ A.Join j h l k := by
@@ -290,21 +294,25 @@ namespace WeakUnits.Cells
 universe u
 variable {B C : Type u} {d directions : Nat} {S : Signature B d directions} {T : Signature C d directions}
 variable {X : Layer S}
+/-- Lower products of unit endomorphisms act as units on the product. -/
 def CompatibleUnits (Y : Layer X.next) (i : Fin directions) (h : i.val = d) (R : Parallel Y) : Prop :=
   ∀ {j a b c} (p : S.P j a b c) (x : X.X a) (y : X.X b)
     (e : Hom Y x x) (f : Hom Y y y), Acts Y i h R e → Acts Y i h R f →
       Acts Y i h R (x := X.op p x y) (Y.op (.low p x x y y) e f)
+/-- Identity classes exist and lower products preserve acting units. -/
 structure Coherent (A : Four) : Prop where
   has : A.IdentityClasses
   inTwo : CompatibleUnits A.two 1 rfl A.rel2
   inThree : CompatibleUnits A.three 2 rfl A.rel3
   inFour : CompatibleUnits A.four 3 rfl A.equal4
 
+/-- A product-preserving map of layers over a given map of boundaries. -/
 structure Step (f : FaceMap S T) (X : Layer S) (Y : Layer T) where
   val : ∀ a, X.X a → Y.X (f.map a)
   mult : Preserves X (f.pull Y) val
 namespace Step
 variable {f : FaceMap S T} {X : Layer S} {Y : Layer T}
+/-- The induced map on parallel pairs. -/
 def next (p : Step f X Y) : FaceMap X.next Y.next where
   map a := ⟨f.map a.wall,p.val _ a.src,p.val _ a.tgt⟩
   joint := by
@@ -318,8 +326,10 @@ def next (p : Step f X Y) : FaceMap X.next Y.next where
       exact .low (f.joint r) _ _ _ _
     | top hi => exact .top hi _ _ _
 end Step
+/-- A function as a map in degree zero. -/
 def onObjects (f : B → C) : Step (FaceMap.ident initial) (objects B) (objects C) := ⟨fun _ => f,fun h => False.elim h⟩
 /-! ## Strict maps and the recursive tests for preserving units and detecting equivalences -/
+/-- A map on objects and cells preserving every boundary and product. -/
 structure StrictMap (A B : Four) where
   obj : A.O → B.O
   one : Step (onObjects obj).next A.one B.one
@@ -328,12 +338,14 @@ structure StrictMap (A B : Four) where
   four : Step three.next A.four B.four
 namespace StrictMap
 variable {A B C : Four.{u}}
+/-- The layer map carries each endomorphism acting as a unit to one acting as a unit. -/
 def Keeps {B C : Type u} {d directions : Nat} {S : Signature B d directions} {T : Signature C d directions}
     {b : FaceMap S T} {X : Layer S} {Y : Layer T}
     {U : Layer X.next} {V : Layer Y.next} (p : Step b X Y) (q : Step p.next U V)
     (i : Fin directions) (h : i.val = d) (R : Parallel U) (R' : Parallel V) : Prop :=
   ∀ a (x : X.X a) (e : Hom U x x), Acts U i h R e →
     Acts V i h R' (x := p.val a x) (q.val _ e)
+/-- The four unit preservation tests for a strict functor. -/
 structure Unital (f : StrictMap A B) : Prop where
   one : Keeps (onObjects f.obj) f.one 0 rfl A.rel1 B.rel1
   two : Keeps f.one f.two 1 rfl A.rel2 B.rel2
@@ -349,6 +361,7 @@ def HasPreimage {B C : Type u} {d w : Nat} {S : Signature B d w} {T : Signature 
     (i : Fin w) (h : i.val = d) (R' : Parallel V) : Prop :=
   ∀ a (x : X.X a), ∃ s : Hom U x x, Acts V i h R' (x := p.val a x) (q.val _ s)
 
+/-- Every image cell has an endomorphism preimage that acts as a unit in the target. -/
 structure LocalUnits (f : StrictMap A B) : Prop where
   one : HasPreimage (onObjects f.obj) f.one 0 rfl B.rel1
   two : HasPreimage f.one f.two 1 rfl B.rel2
@@ -366,11 +379,13 @@ namespace WeakUnits.Cells
 universe u
 variable {B C E : Type u} {d directions : Nat} {S : Signature B d directions}
     {T : Signature C d directions} {U : Signature E d directions}
+/-- Composition of changes of boundary. -/
 def FaceMap.seq (f : FaceMap S T) (g : FaceMap T U) : FaceMap S U :=
   ⟨fun x => g.map (f.map x),fun h => g.joint (f.joint h)⟩
 
 namespace Step
 variable {f : FaceMap S T} {g : FaceMap T U} {X : Layer S} {Y : Layer T} {Z : Layer U}
+/-- Compose layer maps and their boundary maps in order. -/
 def seq (p : Step f X Y) (q : Step g Y Z) : Step (f.seq g) X Z where
   val a x := q.val _ (p.val a x)
   mult := by
@@ -379,6 +394,7 @@ def seq (p : Step f X Y) (q : Step g Y Z) : Step (f.seq g) X Z where
 end Step
 namespace StrictMap
 variable {A B C : Four.{u}}
+/-- Strict functor composition in execution order. -/
 def seq (p : StrictMap A B) (q : StrictMap B C) : StrictMap A C :=
   ⟨fun x => q.obj (p.obj x),p.one.seq q.one,p.two.seq q.two,
    p.three.seq q.three,p.four.seq q.four⟩
@@ -387,12 +403,14 @@ end WeakUnits.Cells
 
 namespace WeakUnits.Theta.Indexed
 open Cells
+/-- Surjectivity on objects and each fixed-boundary fibre through dimension three. -/
 structure HitsLower {A K : Four.{0}} (f : StrictMap A K) : Prop where
   obj : Function.Surjective f.obj
   one : ∀ w, Function.Surjective (f.one.val w)
   two : ∀ w, Function.Surjective (f.two.val w)
   three : ∀ w, Function.Surjective (f.three.val w)
 
+/-- Surjectivity below dimension four with bijective four-cell fibres. -/
 structure CoversAll {A V : Four.{0}} (f : StrictMap A V) : Prop extends HitsLower f where
   four : ∀ w, Function.Injective (f.four.val w) ∧ Function.Surjective (f.four.val w)
 end WeakUnits.Theta.Indexed
@@ -401,6 +419,7 @@ namespace WeakUnits.Cells.StrictMap
 open Theta.Indexed (CoversAll)
 variable {A B C : Four.{0}}
 
+/-- A strict pullback along a cover exists with the stated unit tests, and its base change is a cover. -/
 theorem pullback_cover (p : StrictMap A C) (q : StrictMap B C)
     (k : Unital p) (h : CoversAll q) :
     ∃ T : Four.{0}, ∃ (u : StrictMap T A) (v : StrictMap T B),

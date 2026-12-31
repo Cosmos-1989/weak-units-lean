@@ -52,10 +52,11 @@ def point (i : Fin (k+1)) : Delta 0 k := ⟨fun _ => i, fun _ _ _ => Fin.le_refl
 /-- The unique map to [0]. -/
 def drop (k : Nat) : Delta k 0 := ⟨fun _ => 0, fun _ _ _ => Fin.le_refl _⟩
 
-theorem ext {a b : Delta k l} (h : ∀ i, a.app i = b.app i) : a = b := by
+/-- An ordinal map is determined by its values. -/ theorem ext {a b : Delta k l} (h : ∀ i, a.app i = b.app i) : a = b := by
   cases a; cases b; cases funext h; rfl
+/-- Postcomposing with the identity leaves an ordinal map unchanged. -/
 @[simp] theorem comp_id (f : Delta k l) : f.comp (ident l) = f := rfl
-@[simp] theorem comp_drop (f : Delta k l) : f.comp (drop l) = drop k := rfl
+/-- All composites to the one-point ordinal agree. -/ @[simp] theorem comp_drop (f : Delta k l) : f.comp (drop l) = drop k := rfl
 end Delta
 
 /-- A horizontal multidegree, outer coordinate first. -/
@@ -85,15 +86,17 @@ def drop : {n : Nat} → (p : Shape n) → Op p (zero n)
   | 0, _ => ()
   | n+1, p => (Delta.drop p.1, drop (n := n) p.2)
 variable {n : Nat} {p q r : Shape n}
+/-- Precomposition by the identity leaves a multi-index map unchanged. -/
 @[simp] theorem id_comp (f : Op p q) : comp (ident p) f = f := by
   induction n with
   | zero => cases f; rfl
   | succ n ih => exact Prod.ext rfl (ih f.2)
+/-- Postcomposition by the identity leaves a multi-index map unchanged. -/
 @[simp] theorem comp_id (f : Op p q) : comp f (ident q) = f := by
   induction n with
   | zero => cases f; rfl
   | succ n ih => exact Prod.ext rfl (ih f.2)
-@[simp] theorem comp_drop (f : Op p q) : comp f (drop q) = drop p := by
+/-- Every map to the all-zero multi-index is the projection. -/ @[simp] theorem comp_drop (f : Op p q) : comp f (drop q) = drop p := by
   induction n with
   | zero => rfl
   | succ n ih => exact Prod.ext rfl (ih f.2)
@@ -104,6 +107,7 @@ def Agree : {n : Nat} → {p q : Shape n} → Op p q → Op p q → Prop
   | 0, _, _, _, _ => False
   | n+1, p, _, a, b => a.1 = b.1 ∧ (p.1 = 0 ∨ Agree (n := n) a.2 b.2)
 
+/-- The specified agreement of multi-index operators survives postcomposition. -/
 theorem Agree.post {a b : Op p q} (e : Agree a b) (c : Op q r) :
     Agree (comp a c) (comp b c) := by
   induction n with
@@ -141,6 +145,7 @@ def Good (X : Space n) {q l} (x : X.pt q l) : Prop :=
 /-- Every simplex has constant inner directions at horizontal vertices. -/
 def Globular (X : Space n) : Prop := ∀ {p k} (x : X.pt p k), Good X x
 
+/-- The agreement criterion defining good simplices is preserved by restriction. -/
 theorem Good.res {q l} {x : X.pt q l} (h : Good X x) {p k} (a : Op p q) (s : Delta k l) :
     Good X (X.res a s x) := by
   intro r m f g e t v
@@ -176,6 +181,7 @@ def Over (X : Space (n+1)) (a : Tuple X m) (x : X.pt (cons m p) k) : Prop :=
 
 variable {a : Tuple X m} {x : X.pt (cons m p) k}
 
+/-- Restricting a vertex equation gives the same equation at the new parameter. -/
 theorem Over.restrict (h : Over X a x) (i : Fin (m+1)) (b : Op q p) (s : Delta l k) :
     X.res (join (Delta.point i) b) s x =
       X.res (join (Delta.ident 0) (Op.drop q)) (Delta.drop l) (a i) := by
@@ -186,7 +192,7 @@ theorem Over.restrict (h : Over X a x) (i : Fin (m+1)) (b : Op q p) (s : Delta l
   rw [Op.comp_id,Op.comp_drop] at r
   exact r
 
-theorem Over.res (h : Over X a x) (b : Op q p) (s : Delta l k) :
+/-- Inner restriction preserves the prescribed outer tuple. -/ theorem Over.res (h : Over X a x) (b : Op q p) (s : Delta l k) :
     Over X a (X.res (join (Delta.ident m) b) s x) := by
   intro i
   rw [X.comp]
@@ -257,6 +263,7 @@ variable {k l t : Nat} {p : Shape n}
 /-- Operators that factor through the boundary of the target simplex. -/
 def Miss (d : Delta k l) : Prop := ∃ i, ∀ j, d.app j ≠ i
 
+/-- An omitted vertex stays omitted under precomposition. -/
 theorem Miss.pre {d : Delta k l} (h : Miss d) (s : Delta t k) : Miss (s.comp d) := by
   obtain ⟨i,e⟩ := h
   exact ⟨i,fun j => e _⟩
