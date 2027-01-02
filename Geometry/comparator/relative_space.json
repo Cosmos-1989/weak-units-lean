@@ -1,0 +1,13 @@
+{
+  "challenge_module": "RelativeSpaceChallenge",
+  "solution_module": "QuasicategorySolution",
+  "theorem_names": [
+    "WeakUnits.Geometry.RelativeTest.relative_space",
+    "WeakUnits.Geometry.RelativeTest.natural_space"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

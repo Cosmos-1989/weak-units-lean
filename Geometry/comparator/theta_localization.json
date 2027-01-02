@@ -2,7 +2,8 @@
   "challenge_module": "ThetaLocalizationChallenge",
   "solution_module": "QuasicategorySolution",
   "theorem_names": [
-    "WeakUnits.Geometry.DiagramCriterion.theta_localization"
+    "WeakUnits.Geometry.DiagramCriterion.theta_localization",
+    "WeakUnits.Geometry.DiagramCriterion.theta_full"
   ],
   "permitted_axioms": [
     "propext",

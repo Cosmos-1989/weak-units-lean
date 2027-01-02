@@ -8,7 +8,7 @@ permissions:
 jobs:
   geometry:
     runs-on: ubuntu-24.04
-    timeout-minutes: 200
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -29,7 +29,7 @@ jobs:
           use-github-cache: false
       - name: Audit geometry and replay the numbered results with three kernels
         run: ./Geometry/audit.sh --cache --results
-      - name: Check localization statements with Mathlib and Comparator
+      - name: Check geometric and localization statements with Mathlib and Comparator
         run: |
           bash scripts/prepare-comparator.sh
           python3 Geometry/compare.py

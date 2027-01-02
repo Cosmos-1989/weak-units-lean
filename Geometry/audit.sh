@@ -160,6 +160,41 @@ run_cmd do
           throwError "Missing independent statement for {label}: {filename}"
   unless routed == wanted do throwError "Guide and paper differ in order or numbering"
   logInfo m!"Verified {principals.size} principal declarations for {routed.size} numbered entries."
+  -- The two remarks count in the paper as well. A proof must have exactly
+  -- the declared, closed proposition as its type, with no further premises.
+  let mut checkedItems : Nat := 0
+  for label in wanted ++ #["Remark 5.3","Remark 9.3"] do
+    let [_, num] := label.splitOn " " | throwError "Malformed result {label}"
+    let suffix := num.replace "." "_"
+    let target := Name.str `WeakUnits.Paper ("item_" ++ suffix)
+    let proof := Name.str `WeakUnits.Paper ("check_" ++ suffix)
+    let some (.defnInfo prop) := env.find? target | throwError "Missing proposition {target}"
+    let some (.thmInfo result) := env.find? proof | throwError "Missing theorem {proof}"
+    unless prop.type == mkSort .zero && !prop.value.isConst && result.type.isConstOf target do
+      throwError "Expected {target} : Prop and {proof} : {target}"
+    let some ci := env.getModuleIdxFor? target | throwError "No module for {target}"
+    let some pi := env.getModuleIdxFor? proof | throwError "No module for {proof}"
+    let statementModule := env.header.moduleNames[ci.toNat]!.toString
+    let proofModule := env.header.moduleNames[pi.toNat]!.toString
+    unless statementModule.endsWith "Claims" && proofModule == statementModule.replace "Claims" "Checks" do
+      throwError "Separate statement and proof modules required for {label}"
+    selected := (selected.insert target).insert proof
+    checkedItems := checkedItems + 1
+  logInfo m!"Checked {checkedItems} closed paper propositions and their proof types, including both remarks."
+  -- Replay the actual comparison theorems alongside the library statements.
+  let mut configs := #[System.FilePath.mk "comparator.json"]
+  for f in ← (System.FilePath.mk "comparator").readDir do
+    if f.path.extension == some "json" then configs := configs.push f.path
+  let mut compared : Nat := 0
+  for cfg in configs do
+    let data ← ofExcept <| Json.parse (← IO.FS.readFile cfg)
+    let names : Array String ← ofExcept <| data.getObjValAs? (Array String) "theorem_names"
+    for name in names do
+      let n := name.toName
+      let some (.thmInfo _) := env.find? n | throwError "Missing comparison proof {n}"
+      selected := selected.insert n
+      compared := compared + 1
+  logInfo m!"Included {compared} comparison theorems from {configs.size} Geometry configurations."
   logInfo m!"Resolved {selected.size} distinct indexed declarations for replay."
   if (← IO.getEnv "WEAK_UNITS_REPLAY_RESULTS") == some "1" then
     let names := (selected.toArray.map Name.toString).qsort (· < ·)

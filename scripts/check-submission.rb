@@ -4,6 +4,10 @@
 require 'json'
 require 'yaml'
 require 'find'
+require 'digest'
+
+abort 'Usage: ruby scripts/check-submission.rb [main.tex]' if ARGV.size > 1
+manuscript = File.expand_path(ARGV.first) unless ARGV.empty?
 
 Dir.chdir(File.expand_path('..', __dir__))
 def check(condition, message)
@@ -84,7 +88,7 @@ def check_project(dir, solution)
     check(holes == cfg['theorem_names'].size && text.scan(/\bsorry\b/).size == holes,
           "Unexpected number of statement holes in #{source}")
     imports = text.scan(/^(?:public )?import (.+)$/).flatten
-    permitted = dir.empty? ? (imports == ['Std']) : imports.all? { |name| name.start_with?('Mathlib.') }
+    permitted = dir.empty? ? (imports == ['Std']) : imports.all? { |name| name == 'Std' || name.start_with?('Mathlib.') }
     check(!imports.empty? && permitted, "Unexpected imports in #{source}")
     lines = text.each_line.count
     bytes = text.bytesize
@@ -128,3 +132,53 @@ links.each do |path|
   check(!path.start_with?('/') && !path.include?('..') && File.file?(path), "Broken comparison link #{path}")
 end
 puts "Checked #{expected.size} entries and #{links.size} links in the semantic comparison."
+
+# Match the source anchors to the actual declarations for each paper number.
+check(numbered_rows('PAPER.md') == expected, 'Statement index differs in numbering or order')
+source_labels = []
+selections = {}
+Dir['{,Geometry/}comparator{,/*}.json'].each do |file|
+  config = JSON.parse(File.read(file))
+  prefix = file.start_with?('Geometry/') ? 'Geometry/' : ''
+  key = "#{prefix}#{config['challenge_module']}.lean"
+  selections[key] = config['theorem_names'].map { |name| name.split('.').last }
+end
+File.readlines('PAPER.md', encoding: 'UTF-8').select { |r| r.start_with?('| ') }.drop(2).each do |row|
+  label, pair, _, scope = row.chomp.split(' | ')
+  tex_label = pair[/\A`([a-z]+:[A-Za-z0-9_-]+)` · /, 1]
+  check(tex_label && !source_labels.include?(tex_label), "Missing or repeated source label for #{label}")
+  source_labels << tex_label
+  number = label.split.last.tr('.', '_')
+  anchors = pair.scan(/\[([a-z0-9_]+)\]\((Geometry\/Geometry\/[A-Za-z]+\.lean)#L(\d+)\)/)
+  check(anchors.size == 2, "Two source anchors required for #{label}")
+  %w[item check].each_with_index do |prefix, i|
+    name, path, line = anchors[i]
+    check(name == "#{prefix}_#{number}" && line.to_i > 0 && File.file?(path), "Wrong anchor for #{label}")
+    start = (i == 0 ? "def #{name} : Prop :=" : "theorem #{name} : item_#{number} :=")
+    actual = File.readlines(path, encoding: 'UTF-8')[line.to_i - 1]
+    check(actual && actual.start_with?(start), "Stale #{name} anchor in #{path}")
+  end
+  refs = scope.scan(/\[([A-Za-z0-9_]+)\]\(([^)]+)\)/)
+  check(!refs.empty?, "No independent comparison linked for #{label}")
+  refs.each do |short, path|
+    check(selections.fetch(path, []).include?(short), "Missing comparison selection for #{label}")
+  end
+end
+puts "Checked #{expected.size} pairs of statement and proof anchors and their comparison selections."
+
+# Version 1 numbers all seven kinds of statements with the theorem counter,
+# reset by each numbered section. This parser is specific to that TeX source.
+if manuscript
+  tex = File.read(manuscript, encoding: 'UTF-8').gsub("\r\n", "\n")
+  entries = []
+  tex.split(/^\s*\\section\{/).drop(1).each_with_index do |section, k|
+    pattern = /\\begin\{(theorem|lemma|proposition|corollary|definition|example|remark)\}(.*?)\\end\{\1\}/m
+    section.scan(pattern).each_with_index do |(kind, body), j|
+      entries << ["#{kind.capitalize} #{k+1}.#{j+1}", body[/\\label\{([^}]+)\}/, 1]]
+    end
+  end
+  check(entries == expected.zip(source_labels), 'TeX numbering or labels differ from PAPER.md')
+  check(Digest::SHA256.hexdigest(tex) == 'ddd936bb03d5766595870a947235e8d0fd443ee66d6e95f8465ac9e3cbd03e2e',
+        'The TeX content differs from the v1 source used to state the propositions')
+  puts "Checked the v1 manuscript digest and all #{entries.size} TeX labels."
+end

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "ProperSupportChallenge",
+  "solution_module": "QuasicategorySolution",
+  "theorem_names": [
+    "WeakUnits.Geometry.ProperSupport.lemma_5_1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

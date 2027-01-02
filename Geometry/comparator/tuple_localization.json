@@ -2,7 +2,8 @@
   "challenge_module": "TupleLocalizationChallenge",
   "solution_module": "QuasicategorySolution",
   "theorem_names": [
-    "WeakUnits.Geometry.DiagramCriterion.tuple_localization"
+    "WeakUnits.Geometry.DiagramCriterion.tuple_localization",
+    "WeakUnits.Geometry.DiagramCriterion.tuple_full"
   ],
   "permitted_axioms": [
     "propext",

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "SubdivisionSpaceChallenge",
+  "solution_module": "QuasicategorySolution",
+  "theorem_names": [
+    "WeakUnits.Geometry.Subdivision.SpaceTest.punctured_join"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

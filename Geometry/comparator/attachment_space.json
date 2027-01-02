@@ -1,0 +1,12 @@
+{
+  "challenge_module": "AttachmentSpaceChallenge",
+  "solution_module": "QuasicategorySolution",
+  "theorem_names": [
+    "WeakUnits.Geometry.AttachmentSpace.theorem_1_3"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

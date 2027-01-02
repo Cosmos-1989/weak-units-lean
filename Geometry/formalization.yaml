@@ -1,7 +1,13 @@
 version: "v0.4"
 project:
-  name: "Strict composition and weak units in dimension four — localization and the Tamsamani comparison"
+  name: "Strict composition and weak units in dimension four — geometry and localization"
   description: >-
+    The geometric comparisons cover the three stages of free attachment,
+    marked mapping spaces, labelled subdivisions, the punctured
+    nerve, proper inert supports, derived density and extension, path
+    obstructions, planar strings, the homology of the square example,
+    recognition of coherent labels, relative extensions and strict
+    comparisons of diagrams.
     The library constructs relative functors between strict four-categories
     with weak units, complete Segal theta spaces with truncated top homs,
     and Tamsamani diagrams. It also compares Tamsamani diagrams with complete
@@ -33,22 +39,24 @@ sources:
   - title: "Strict composition and weak units in dimension four"
     authors: ["Zhenyu Sun"]
     id: "https://hexagonmath.org/2612.01452v1"
-    location: "Version 1, https://doi.org/10.5281/zenodo.25134091, Sections 1, 7, 12–15"
+    location: "Version 1, https://doi.org/10.5281/zenodo.25134091, Sections 1, 4–5, 7–15"
     type: "paper"
     relationship: "adapts"
     license: "CC-BY-4.0"
     note: >-
+      The geometric statements use explicit sites, diagrams and nerve models.
       The general criterion isolates the diagram argument. Its three
       concrete applications construct the functors and their comparisons.
 related_formalizations: []
 status:
   scope: >-
-    Four configurations cover six statements. The general criterion and
-    its Mathlib formulations are complemented by independent comparisons
-    for Theorems 1.1 and 1.2, Lemma 13.1, Proposition 15.1 and Corollary 15.2.
-    The proof modules belong to this repository. The recursive source,
-    the prescribed realization and the ambient full images are compared
-    separately in the library. The parent project has additional selections.
+    Twenty-one configurations select thirty-four declarations counting
+    three strict nerve identities in each of two tests. The two full
+    target statements include the test on original vertices inside every
+    ambient localization. The geometric selections specify actual
+    realization maps, mapping spaces and integral homology groups.
+    PAPER.md in the parent project distinguishes the conclusions of the
+    numbered library proofs from the independent comparisons.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -76,9 +84,11 @@ fidelity:
     The identification with the prescribed marked realization is proved
     separately in Geometry.RecursiveSection. The strict isomorphism with
     the recursive source is proved in WeakUnits.DefinitionSevenIsomorphism.
-    The full subcategory comparison inside an ambient localization is a
-    library result. The selected target is presented by the relative category
-    of the specified fibrant truncated models.
+    The full target statements use the replete full simplicial subset of
+    the ambient localization. Identifications of finite order models with
+    strict presentation categories and of abstract attachment data with
+    free layers are separate library proofs.
+    In the localization statements the following conventions apply.
     Objects lie in Type 1, morphisms in Type, and the test targets are
     quasicategories in SSet.{1}. The walking isomorphism witnesses invertible
     transformations. Each localization map induces an equivalence of functor
@@ -89,11 +99,13 @@ review:
   status: "agent-reviewed"
   reviewers: ["OpenAI Codex (GPT-6)"]
   notes: >-
+    Separate readings of the numbered claims checked the models,
+    the hypotheses and the scope of the independent statements.
     The developing agent checked the directions of the comparison maps,
     the two diagram hypotheses and the role of cancellation. Human review
     of the translation has not been confirmed.
 alignment:
-  namespace: "WeakUnits.Geometry.DiagramCriterion"
+  namespace: "WeakUnits"
   statements:
     - source: "Section 13, passage from diagram comparisons to localizations"
       lean: "WeakUnits.Geometry.DiagramCriterion.from_diagrams"
@@ -152,3 +164,261 @@ alignment:
         are inverse. The independent statement uses the intrinsic source
         and tuple fibres. Geometry.DefinitionSevenCorollary identifies
         the composite with the functor on the recursive source.
+    - source: "Theorems 1.1 and 1.2"
+      lean: "WeakUnits.Geometry.DiagramCriterion.theta_full"
+      module: "Geometry.DirectFullTarget"
+      comparator_config: "Geometry/comparator/theta_localization.json"
+      status: "adapted"
+      note: >-
+        At every ambient localization the original vertices in the full target
+        are exactly the top-truncated ones. The labelled functor induces the
+        unique localization into this target over the ambient map. A section
+        carries labels on all five globes.
+    - source: "Proposition 15.1"
+      lean: "WeakUnits.Geometry.DiagramCriterion.tuple_full"
+      module: "Geometry.DirectFullTarget"
+      comparator_config: "Geometry/comparator/tuple_localization.json"
+      status: "adapted"
+      note: >-
+        For every finite height the target is a full simplicial subcategory in
+        any ambient localization. Membership on original vertices is equivalent
+        to the top discreteness test. The comparison factors uniquely as a
+        localization into it.
+    - source: "Lemma 4.1"
+      lean: "WeakUnits.Geometry.Subdivision.DiagramTest.subdivision_diagram"
+      module: "Geometry.SubdivisionDiagramTest"
+      comparator_config: "Geometry/comparator/subdivision_diagram.json"
+      status: "adapted"
+      note: >-
+        The isomorphism over the base identifies labelled rank presentations and
+        active maps with the Grothendieck construction. The statement takes
+        functorial event ancestry in a finite ambient set as input. The strict
+        charts supply it in the library.
+    - source: "Lemma 4.2"
+      lean: "WeakUnits.Geometry.Subdivision.SpaceTest.punctured_join"
+      module: "Geometry.SubdivisionSpaceTest"
+      comparator_config: "Geometry/comparator/subdivision_space.json"
+      status: "adapted"
+      note: >-
+        For finite orders with specified fibre minima the actual projection to
+        the categorical join is a homotopy equivalence after realization. Empty
+        factors give homeomorphisms. Strict presentations are identified
+        separately.
+    - source: "Proposition 4.3"
+      lean: "WeakUnits.Theta.GlobularTest.ProperNerve.proposition_4_3"
+      module: "Geometry.ProperNerveTest"
+      comparator_config: "Geometry/comparator/proper_nerve.json"
+      status: "adapted"
+      note: >-
+        For every positive-dimensional nongenerator of the free models the
+        realization of the ordinary nerve of its proper subdivision order is
+        contractible. The comparison with the category of presentations is in
+        the library.
+    - source: "Lemma 5.1"
+      lean: "WeakUnits.Geometry.ProperSupport.lemma_5_1"
+      module: "Geometry.ProperSupportTest"
+      comparator_config: "Geometry/comparator/proper_support.json"
+      status: "adapted"
+      note: >-
+        For each nonglobe in every dimension the proper inert union has the
+        relative lifting property. Restriction on Kan mapping spaces is a
+        homotopy equivalence with contractible point fibres, also after
+        realization.
+    - source: "Lemma 7.2"
+      lean: "WeakUnits.Geometry.DerivedDensity.lemma_7_2"
+      module: "Geometry.DerivedDensityComparison"
+      comparator_config: "Geometry/comparator/derived_density.json"
+      status: "adapted"
+      note: >-
+        On both sites the unit through injective replacement is a weak
+        equivalence and the ordinary localization carries the absolute derived
+        adjunction. The library adds its quasicategorical counterpart.
+    - source: "Lemma 7.3"
+      lean: "WeakUnits.Geometry.DerivedExtension.lemma_7_3"
+      module: "Geometry.DerivedExtensionTest"
+      comparator_config: "Geometry/comparator/derived_extension.json"
+      status: "adapted"
+      note: >-
+        Along the positive inclusion the same left Kan extension preserves
+        monomorphisms and weak maps and computes the absolute left derivation
+        for ordinary and quasicategorical localizations.
+    - source: "Lemma 9.2"
+      lean: "WeakUnits.Geometry.PrincipalTest.obstruction_space"
+      module: "Geometry.ObstructionSpaceTest"
+      comparator_config: "Geometry/comparator/obstruction_space.json"
+      status: "adapted"
+      note: >-
+        For principal attachment data the prescribed path fibre has the
+        transport and nullity tests, including the loop test with the indicated
+        connectivity and truncation hypotheses. The library constructs the data
+        for the three free layers.
+    - source: "Lemma 10.1"
+      lean: "WeakUnits.Cells.Plane.Tiling.horizontal_space"
+      module: "Geometry.PlanarSpaceTest"
+      comparator_config: "Geometry/comparator/planar_space.json"
+      status: "adapted"
+      note: >-
+        The wire graph controls the unique split. In the connected case the
+        inclusion of proper strings is an order isomorphism. In the disconnected
+        case the realized table nerve contracts.
+    - source: "Example 10.2"
+      lean: "WeakUnits.Cells.Plane.SquareExample.Check.square_homology"
+      module: "Geometry.SquareHomologyTest"
+      comparator_config: "Geometry/comparator/square_homology.json"
+      status: "adapted"
+      note: >-
+        The alternating cycle in the full ordered string nerve splits off a copy
+        of the integers in simplicial homology and in singular homology of the
+        realization. The library transports this class to the presentation
+        nerve.
+    - source: "Lemma 10.3"
+      lean: "WeakUnits.Cells.Plane.Tiling.Wires.padding_space"
+      module: "Geometry.PaddingSpaceTest"
+      comparator_config: "Geometry/comparator/padding_space.json"
+      status: "adapted"
+      note: >-
+        One insertion schedule supplies the nullhomotopies on two typed string
+        nerves, triviality on fundamental groups, and the strict decrease for
+        proper subwords. The library compares presentation maps and factors.
+    - source: "Lemma 10.4"
+      lean: "WeakUnits.Cells.Plane.Tiling.small_space"
+      module: "Geometry.PlanarSpaceTest"
+      comparator_config: "Geometry/comparator/planar_space.json"
+      status: "adapted"
+      note: >-
+        For all nongenerators with at most one branch the realization of the
+        proper table nerve is contractible. This includes disconnected diagrams.
+    - source: "Proposition 12.3"
+      lean: "WeakUnits.Geometry.DiagramSpan.proposition_12_3"
+      module: "Geometry.DiagramSpanTest"
+      comparator_config: "Geometry/comparator/diagram_span.json"
+      status: "adapted"
+      note: >-
+        In the full presheaf presentation any two resolutions over a common
+        diagram yield one strict span with both legs objectwise DK and a common
+        resolution by trivial fibrations. The comparison from the given pure
+        labels is a separate library theorem.
+    - source: "Lemma 12.2"
+      lean: "WeakUnits.Geometry.BinarySpace.lemma_12_2"
+      module: "Geometry.BinarySpaceTest"
+      comparator_config: "Geometry/comparator/binary_space.json"
+      status: "adapted"
+      note: >-
+        In every dimension the two input globes meet along the specified globe.
+        The core together with the lower skeleton is exactly the nonactive part.
+        Restriction on represented Kan mapping spaces is a trivial fibration
+        with contractible realized point fibres.
+    - source: "Lemma 8.1, strict nerve identities"
+      lean: "WeakUnits.Cells.Native.String.along_unit"
+      module: "WeakUnits.NativeAction"
+      comparator_config: "Geometry/comparator/recognition_space.json"
+      status: "adapted"
+      note: >-
+        Auxiliary strict nerve identity for the comparison.
+    - source: "Lemma 8.1, strict nerve identities"
+      lean: "WeakUnits.Cells.Native.String.along_comp"
+      module: "WeakUnits.NativeFunctoriality"
+      comparator_config: "Geometry/comparator/recognition_space.json"
+      status: "adapted"
+      note: >-
+        Auxiliary strict nerve identity for the comparison.
+    - source: "Lemma 8.1, strict nerve identities"
+      lean: "WeakUnits.Cells.Native.String.read_mul"
+      module: "WeakUnits.NativeSystem"
+      comparator_config: "Geometry/comparator/recognition_space.json"
+      status: "adapted"
+      note: >-
+        Auxiliary strict nerve identity for the comparison.
+    - source: "Lemma 8.1"
+      lean: "WeakUnits.Geometry.RecognitionSpace.lemma_8_1"
+      module: "Geometry.RecognitionSpaceTest"
+      comparator_config: "Geometry/comparator/recognition_space.json"
+      status: "adapted"
+      note: >-
+        The same realization works for all coherent labels into injectively
+        fibrant replacements in every finite dimension. Strictification,
+        independence, recursive units and the marked universal property yield
+        inverse homotopies. Successive completion is identified separately.
+    - source: "Theorem 11.2"
+      lean: "WeakUnits.Geometry.RelativeTest.relative_space"
+      module: "Geometry.RelativeSpaceTest"
+      comparator_config: "Geometry/comparator/relative_space.json"
+      status: "adapted"
+      note: >-
+        The attachment presentation gives contractible realized section spaces
+        and strict fibres for every closed family, with lifting against all
+        simplicial monomorphisms. The free models are treated separately.
+    - source: "Lemma 12.1"
+      lean: "WeakUnits.Geometry.RelativeTest.natural_space"
+      module: "Geometry.RelativeSpaceTest"
+      comparator_config: "Geometry/comparator/relative_space.json"
+      status: "adapted"
+      note: >-
+        Substitution data and local lifting in each arrow presentation yield
+        strict natural lifts, arbitrary parameter extensions and contractible
+        realized fibres. The free layers and the comparison maps of the paper
+        are treated separately.
+    - source: "Remark 9.3"
+      lean: "WeakUnits.Geometry.PrincipalTest.substitution_space"
+      module: "Geometry.SubstitutionSpaceTest"
+      comparator_config: "Geometry/comparator/obstruction_space.json"
+      status: "adapted"
+      note: >-
+        Maps of local solutions compatible with faces and principal legs
+        pull a coherent obstruction back to the smaller diagram. The
+        composite detects extension by its induced maps on fundamental
+        groups. The library constructs the maps for substitutions of terms.
+    - source: "Theorem 1.3"
+      lean: "WeakUnits.Geometry.AttachmentSpace.theorem_1_3"
+      module: "Geometry.AttachmentSpaceTest"
+      comparator_config: "Geometry/comparator/attachment_space.json"
+      status: "adapted"
+      note: >-
+        The three stages use actual positive trees, both prescribed faces, the
+        nonempty and wire conditions, and pushouts in presheaves. The library
+        identifies the strict Segal presentation with the truncated nerves of a
+        computad.
+    - source: "Proposition 7.4, strict nerve identities"
+      lean: "WeakUnits.Cells.Native.String.along_unit"
+      module: "WeakUnits.NativeAction"
+      comparator_config: "Geometry/comparator/marked_space.json"
+      status: "adapted"
+      note: >-
+        Auxiliary strict nerve identity for the comparison.
+    - source: "Proposition 7.4, strict nerve identities"
+      lean: "WeakUnits.Cells.Native.String.along_comp"
+      module: "WeakUnits.NativeFunctoriality"
+      comparator_config: "Geometry/comparator/marked_space.json"
+      status: "adapted"
+      note: >-
+        Auxiliary strict nerve identity for the comparison.
+    - source: "Proposition 7.4, strict nerve identities"
+      lean: "WeakUnits.Cells.Native.String.read_mul"
+      module: "WeakUnits.NativeSystem"
+      comparator_config: "Geometry/comparator/marked_space.json"
+      status: "adapted"
+      note: >-
+        Auxiliary strict nerve identity for the comparison.
+    - source: "Proposition 7.4"
+      lean: "WeakUnits.Geometry.MarkedSpaceTest.proposition_7_4"
+      module: "Geometry.MarkedSpaceTest"
+      comparator_config: "Geometry/comparator/marked_space.json"
+      status: "adapted"
+      note: >-
+        One labelled functor on towers admitting a complete presentation
+        records the markings, represents the selected mapping spaces and detects
+        DK. It includes every injectively fibrant rectangular replacement.
+        The cylinder construction, its comparison with successive completion,
+        the pure-site factorization and the rectangular globe markings
+        use separate library proofs.
+    - source: "Lemma 9.1"
+      lean: "WeakUnits.Geometry.ConnectedTest.connected_space"
+      module: "Geometry.ConnectedSpaceTest"
+      comparator_config: "Geometry/comparator/connected_space.json"
+      status: "adapted"
+      note: >-
+        Positive strings uniquely determine the free layers over arbitrary
+        lower layers.
+        The ordinary presentation nerves have path connected realizations in
+        degrees one through three and contractible realizations in degree one.
+        The library transports this to arbitrary free adjunctions.

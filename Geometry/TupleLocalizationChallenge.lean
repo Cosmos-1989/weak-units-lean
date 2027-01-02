@@ -729,5 +729,34 @@ theorem tuple_localization (n : Nat) :
       ∃ L H : RelFun (models n) (models n),
         Nonempty (Change (.identity _) L) ∧ Nonempty (Change H L) ∧ Nonempty (Change H (G.follow F)) := by
   sorry
+open Opposite Theta Theta.Positive.Rect.Direct
+variable {J : Theta.Cat} {P Q : Theta.Pre J → Prop}
+/-- Forget a condition on objects, retaining every map. -/
+def includeModels (h : ∀ X, P X → Q X) : RelFun (category P) (category Q) where
+  obj X := ⟨X.val,h _ X.property⟩
+  map f := f
+  one _ := rfl
+  mul _ _ := rfl
+  weak _ := id
+
+/-- Any localization of the ambient category contains the indicated full
+target. Its vertex condition is invariant under isomorphisms in the homotopy
+category, and the restriction of the given map is a localization. -/
+def FullTarget (F : RelFun C D) (property : Base D → Prop) : Prop :=
+  (∃ (Y : SSet.{1}) (j : original D ⟶ Y), Presents D j) ∧
+  ∀ {Y : SSet.{1}} {j : original D ⟶ Y}, Presents D j →
+    let v := fun x : Base D => j.app (op ⦋0⦌) (CategoryTheory.nerveEquiv.symm x)
+    let W := fun y : Y _⦋0⦌ => ∃ x, property x ∧
+      Nonempty (SSet.HomotopyCategory.mk (X := Y) (v x) ≅ SSet.HomotopyCategory.mk (X := Y) y)
+    (∀ x, W (v x) ↔ property x) ∧
+      ∃! f : original C ⟶ (Joyal.full W : SSet.{1}),
+        Presents C f ∧ f ≫ (Joyal.full W).ι = onNerve F ≫ j
+/-- Proposition 15.1, with every ambient localization allowed. -/
+theorem tuple_full (n : Nat) :
+    ∃ (F : RelFun (tupleSets.{0} n) (models n)) (G : RelFun (models n) (tupleSets.{0} n)),
+      DetectsWeak F ∧ DetectsWeak G ∧ Localizes F G ∧ OrdinaryModels F G ∧
+      FullTarget (F.follow (includeModels (Q := Iterated n) (fun _ h => h.1)))
+        (fun x => TopDiscrete n x.val.val) := by
+  sorry
 end
 end WeakUnits.Geometry.DiagramCriterion

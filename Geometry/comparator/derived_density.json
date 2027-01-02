@@ -1,0 +1,12 @@
+{
+  "challenge_module": "DerivedDensityChallenge",
+  "solution_module": "QuasicategorySolution",
+  "theorem_names": [
+    "WeakUnits.Geometry.DerivedDensity.lemma_7_2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

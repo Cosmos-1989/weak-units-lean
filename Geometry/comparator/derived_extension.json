@@ -1,0 +1,12 @@
+{
+  "challenge_module": "DerivedExtensionChallenge",
+  "solution_module": "QuasicategorySolution",
+  "theorem_names": [
+    "WeakUnits.Geometry.DerivedExtension.lemma_7_3"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "RecognitionSpaceChallenge",
+  "solution_module": "QuasicategorySolution",
+  "theorem_names": [
+    "WeakUnits.Cells.Native.String.along_unit",
+    "WeakUnits.Cells.Native.String.along_comp",
+    "WeakUnits.Cells.Native.String.read_mul",
+    "WeakUnits.Geometry.RecognitionSpace.lemma_8_1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "DiagramSpanChallenge",
+  "solution_module": "QuasicategorySolution",
+  "theorem_names": [
+    "WeakUnits.Geometry.DiagramSpan.proposition_12_3"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

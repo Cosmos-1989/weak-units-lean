@@ -1,0 +1,12 @@
+{
+  "challenge_module": "ProperNerveChallenge",
+  "solution_module": "QuasicategorySolution",
+  "theorem_names": [
+    "WeakUnits.Theta.GlobularTest.ProperNerve.proposition_4_3"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

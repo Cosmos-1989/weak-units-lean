@@ -1,0 +1,13 @@
+{
+  "challenge_module": "PlanarSpaceChallenge",
+  "solution_module": "QuasicategorySolution",
+  "theorem_names": [
+    "WeakUnits.Cells.Plane.Tiling.horizontal_space",
+    "WeakUnits.Cells.Plane.Tiling.small_space"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

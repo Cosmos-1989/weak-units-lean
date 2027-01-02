@@ -1,0 +1,12 @@
+{
+  "challenge_module": "PaddingSpaceChallenge",
+  "solution_module": "QuasicategorySolution",
+  "theorem_names": [
+    "WeakUnits.Cells.Plane.Tiling.Wires.padding_space"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

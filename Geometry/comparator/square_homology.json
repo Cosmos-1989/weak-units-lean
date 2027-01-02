@@ -1,0 +1,12 @@
+{
+  "challenge_module": "SquareHomologyChallenge",
+  "solution_module": "QuasicategorySolution",
+  "theorem_names": [
+    "WeakUnits.Cells.Plane.SquareExample.Check.square_homology"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

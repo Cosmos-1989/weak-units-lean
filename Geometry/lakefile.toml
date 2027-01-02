@@ -27,3 +27,54 @@ name = "ThetaLocalizationChallenge"
 
 [[lean_lib]]
 name = "TupleLocalizationChallenge"
+
+[[lean_lib]]
+name = "PlanarSpaceChallenge"
+
+[[lean_lib]]
+name = "DerivedExtensionChallenge"
+
+[[lean_lib]]
+name = "SquareHomologyChallenge"
+
+[[lean_lib]]
+name = "SubdivisionSpaceChallenge"
+
+[[lean_lib]]
+name = "DerivedDensityChallenge"
+
+[[lean_lib]]
+name = "ObstructionSpaceChallenge"
+
+[[lean_lib]]
+name = "SubdivisionDiagramChallenge"
+
+[[lean_lib]]
+name = "ProperNerveChallenge"
+
+[[lean_lib]]
+name = "ProperSupportChallenge"
+
+[[lean_lib]]
+name = "PaddingSpaceChallenge"
+
+[[lean_lib]]
+name = "DiagramSpanChallenge"
+
+[[lean_lib]]
+name = "BinarySpaceChallenge"
+
+[[lean_lib]]
+name = "RecognitionSpaceChallenge"
+
+[[lean_lib]]
+name = "RelativeSpaceChallenge"
+
+[[lean_lib]]
+name = "AttachmentSpaceChallenge"
+
+[[lean_lib]]
+name = "MarkedSpaceChallenge"
+
+[[lean_lib]]
+name = "ConnectedSpaceChallenge"

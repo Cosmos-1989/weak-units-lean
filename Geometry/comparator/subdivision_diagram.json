@@ -1,0 +1,12 @@
+{
+  "challenge_module": "SubdivisionDiagramChallenge",
+  "solution_module": "QuasicategorySolution",
+  "theorem_names": [
+    "WeakUnits.Geometry.Subdivision.DiagramTest.subdivision_diagram"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

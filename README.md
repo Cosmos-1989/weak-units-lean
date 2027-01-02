@@ -13,8 +13,9 @@ specifies what the related independent statements test. The
 [full index](COVERAGE.md) records the hypotheses and supporting
 declarations for the 37 main entries of v1. The
 [semantic comparison](SEMANTICS.md) includes Remarks 5.3 and 9.3 as well.
-It sets out each hypothesis and conclusion, the corresponding Lean
-formulation and the scope of the independent statement.
+The [statement and proof index](PAPER.md) links each of the 39 claims to its
+Lean proposition, proof and independent comparison scope. All 39 pairs
+are included in the replay of the numbered results.
 The [geometry package](Geometry/Geometry.lean) proves the join and
 contractibility results of §4 on ordinary geometric realizations,
 detects infinite order in the fundamental group of Example 10.2 and
@@ -828,7 +829,7 @@ the same two functors for ordinary localization.
   use Definition 7.1 and the iterated category of sets. In Corollary 15.2
   the forward composite begins with the realization of Theorem 1.2.
 
-### Localization with the source and target specified
+### Geometric and localization comparisons
 
 The [concrete comparisons](Geometry/Geometry/ConcreteLocalizations.lean)
 construct both functors. They give localization squares commuting strictly for
@@ -839,13 +840,35 @@ The Mathlib equivalence of ordinary localizations uses the same functors.
 | Independent statement | Configuration inside the repository | Conclusions |
 | --- | --- | --- |
 | [General criterion](Geometry/QuasicategoryChallenge.lean) | [Geometry/comparator.json](Geometry/comparator.json) | Three results on diagrams and localizers |
-| [Strict models and Θ₄](Geometry/ThetaLocalizationChallenge.lean) | [Theta comparison](Geometry/comparator/theta_localization.json) | Representation, the natural section, and localization |
-| [Tamsamani in dimension n](Geometry/TupleLocalizationChallenge.lean) | [Tuple comparison](Geometry/comparator/tuple_localization.json) | The two localizations with all four natural comparison maps |
+| [Strict models and Θ₄](Geometry/ThetaLocalizationChallenge.lean) | [Theta comparison](Geometry/comparator/theta_localization.json) | Representation, globe labels, the natural section, localization and the ambient full target |
+| [Tamsamani in dimension n](Geometry/TupleLocalizationChallenge.lean) | [Tuple comparison](Geometry/comparator/tuple_localization.json) | The two localizations, the ambient full target and all four natural comparison maps |
 | [Strict and Tamsamani models](Geometry/CorollaryLocalizationChallenge.lean) | [Corollary](Geometry/comparator/corollary_localization.json) | One labelled pair for both equivalences in dimension four |
+| [Theorem 1.3](Geometry/AttachmentSpaceChallenge.lean) | [attachment_space](Geometry/comparator/attachment_space.json) | Three stages of attachment on Θ₄ |
+| [Lemma 4.1](Geometry/SubdivisionDiagramChallenge.lean) | [subdivision_diagram](Geometry/comparator/subdivision_diagram.json) | Subdivision diagrams |
+| [Lemma 4.2](Geometry/SubdivisionSpaceChallenge.lean) | [subdivision_space](Geometry/comparator/subdivision_space.json) | Realization of the punctured diagram |
+| [Proposition 4.3](Geometry/ProperNerveChallenge.lean) | [proper_nerve](Geometry/comparator/proper_nerve.json) | Contractibility of proper subdivisions |
+| [Lemma 5.1](Geometry/ProperSupportChallenge.lean) | [proper_support](Geometry/comparator/proper_support.json) | Proper inert supports on Θₙ |
+| [Lemma 7.2](Geometry/DerivedDensityChallenge.lean) | [derived_density](Geometry/comparator/derived_density.json) | Derived density on both sites |
+| [Lemma 7.3](Geometry/DerivedExtensionChallenge.lean) | [derived_extension](Geometry/comparator/derived_extension.json) | Derived positive extension |
+| [Proposition 7.4](Geometry/MarkedSpaceChallenge.lean) | [marked_space](Geometry/comparator/marked_space.json) | Marked mapping spaces and DK detection |
+| [Lemma 8.1](Geometry/RecognitionSpaceChallenge.lean) | [recognition_space](Geometry/comparator/recognition_space.json) | Coherent rectangular labels |
+| [Lemma 9.1](Geometry/ConnectedSpaceChallenge.lean) | [connected_space](Geometry/comparator/connected_space.json) | Connectivity of punctured presentations |
+| [Lemma 9.2 and Remark 9.3](Geometry/ObstructionSpaceChallenge.lean) | [obstruction_space](Geometry/comparator/obstruction_space.json) | Path extension and obstruction |
+| [Lemmas 10.1 and 10.4](Geometry/PlanarSpaceChallenge.lean) | [planar_space](Geometry/comparator/planar_space.json) | Horizontal splitting and vertical strings and small diagrams |
+| [Example 10.2](Geometry/SquareHomologyChallenge.lean) | [square_homology](Geometry/comparator/square_homology.json) | The square cycle in integral homology |
+| [Lemma 10.3](Geometry/PaddingSpaceChallenge.lean) | [padding_space](Geometry/comparator/padding_space.json) | Padding and nullhomotopy |
+| [Theorem 11.2 and Lemma 12.1](Geometry/RelativeSpaceChallenge.lean) | [relative_space](Geometry/comparator/relative_space.json) | Relative and natural extension spaces |
+| [Lemma 12.2](Geometry/BinarySpaceChallenge.lean) | [binary_space](Geometry/comparator/binary_space.json) | Binary pure globes and Segal equivalence |
+| [Proposition 12.3](Geometry/DiagramSpanChallenge.lean) | [diagram_span](Geometry/comparator/diagram_span.json) | Strict natural spans for two comparisons |
 
-For these four configurations use project path `Geometry` and
+For these twenty-one configurations use project path `Geometry` and
 [metadata path](Geometry/formalization.yaml) `Geometry/formalization.yaml`.
-The six statement holes occur only in the four independent statement files.
+The 34 statement holes occur only in the independent statement files.
+The tests for Proposition 7.4 and Lemma 8.1 each include the same three
+strict nerve identities. The package thus checks 31 distinct declarations.
+Of its 21 independent statement files, 19 exceed the suggested 300 lines or 32 KiB.
+All are within the hard source limits. The rendered page size is checked
+by Palomar separately.
 The [solution](Geometry/QuasicategorySolution.lean) imports the proof library.
 
 The [prescribed comparison](Geometry/Geometry/RecursiveSection.lean)

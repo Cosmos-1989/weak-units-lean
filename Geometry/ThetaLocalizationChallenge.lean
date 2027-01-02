@@ -969,5 +969,30 @@ theorem theta_localization :
         (∀ X t, Pasting.TrivialFibration ((p.val X).val t)) ∧
           ∀ X t, Pasting.TrivialFibration ((q.val X).val t) := by
   sorry
+open Opposite Theta Theta.Positive.Rect.Direct
+variable {J : Theta.Cat} {P Q : Theta.Pre J → Prop}
+/-- Forget a condition on objects, retaining every map. -/
+def includeModels (h : ∀ X, P X → Q X) : RelFun (category P) (category Q) :=
+  { obj := fun X => ⟨X.val,h _ X.property⟩, map := fun f => f,
+    one := fun _ => rfl, mul := fun _ _ => rfl, weak := fun _ => id }
+/-- Realization localizes onto the full subcategory cut out by the vertex condition. -/
+def FullTarget (F : RelFun C D) (property : Base D → Prop) : Prop :=
+  (∃ (Y : SSet.{1}) (j : original D ⟶ Y), Presents D j) ∧
+  ∀ {Y : SSet.{1}} {j : original D ⟶ Y}, Presents D j →
+    let v := fun x : Base D => j.app (op ⦋0⦌) (CategoryTheory.nerveEquiv.symm x)
+    let W := fun y : Y _⦋0⦌ => ∃ x, property x ∧
+      Nonempty (SSet.HomotopyCategory.mk (X := Y) (v x) ≅ SSet.HomotopyCategory.mk (X := Y) y)
+    (∀ x, W (v x) ↔ property x) ∧
+      ∃! f : original C ⟶ (Joyal.full W : SSet.{1}),
+        Presents C f ∧ f ≫ (Joyal.full W).ι = onNerve F ≫ j
+/-- Theorem 1.2, including the ambient localization and its exact image. -/
+theorem theta_full :
+    ∃ (F : RelFun source (spaces 4)) (G : RelFun (spaces 4) source),
+      Theta.Direct.Labelled F ∧ DetectsWeak F ∧ DetectsWeak G ∧ Localizes F G ∧ OrdinaryModels F G ∧
+      (∀ X, Nonempty (Theta.Direct.GlobeLabels (G.obj X).val X.val)) ∧
+      FullTarget (F.follow (includeModels (Q := fun X : Theta.Pre (theta 4) =>
+        Theta.Direct.Segal X ∧ Theta.Direct.Axes 4 X) (fun _ h => ⟨h.1,h.2.1⟩)))
+        (fun x => Theta.Direct.Top 4 x.val.val) := by
+  sorry
 end
 end WeakUnits.Geometry.DiagramCriterion
