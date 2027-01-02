@@ -18,3 +18,12 @@ name = "QuasicategoryChallenge"
 
 [[lean_lib]]
 name = "QuasicategorySolution"
+
+[[lean_lib]]
+name = "CorollaryLocalizationChallenge"
+
+[[lean_lib]]
+name = "ThetaLocalizationChallenge"
+
+[[lean_lib]]
+name = "TupleLocalizationChallenge"

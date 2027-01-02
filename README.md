@@ -11,7 +11,10 @@ the multisimplicial construction in the final section. The
 [short guide](RESULTS.md) points to one proof per numbered entry and
 specifies what the related independent statements test. The
 [full index](COVERAGE.md) records the hypotheses and supporting
-declarations for all 37 entries of v1.
+declarations for the 37 main entries of v1. The
+[semantic comparison](SEMANTICS.md) includes Remarks 5.3 and 9.3 as well.
+It sets out each hypothesis and conclusion, the corresponding Lean
+formulation and the scope of the independent statement.
 The [geometry package](Geometry/Geometry.lean) proves the join and
 contractibility results of §4 on ordinary geometric realizations,
 detects infinite order in the fundamental group of Example 10.2 and
@@ -788,8 +791,9 @@ To replay the principal results of the paper, run
 The geometry job combines `--cache` with `--results`. Lean resolves the 37
 entries in [the guide](RESULTS.md) to 39 declarations. Lemmas 4.1 and 4.2
 each have separate declarations for two-arrows and three-arrows. The
-[replay script](Geometry/compare.py) exports all 39 together with their
-dependencies, reads back the selected names and checks the axiom list.
+[replay script](Geometry/compare.py) includes these 39 and every supporting
+declaration named in the full index. It exports their dependency closure,
+reads back the selected names and checks the axiom list.
 It then passes the same temporary export to con-ron in verified mode,
 Nanoda and leanchecker. This checks the actual library declarations.
 The independent statement comparisons below check the selected types as well.
@@ -824,17 +828,36 @@ the same two functors for ordinary localization.
   use Definition 7.1 and the iterated category of sets. In Corollary 15.2
   the forward composite begins with the realization of Theorem 1.2.
 
-The [Geometry configuration](Geometry/comparator.json) selects three
-statements. Use project path `Geometry`, repository-relative configuration
-path `Geometry/comparator.json` and metadata path
-`Geometry/formalization.yaml`. The [alignment notes](Geometry/formalization.yaml)
-record their hypotheses. The three statement holes are confined to
-`Geometry/QuasicategoryChallenge.lean`. The [solution](Geometry/QuasicategorySolution.lean) imports the comparison proof
-and its dependencies.
+### Localization with the source and target specified
+
+The [concrete comparisons](Geometry/Geometry/ConcreteLocalizations.lean)
+construct both functors. They give localization squares commuting strictly for
+one pair of models. With arbitrary localization maps both functors extend,
+and every such pair of extensions is inverse up to invertible transformation.
+The Mathlib equivalence of ordinary localizations uses the same functors.
+
+| Independent statement | Configuration inside the repository | Conclusions |
+| --- | --- | --- |
+| [General criterion](Geometry/QuasicategoryChallenge.lean) | [Geometry/comparator.json](Geometry/comparator.json) | Three results on diagrams and localizers |
+| [Strict models and Θ₄](Geometry/ThetaLocalizationChallenge.lean) | [Theta comparison](Geometry/comparator/theta_localization.json) | Representation, the natural section, and localization |
+| [Tamsamani in dimension n](Geometry/TupleLocalizationChallenge.lean) | [Tuple comparison](Geometry/comparator/tuple_localization.json) | The two localizations with all four natural comparison maps |
+| [Strict and Tamsamani models](Geometry/CorollaryLocalizationChallenge.lean) | [Corollary](Geometry/comparator/corollary_localization.json) | One labelled pair for both equivalences in dimension four |
+
+For these four configurations use project path `Geometry` and
+[metadata path](Geometry/formalization.yaml) `Geometry/formalization.yaml`.
+The six statement holes occur only in the four independent statement files.
+The [solution](Geometry/QuasicategorySolution.lean) imports the proof library.
+
+The [prescribed comparison](Geometry/Geometry/RecursiveSection.lean)
+restricts the common resolution to each diagram. It identifies a strict
+DK span with a span of objectwise trivial fibrations on realizations.
+The [recursive diagram extension](Geometry/Geometry/RecursiveDiagramExtension.lean)
+starts with two given maps to a common fibrant diagram and supplies the
+homotopy between their pullbacks to the middle diagram.
 
 On Linux with bubblewrap, after the geometry audit in a clean checkout,
 run `python3 Geometry/compare.py`. This builds the statements and solution,
-exports their dependencies separately and passes both exports to Lake
+exports the dependencies for each configuration separately and passes the exports to Lake
 Comparator, including con-ron and NanoDa. CI uses the same Mathlib
 cache for both builds. Palomar performs its own canonical build.
 

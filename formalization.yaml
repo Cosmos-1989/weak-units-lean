@@ -411,7 +411,12 @@ fidelity:
     separately. Geometry uses Mathlib and has its own build and kernel
     check. Its own Geometry/comparator.json selects three general results on
     localization, including the passage from small relative diagrams to
-    comparisons in every quasicategorical model.
+    comparisons in every quasicategorical model. Three additional Geometry
+    configurations ask for the localization conclusions on the specified
+    categories, including the natural section, the all-dimensional tuple
+    comparison and the ordinary equivalence of Corollary 15.2. SEMANTICS.md
+    explains which library arguments connect these statements to the
+    recursive source and to the ambient full subcategories.
     The recursive Definition 7.1 is compared with a test using strict
     selectors. The source of the default statement uses the latter.
     Weak units are not extra data. The proof uses specific models for

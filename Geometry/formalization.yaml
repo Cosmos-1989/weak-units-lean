@@ -1,8 +1,18 @@
 version: "v0.4"
 project:
-  name: "From diagrams to quasicategorical localization"
+  name: "Strict composition and weak units in dimension four — localization and the Tamsamani comparison"
   description: >-
-    Consider a pair of relative functors between locally small categories.
+    The library constructs relative functors between strict four-categories
+    with weak units, complete Segal theta spaces with truncated top homs,
+    and Tamsamani diagrams. It also compares Tamsamani diagrams with complete
+    iterated Segal spaces in every finite dimension. Three independent
+    statements specify the relative categories themselves and require
+    equivalences of their quasicategorical and ordinary localizations.
+    The comparison for theta spaces includes the representatives and
+    a single natural span for the section.
+
+    The general argument starts with relative functors between locally
+    small categories.
     On the source, assume that every small relative diagram is connected
     to its image under the composite by a zigzag of pointwise weak
     transformations. On the target, assume one such zigzag for the identity
@@ -23,20 +33,22 @@ sources:
   - title: "Strict composition and weak units in dimension four"
     authors: ["Zhenyu Sun"]
     id: "https://hexagonmath.org/2612.01452v1"
-    location: "Version 1, https://doi.org/10.5281/zenodo.25134091, Sections 12, 13 and 15"
+    location: "Version 1, https://doi.org/10.5281/zenodo.25134091, Sections 1, 7, 12–15"
     type: "paper"
     relationship: "adapts"
     license: "CC-BY-4.0"
     note: >-
-      The diagram argument in the localization proof is isolated from the
-      constructions of strict representatives and recursive weak units.
+      The general criterion isolates the diagram argument. Its three
+      concrete applications construct the functors and their comparisons.
 related_formalizations: []
 status:
   scope: >-
-    This selection proves a general implication used for Theorem 1.2,
-    Proposition 15.1 and Corollary 15.2. The applications to the specific
-    functors of the paper are checked in the same library in
-    Geometry.DiagramCriterionApplications and Geometry.SelectedDiagramConsequences.
+    Four configurations cover six statements. The general criterion and
+    its Mathlib formulations are complemented by independent comparisons
+    for Theorems 1.1 and 1.2, Lemma 13.1, Proposition 15.1 and Corollary 15.2.
+    The proof modules belong to this repository. The recursive source,
+    the prescribed realization and the ambient full images are compared
+    separately in the library. The parent project has additional selections.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -57,7 +69,16 @@ automation:
     Codex developed the Lean proofs, statements, documentation and checks.
 fidelity:
   divergences: >-
-    The two functors and diagram comparisons are hypotheses in this selection.
+    Only the general criteria assume the two functors and their diagram
+    comparisons. The concrete statements use the intrinsic unit tests of
+    Section 14 and the tuple-fibre presentation of the Tamsamani model.
+    They ask for a labelled functor in the two cases with a strict source.
+    The identification with the prescribed marked realization is proved
+    separately in Geometry.RecursiveSection. The strict isomorphism with
+    the recursive source is proved in WeakUnits.DefinitionSevenIsomorphism.
+    The full subcategory comparison inside an ambient localization is a
+    library result. The selected target is presented by the relative category
+    of the specified fibrant truncated models.
     Objects lie in Type 1, morphisms in Type, and the test targets are
     quasicategories in SSet.{1}. The walking isomorphism witnesses invertible
     transformations. Each localization map induces an equivalence of functor
@@ -99,3 +120,35 @@ alignment:
       note: >-
         Both directions come from the given Mathlib localizer morphisms.
         The proof only uses identity and composition closure for marked arrows.
+    - source: "Theorems 1.1 and 1.2 and Lemma 13.1"
+      lean: "WeakUnits.Geometry.DiagramCriterion.theta_localization"
+      module: "Geometry.ConcreteLocalizations"
+      comparator_config: "Geometry/comparator/theta_localization.json"
+      status: "adapted"
+      note: >-
+        The same labelled functor has representatives with inverse homotopies,
+        a natural resolution of the section by two trivial fibrations at each
+        shape, and the two localization equivalences. Both functors detect
+        weak equivalences. The intrinsic unit test replaces recursive realization
+        in the source definition.
+    - source: "Proposition 15.1"
+      lean: "WeakUnits.Geometry.DiagramCriterion.tuple_localization"
+      module: "Geometry.ConcreteLocalizations"
+      comparator_config: "Geometry/comparator/tuple_localization.json"
+      status: "adapted"
+      note: >-
+        Every finite height, including zero, has two relative functors
+        detecting weak maps. They supply the four natural comparisons
+        before localization and the equivalences afterwards. The truncated
+        target uses the injective multisimplicial presentation.
+    - source: "Corollary 15.2"
+      lean: "WeakUnits.Geometry.DiagramCriterion.corollary_localization"
+      module: "Geometry.ConcreteLocalizations"
+      comparator_config: "Geometry/comparator/corollary_localization.json"
+      status: "adapted"
+      note: >-
+        The same labelled functor induces both the ordinary and the higher
+        comparison. Arbitrary extensions in any two localization models
+        are inverse. The independent statement uses the intrinsic source
+        and tuple fibres. Geometry.DefinitionSevenCorollary identifies
+        the composite with the functor on the recursive source.

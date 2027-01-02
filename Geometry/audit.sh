@@ -80,6 +80,7 @@ run_cmd do
   let mut labels : Array String := #[]
   let mut links : Nat := 0
   let mut references : Nat := 0
+  let mut selected : Std.HashSet Name := {}
   let mut indexed : Std.HashMap (String × String × String) (Array String) := {}
   for row in index.splitOn "\n" do
     unless row.startsWith "| " do continue
@@ -116,6 +117,7 @@ run_cmd do
         if first then
           unless n.getString! == principal do throwError "Wrong first declaration for {label}"
           first := false
+        selected := selected.insert n
         references := references + 1
         let key := (label, path, n.getString!)
         let group := indexed.getD key #[]
@@ -158,8 +160,10 @@ run_cmd do
           throwError "Missing independent statement for {label}: {filename}"
   unless routed == wanted do throwError "Guide and paper differ in order or numbering"
   logInfo m!"Verified {principals.size} principal declarations for {routed.size} numbered entries."
+  logInfo m!"Resolved {selected.size} distinct indexed declarations for replay."
   if (← IO.getEnv "WEAK_UNITS_REPLAY_RESULTS") == some "1" then
-    IO.println ("WEAK_UNITS_RESULTS " ++ (toJson principals).compress)
+    let names := (selected.toArray.map Name.toString).qsort (· < ·)
+    IO.println ("WEAK_UNITS_RESULTS " ++ (toJson (principals, names)).compress)
 LEAN
 }
 

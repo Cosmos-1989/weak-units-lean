@@ -25,8 +25,8 @@ def tool_directory():
     return Path(prefix.stdout.strip()) / "bin"
 
 
-def exports(out):
-    config = json.loads((PROJECT / "comparator.json").read_text(encoding="utf8"))
+def exports(out, path=PROJECT / "comparator.json"):
+    config = json.loads(path.read_text(encoding="utf8"))
     if sorted(config["permitted_axioms"]) != ["Classical.choice", "Quot.sound", "propext"]:
         raise ValueError("Unexpected axiom list")
     tools = tool_directory()
@@ -52,10 +52,11 @@ def read_results(stream):
             print(line, end="", flush=True)
     if len(markers) != 1 or not isinstance(markers[0], list):
         raise ValueError("Expected one list of declarations from the geometry audit")
-    names = markers[0]
-    if (len(names) != 39 or len(set(names)) != 39
+    principals, names = markers[0]
+    if (len(principals) != 39 or len(set(principals)) != 39
+            or not set(principals) <= set(names) or names != sorted(set(names))
             or not all(name.startswith("WeakUnits.") for name in names)):
-        raise ValueError("Expected 39 distinct principal declarations")
+        raise ValueError("Expected the complete selection including 39 distinct principal declarations")
     return names
 
 
@@ -65,7 +66,7 @@ def check_contents(path, names, axioms):
     found, used = set(), set()
     with path.open("rb") as data:
         for line in data:
-            # Principal names use string components, never numeric indices.
+            # Indexed names use string components, never numeric indices.
             if b'"in":' in line:
                 row = json.loads(line)
                 part = row.get("str")
@@ -81,11 +82,11 @@ def check_contents(path, names, axioms):
                     found.add(name)
     if found != names or not used <= axioms:
         raise ValueError(f"Missing {names - found}, unexpected axioms {used - axioms}")
-    print(f"Read back {len(found)} principal declarations. Axioms used {sorted(used)}.", flush=True)
+    print(f"Read back {len(found)} indexed declarations. Axioms used {sorted(used)}.", flush=True)
 
 
 def replay_results(out, names):
-    """Check the principal results themselves, independently of the statement selections."""
+    """Check the indexed declarations themselves, independently of the statement selections."""
     tools = tool_directory()
     axioms = ["propext", "Quot.sound", "Classical.choice"]
     proof = out / "results.ndjson"
@@ -103,9 +104,9 @@ def replay_results(out, names):
     for kernel, args in (("con-ron", ["--verified", "--jobs=1", proof]),
                          ("nanoda_bin", [config]),
                          ("leanchecker", ["--silent", "--from-export", proof])):
-        print(f"Replaying the principal results with {kernel}", flush=True)
+        print(f"Replaying the indexed declarations with {kernel}", flush=True)
         run([tools / kernel, *args])
-        print(f"{kernel} accepted the principal results.", flush=True)
+        print(f"{kernel} accepted the indexed declarations.", flush=True)
 
 
 if __name__ == "__main__":
@@ -116,9 +117,14 @@ if __name__ == "__main__":
         elif len(sys.argv) == 1:
             if not shutil.which("bwrap"):
                 raise SystemExit("Install bubblewrap on Linux before running the Geometry comparison.")
-            exports(out)
-            run(["lake", "comparator", "--config", out / "judge.json",
-                 "--challenge-from-export", out / "challenge_module",
-                 "--solution-from-export", out / "solution_module"])
+            configs = [PROJECT / "comparator.json", *sorted((PROJECT / "comparator").glob("*.json"))]
+            for path in configs:
+                print(f"Checking {path.relative_to(PROJECT)}", flush=True)
+                with tempfile.TemporaryDirectory(dir=out) as step:
+                    current = Path(step)
+                    exports(current, path)
+                    run(["lake", "comparator", "--config", current / "judge.json",
+                         "--challenge-from-export", current / "challenge_module",
+                         "--solution-from-export", current / "solution_module"])
         else:
             raise SystemExit("Run compare.py without options or use ./Geometry/audit.sh --results")

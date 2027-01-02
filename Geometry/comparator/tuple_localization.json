@@ -1,0 +1,12 @@
+{
+  "challenge_module": "TupleLocalizationChallenge",
+  "solution_module": "QuasicategorySolution",
+  "theorem_names": [
+    "WeakUnits.Geometry.DiagramCriterion.tuple_localization"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

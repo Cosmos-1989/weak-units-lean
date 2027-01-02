@@ -1,4 +1,4 @@
 module
-public import Geometry.LocalizerComparisonCriterion
+public import Geometry.ConcreteLocalizations
 
-/-! # The diagram criterion for relative categories and Mathlib localizers -/
+/-! # Diagram criteria and concrete localization equivalences -/

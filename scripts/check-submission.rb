@@ -107,3 +107,24 @@ end
 
 check_project('', 'Solution')
 check_project('Geometry/', 'QuasicategorySolution')
+
+# The comparison table also accounts for the two remarks that share the theorem counter.
+def numbered_rows(path)
+  File.readlines(path, encoding: 'UTF-8').select { |r| r.start_with?('| ') }.drop(2).map do |row|
+    parts = row.chomp.split(' | ')
+    check(parts.size == 4 && parts.all? { |s| !s.strip.empty? }, "Malformed row in #{path}")
+    parts.first.delete_prefix('| ')
+  end
+end
+
+expected = numbered_rows('RESULTS.md')
+check(expected.size == 37 && expected.uniq == expected, 'Expected the 37 main entries')
+expected.insert(expected.index('Lemma 5.2') + 1, 'Remark 5.3')
+expected.insert(expected.index('Lemma 9.2') + 1, 'Remark 9.3')
+check(numbered_rows('SEMANTICS.md') == expected, 'Semantic comparison differs in numbering or order')
+links = File.read('SEMANTICS.md', encoding: 'UTF-8').scan(/\]\(([^)]+)\)/).flatten
+links.each do |path|
+  next if path.start_with?('https://')
+  check(!path.start_with?('/') && !path.include?('..') && File.file?(path), "Broken comparison link #{path}")
+end
+puts "Checked #{expected.size} entries and #{links.size} links in the semantic comparison."

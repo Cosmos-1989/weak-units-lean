@@ -4551,3 +4551,7 @@ public import WeakUnits.GridSegalLine
 public import WeakUnits.GridWalkingModels
 public import WeakUnits.GridWalkingTest
 public import WeakUnits.MultiplicativeDiagrams
+public import WeakUnits.SuccessiveRecognition
+public import WeakUnits.PrincipalCellFaces
+public import WeakUnits.StrictMappingCriterion
+public import WeakUnits.SuccessiveSelectorHomotopies

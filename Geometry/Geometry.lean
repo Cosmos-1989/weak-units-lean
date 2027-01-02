@@ -676,3 +676,8 @@ public import Geometry.LocalizerDiagramEquivalence
 public import Geometry.LocalizerModelIndependence
 public import Geometry.DiagramCriterionApplications
 public import Geometry.SelectedDiagramConsequences
+public import Geometry.PrincipalArrowSubdivisions
+public import Geometry.ConcreteLocalizations
+public import Geometry.RecursiveSection
+public import Geometry.RealizedObstructionSubstitution
+public import Geometry.RecursiveDiagramExtension
